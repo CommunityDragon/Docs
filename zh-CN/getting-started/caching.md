@@ -1,0 +1,58 @@
+---
+title: 缓存与合理使用
+description: 文件会缓存多久、怎样判断文件有没有变，以及我们对使用者的请求。
+order: 5
+---
+
+# 缓存与合理使用
+
+这里没有账号，也没有按用户计算的限额。能一直这样，前提是大家都只下载一次，然后自己保存。
+
+## 我们的请求
+
+- **保存下载过的内容**。在服务器启动时，或者新版本出来时读取数据，不要每来一个访问者就读一次。
+- **同时只发少量请求**，长循环里要有停顿。要下载整个文件夹，请先看[批量下载](bulk-downloads.md)。
+- **说明你是谁**。在 `User-Agent` 里写上项目名称和联系方式。出问题时，我们可以联系你，而不是直接封禁。
+- **出错时放慢速度**。收到 429 或 5xx 之后，等一会儿再试，并且每次等得更久一些。
+- **不要反复请求 404 的文件**。同一个版本里，它不会再出现。
+
+在网站或机器人里直接引用图片完全没有问题，本来就是给大家这样用的。
+
+## 文件会缓存多久
+
+浏览器和 Cloudflare 保留副本的时间：
+
+| 地址 | 时间 |
+| --- | --- |
+| raw，带数字的版本 | 1 年 |
+| raw，`latest` | 1 小时 |
+| raw，`pbe` | 不缓存 |
+| cdn，`latest` 和 `pbe` | 1 小时 |
+| cdn，最新的数字版本 | 1 天 |
+| cdn，更早的版本 | 30 天 |
+
+所以能用数字版本时就用数字版本，这样访问者每张图片只需要加载一次。
+
+## 文件有没有变？
+
+每个文件都有 `ETag`。把它发回来，如果你手上的已经是最新的，就会得到不带内容的 `304 Not Modified`：
+
+```python
+import requests
+
+url = "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/items.json"
+first = requests.get(url, timeout=30)
+again = requests.get(url, headers={"If-None-Match": first.headers["ETag"]}, timeout=30)
+print(again.status_code)  # 304
+```
+
+如果想知道整个版本有没有变，只看一个小文件更简单：[`latest/content-metadata.json`](https://raw.communitydragon.org/latest/content-metadata.json) 里有版本号。它没变，其他文件就都没变。
+
+## 减少下载量
+
+- JSON 文件压缩后大约只有原来的六分之一。浏览器、`requests` 和 `fetch` 会自动请求压缩；curl 需要加上 `--compressed`；C# 需要在 `HttpClientHandler` 上设置 `AutomaticDecompression = DecompressionMethods.All`。
+- 图片、音频和视频支持 `Range` 请求。JSON 和文本文件总是返回完整内容。
+
+## 版权
+
+这些文件属于拳头游戏。玩家项目可以用它们做什么、必须写上哪段法律声明，请看拳头的 [Legal Jibber Jabber](https://www.riotgames.com/en/legal)。超出这个范围的使用，CommunityDragon 无权授权。

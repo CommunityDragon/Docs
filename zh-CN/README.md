@@ -1,0 +1,54 @@
+---
+title: CommunityDragon 文档
+description: 如何使用 CommunityDragon 提供的游戏文件：地址、字段说明和可以直接运行的示例。
+order: 1
+---
+
+# CommunityDragon 文档
+
+CommunityDragon 把拳头游戏（Riot Games）旗下游戏的文件解包后放到网上：图片、JSON 数据、音频和文本，每个版本都有。不需要密钥，也不需要注册账号。这份文档告诉你文件在哪里，以及每个字段是什么意思。
+
+```bash
+curl https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/champion-summary.json
+```
+
+这个地址返回最新版本的英雄联盟英雄列表（简体中文）。[快速上手](getting-started/README.md)从这里开始，讲怎样用 JavaScript、Python 和 C# 读取它。
+
+## 按需求查找
+
+| 你想…… | 请看 |
+| --- | --- |
+| 知道该用哪个域名 | [各个域名的用途](getting-started/hosts.md) |
+| 固定使用某个版本，或者一直跟随最新版本 | [版本、latest 和 pbe](getting-started/patches.md) |
+| 把 JSON 里的路径变成能打开的链接 | [资源路径](getting-started/asset-paths.md) |
+| 显示中文或其他语言的名称 | [语言](getting-started/locales.md) |
+| 不读 JSON，直接显示英雄头像 | [cdn 短链接](cdn.md) |
+| 读取英雄、皮肤、装备或符文数据 | [英雄联盟数据文件](league/README.md) |
+| 给 Riot API 的对局数据配上名称和图标 | [Riot API 字段对照](league/riot-api.md) |
+| 从 Data Dragon 迁移过来 | [从 Data Dragon 迁移](league/data-dragon.md) |
+| 使用云顶之弈、无畏契约、2XKO 或符文大地传说的文件 | [其他游戏](games/README.md) |
+| 读取准确的技能数值 | [bin 文件](binfile.md)和[技能描述](league/tooltips.md) |
+| 下载大量文件 | [批量下载](getting-started/bulk-downloads.md) |
+| 找现成的工具 | [工具](tools.md) |
+
+## 收录的游戏
+
+| 游戏 | 地址 | 版本 |
+| --- | --- | --- |
+| 英雄联盟 | [raw.communitydragon.org/cn](https://raw.communitydragon.org/cn/) | 7.1 起的每个版本，以及 `latest` 和 `pbe` |
+| 云顶之弈 | [英雄联盟目录里的数据](games/tft.md)、[explore 上的客户端文件](https://explore.communitydragon.org/cn/tft/) | 数据随英雄联盟的每个版本更新，客户端文件从 18.1 开始 |
+| 无畏契约 | [explore.communitydragon.org/cn/val](https://explore.communitydragon.org/cn/val/) | 从 1.07 开始 |
+| 2XKO | [explore.communitydragon.org/cn/2xko](https://explore.communitydragon.org/cn/2xko/) | 从 0.5.1 开始 |
+| 符文大地传说 | [explore.communitydragon.org/cn/lor](https://explore.communitydragon.org/cn/lor/) | 从 0.7.0 开始 |
+
+## 有问题或者发现错误
+
+可以在 [KOOK 频道](https://kook.vip/fCmYxX)里提问，也可以先看看[常见问题](faq.md)。文档的源文件在 [GitHub](https://github.com/CommunityDragon/Docs) 上，如果有写错或缺少的内容，欢迎提 issue 或 pull request。
+
+报告文件问题时，请附上完整链接，并说明你期望得到什么、实际得到了什么。
+
+## 法律声明
+
+CommunityDragon 依据拳头游戏的 ["Legal Jibber Jabber"](https://www.riotgames.com/en/legal) 政策，使用拳头游戏拥有的素材制作。拳头游戏不为本项目背书，也不提供赞助。
+
+我们公开这些文件，是为了让开发者能做出拳头游戏没有提供数据支持的东西。请不要把它们用于脚本、外挂或其他有害的用途。
