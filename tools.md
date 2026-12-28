@@ -51,4 +51,4 @@ These are made by other people. Ask their authors when you have a question about
 | [Riot Developer Portal](https://developer.riotgames.com/) | Keys and reference for the API: players, matches, ranks |
 | [Data Dragon](https://developer.riotgames.com/docs/lol#data-dragon) | Riot's pictures and data. See [Coming from Data Dragon](league/data-dragon.md) |
 
-Have you made something with our files that others can use? Open a pull request for [this page](https://github.com/CommunityDragon/Docs/blob/master/tools.md) and add it.
+Have you made something with our files that others can use? Add it to `tools.md` in the [Docs repository](https://github.com/CommunityDragon/Docs) with a pull request.

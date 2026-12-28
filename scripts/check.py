@@ -32,7 +32,9 @@ TYPES = {"number", "string", "boolean", "object", "array", "null",
          "number[]", "string[]", "object[]", "number[][]"}
 
 # Sites that answer scripts with an error although the page works in a browser.
-SKIP = ("https://discord.gg/",)
+SKIP = ("https://discord.gg/", "https://kook.vip/")
+# Only the start of an address. There is no page at the address itself.
+PREFIXES = {"https://d28xe8vt774jo5.cloudfront.net/"}
 
 problems = []
 
@@ -209,7 +211,7 @@ def check_links():
     for page in pages():
         for url in re.findall(r"https?://[^\s\"'`<>|()\\]+", page.read_text()):
             url = url.rstrip(".,;:。，；：、）").split("#")[0]
-            if not re.search(r"[{}$…*]|\.\.\.", url) and not url.startswith(SKIP):
+            if not re.search(r"[{}$…*]|\.\.\.", url) and not url.startswith(SKIP) and url not in PREFIXES:
                 where.setdefault(url, page)
     print(f"{len(where)} addresses")
     for url, page in where.items():
