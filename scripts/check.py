@@ -3,7 +3,7 @@
 
     python3 scripts/check.py pages     links between pages, anchors, headers, both languages
     python3 scripts/check.py fields    field tables against the live files
-    python3 scripts/check.py links     every http address, once, at most 5 per second
+    python3 scripts/check.py links     every http address, once, at most 10 per second
     python3 scripts/check.py           all three
 
 A field table is checked when this comment stands above it:
@@ -21,10 +21,12 @@ import json
 import pathlib
 import re
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PATCH = "https://raw.communitydragon.org/latest/"
@@ -54,14 +56,15 @@ def without_code(text):
 
 # --- requests ---------------------------------------------------------------
 
-last_request = 0.0
+PAUSE = 0.1
+AT_ONCE = 8
+turn = threading.Lock()
 
 
 def request(url, method="GET"):
-    """Status and body. Waits so that there are never more than 5 a second."""
-    global last_request
-    time.sleep(max(0, last_request + 0.21 - time.monotonic()))
-    last_request = time.monotonic()
+    """Status and body. Requests start at least PAUSE seconds apart, also those of several threads."""
+    with turn:
+        time.sleep(PAUSE)
     headers = {"User-Agent": "cdragon-dev", "Accept-Encoding": "gzip"}
     try:
         with urllib.request.urlopen(
@@ -223,12 +226,16 @@ def check_links():
             if not re.search(r"[{}$…*]|\.\.\.", url) and not url.startswith(SKIP) and url not in PREFIXES:
                 where.setdefault(url, page)
     print(f"{len(where)} addresses")
-    for url, page in where.items():
+
+    def status_of(url):
         # Folders and pages do not all answer HEAD, so those are fetched.
         big_file = re.search(r"\.\w{2,5}$", urllib.parse.urlsplit(url).path)
-        status, _ = request(url, "HEAD" if big_file else "GET")
-        if status != 200:
-            problem(page, f"{status} {url}")
+        return request(url, "HEAD" if big_file else "GET")[0]
+
+    with ThreadPoolExecutor(AT_ONCE) as pool:
+        for (url, page), status in zip(where.items(), pool.map(status_of, where)):
+            if status != 200:
+                problem(page, f"{status} {url}")
 
 
 if __name__ == "__main__":
