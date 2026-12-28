@@ -8,10 +8,10 @@ order: 1
 
 | 地址 | 是什么 | 适合什么时候用 |
 | --- | --- | --- |
-| [raw.communitydragon.org](https://raw.communitydragon.org/cn/) | 英雄联盟和云顶之弈的全部文件，按版本存放 | 程序读取文件。这是最主要的地址 |
-| [cdn.communitydragon.org](https://cdn.communitydragon.org/cn/) | 英雄联盟图片、音频和数据的短链接 | 知道 id，不想去查路径 |
-| [explore.communitydragon.org](https://explore.communitydragon.org/cn/) | 浏览和搜索所有游戏文件的网站 | 想找某个文件 |
-| [static.communitydragon.org](https://static.communitydragon.org/cn/) | 云顶之弈、无畏契约、2XKO 和符文大地传说的原始文件地址 | 程序读取这些游戏的文件 |
+| [raw.communitydragon.cn](https://raw.communitydragon.cn/) | 英雄联盟和云顶之弈的全部文件，按版本存放 | 程序读取文件。这是最主要的地址 |
+| [cdn.communitydragon.cn](https://cdn.communitydragon.cn/) | 英雄联盟图片、音频和数据的短链接 | 知道 id，不想去查路径 |
+| [explore.communitydragon.cn](https://explore.communitydragon.cn/) | 浏览和搜索所有游戏文件的网站 | 想找某个文件 |
+| [static.communitydragon.cn](https://static.communitydragon.cn/) | 云顶之弈、无畏契约、2XKO 和符文大地传说的原始文件地址 | 程序读取这些游戏的文件 |
 
 ## raw
 
@@ -38,19 +38,19 @@ cdn 会在 raw 上找到对应的文件再发给你，所以即使拳头移动�
 
 | 页面 | 用途 |
 | --- | --- |
-| [搜索文件内容](https://explore.communitydragon.org/cn/lol/latest/?view=inside) | 在 `latest` 或 `pbe` 的所有 JSON、文本和脚本文件里查找一个词，支持英雄联盟和[云顶之弈](https://explore.communitydragon.org/cn/tft/latest/?view=inside) |
-| [英雄语音](https://explore.communitydragon.org/cn/lol/latest/?view=sounds) | 播放英雄联盟每位英雄、每款皮肤的[语音和音效](../sounds.md#对局里的语音和音效) |
-| [3D 查看器](https://explore.communitydragon.org/cn/lol/latest/game/data/characters/ahri/?view=model) | 查看英雄联盟英雄的 3D 模型、皮肤和动画，还能把模型保存为 `.glb` |
-| [3D 地图](https://explore.communitydragon.org/cn/lol/latest/game/data/maps/mapgeometry/map11/?view=map) | 在 3D 里飞越召唤师峡谷（包括每种元素龙改变后的样子）、嚎哭深渊和所有云顶之弈棋盘，还能把地图保存为 `.glb` |
-| [阵容规划器](https://explore.communitydragon.org/cn/tft/latest/?view=tftplan) | 搭配云顶之弈阵容，查看羁绊 |
-| [扩展](https://explore.communitydragon.org/cn/lol/latest/?view=extensions) | 可以自己添加的小功能：提取图片的主要颜色，把文件夹排成一张图或导出 CSV，用其他格式复制链接，写笔记 |
+| [搜索文件内容](https://explore.communitydragon.cn/lol/latest/?view=inside) | 在 `latest` 或 `pbe` 的所有 JSON、文本和脚本文件里查找一个词，支持英雄联盟和[云顶之弈](https://explore.communitydragon.cn/tft/latest/?view=inside) |
+| [英雄语音](https://explore.communitydragon.cn/lol/latest/?view=sounds) | 播放英雄联盟每位英雄、每款皮肤的[语音和音效](../sounds.md#对局里的语音和音效) |
+| [3D 查看器](https://explore.communitydragon.cn/lol/latest/game/data/characters/ahri/?view=model) | 查看英雄联盟英雄的 3D 模型、皮肤和动画，还能把模型保存为 `.glb` |
+| [3D 地图](https://explore.communitydragon.cn/lol/latest/game/data/maps/mapgeometry/map11/?view=map) | 在 3D 里飞越召唤师峡谷（包括每种元素龙改变后的样子）、嚎哭深渊和所有云顶之弈棋盘，还能把地图保存为 `.glb` |
+| [阵容规划器](https://explore.communitydragon.cn/tft/latest/?view=tftplan) | 搭配云顶之弈阵容，查看羁绊 |
+| [扩展](https://explore.communitydragon.cn/lol/latest/?view=extensions) | 可以自己添加的小功能：提取图片的主要颜色，把文件夹排成一张图或导出 CSV，用其他格式复制链接，写笔记 |
 
 找到文件以后，把地址换成程序用的地址：英雄联盟的文件在 raw 上，路径相同，只是没有 `lol/`；其他游戏的文件在 static 上，路径完全相同。
 
 | explore | 程序里使用 |
 | --- | --- |
-| `explore.communitydragon.org/cn/lol/latest/game/…` | `raw.communitydragon.org/latest/game/…` |
-| `explore.communitydragon.org/cn/val/latest/shootergame/…` | `static.communitydragon.org/val/latest/shootergame/…` |
+| `explore.communitydragon.cn/lol/latest/game/…` | `raw.communitydragon.org/latest/game/…` |
+| `explore.communitydragon.cn/val/latest/shootergame/…` | `static.communitydragon.org/val/latest/shootergame/…` |
 
 ## static
 
@@ -90,7 +90,7 @@ cdn 会在 raw 上找到对应的文件再发给你，所以即使拳头移动�
 
 ## 中文版地址
 
-每个域名都有中文版，在路径前加 `/cn/` 即可，例如 [`https://raw.communitydragon.org/cn/latest/`](https://raw.communitydragon.org/cn/latest/)。页面是中文的，文件则完全相同，所以程序里用不用 `/cn/` 都可以。唯一的区别在 cdn：`https://cdn.communitydragon.org/cn/` 下的数据和语音默认是中文。
+每个域名都有中文版，把 `.org` 换成 `.cn` 即可，例如 [`https://raw.communitydragon.cn/latest/`](https://raw.communitydragon.cn/latest/)。页面是中文的，文件则完全相同，所以程序里用哪一个都可以。唯一的区别在 cdn：`https://cdn.communitydragon.cn/` 下的数据和语音默认是中文。以前路径里带 `/cn/` 的地址会自动跳转到新域名。
 
 ## 服务是不是挂了？
 

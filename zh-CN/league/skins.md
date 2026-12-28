@@ -169,4 +169,4 @@ async function findSkin(id) {
 
 ## 圆形头像
 
-游戏里的小圆头像不在这些文件里，它们是游戏贴图：[`game/assets/characters/aatrox/hud/aatrox_circle_2.png`](https://raw.communitydragon.org/latest/game/assets/characters/aatrox/hud/aatrox_circle_2.png)。不是每个皮肤都有，命名也不统一，请先看看英雄的 [`hud/` 文件夹](https://raw.communitydragon.org/cn/latest/game/assets/characters/aatrox/hud/)。
+游戏里的小圆头像不在这些文件里，它们是游戏贴图：[`game/assets/characters/aatrox/hud/aatrox_circle_2.png`](https://raw.communitydragon.org/latest/game/assets/characters/aatrox/hud/aatrox_circle_2.png)。不是每个皮肤都有，命名也不统一，请先看看英雄的 [`hud/` 文件夹](https://raw.communitydragon.cn/latest/game/assets/characters/aatrox/hud/)。

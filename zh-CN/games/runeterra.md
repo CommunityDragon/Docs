@@ -6,14 +6,14 @@ order: 4
 
 # 符文大地传说
 
-在 [explore.communitydragon.org/cn/lor](https://explore.communitydragon.org/cn/lor/latest/) 浏览文件，在程序里从 `static.communitydragon.org/lor/latest/` 读取：
+在 [explore.communitydragon.cn/lor](https://explore.communitydragon.cn/lor/latest/) 浏览文件，在程序里从 `static.communitydragon.org/lor/latest/` 读取：
 
 | 文件夹 | 内容 |
 | --- | --- |
-| [`gameplaydata/`](https://explore.communitydragon.org/cn/lor/latest/gameplaydata/) | 卡牌和它们的数值，以及全部文本 |
-| [`assets/`](https://explore.communitydragon.org/cn/lor/latest/assets/) | 图片、3D 模型和游戏对象的设置 |
-| [`audio/`](https://explore.communitydragon.org/cn/lor/latest/audio/) | 音乐、音效和 12 种语言的语音 |
-| [`video/`](https://explore.communitydragon.org/cn/lor/latest/video/) | 升级动画，格式是浏览器无法播放的 `.bk2` |
+| [`gameplaydata/`](https://explore.communitydragon.cn/lor/latest/gameplaydata/) | 卡牌和它们的数值，以及全部文本 |
+| [`assets/`](https://explore.communitydragon.cn/lor/latest/assets/) | 图片、3D 模型和游戏对象的设置 |
+| [`audio/`](https://explore.communitydragon.cn/lor/latest/audio/) | 音乐、音效和 12 种语言的语音 |
+| [`video/`](https://explore.communitydragon.cn/lor/latest/video/) | 升级动画，格式是浏览器无法播放的 `.bk2` |
 
 ## 文本
 
@@ -81,9 +81,9 @@ print(cards["01DE001"])
 
 | 图片 | 位置 |
 | --- | --- |
-| 卡图 | [`assets/assetlibrary/illustrations/assigned/`](https://explore.communitydragon.org/cn/lor/latest/assets/assetlibrary/illustrations/assigned/) |
-| 玩家图标 | [`assets/assetlibrary/playericons/`](https://explore.communitydragon.org/cn/lor/latest/assets/assetlibrary/playericons/)，例如 [`icon_demacia.png`](https://static.communitydragon.org/lor/latest/assets/assetlibrary/playericons/regionalroadicons/icon_demacia.png) |
-| 卡背 | [`assets/assetlibrary/cardbacks/`](https://explore.communitydragon.org/cn/lor/latest/assets/assetlibrary/cardbacks/) |
+| 卡图 | [`assets/assetlibrary/illustrations/assigned/`](https://explore.communitydragon.cn/lor/latest/assets/assetlibrary/illustrations/assigned/) |
+| 玩家图标 | [`assets/assetlibrary/playericons/`](https://explore.communitydragon.cn/lor/latest/assets/assetlibrary/playericons/)，例如 [`icon_demacia.png`](https://static.communitydragon.org/lor/latest/assets/assetlibrary/playericons/regionalroadicons/icon_demacia.png) |
+| 卡背 | [`assets/assetlibrary/cardbacks/`](https://explore.communitydragon.cn/lor/latest/assets/assetlibrary/cardbacks/) |
 
 卡牌代码和卡图之间没有固定的对应规则。较新的文件名里带有代码，例如 [`angry_chicken_06ru028.png`](https://static.communitydragon.org/lor/latest/assets/assetlibrary/illustrations/assigned/angry_chicken_06ru028.png)。较旧的文件只有制作时的暂定名称，需要用英文名搜索。
 

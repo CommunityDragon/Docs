@@ -10,10 +10,10 @@ order: 70
 
 | 工具 | 用途 |
 | --- | --- |
-| [explore](https://explore.communitydragon.org/cn/) | 在浏览器里浏览和搜索所有游戏的文件，听英雄语音，[查看 3D 模型和地图](getting-started/hosts.md#explore) |
+| [explore](https://explore.communitydragon.cn/) | 在浏览器里浏览和搜索所有游戏的文件，听英雄语音，[查看 3D 模型和地图](getting-started/hosts.md#explore) |
 | [CDTB](https://github.com/CommunityDragon/CDTB) | Python 工具箱和命令行程序：下载拳头的游戏、解包 WAD、读取 bin 文件和文本表 |
 | [cdragon-rs](https://github.com/CommunityDragon/cdragon-rs) | 功能大致相同，提供 Rust 代码库和命令行程序 |
-| [bin 查看器](https://raw.communitydragon.org/cn/binviewer/) | 在浏览器里查看 `pbe` 的 [bin 文件](binfile.md) |
+| [bin 查看器](https://raw.communitydragon.cn/binviewer/) | 在浏览器里查看 `pbe` 的 [bin 文件](binfile.md) |
 | [Data](https://github.com/CommunityDragon/Data) | [已知名称](hashes.md)的列表 |
 | [awesome-league](https://github.com/CommunityDragon/awesome-league) | 配合英雄联盟客户端和游戏内 API 使用的应用列表 |
 

@@ -10,15 +10,15 @@ order: 40
 
 | 游戏 | 浏览 | 读取 | 说明 |
 | --- | --- | --- | --- |
-| 云顶之弈 | [explore/tft](https://explore.communitydragon.org/cn/tft/) | [static/tft](https://static.communitydragon.org/cn/tft/) | [云顶之弈](tft.md) |
-| 无畏契约 | [explore/val](https://explore.communitydragon.org/cn/val/) | [static/val](https://static.communitydragon.org/cn/val/) | [无畏契约](valorant.md) |
-| 2XKO | [explore/2xko](https://explore.communitydragon.org/cn/2xko/) | [static/2xko](https://static.communitydragon.org/cn/2xko/) | [2XKO](2xko.md) |
-| 符文大地传说 | [explore/lor](https://explore.communitydragon.org/cn/lor/) | [static/lor](https://static.communitydragon.org/cn/lor/) | [符文大地传说](runeterra.md) |
+| 云顶之弈 | [explore/tft](https://explore.communitydragon.cn/tft/) | [static/tft](https://static.communitydragon.cn/tft/) | [云顶之弈](tft.md) |
+| 无畏契约 | [explore/val](https://explore.communitydragon.cn/val/) | [static/val](https://static.communitydragon.cn/val/) | [无畏契约](valorant.md) |
+| 2XKO | [explore/2xko](https://explore.communitydragon.cn/2xko/) | [static/2xko](https://static.communitydragon.cn/2xko/) | [2XKO](2xko.md) |
+| 符文大地传说 | [explore/lor](https://explore.communitydragon.cn/lor/) | [static/lor](https://static.communitydragon.cn/lor/) | [符文大地传说](runeterra.md) |
 
 两边的路径相同。explore 上的这个地址
 
 ```text
-https://explore.communitydragon.org/cn/2xko/latest/lion/content/localization/game/en-us/game.json
+https://explore.communitydragon.cn/2xko/latest/lion/content/localization/game/en-us/game.json
 ```
 
 在程序里对应的是：

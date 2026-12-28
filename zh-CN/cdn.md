@@ -120,7 +120,7 @@ https://cdn.communitydragon.org/{patch}/{link}
 ## 选项
 
 - **语言**。数据和语音可以加 `?lang=zh_cn`，默认是英文。语言写错会得到 400，并列出可用的语言。图片不分语言。
-- **中文版**。在 `https://cdn.communitydragon.org/cn/` 下，数据和语音不加 `?lang=` 也是中文，链接里还可以直接写中文名：[`/cn/latest/champion/齐天大圣/square`](https://cdn.communitydragon.org/cn/latest/champion/%E9%BD%90%E5%A4%A9%E5%A4%A7%E5%9C%A3/square)。
+- **中文版**。在 `https://cdn.communitydragon.cn/` 下，数据和语音不加 `?lang=` 也是中文，链接里还可以直接写中文名：[`/latest/champion/齐天大圣/square`](https://cdn.communitydragon.cn/latest/champion/%E9%BD%90%E5%A4%A9%E5%A4%A7%E5%9C%A3/square)。
 - **文件扩展名**。有些程序要求链接带扩展名，可以加上正确的那个：[`item/3089.png`](https://cdn.communitydragon.org/latest/item/3089.png)。
 - **跨域访问**。任何网站的脚本都可以读取返回的内容（CORS）。
 

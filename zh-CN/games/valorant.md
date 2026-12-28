@@ -6,7 +6,7 @@ order: 2
 
 # 无畏契约
 
-在 [explore.communitydragon.org/cn/val](https://explore.communitydragon.org/cn/val/latest/) 浏览文件，在程序里从 `static.communitydragon.org/val/latest/` 读取。几乎所有内容都在 [`shootergame/content/`](https://explore.communitydragon.org/cn/val/latest/shootergame/content/) 里：
+在 [explore.communitydragon.cn/val](https://explore.communitydragon.cn/val/latest/) 浏览文件，在程序里从 `static.communitydragon.org/val/latest/` 读取。几乎所有内容都在 [`shootergame/content/`](https://explore.communitydragon.cn/val/latest/shootergame/content/) 里：
 
 | 文件夹 | 内容 |
 | --- | --- |
@@ -77,7 +77,7 @@ order: 2
 
 ### 武器
 
-武器在 [`equippables/guns/`](https://explore.communitydragon.org/cn/val/latest/shootergame/content/equippables/guns/) 里：
+武器在 [`equippables/guns/`](https://explore.communitydragon.cn/val/latest/shootergame/content/equippables/guns/) 里：
 
 | 武器 | 文件夹 | 武器 | 文件夹 |
 | --- | --- | --- | --- |
@@ -101,11 +101,11 @@ const { data } = await (await fetch("https://valorant-api.com/v1/agents?isPlayab
 
 function folderOf(entry) {
   const parts = entry.assetPath.toLowerCase().split("/");
-  return `https://explore.communitydragon.org/cn/val/latest/${parts.slice(0, -1).join("/")}/`;
+  return `https://explore.communitydragon.cn/val/latest/${parts.slice(0, -1).join("/")}/`;
 }
 
 folderOf(data.find((agent) => agent.displayName === "幽影"));
-// https://explore.communitydragon.org/cn/val/latest/shootergame/content/characters/wraith/
+// https://explore.communitydragon.cn/val/latest/shootergame/content/characters/wraith/
 ```
 
 在 `mapUrl` 里，`/Game/` 代表 `shootergame/content/`。所以 `/Game/Maps/Bonsai/Bonsai` 就是文件夹 `shootergame/content/maps/bonsai/`。

@@ -8,11 +8,11 @@ order: 2
 
 | 文件夹 | 内容 | 更新频率 |
 | --- | --- | --- |
-| [`16.24`](https://raw.communitydragon.org/cn/16.24/) | 某一个版本 | 很少变，见[下文](#带数字的文件夹会变吗) |
-| [`latest`](https://raw.communitydragon.org/cn/latest/) | 最新的正式服版本 | 随版本更新，大约每两周一次 |
-| [`pbe`](https://raw.communitydragon.org/cn/pbe/) | 拳头的测试服 | 很频繁，有时每天都变 |
+| [`16.24`](https://raw.communitydragon.cn/16.24/) | 某一个版本 | 很少变，见[下文](#带数字的文件夹会变吗) |
+| [`latest`](https://raw.communitydragon.cn/latest/) | 最新的正式服版本 | 随版本更新，大约每两周一次 |
+| [`pbe`](https://raw.communitydragon.cn/pbe/) | 拳头的测试服 | 很频繁，有时每天都变 |
 
-英雄联盟最早的版本是 [`7.1`](https://raw.communitydragon.org/cn/7.1/)。中间缺两个：`10.17` 和 `13.2`。
+英雄联盟最早的版本是 [`7.1`](https://raw.communitydragon.cn/7.1/)。中间缺两个：`10.17` 和 `13.2`。
 
 ## 该用哪一个
 

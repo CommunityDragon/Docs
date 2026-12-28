@@ -13,7 +13,7 @@ order: 13
 
 ## match-v5
 
-所有文件都在 [`plugins/rcp-be-lol-game-data/global/zh_cn/v1/`](https://raw.communitydragon.org/cn/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/)。
+所有文件都在 [`plugins/rcp-be-lol-game-data/global/zh_cn/v1/`](https://raw.communitydragon.cn/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/)。
 
 | 对局里的字段 | 文件 | 匹配字段 | 名称 | 图片 |
 | --- | --- | --- | --- | --- |

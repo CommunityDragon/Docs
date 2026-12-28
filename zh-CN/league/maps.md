@@ -6,7 +6,7 @@ order: 12
 
 # 3D 地图
 
-只想看地图，不需要读这一页：explore 上的[**3D 地图**](https://explore.communitydragon.org/cn/lol/latest/game/data/maps/mapgeometry/map11/?view=map)可以查看全部地图，包括每种元素龙改变后的召唤师峡谷，以及地图上的角色和特效。点击**下载 .glb**，可以把当前显示的地图保存下来，在 Blender 等 3D 软件里打开：贴图是原始大小，光照保存在顶点颜色里，地图上的防御塔、野怪和小动物也在文件里，但不包括特效。这一页写给要自己读取这些文件的程序。
+只想看地图，不需要读这一页：explore 上的[**3D 地图**](https://explore.communitydragon.cn/lol/latest/game/data/maps/mapgeometry/map11/?view=map)可以查看全部地图，包括每种元素龙改变后的召唤师峡谷，以及地图上的角色和特效。点击**下载 .glb**，可以把当前显示的地图保存下来，在 Blender 等 3D 软件里打开：贴图是原始大小，光照保存在顶点颜色里，地图上的防御塔、野怪和小动物也在文件里，但不包括特效。这一页写给要自己读取这些文件的程序。
 
 每张地图有两个文件：
 
@@ -17,10 +17,10 @@ order: 12
 
 | 文件夹 | 地图 |
 | --- | --- |
-| [`map11/`](https://raw.communitydragon.org/cn/latest/game/data/maps/mapgeometry/map11/) | 召唤师峡谷。普通对局用的是 `base_srx`，其余来自各种活动 |
-| [`map12/`](https://raw.communitydragon.org/cn/latest/game/data/maps/mapgeometry/map12/) | 嚎哭深渊（`base`）和极地大乱斗的其他地图 |
-| [`map22/`](https://raw.communitydragon.org/cn/latest/game/data/maps/mapgeometry/map22/) | 云顶之弈：所有棋盘和选秀地图 |
-| [`map30/`](https://raw.communitydragon.org/cn/latest/game/data/maps/mapgeometry/map30/) | 斗魂竞技场 |
+| [`map11/`](https://raw.communitydragon.cn/latest/game/data/maps/mapgeometry/map11/) | 召唤师峡谷。普通对局用的是 `base_srx`，其余来自各种活动 |
+| [`map12/`](https://raw.communitydragon.cn/latest/game/data/maps/mapgeometry/map12/) | 嚎哭深渊（`base`）和极地大乱斗的其他地图 |
+| [`map22/`](https://raw.communitydragon.cn/latest/game/data/maps/mapgeometry/map22/) | 云顶之弈：所有棋盘和选秀地图 |
+| [`map30/`](https://raw.communitydragon.cn/latest/game/data/maps/mapgeometry/map30/) | 斗魂竞技场 |
 
 `latest`、`pbe` 和 16.24 起的版本里有 `.mapgeo` 文件。一个云顶之弈棋盘有 1 到 5 MB，召唤师峡谷有 92 MB，程序支持 gzip 的话只要下载 35 MB。
 

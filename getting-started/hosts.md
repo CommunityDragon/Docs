@@ -90,7 +90,7 @@ Pictures in `<img>` work from everywhere.
 
 ## In China
 
-Every address also has a Chinese edition under `/cn/`, with Chinese pages: `https://raw.communitydragon.org/cn/latest/`. The files are the same.
+Every address also has a Chinese edition on `communitydragon.cn`, with Chinese pages: `https://raw.communitydragon.cn/latest/`. The files are the same.
 
 ## Is it down?
 

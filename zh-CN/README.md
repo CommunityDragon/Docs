@@ -35,11 +35,11 @@ curl https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/
 
 | 游戏 | 地址 | 版本 |
 | --- | --- | --- |
-| 英雄联盟 | [raw.communitydragon.org/cn](https://raw.communitydragon.org/cn/) | 7.1 起的每个版本，以及 `latest` 和 `pbe` |
-| 云顶之弈 | [英雄联盟目录里的数据](games/tft.md)、[explore 上的客户端文件](https://explore.communitydragon.org/cn/tft/) | 数据随英雄联盟的每个版本更新，客户端文件从 18.1 开始 |
-| 无畏契约 | [explore.communitydragon.org/cn/val](https://explore.communitydragon.org/cn/val/) | 从 1.07 开始 |
-| 2XKO | [explore.communitydragon.org/cn/2xko](https://explore.communitydragon.org/cn/2xko/) | 从 0.5.1 开始 |
-| 符文大地传说 | [explore.communitydragon.org/cn/lor](https://explore.communitydragon.org/cn/lor/) | 从 0.7.0 开始 |
+| 英雄联盟 | [raw.communitydragon.cn](https://raw.communitydragon.cn/) | 7.1 起的每个版本，以及 `latest` 和 `pbe` |
+| 云顶之弈 | [英雄联盟目录里的数据](games/tft.md)、[explore 上的客户端文件](https://explore.communitydragon.cn/tft/) | 数据随英雄联盟的每个版本更新，客户端文件从 18.1 开始 |
+| 无畏契约 | [explore.communitydragon.cn/val](https://explore.communitydragon.cn/val/) | 从 1.07 开始 |
+| 2XKO | [explore.communitydragon.cn/2xko](https://explore.communitydragon.cn/2xko/) | 从 0.5.1 开始 |
+| 符文大地传说 | [explore.communitydragon.cn/lor](https://explore.communitydragon.cn/lor/) | 从 0.7.0 开始 |
 
 ## 有问题或者发现错误
 

@@ -6,7 +6,7 @@ order: 3
 
 # 2XKO
 
-在 [explore.communitydragon.org/cn/2xko](https://explore.communitydragon.org/cn/2xko/latest/) 浏览文件，在程序里从 `static.communitydragon.org/2xko/latest/` 读取。游戏在自己的文件里叫 `lion`，所以所有内容都在 [`lion/`](https://explore.communitydragon.org/cn/2xko/latest/lion/) 里：
+在 [explore.communitydragon.cn/2xko](https://explore.communitydragon.cn/2xko/latest/) 浏览文件，在程序里从 `static.communitydragon.org/2xko/latest/` 读取。游戏在自己的文件里叫 `lion`，所以所有内容都在 [`lion/`](https://explore.communitydragon.cn/2xko/latest/lion/) 里：
 
 | 文件夹 | 内容 |
 | --- | --- |
@@ -23,7 +23,7 @@ order: 3
 
 ## 角色
 
-每个角色在 [`champions/`](https://explore.communitydragon.org/cn/2xko/latest/lion/plugins/gamefeatures/champions/) 里都有一个文件夹，里面每个皮肤又各有一个文件夹。`champ_jinx` 是默认的金克丝，`champ_jinx_arcane` 是她的“双城之战”皮肤。
+每个角色在 [`champions/`](https://explore.communitydragon.cn/2xko/latest/lion/plugins/gamefeatures/champions/) 里都有一个文件夹，里面每个皮肤又各有一个文件夹。`champ_jinx` 是默认的金克丝，`champ_jinx_arcane` 是她的“双城之战”皮肤。
 
 以阿狸为例，下面的文件在 `lion/plugins/gamefeatures/champions/ahri/champ_ahri/content/base/` 里：
 

@@ -38,11 +38,11 @@ function playPick(championId, language = "zh_cn") {
 
 浏览器要等访问者点击过页面之后才会播放声音。
 
-客户端的其他声音，例如确认对局、荣誉界面或活动音乐，在 `plugins/` 里各个界面自己的文件夹中。最多的一处是 [`rcp-fe-lol-static-assets/global/default/sounds/`](https://raw.communitydragon.org/cn/latest/plugins/rcp-fe-lol-static-assets/global/default/sounds/)。
+客户端的其他声音，例如确认对局、荣誉界面或活动音乐，在 `plugins/` 里各个界面自己的文件夹中。最多的一处是 [`rcp-fe-lol-static-assets/global/default/sounds/`](https://raw.communitydragon.cn/latest/plugins/rcp-fe-lol-static-assets/global/default/sounds/)。
 
 ### 对局里的语音和音效
 
-在 [explore 的英雄语音页面](https://explore.communitydragon.org/cn/lol/latest/?view=sounds)可以听到对局里的所有声音：英雄台词、技能音效、播报员、音乐、野怪和小小英雄。选好英雄、皮肤和语言就能试听，可以下载一个声音，也可以全部下载。
+在 [explore 的英雄语音页面](https://explore.communitydragon.cn/lol/latest/?view=sounds)可以听到对局里的所有声音：英雄台词、技能音效、播报员、音乐、野怪和小小英雄。选好英雄、皮肤和语言就能试听，可以下载一个声音，也可以全部下载。
 
 程序也能读取同样的声音，地址都以 `https://explore.communitydragon.org/sounds/` 开头：
 
@@ -80,7 +80,7 @@ vgmstream-cli -o ahri.wav a_ahriskin04_move2dfirst01.binka
 
 ## 无畏契约
 
-所有声音都在 [`shootergame/content/wwiseaudio/`](https://explore.communitydragon.org/cn/val/latest/shootergame/content/wwiseaudio/) 里：
+所有声音都在 [`shootergame/content/wwiseaudio/`](https://explore.communitydragon.cn/val/latest/shootergame/content/wwiseaudio/) 里：
 
 | 文件夹或文件 | 内容 |
 | --- | --- |
@@ -94,7 +94,7 @@ vgmstream-cli -o ahri.wav a_ahriskin04_move2dfirst01.binka
 
 ## 2XKO
 
-[`lion/content/wwiseaudio/events/`](https://explore.communitydragon.org/cn/2xko/latest/lion/content/wwiseaudio/events/) 里有 `vo`（语音）、`music`（音乐）和 `sfx`（音效）三个文件夹。每个事件是一个 `.zip`，从名字就能看出内容，例如 `play_ahri_base_vo_intro_01.zip`。里面是 `.ogg` 文件（音乐是 `.wav`），还有一些可以忽略的小 `.bnk` 文件。
+[`lion/content/wwiseaudio/events/`](https://explore.communitydragon.cn/2xko/latest/lion/content/wwiseaudio/events/) 里有 `vo`（语音）、`music`（音乐）和 `sfx`（音效）三个文件夹。每个事件是一个 `.zip`，从名字就能看出内容，例如 `play_ahri_base_vo_intro_01.zip`。里面是 `.ogg` 文件（音乐是 `.wav`），还有一些可以忽略的小 `.bnk` 文件。
 
 一句语音包含八种语言的 `.ogg` 文件，没有标注语言。顺序是：德语、英语、西班牙语（西班牙）、西班牙语（拉丁美洲）、法语、日语、韩语、葡萄牙语（巴西）。如果一个事件有多个版本的台词，会先排完所有德语，再排所有英语，依此类推。所以第二个八分之一就是英语：
 
@@ -115,7 +115,7 @@ for number, name in enumerate(sounds[versions:2 * versions], 1):
 
 ## 符文大地传说
 
-[`audio/`](https://explore.communitydragon.org/cn/lor/latest/audio/) 里有这些文件夹：
+[`audio/`](https://explore.communitydragon.cn/lor/latest/audio/) 里有这些文件夹：
 
 | 文件夹 | 内容 |
 | --- | --- |

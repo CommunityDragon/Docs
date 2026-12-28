@@ -97,7 +97,7 @@ text_key("Spell_TFT16_AhriSpell_Name")  # "237fb4b028"
 
 ## 已知名称的列表
 
-列表在 [`raw.communitydragon.org/data/hashes/lol/`](https://raw.communitydragon.org/cn/data/hashes/lol/)。每行是一个哈希值、一个空格和一个名称。
+列表在 [`raw.communitydragon.org/data/hashes/lol/`](https://raw.communitydragon.cn/data/hashes/lol/)。每行是一个哈希值、一个空格和一个名称。
 
 | 列表 | 内容 |
 | --- | --- |

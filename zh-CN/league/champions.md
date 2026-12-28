@@ -45,7 +45,7 @@ const champions = summary.filter((c) => c.id > 0 && c.id < 60000);
 
 ### 用 id、名称还是别名
 
-请用 `id` 作为键。`name` 随语言变化；`alias` 和英文名也不总是一致：孙悟空（Wukong）是 `MonkeyKing`，努努和威朗普是 `Nunu`，烈娜塔 · 戈拉斯克是 `Renata`。访问 [`game/data/characters/monkeyking/`](https://raw.communitydragon.org/cn/latest/game/data/characters/monkeyking/) 这类文件夹时，需要用小写的别名。
+请用 `id` 作为键。`name` 随语言变化；`alias` 和英文名也不总是一致：孙悟空（Wukong）是 `MonkeyKing`，努努和威朗普是 `Nunu`，烈娜塔 · 戈拉斯克是 `Renata`。访问 [`game/data/characters/monkeyking/`](https://raw.communitydragon.cn/latest/game/data/characters/monkeyking/) 这类文件夹时，需要用小写的别名。
 
 ## champions/{id}.json
 

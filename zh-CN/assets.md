@@ -11,7 +11,7 @@ order: 60
 拳头有时会移动文件。在程序里，请尽量从 JSON 文件里读取路径，做法见[资源路径](getting-started/asset-paths.md)；常用的图片在 [cdn](cdn.md) 上有短链接。
 
 > [!TIP]
-> 这里没有列出？请在 [explore](https://explore.communitydragon.org/cn/lol/latest/) 上搜索，或者在某个版本的[完整文件清单](https://raw.communitydragon.org/latest/cdragon/files.exported.txt)里查找。要下载整个文件夹，见[批量下载](getting-started/bulk-downloads.md)。
+> 这里没有列出？请在 [explore](https://explore.communitydragon.cn/lol/latest/) 上搜索，或者在某个版本的[完整文件清单](https://raw.communitydragon.org/latest/cdragon/files.exported.txt)里查找。要下载整个文件夹，见[批量下载](getting-started/bulk-downloads.md)。
 
 ## 客户端路径
 
@@ -27,15 +27,15 @@ order: 60
 
 | 内容 | 位置 |
 | --- | --- |
-| 方形头像 | [`v1/champion-icons/`](https://raw.communitydragon.org/cn/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/) |
-| 所有皮肤的原画和裁切图 | [`assets/characters/{name}/skins/`](https://raw.communitydragon.org/cn/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/akali/skins/)，准确路径在 [`v1/skins.json`](league/skins.md) 里 |
-| 载入界面的图片 | 同一个文件夹，或者 [`game/assets/characters/{name}/skins/`](https://raw.communitydragon.org/cn/latest/game/assets/characters/lux/skins/) |
+| 方形头像 | [`v1/champion-icons/`](https://raw.communitydragon.cn/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/) |
+| 所有皮肤的原画和裁切图 | [`assets/characters/{name}/skins/`](https://raw.communitydragon.cn/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/akali/skins/)，准确路径在 [`v1/skins.json`](league/skins.md) 里 |
+| 载入界面的图片 | 同一个文件夹，或者 [`game/assets/characters/{name}/skins/`](https://raw.communitydragon.cn/latest/game/assets/characters/lux/skins/) |
 | 限定皮肤的载入边框 | 在皮肤的文件夹里，例如 [`rivenloadscreen_16_le.jpg`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/riven/skins/skin16/rivenloadscreen_16_le.jpg) |
-| 游戏里的圆形和方形头像 | [`game/assets/characters/{name}/hud/`](https://raw.communitydragon.org/cn/latest/game/assets/characters/lux/hud/) |
-| 技能图标，包括所有形态 | [`game/assets/characters/{name}/hud/icons2d/`](https://raw.communitydragon.org/cn/latest/game/assets/characters/khazix/hud/icons2d/) |
-| 终极皮肤的个人主页背景，静态和动态 | [`v1/summoner-backdrops/`](https://raw.communitydragon.org/cn/latest/plugins/rcp-be-lol-game-data/global/default/v1/summoner-backdrops/) |
+| 游戏里的圆形和方形头像 | [`game/assets/characters/{name}/hud/`](https://raw.communitydragon.cn/latest/game/assets/characters/lux/hud/) |
+| 技能图标，包括所有形态 | [`game/assets/characters/{name}/hud/icons2d/`](https://raw.communitydragon.cn/latest/game/assets/characters/khazix/hud/icons2d/) |
+| 终极皮肤的个人主页背景，静态和动态 | [`v1/summoner-backdrops/`](https://raw.communitydragon.cn/latest/plugins/rcp-be-lol-game-data/global/default/v1/summoner-backdrops/) |
 | 炫彩图片 | [`v1/skins.json`](league/skins.md) 里的 `chromaPath` |
-| 3D 模型 | [`game/assets/characters/{name}/skins/`](https://raw.communitydragon.org/cn/latest/game/assets/characters/lux/skins/)：`.skn` 和每个模型的 `.obj`，从 16.24 开始还有骨骼（`.skl`）和动画（`.anm`）。[3D 查看器](https://explore.communitydragon.org/cn/lol/latest/game/data/characters/lux/?view=model)可以直接查看，并保存为 `.glb`。文件的说明见[模型和特效](league/effects.md) |
+| 3D 模型 | [`game/assets/characters/{name}/skins/`](https://raw.communitydragon.cn/latest/game/assets/characters/lux/skins/)：`.skn` 和每个模型的 `.obj`，从 16.24 开始还有骨骼（`.skl`）和动画（`.anm`）。[3D 查看器](https://explore.communitydragon.cn/lol/latest/game/data/characters/lux/?view=model)可以直接查看，并保存为 `.glb`。文件的说明见[模型和特效](league/effects.md) |
 | 语音和音效 | [声音](sounds.md#英雄联盟) |
 | 技能视频 | 在[英雄文件](league/champions.md)的 `abilityVideoPath` 前面加上 `https://d28xe8vt774jo5.cloudfront.net/`：[阿狸的 Q](https://d28xe8vt774jo5.cloudfront.net/champion-abilities/0103/ability_0103_Q1.webm)。这是拳头自己的服务器 |
 
@@ -43,50 +43,50 @@ order: 60
 
 | 内容 | 位置 |
 | --- | --- |
-| 装备图标 | [`assets/items/icons2d/`](https://raw.communitydragon.org/cn/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/) |
-| 符文图标 | [`v1/perk-images/styles/`](https://raw.communitydragon.org/cn/latest/plugins/rcp-be-lol-game-data/global/default/v1/perk-images/styles/) |
-| 属性碎片 | [`v1/perk-images/statmods/`](https://raw.communitydragon.org/cn/latest/plugins/rcp-be-lol-game-data/global/default/v1/perk-images/statmods/) |
-| 召唤师图标 | [`v1/profile-icons/`](https://raw.communitydragon.org/cn/latest/plugins/rcp-be-lol-game-data/global/default/v1/profile-icons/) |
-| 增益、减益和召唤师技能 | [`game/data/spells/icons2d/`](https://raw.communitydragon.org/cn/latest/game/data/spells/icons2d/) |
-| 位置图标 | [PNG](https://raw.communitydragon.org/cn/latest/plugins/rcp-fe-lol-clash/global/default/assets/images/position-selector/positions/)、[SVG](https://raw.communitydragon.org/cn/latest/plugins/rcp-fe-lol-static-assets/global/default/svg/)，都有多种颜色 |
-| 金币、补刀等对局记录图标 | [`rcp-fe-lol-match-history`](https://raw.communitydragon.org/cn/latest/plugins/rcp-fe-lol-match-history/global/default/)，例如[金币](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-match-history/global/default/icon_gold.png)和[补刀](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-match-history/global/default/icon_minions.png) |
+| 装备图标 | [`assets/items/icons2d/`](https://raw.communitydragon.cn/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/) |
+| 符文图标 | [`v1/perk-images/styles/`](https://raw.communitydragon.cn/latest/plugins/rcp-be-lol-game-data/global/default/v1/perk-images/styles/) |
+| 属性碎片 | [`v1/perk-images/statmods/`](https://raw.communitydragon.cn/latest/plugins/rcp-be-lol-game-data/global/default/v1/perk-images/statmods/) |
+| 召唤师图标 | [`v1/profile-icons/`](https://raw.communitydragon.cn/latest/plugins/rcp-be-lol-game-data/global/default/v1/profile-icons/) |
+| 增益、减益和召唤师技能 | [`game/data/spells/icons2d/`](https://raw.communitydragon.cn/latest/game/data/spells/icons2d/) |
+| 位置图标 | [PNG](https://raw.communitydragon.cn/latest/plugins/rcp-fe-lol-clash/global/default/assets/images/position-selector/positions/)、[SVG](https://raw.communitydragon.cn/latest/plugins/rcp-fe-lol-static-assets/global/default/svg/)，都有多种颜色 |
+| 金币、补刀等对局记录图标 | [`rcp-fe-lol-match-history`](https://raw.communitydragon.cn/latest/plugins/rcp-fe-lol-match-history/global/default/)，例如[金币](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-match-history/global/default/icon_gold.png)和[补刀](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-match-history/global/default/icon_minions.png) |
 
 ## 段位、成就和英雄成就
 
 | 内容 | 位置 |
 | --- | --- |
-| 段位徽章 | [`images/ranked-emblem/`](https://raw.communitydragon.org/cn/latest/plugins/rcp-fe-lol-static-assets/global/default/images/ranked-emblem/)，例如[翡翠](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/images/ranked-emblem/emblem-emerald.png) |
-| 小号段位图标 | [`images/ranked-mini-crests/`](https://raw.communitydragon.org/cn/latest/plugins/rcp-fe-lol-static-assets/global/default/images/ranked-mini-crests/)，有 PNG 和 SVG |
-| 头像周围的段位边框 | [`game/assets/loadouts/regalia/crests/ranked/`](https://raw.communitydragon.org/cn/latest/game/assets/loadouts/regalia/crests/ranked/) |
-| 晋级动画 | [`videos/`](https://raw.communitydragon.org/cn/latest/plugins/rcp-fe-lol-static-assets/global/default/videos/) |
-| 召唤师等级边框 | [`images/uikit/themed-borders/`](https://raw.communitydragon.org/cn/latest/plugins/rcp-fe-lol-static-assets/global/default/images/uikit/themed-borders/) |
-| 英雄成就 | [`game/assets/ux/mastery/legendarychampionmastery/`](https://raw.communitydragon.org/cn/latest/game/assets/ux/mastery/legendarychampionmastery/) |
-| 成就 | [`images/challenges-shared/`](https://raw.communitydragon.org/cn/latest/plugins/rcp-fe-lol-static-assets/global/default/images/challenges-shared/)，徽章的说明见[其他外观内容](league/cosmetics.md#成就) |
+| 段位徽章 | [`images/ranked-emblem/`](https://raw.communitydragon.cn/latest/plugins/rcp-fe-lol-static-assets/global/default/images/ranked-emblem/)，例如[翡翠](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/images/ranked-emblem/emblem-emerald.png) |
+| 小号段位图标 | [`images/ranked-mini-crests/`](https://raw.communitydragon.cn/latest/plugins/rcp-fe-lol-static-assets/global/default/images/ranked-mini-crests/)，有 PNG 和 SVG |
+| 头像周围的段位边框 | [`game/assets/loadouts/regalia/crests/ranked/`](https://raw.communitydragon.cn/latest/game/assets/loadouts/regalia/crests/ranked/) |
+| 晋级动画 | [`videos/`](https://raw.communitydragon.cn/latest/plugins/rcp-fe-lol-static-assets/global/default/videos/) |
+| 召唤师等级边框 | [`images/uikit/themed-borders/`](https://raw.communitydragon.cn/latest/plugins/rcp-fe-lol-static-assets/global/default/images/uikit/themed-borders/) |
+| 英雄成就 | [`game/assets/ux/mastery/legendarychampionmastery/`](https://raw.communitydragon.cn/latest/game/assets/ux/mastery/legendarychampionmastery/) |
+| 成就 | [`images/challenges-shared/`](https://raw.communitydragon.cn/latest/plugins/rcp-fe-lol-static-assets/global/default/images/challenges-shared/)，徽章的说明见[其他外观内容](league/cosmetics.md#成就) |
 
 ## 英雄联盟的其他文件
 
 | 内容 | 位置 |
 | --- | --- |
-| 守卫皮肤 | [`wardskinimages/`](https://raw.communitydragon.org/cn/latest/plugins/rcp-be-lol-game-data/global/default/content/src/leagueclient/wardskinimages/) |
-| 表情 | [`assets/loadouts/summoneremotes/`](https://raw.communitydragon.org/cn/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/) |
-| 旗帜 | [`assets/loadouts/summonerbanners/flags/`](https://raw.communitydragon.org/cn/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summonerbanners/flags/) |
-| 战利品 | [战利品界面的图标](https://raw.communitydragon.org/cn/latest/plugins/rcp-fe-lol-loot/global/default/assets/loot_item_icons/)，[法球、宝箱等](https://raw.communitydragon.org/cn/latest/plugins/rcp-be-lol-game-data/global/default/assets/loot/) |
-| 任务 | [`assets/missions/`](https://raw.communitydragon.org/cn/latest/plugins/rcp-be-lol-game-data/global/default/assets/missions/) |
-| 游戏模式的图标和房间图片 | [`gamemodeassets/`](https://raw.communitydragon.org/cn/latest/plugins/rcp-be-lol-game-data/global/default/content/src/leagueclient/gamemodeassets/) |
-| 载入界面的背景 | [`game/assets/ux/loadingscreen/`](https://raw.communitydragon.org/cn/latest/game/assets/ux/loadingscreen/) |
-| 游戏里的播报 | [`game/assets/ux/announcements/`](https://raw.communitydragon.org/cn/latest/game/assets/ux/announcements/) |
-| 鼠标指针 | [`game/assets/ux/cursors/`](https://raw.communitydragon.org/cn/latest/game/assets/ux/cursors/) |
+| 守卫皮肤 | [`wardskinimages/`](https://raw.communitydragon.cn/latest/plugins/rcp-be-lol-game-data/global/default/content/src/leagueclient/wardskinimages/) |
+| 表情 | [`assets/loadouts/summoneremotes/`](https://raw.communitydragon.cn/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/) |
+| 旗帜 | [`assets/loadouts/summonerbanners/flags/`](https://raw.communitydragon.cn/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summonerbanners/flags/) |
+| 战利品 | [战利品界面的图标](https://raw.communitydragon.cn/latest/plugins/rcp-fe-lol-loot/global/default/assets/loot_item_icons/)，[法球、宝箱等](https://raw.communitydragon.cn/latest/plugins/rcp-be-lol-game-data/global/default/assets/loot/) |
+| 任务 | [`assets/missions/`](https://raw.communitydragon.cn/latest/plugins/rcp-be-lol-game-data/global/default/assets/missions/) |
+| 游戏模式的图标和房间图片 | [`gamemodeassets/`](https://raw.communitydragon.cn/latest/plugins/rcp-be-lol-game-data/global/default/content/src/leagueclient/gamemodeassets/) |
+| 载入界面的背景 | [`game/assets/ux/loadingscreen/`](https://raw.communitydragon.cn/latest/game/assets/ux/loadingscreen/) |
+| 游戏里的播报 | [`game/assets/ux/announcements/`](https://raw.communitydragon.cn/latest/game/assets/ux/announcements/) |
+| 鼠标指针 | [`game/assets/ux/cursors/`](https://raw.communitydragon.cn/latest/game/assets/ux/cursors/) |
 | 往期活动的图片 | [universe.communitydragon.org/events](https://universe.communitydragon.org/events/)，按年份整理，页面是英文 |
 
 ## 云顶之弈
 
 | 内容 | 位置 |
 | --- | --- |
-| 商店里的弈子图片 | [`game/assets/ux/tft/championsplashes/`](https://raw.communitydragon.org/cn/latest/game/assets/ux/tft/championsplashes/) |
-| 羁绊图标 | [`game/assets/ux/traiticons/`](https://raw.communitydragon.org/cn/latest/game/assets/ux/traiticons/) |
-| 小小英雄 | [`assets/loadouts/companions/`](https://raw.communitydragon.org/cn/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/companions/) |
-| 棋盘 | [`assets/loadouts/tftmapskins/`](https://raw.communitydragon.org/cn/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/tftmapskins/)，也有 [3D 版本](league/maps.md) |
-| 界面素材 | [`game/assets/ux/tft/`](https://raw.communitydragon.org/cn/latest/game/assets/ux/tft/) |
+| 商店里的弈子图片 | [`game/assets/ux/tft/championsplashes/`](https://raw.communitydragon.cn/latest/game/assets/ux/tft/championsplashes/) |
+| 羁绊图标 | [`game/assets/ux/traiticons/`](https://raw.communitydragon.cn/latest/game/assets/ux/traiticons/) |
+| 小小英雄 | [`assets/loadouts/companions/`](https://raw.communitydragon.cn/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/companions/) |
+| 棋盘 | [`assets/loadouts/tftmapskins/`](https://raw.communitydragon.cn/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/tftmapskins/)，也有 [3D 版本](league/maps.md) |
+| 界面素材 | [`game/assets/ux/tft/`](https://raw.communitydragon.cn/latest/game/assets/ux/tft/) |
 
 第 19 赛季的图片在[独立客户端](games/tft.md#独立客户端)的文件里。
 
@@ -132,4 +132,4 @@ for name, s in sprites.items():
 
 ## 旧文件夹
 
-从游戏里删除的文件，仍然保留在当时版本的文件夹里。例如 2019 年以前的段位徽章在 [`8.23`](https://raw.communitydragon.org/cn/8.23/plugins/rcp-fe-lol-league-tier-names/global/default/assets/images/ranked-crests/) 里，还有对应的[晋级动画](https://raw.communitydragon.org/cn/8.23/plugins/rcp-fe-lol-leagues/global/default/videos/)。
+从游戏里删除的文件，仍然保留在当时版本的文件夹里。例如 2019 年以前的段位徽章在 [`8.23`](https://raw.communitydragon.cn/8.23/plugins/rcp-fe-lol-league-tier-names/global/default/assets/images/ranked-crests/) 里，还有对应的[晋级动画](https://raw.communitydragon.cn/8.23/plugins/rcp-fe-lol-leagues/global/default/videos/)。

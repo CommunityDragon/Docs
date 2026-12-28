@@ -121,7 +121,7 @@ The older links without `emblem`, such as `honor/3`, still work.
 
 - **Language.** Add `?lang=de_de` to data and voice lines. English is the default. An unknown language gives a 400 with the list of valid ones. Pictures are the same in every language.
 - **File endings.** You may add the right one, for programs that insist on it: [`item/3089.png`](https://cdn.communitydragon.org/latest/item/3089.png).
-- **Chinese.** Under `https://cdn.communitydragon.org/cn/` data and voice lines are Chinese without `?lang=`, and Chinese names work in links.
+- **Chinese.** On `https://cdn.communitydragon.cn/` data and voice lines are Chinese without `?lang=`, and Chinese names work in links.
 - **Other websites.** Every answer may be read by scripts of any website (CORS).
 
 ## Errors

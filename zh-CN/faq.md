@@ -41,7 +41,7 @@ raw、cdn、explore 和 static 上的所有文件都允许任何网页请求。�
 
 ## 怎样找到一个文件？
 
-可以在 [explore](https://explore.communitydragon.org/cn/) 上搜索，查看[常用文件夹](assets.md)，或者搜索[完整的文件清单](getting-started/bulk-downloads.md#查找文件)。如果只记得文件里的某个词，不知道文件名，可以用[搜索文件内容](https://explore.communitydragon.org/cn/lol/latest/?view=inside)。
+可以在 [explore](https://explore.communitydragon.cn/) 上搜索，查看[常用文件夹](assets.md)，或者搜索[完整的文件清单](getting-started/bulk-downloads.md#查找文件)。如果只记得文件里的某个词，不知道文件名，可以用[搜索文件内容](https://explore.communitydragon.cn/lol/latest/?view=inside)。
 
 ## 为什么路径里的英雄名不一样？
 
@@ -53,7 +53,7 @@ raw、cdn、explore 和 static 上的所有文件都允许任何网页请求。�
 
 ## 对局里的语音在哪里？
 
-在 [explore](https://explore.communitydragon.org/cn/lol/latest/?view=sounds) 上，每位英雄、每款皮肤、每种语言都有。程序使用的地址见[声音](sounds.md#对局里的语音和音效)。
+在 [explore](https://explore.communitydragon.cn/lol/latest/?view=sounds) 上，每位英雄、每款皮肤、每种语言都有。程序使用的地址见[声音](sounds.md#对局里的语音和音效)。
 
 ## 技能数值在哪里？
 
