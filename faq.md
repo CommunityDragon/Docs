@@ -1,0 +1,76 @@
+---
+title: FAQ
+description: Short answers to the questions people ask most about CommunityDragon.
+order: 80
+---
+
+# FAQ
+
+## Do I need an API key?
+
+No. There is no key, no account and no price. Please read [what we ask](getting-started/caching.md#what-we-ask).
+
+## Is CommunityDragon part of Riot?
+
+No. It is made by volunteers. Riot knows the project and has acknowledged it on the Riot Developer Portal, but does not endorse or sponsor it.
+
+## Can I get into trouble for using it?
+
+Using CommunityDragon is not a risk for your Riot API key. The files belong to Riot, so what you make with them has to follow Riot's [Legal Jibber Jabber](https://www.riotgames.com/en/legal) and the rules of the [Developer Portal](https://developer.riotgames.com/policies/general). Do not use the files for scripting or cheating.
+
+## Why do I get a 404?
+
+Most often it is one of these:
+
+- **The path has capitals.** Paths on raw are in lower case.
+- **The path comes straight from a JSON file.** Turn it into a link first. See [Asset paths](getting-started/asset-paths.md).
+- **The ending is `.tex` or `.dds`.** We convert those to `.png`.
+- **The patch folder does not exist.** There is no `16.25`, and a new patch needs some time. See [Patches](getting-started/patches.md).
+- **The file was moved or removed.** Look into the folder, or into the folder of an older patch.
+
+## My browser says "blocked by CORS policy". What now?
+
+All files on raw, cdn, explore and static allow requests from any web page. Two things look like a CORS error but are not:
+
+- The address gives a 404. Open it in a tab of its own to see.
+- You asked for a folder listing on raw. Use `explore.communitydragon.org/json/lol/…` for that. See [Requests from a web page](getting-started/hosts.md#requests-from-a-web-page).
+
+## When does the new patch arrive?
+
+After Riot released it and we have downloaded, unpacked and converted it. How long that takes differs from patch to patch. [How an update works](getting-started/patches.md#how-an-update-works) shows how you can see the state.
+
+## How do I find a file?
+
+Search on [explore](https://explore.communitydragon.org/), look at the [list of common folders](assets.md), or search the [list of all files](getting-started/bulk-downloads.md#find-files).
+
+## Why is the name of a champion different in the paths?
+
+Riot uses its first internal names. Wukong is `MonkeyKing`. Take the `alias` from [`champion-summary.json`](league/champions.md), and use ids where you can. VALORANT has [code names](games/valorant.md#code-names) too.
+
+## Where are the voice lines of a match?
+
+Not on CommunityDragon. [Sounds](sounds.md#voices-and-effects-in-the-game) says where to get them.
+
+## Where are the ability numbers?
+
+In the bin files. [Tooltips](league/tooltips.md) explains how to fill the numbers into the text.
+
+## What do `{1543aa48}` and similar names mean?
+
+They are [hashes](hashes.md) of names that nobody has found yet.
+
+## Can I use cdn or raw for my website with many visitors?
+
+Yes. Link pictures directly, and use a numbered patch so that browsers can keep them for a long time. Load JSON files on your server and keep them there.
+
+## Is there a guarantee that it stays online?
+
+No. The project is free and run by volunteers. If your program must keep working, keep your own copy of the files it needs. [uptime.communitydragon.org](https://uptime.communitydragon.org/) shows the state of the services.
+
+## Something is wrong or missing. Where do I report it?
+
+On [Discord](https://discord.gg/rZQwuek), or on GitHub: [Docs](https://github.com/CommunityDragon/Docs/issues) for these pages, [CDTB](https://github.com/CommunityDragon/CDTB/issues) for the toolbox. Include the full link of the file.
+
+## How can I help?
+
+Fix a page here, find [names for hashes](hashes.md), or answer questions on Discord. You can also support the servers on [Ko-fi](https://ko-fi.com/communitydragon) or with [GitHub Sponsors](https://github.com/sponsors/CommunityDragon).

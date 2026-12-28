@@ -1,7 +1,19 @@
+---
+title: WAD files
+description: The binary format of Riot's WAD archives, for people who write their own unpacker.
+order: 63
+---
+
 # WAD file format
 
 WADs are archives used by the clients. They contain assets, game data (e.g.
 item description), files for the LCU's interface and more.
+
+You do not need this page to use CommunityDragon: the files on raw are already
+unpacked. To unpack archives yourself, use one of the [tools](tools.md). This
+page is for people who write such a tool.
+
+All numbers are little-endian.
 
 
 ## WAD header
@@ -70,9 +82,8 @@ contiguous.
 
 ## Header checksum
 
-Not present for entry headers before wad version 2.
-Checksum in WAD archives are hashed using 64-bit XXH64 with seed 0.
-Hashing [Entry headers](#entry-headers) ordered by their ``data offset in the WAD archive`` will produce this checksum.
+Not present before WAD version 2.
+It is a 64-bit XXH64 with seed 0 of all [entry headers](#entry-headers), ordered by their *data offset in the WAD archive*.
 
 ## Entry headers
 
@@ -110,8 +121,10 @@ The following *data types* are known:
 Introduced in 3.3.
 Subchunked entries consist of multiple ZStandard compressed frames.
 Subchunk headers are packed as an array inside of a dedicated entry.
-The name of this dedicated entry is derived by swapping the ``.wad.client`` extension with ``.wad.SubChunkTOC``.
-This allows the client to skip decompressing unecessary parts of files (example: unused mipmaps).
+The name of this dedicated entry is derived by swapping the `.wad.client` extension with `.wad.SubChunkTOC`.
+This allows the client to skip decompressing unnecessary parts of files (example: unused mipmaps).
+
+If the compressed and uncompressed sizes of a subchunk are equal, its data is not compressed.
 
 | Pos | Size | Format | Description                            |
 | ---:| ----:| ------ | -------------------------------------- |
@@ -129,25 +142,25 @@ Since paths are not stored in the archive in clear, they have to be guessed.
 Hashed paths are all in lowercase. They usually use letters, digits and
 characters from `._-/`. Rare occurrences also use spaces and `@`.
 
-List of reversed hashes are available in [Data repository](https://github.com/CommunityDragon/Data).
+[Hashed names](hashes.md) has code for this hash and the lists of known paths.
 
 
 ## Entry duplication
 
-If an entry is duplicated, it's offset points to data of first entry which is not duplicated.
-Pointed entry does not have duplicated flag set, only subsequent entries have it.
+If an entry is duplicated, its offset points to the data of the first entry with the same content.
+That first entry does not have the duplicate flag set, only subsequent entries have it.
 This is a technique to lower file sizes.
 
 ## Entry checksum
 
-Not present for entry headers before wad version 3.
-For version 3.0 this is first 8 bytes of sha256 hash.
-Starting with version 3.1 this is xxh3_64bits hash.
+Not present before WAD version 2.
+Up to version 3.0 it is the first 8 bytes of a SHA-256 hash.
+Starting with version 3.1 it is a 64-bit XXH3 hash.
 
 ## File redirection
 
 For file redirection entries, the data offset points to an `u32` specifying the
 length of the file redirection that follows it.
 
-The file redirection is a string path. It tells the game to load the file
-redirection file path instead of the one the xxHash specifies.
+The file redirection is a string path. The game loads the file with that path
+instead of the one the path hash stands for.

@@ -1,153 +1,136 @@
-# Asset paths
+---
+title: Where to find pictures and other files
+description: Direct links to the folders people ask for most, from splash arts and rank emblems to cursors, and a list of what is not there.
+order: 60
+---
 
-A lot of assets are available in client and game files. This describes how
-they are organized and where to find frequently requested files.
+# Where to find pictures and other files
 
-**Note:** Files are sometimes reorganized by Riot. This page applies to the latest version.
+A lot of assets are available in client and game files. This page lists the folders people ask for most. All of them are on `latest`; put a patch number in its place for an older version.
 
-On [raw.communitydragon.org](https://raw.communitydragon.org/latest/), LCU files
-are exported at the root and game client hashes are exported in the `game/`
-subdirectory.
+Riot moves files now and then. In a program, take the path from a JSON file where you can. [Asset paths](getting-started/asset-paths.md) explains how, and [cdn](cdn.md) has short links for the common pictures.
 
-Files with unknown path are put in `unknown/` subdirectories.
-
-## Tips and tools
-
-To download whole directories, you can use one of these tools:
- - https://github.com/Hi-Ray/cd-dd/
- - https://github.com/BlossomiShymae/snip-snip
-
-Don't forget to use the search bar! It accepts regular expressions and can search either globally (whole patch) or locally (from current directory).
-If it's more convenient you can also use the (huge) [list of all exported files](https://raw.communitydragon.org/latest/cdragon/files.exported.txt).
-
-Directory listing is also available as JSON, to be used from scripts or tools.
-Prefix the URI path with `json/` to fetch it; e.g. [https://raw.communitydragon.org/json/latest/game/](https://raw.communitydragon.org/json/latest/game/).
-
+> [!TIP]
+> Not in the list? Search on [explore](https://explore.communitydragon.org/lol/latest/), or in the [list of all files](https://raw.communitydragon.org/latest/cdragon/files.exported.txt) of a patch. To download a whole folder, see [Bulk downloads](getting-started/bulk-downloads.md).
 
 ## Client paths
 
-Most paths from client use the following format: `plugins/<plugin>/<region>/<lang>/...`
-Where:
- - `<plugin>` is the client plugin name
- - `<region>` is a region name (e.g. `euw`), or `global`
- - `<lang>` is a language code (e.g. `en_gb`), or `default`
+Most paths of the client have the form `plugins/{plugin}/{region}/{language}/…`:
 
-The plugin name matches the directory name in which a WAD can be found. For
-instance, for `.../plugins/rcp-fe-lol-missions/assets.wad`, the plugin is
-`rcp-fe-lol-missions`.
+- `{plugin}` is the part of the client. `rcp-be-lol-game-data` holds the shared data and pictures, and the plugins with `fe` in their name hold the interface.
+- `{region}` is a region such as `euw`, or `global`.
+- `{language}` is a [language](getting-started/locales.md) such as `de_de`, or `default`.
 
-With the exception of the `rcp-be-lol-game-data` plugin which contains a lot of
-common assets, only the `fe` (frontend) plugins contain assets; the `be`
-(backend) can be ignored.
+The client first looks for a file made for its own region and language, and then in `global/default`. Riot uses this for translations, and to show other pictures in some countries.
 
-The region/lang pair allows the client to use different files depending on the
-region and/or language. It is notably used for translations and censorship of
-some visuals (e.g. Grave's cigar).
-When retrieving an asset, the client starts by looking for a match with its
-specific region and/or language, then falls back to `global/default`.
+## Champions and skins
 
+| What | Where |
+| --- | --- |
+| Square icons | [`v1/champion-icons/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/) |
+| Splash arts and tiles of every skin | [`assets/characters/{name}/skins/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/akali/skins/). The exact paths are in [`v1/skins.json`](league/skins.md) |
+| Loading screen pictures | The same folder, or [`game/assets/characters/{name}/skins/`](https://raw.communitydragon.org/latest/game/assets/characters/lux/skins/) |
+| Loading screen borders of limited skins | In the folder of the skin, such as [`rivenloadscreen_16_le.jpg`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/riven/skins/skin16/rivenloadscreen_16_le.jpg) |
+| Round and square portraits of the game | [`game/assets/characters/{name}/hud/`](https://raw.communitydragon.org/latest/game/assets/characters/lux/hud/) |
+| Ability icons, all forms | [`game/assets/characters/{name}/hud/icons2d/`](https://raw.communitydragon.org/latest/game/assets/characters/khazix/hud/icons2d/) |
+| Profile backgrounds of ultimate skins, still and moving | [`v1/summoner-backdrops/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/summoner-backdrops/) |
+| Chroma pictures | `chromaPath` in [`v1/skins.json`](league/skins.md) |
+| 3D models as `.obj` | [`game/assets/characters/{name}/skins/`](https://raw.communitydragon.org/latest/game/assets/characters/lux/skins/), next to the `.skn` files |
+| Voice lines of pick and ban | [Sounds](sounds.md#league-of-legends) |
+| Ability videos | Put `https://d28xe8vt774jo5.cloudfront.net/` in front of `abilityVideoPath` from the [champion file](league/champions.md): [Ahri's Q](https://d28xe8vt774jo5.cloudfront.net/champion-abilities/0103/ability_0103_Q1.webm). This is Riot's own server |
 
-## JSON data files
+## Items, runes and icons
 
-Various data are available [as JSON files](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/).
-They cover a large set of game objects (champions, skins, missions, TFT, ...) and are a good start point.
+| What | Where |
+| --- | --- |
+| Item icons | [`assets/items/icons2d/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/) |
+| Rune icons | [`v1/perk-images/styles/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/perk-images/styles/) |
+| Stat shards | [`v1/perk-images/statmods/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/perk-images/statmods/) |
+| Summoner icons | [`v1/profile-icons/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/profile-icons/) |
+| Buffs, debuffs and summoner spells | [`game/data/spells/icons2d/`](https://raw.communitydragon.org/latest/game/data/spells/icons2d/) |
+| Role icons | [PNG](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-clash/global/default/assets/images/position-selector/positions/), [SVG](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/svg/), both in several colours |
+| Gold, minions and other match history icons | [`rcp-fe-lol-match-history`](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-match-history/global/default/), such as [gold](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-match-history/global/default/icon_gold.png) and [minions](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-match-history/global/default/icon_minions.png) |
 
-### Mapping paths from JSON files
+## Ranks, mastery and challenges
 
-In those JSON files, asset paths can be mapped to URLs: `/lol-game-data/assets/<path>` is mapped to `plugins/rcp-be-lol-game-data/global/default/<lowercased-path>`.
+| What | Where |
+| --- | --- |
+| Rank emblems | [`images/ranked-emblem/`](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/images/ranked-emblem/), such as [emerald](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/images/ranked-emblem/emblem-emerald.png) |
+| Small rank icons | [`images/ranked-mini-crests/`](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/images/ranked-mini-crests/), PNG and SVG |
+| Rank crests around a portrait | [`game/assets/loadouts/regalia/crests/ranked/`](https://raw.communitydragon.org/latest/game/assets/loadouts/regalia/crests/ranked/) |
+| Videos of a promotion | [`videos/`](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/videos/) |
+| Borders by summoner level | [`images/uikit/themed-borders/`](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/images/uikit/themed-borders/) |
+| Champion mastery | [`game/assets/ux/mastery/legendarychampionmastery/`](https://raw.communitydragon.org/latest/game/assets/ux/mastery/legendarychampionmastery/) |
+| Challenges | [`images/challenges-shared/`](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/images/challenges-shared/). Tokens are described in [Other cosmetics](league/cosmetics.md#challenges) |
 
-For instance:
- - `/lol-game-data/assets/ASSETS/Items/Icons2D/TeleportHome.png` maps to [plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/teleporthome.png](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/teleporthome.png)
- - `/lol-game-data/assets/v1/champion-icons/-1.png` maps to [plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/-1.png](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/-1.png)
+## Other League files
 
-## TFT and arena data
+| What | Where |
+| --- | --- |
+| Ward skins | [`wardskinimages/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/content/src/leagueclient/wardskinimages/) |
+| Emotes | [`assets/loadouts/summoneremotes/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/) |
+| Banner flags | [`assets/loadouts/summonerbanners/flags/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summonerbanners/flags/) |
+| Loot | [Icons of the loot page](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-loot/global/default/assets/loot_item_icons/), [orbs, chests and more](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loot/) |
+| Missions | [`assets/missions/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/missions/) |
+| Game modes: icons and lobby pictures | [`gamemodeassets/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/content/src/leagueclient/gamemodeassets/) |
+| Loading screen backgrounds | [`game/assets/ux/loadingscreen/`](https://raw.communitydragon.org/latest/game/assets/ux/loadingscreen/) |
+| Announcements in the game | [`game/assets/ux/announcements/`](https://raw.communitydragon.org/latest/game/assets/ux/announcements/) |
+| Cursors | [`game/assets/ux/cursors/`](https://raw.communitydragon.org/latest/game/assets/ux/cursors/) |
+| Pictures of past events | [universe.communitydragon.org/events](https://universe.communitydragon.org/events/), by year |
 
-JSON files for each language are provided for both [TFT](https://raw.communitydragon.org/latest/cdragon/tft/) and [Arena](https://raw.communitydragon.org/latest/cdragon/arena/).
-Those files are not created directly by Riot but built by CDragon team from various Riot files, as a convenience.
+## Teamfight Tactics
 
+| What | Where |
+| --- | --- |
+| Unit pictures of the shop | [`game/assets/ux/tft/championsplashes/`](https://raw.communitydragon.org/latest/game/assets/ux/tft/championsplashes/) |
+| Trait icons | [`game/assets/ux/traiticons/`](https://raw.communitydragon.org/latest/game/assets/ux/traiticons/) |
+| Little Legends | [`assets/loadouts/companions/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/companions/) |
+| Arenas | [`assets/loadouts/tftmapskins/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/tftmapskins/) |
+| Parts of the interface | [`game/assets/ux/tft/`](https://raw.communitydragon.org/latest/game/assets/ux/tft/) |
 
-## Champion assets
+Pictures of set 19 are in the files of [TFT's own client](games/tft.md#the-tft-client).
 
-**Note:** layout have changed and not all champions have been updated yet. For
-the actual path, always check the champion's JSON file from
-[champion basic data](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champions/).
+## Small pictures inside a large one
 
-**Note:** most assets from `rcp-be-lol-game-data` can be found in both LCU files and game client files.
+The game packs many small interface pictures into one, an atlas. They are in `game/uiautoatlas/`. The map of an atlas has the same path without `uiautoatlas/`, and ends in `.cdtb.json`:
 
- - [Basic data](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champions/), also includes paths to champion assets
- - [Square portraits (base skin)](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/)
- - [Skin splash arts and square portraits (all skins, all variants)](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/): `plugins/rcp-be-lol-game-data/global/default/assets/characters/{name}/skins/{skin}` ([example](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/lux/skins/skin70/)
- - Round portraits (all skins): `game/assets/characters/{name}/hud/` ([example](https://raw.communitydragon.org/latest/game/assets/characters/lux/hud/))
- - [Ultimate skin backgrounds](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/summoner-backdrops/), as displayed on profile page, also animated
- - [Chroma appearances](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-chroma-images/), as seen on champion select
- - Loading screen champion backgrounds: `plugins/rcp-be-lol-game-data/global/default/assets/characters/{name}/skins/` or `game/assets/characters/{name}/skins/`
-   ([example](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/akali/skins/)),
-   also include limited edition borders ([example](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/riven/skins/skin16/rivenloadscreen_16_le.jpg))
- - Spell icons (all forms): `game/assets/characters/{name}/hud/icons2d` ([example](https://raw.communitydragon.org/latest/game/assets/characters/khazix/hud/icons2d/))
- - Ability preview videos: append `abilityVideoPath` from [champion basic data](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champions/) to [https://d28xe8vt774jo5.cloudfront.net/](https://d28xe8vt774jo5.cloudfront.net/) ([example](https://d28xe8vt774jo5.cloudfront.net/champion-abilities/0777/ability_0777_Q1.webm))
- - [Pick](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-choose-vo/)/[ban](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-ban-vo/) voice lines
+| | Example |
+| --- | --- |
+| Atlas | [`game/uiautoatlas/clientstates/loadingscreen/ux/loadingscreenclassic/atlas_0.png`](https://raw.communitydragon.org/latest/game/uiautoatlas/clientstates/loadingscreen/ux/loadingscreenclassic/atlas_0.png) |
+| Map | [`game/clientstates/loadingscreen/ux/loadingscreenclassic.cdtb.json`](https://raw.communitydragon.org/latest/game/clientstates/loadingscreen/ux/loadingscreenclassic.cdtb.json) |
 
-## Other assets
+The map names each small picture and gives its corners as a part of the width and height, between 0 and 1. With [Pillow](https://pypi.org/project/pillow/) you can cut them all out:
 
- - [Summoner icons](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/profile-icons/)
- - [Rune icons](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/perk-images/styles/), [stats icons](https://raw.communitydragon.org/pbe/plugins/rcp-be-lol-game-data/global/default/v1/perk-images/statmods/)
- - [Ward skins](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/content/src/leagueclient/wardskinimages/)
- - [Emotes](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summoneremotes/), also [here](https://raw.communitydragon.org/latest/game/assets/loadouts/summoneremotes/)
- - Game modes: [icons and lobby](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/content/src/leagueclient/gamemodeassets/), [loading screen backgrounds](https://raw.communitydragon.org/latest/game/assets/ux/loadingscreen/)
- - [Item icons](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/)
- - Hextech crafting and loot:
-   [here](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-loot/global/default/assets/loot_item_icons/)
-   [and](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loot/)
-   [there](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/hextech-images/)
- - Role icons: [PNG](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-clash/global/default/assets/images/position-selector/positions/), [SVG](https://raw.communitydragon.org/pbe/plugins/rcp-fe-lol-static-assets/global/default/svg/) (multiple colors available for both)
- - [Clash banner flags](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/summonerbanners/flags/)
- - [Nexus Blitz event icons](https://raw.communitydragon.org/pbe/game/assets/ux/gamemodes/slime_atlas.png) (texture map), also [some here](http://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/content/src/leagueclient/gamemodeassets/gamemodex/img/eventicons/)
- - [Profile and friend-list circles based on summoner level](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/images/uikit/themed-borders/) (look for `theme-*-border.png` files), old ones [here](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/images/uikit/themed-level-ring/)
- - [League ranked crests](https://raw.communitydragon.org/latest/game/assets/loadouts/regalia/crests/ranked/), old ones [here](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/content/src/leagueclient/rankedcrests/)
- - [League ranked icons](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-shared-components/global/default/)
- - [League ranked mini icons](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/images/ranked-mini-crests/)
- - [Tier promotion animations](https://raw.communitydragon.org/pbe/plugins/rcp-fe-lol-static-assets/global/default/videos/)
- - [Mission icons](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/missions/)
- - [Loading screen tier borders](https://raw.communitydragon.org/pbe/game/assets/ux/loadingscreen/)
- - In-game announcements: [champion borders, multi-kill banners](https://raw.communitydragon.org/latest/game/assets/ux/announcements/announcementicons.png), [non-champion portraits](https://raw.communitydragon.org/latest/game/data/images/ui/momentstimelineportraits/), [dragon portraits](https://raw.communitydragon.org/latest/game/assets/ux/announcements/)
- - [Match history icons](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-match-history/global/default/), including [gold](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-match-history/global/default/icon_gold.png) and [CS](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-match-history/global/default/icon_minions.png) icons from scoreboard
- - [Buff/debuf icons](https://raw.communitydragon.org/latest/game/data/spells/icons2d/)
- - [In-game cursors](https://raw.communitydragon.org/pbe/game/assets/ux/cursors/) (also [Qiyana's ones](http://raw.communitydragon.org/pbe/game/assets/characters/qiyana/cursors/))
- - [Mastery icons](https://raw.communitydragon.org/latest/game/assets/ux/mastery/)
- - [Challenge assets](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/images/challenges-shared/) like crystal and category icons
+```python
+import io, json, pathlib, urllib.request
+from PIL import Image
 
-## Teamfight Tactics (TFT)
+GAME = "https://raw.communitydragon.org/latest/game/"
 
- - [Most icons](https://raw.communitydragon.org/latest/game/assets/ux/fonts/) (look for `texticons*.png` file)
- - [Trait icons](https://raw.communitydragon.org/latest/game/assets/ux/traiticons/)
- - [Champion images](https://raw.communitydragon.org/latest/game/assets/ux/tft/championsplashes/) (as displayed in in-game shop)
- - [Companions](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/companions/) (as displayed in lobby)
- - [Map skins](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/tftmapskins/) (as displayed in lobby)
- - [UI assets](https://raw.communitydragon.org/pbe/game/assets/ux/tft/) (look in subdirectories for more)
+def read(path):
+    request = urllib.request.Request(GAME + path, headers={"User-Agent": "my-icon-tool"})
+    return urllib.request.urlopen(request).read()
 
-## Event assets
+sprites = json.loads(read("clientstates/loadingscreen/ux/loadingscreenclassic.cdtb.json"))
+sheets = {path: Image.open(io.BytesIO(read(path))) for path in {s["atlasPath"] for s in sprites.values()}}
 
-Some event assets are not available on raw.communitydragon.org, notably lore-related images and videos.
-They can be found sorted by year and event on [universe.communitydragon.org](https://universe.communitydragon.org).
+for name, s in sprites.items():
+    sheet = sheets[s["atlasPath"]]
+    box = (s["startX"] * sheet.width, s["startY"] * sheet.height, s["endX"] * sheet.width, s["endY"] * sheet.height)
+    sheet.crop([round(n) for n in box]).save(pathlib.Path(name).with_suffix(".png").name)
+```
 
-## Where can I find this asset or data?
+## What is not on CommunityDragon
 
- - All images used in game should be available somewhere under the `game/` subdirectory.
- - Images from atlases ([example](https://raw.communitydragon.org/latest/game/assets/ux/lol/clarity_hudatlas.png)) are not provided as individual images. Exact coordinates can be found in bin files.
- - **Detailed champion data** are available in bin files, usually from [here](https://raw.communitydragon.org/latest/game/data/characters/) ([example](https://raw.communitydragon.org/latest/game/data/characters/janna/janna.bin.json)) but there is no unified format and nor an easy way to interpret it.
- - **Voice lines** – Audio heard in-game, including champion voice lines, is not available.
- - **News and events**
-    - News and event tabs are loaded as web pages from an external servers and their assets are usually not available on *raw*.
-    - Some assets of global game events can be found on [universe.communitydragon.org](https://universe.communitydragon.org).
-    - Some events are region-specific
- - **Store** – Since the store uses a separate server, the following assets and data are *not* available
-    - Prices (RP, IP, other currencies)
-    - Information on current or forecoming sales
-    - Images of some special purchase items (e.g. bundles)
-    - Chroma names
- - [The Wiki](https://leagueoflegends.fandom.com/wiki/) has a lot of ressources, including some high-res versions.
+| What | Why, and where to look instead |
+| --- | --- |
+| Voice lines and effects of a match | We do not publish the game's sound files. The [wiki](https://wiki.leagueoflegends.com/en-us/) has voice lines. See [Sounds](sounds.md) |
+| Prices, sales and store bundles | The store runs on Riot's servers and is not part of the game files |
+| Match data, players and win rates | Use the [Riot API](https://developer.riotgames.com/) |
+| Animations, skeletons and maps in 3D | Not published. [CDTB](https://github.com/CommunityDragon/CDTB) takes them from your own copy of the game |
+| News and pages of current events | The client loads them from Riot's website |
+| Dates of patches | Not in the files. Riot's [patch schedule](https://support.riotgames.com/en-us/league-of-legends/gameplay/patch-schedule-league-of-legends) has them |
 
-## Obsolete assets
+## Old folders
 
- - [Old league tier images](https://raw.communitydragon.org/8.23/plugins/rcp-fe-lol-league-tier-names/global/default/assets/images/ranked-crests/)
- - [Old tier promotion animations](https://raw.communitydragon.org/8.23/plugins/rcp-fe-lol-leagues/global/default/videos/)
+Files that were removed from the game are still in the folder of their patch. The ranked emblems from before 2019, for example, are in [`8.23`](https://raw.communitydragon.org/8.23/plugins/rcp-fe-lol-league-tier-names/global/default/assets/images/ranked-crests/), together with their [promotion videos](https://raw.communitydragon.org/8.23/plugins/rcp-fe-lol-leagues/global/default/videos/).
