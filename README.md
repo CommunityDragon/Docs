@@ -45,6 +45,8 @@ That is the list of League champions of the newest patch. [Getting started](gett
 
 Ask on [Discord](https://discord.gg/rZQwuek), or start with the [FAQ](faq.md). Every page has a link to its source on [GitHub](https://github.com/CommunityDragon/Docs): if something is wrong or missing, open an issue or a pull request.
 
+To change a page, edit its Markdown file and the file with the same name in `zh-CN/`, which holds the Chinese pages. Then run `python3 scripts/check.py`: it tests every link and compares the field tables with the live files.
+
 When you report a broken file, include the full link, what you expected and what you got.
 
 ## Legal

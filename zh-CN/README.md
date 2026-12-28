@@ -45,6 +45,8 @@ curl https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/
 
 可以在 [KOOK 频道](https://kook.vip/fCmYxX)里提问，也可以先看看[常见问题](faq.md)。文档的源文件在 [GitHub](https://github.com/CommunityDragon/Docs) 上，如果有写错或缺少的内容，欢迎提 issue 或 pull request。
 
+修改页面时，请编辑 `zh-CN/` 里的 Markdown 文件，英文页面是上一级文件夹里的同名文件。改完后运行 `python3 scripts/check.py`，它会检查所有链接，并把字段表和线上的文件比较。
+
 报告文件问题时，请附上完整链接，并说明你期望得到什么、实际得到了什么。
 
 ## 法律声明
