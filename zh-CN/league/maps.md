@@ -6,7 +6,7 @@ order: 12
 
 # 3D 地图
 
-只想看地图，不需要读这一页：explore 上的[**3D 地图**](https://explore.communitydragon.org/cn/lol/latest/game/data/maps/mapgeometry/map11/?view=map)可以查看全部地图，包括每种元素龙改变后的召唤师峡谷。这一页写给要自己读取这些文件的程序。
+只想看地图，不需要读这一页：explore 上的[**3D 地图**](https://explore.communitydragon.org/cn/lol/latest/game/data/maps/mapgeometry/map11/?view=map)可以查看全部地图，包括每种元素龙改变后的召唤师峡谷。点击**下载 .glb**，可以把当前显示的地图保存下来，在 Blender 等 3D 软件里打开：贴图是原始大小，光照保存在顶点颜色里。这一页写给要自己读取这些文件的程序。
 
 每张地图有两个文件：
 

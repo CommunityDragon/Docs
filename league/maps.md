@@ -6,7 +6,7 @@ order: 12
 
 # Maps in 3D
 
-To look at a map you need none of this: [**3D maps**](https://explore.communitydragon.org/lol/latest/game/data/maps/mapgeometry/map11/?view=map) on explore shows all of them, with the versions each dragon makes of Summoner's Rift. This page is for tools that read the files themselves.
+To look at a map you need none of this: [**3D maps**](https://explore.communitydragon.org/lol/latest/game/data/maps/mapgeometry/map11/?view=map) on explore shows all of them, with the versions each dragon makes of Summoner's Rift. Its **Download .glb** button saves the map you see for Blender and other 3D programs: with all textures in full size, and with the light in the vertex colors. This page is for tools that read the files themselves.
 
 Every map has two files:
 
