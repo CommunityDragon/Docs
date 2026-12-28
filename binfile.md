@@ -16,7 +16,7 @@ Bin files hold the settings of the game itself: stats, abilities, effects, items
 | File | Holds |
 | --- | --- |
 | `game/data/characters/{name}/{name}.bin.json` | Stats and abilities of a champion |
-| `game/data/characters/{name}/skins/skin{n}.bin.json` | Model, textures and effects of a skin |
+| `game/data/characters/{name}/skins/skin{n}.bin.json` | Model, textures and effects of a skin, see [Models and effects](league/effects.md) |
 | [`game/items.cdtb.bin.json`](https://raw.communitydragon.org/latest/game/items.cdtb.bin.json) | Items |
 | [`game/maps/modespecificdata/`](https://raw.communitydragon.org/latest/game/maps/modespecificdata/) | Augments and other rules of a mode |
 

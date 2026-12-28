@@ -34,13 +34,15 @@ cdn 会在 raw 上找到对应的文件再发给你，所以即使拳头移动�
 
 ## explore
 
-在浏览器里打开文件夹、按名称搜索、看图片、听音频、读 JSON。英雄联盟还有这些页面：
+在浏览器里打开文件夹、按名称搜索、看图片、听音频、读 JSON。还有这些页面：
 
 | 页面 | 用途 |
 | --- | --- |
-| [搜索文件内容](https://explore.communitydragon.org/cn/lol/latest/?view=inside) | 在 `latest` 或 `pbe` 的所有 JSON、文本和脚本文件里查找一个词 |
-| [英雄语音](https://explore.communitydragon.org/cn/lol/latest/?view=sounds) | 播放每位英雄、每款皮肤的[语音和音效](../sounds.md#对局里的语音和音效) |
-| [3D 查看器](https://explore.communitydragon.org/cn/lol/latest/game/data/characters/ahri/?view=model) | 查看英雄的 3D 模型、皮肤和动画，还能把模型保存为 `.glb` |
+| [搜索文件内容](https://explore.communitydragon.org/cn/lol/latest/?view=inside) | 在 `latest` 或 `pbe` 的所有 JSON、文本和脚本文件里查找一个词，支持英雄联盟和[云顶之弈](https://explore.communitydragon.org/cn/tft/latest/?view=inside) |
+| [英雄语音](https://explore.communitydragon.org/cn/lol/latest/?view=sounds) | 播放英雄联盟每位英雄、每款皮肤的[语音和音效](../sounds.md#对局里的语音和音效) |
+| [3D 查看器](https://explore.communitydragon.org/cn/lol/latest/game/data/characters/ahri/?view=model) | 查看英雄联盟英雄的 3D 模型、皮肤和动画，还能把模型保存为 `.glb` |
+| [阵容规划器](https://explore.communitydragon.org/cn/tft/latest/?view=tftplan) | 搭配云顶之弈阵容，查看羁绊 |
+| [扩展](https://explore.communitydragon.org/cn/lol/latest/?view=extensions) | 可以自己添加的小功能：提取图片的主要颜色，把文件夹排成一张图或导出 CSV，用其他格式复制链接，写笔记 |
 
 找到文件以后，把地址换成程序用的地址：英雄联盟的文件在 raw 上，路径相同，只是没有 `lol/`；其他游戏的文件在 static 上，路径完全相同。
 

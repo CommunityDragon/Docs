@@ -6,23 +6,25 @@ order: 1
 
 # Teamfight Tactics
 
-TFT files come from two places:
+| What | Where |
+| --- | --- |
+| **The data file**: units, traits, items and augments of set 19 and most earlier sets, with numbers, texts and icons | [`raw/latest/cdragon/tft/`](https://raw.communitydragon.org/latest/cdragon/tft/) |
+| **The files of the TFT client**: pictures, texts, sounds and videos | [`explore/tft/latest/`](https://explore.communitydragon.org/tft/latest/) |
 
-| Source | Holds | Where |
-| --- | --- | --- |
-| League | One JSON file with units, traits, items and augments of every set up to 18, with numbers and texts | [`raw/latest/cdragon/tft/`](https://raw.communitydragon.org/latest/cdragon/tft/) |
-| TFT's own client | Pictures, texts, sounds and videos, set 19 included | [`explore/tft/latest/`](https://explore.communitydragon.org/tft/latest/) |
+To try the data first, use the [team planner](https://explore.communitydragon.org/tft/latest/?view=tftplan) on explore.
 
-> [!IMPORTANT]
-> TFT moved to its own client, and the League file has not kept up. At patch 16.24 it has no set 19 at all, and for set 18 the ability numbers and ability icons of almost all units are missing. Sets up to 17 have them. For set 19 the client files have pictures and texts, but no costs, traits or ability numbers of a unit.
+> [!NOTE]
+> TFT left the League client with set 19 and has a client of its own. The data file joins both: sets 18 and 19 from the TFT client, earlier sets from League. Under a League patch number, such as `16.24/cdragon/tft/`, you get only what League had: no set 19, and set 18 without most ability numbers.
 
 ## The data file
 
-`cdragon/tft/{language}.json` is made by CommunityDragon. There is one for each [language](../getting-started/locales.md), and each is about 24 MB, or 3 MB when your program accepts gzip. Load it once and keep it.
+`cdragon/tft/{language}.json` is made by CommunityDragon. There is one for each [language](../getting-started/locales.md), and each is about 12 MB, or 2.5 MB when your program accepts gzip. Load it once and keep it.
 
 ```text
 https://raw.communitydragon.org/latest/cdragon/tft/en_us.json
 ```
+
+`pbe` instead of `latest` gives the test server. For one fixed version, with its own set only, take [`static.communitydragon.org/tft/19.2/cdragon/tft/en_us.json`](https://static.communitydragon.org/tft/19.2/cdragon/tft/en_us.json).
 
 | Key | What it is |
 | --- | --- |
@@ -53,7 +55,7 @@ The filter on `units` is needed because `champions` also holds monsters, anvils 
 | --- | --- | --- |
 | `mutator` | string | Internal name, such as `TFTSet18` |
 | `number` | number | The set number |
-| `name` | string | Not a title. For set 18 it says `Set10` |
+| `name` | string | Not a title, only `Set 19` or an internal name |
 | `champions` | object[] | Units |
 | `traits` | object[] | Traits |
 | `items`, `augments` | string[] | `apiName`s. Look them up in the big `items` list |
@@ -74,11 +76,11 @@ The title of a set, such as "Enchanted Wilds", is in [`v1/tftsets.json`](https:/
 | `role` | string, null | Such as `ADCarry` |
 | `stats` | object | `hp`, `armor`, `damage`, `attackSpeed`, `mana`, `initialMana`, `range` and more |
 | `ability` | object | `name`, `desc`, `icon` and `variables` |
-| `icon` | string | Wide splash art |
-| `squareIcon` | string | Smaller part of the splash |
-| `tileIcon` | string | Square portrait |
+| `icon` | string, null | Wide splash art |
+| `squareIcon` | string, null | Smaller part of the splash |
+| `tileIcon` | string, null | Square portrait |
 
-`ability.variables` holds the numbers for the text, as `{ "name": …, "value": […] }`. The place in `value` is the star level: `value[1]` is one star. Jinx in set 17 has `ADDamage` with `[3, 29, 44, 70, …]`, so 29 at one star and 44 at two. The list is empty for almost every unit of set 18.
+`ability.variables` holds the numbers for the text, as `{ "name": …, "value": […] }`. The place in `value` is the star level: `value[1]` is one star. Jinx in set 17 has `ADDamage` with `[3, 29, 44, 70, …]`, so 29 at one star and 44 at two.
 
 ### Traits
 
@@ -123,7 +125,7 @@ Some names of variables look like `{1543aa48}`. Those are [hashes](../hashes.md)
 
 ### Pictures
 
-The paths in this file are game paths: write them in lower case, put `game/` in front, and change the ending to `.png`.
+The paths in this file are game paths: write them in lower case, put `game/` in front, and change the ending to `.png`. This works for all sets, although the pictures of sets 18 and 19 come from the TFT client.
 
 ```js
 function tftIcon(path) {
@@ -161,7 +163,7 @@ Since version 18.1 we also publish the files of TFT's own client. Almost everyth
 
 ### Pictures of a unit
 
-Each unit of set 19 has a folder in [`set_19/content/champions/`](https://explore.communitydragon.org/tft/latest/tft/plugins/gamefeatures/set_19/content/champions/). For Ahri:
+The data file has the paths of the usual pictures of a unit. For the others, each unit of set 19 has a folder in [`set_19/content/champions/`](https://explore.communitydragon.org/tft/latest/tft/plugins/gamefeatures/set_19/content/champions/). For Ahri:
 
 | Picture | File in `champions/ahri/ui/` |
 | --- | --- |

@@ -29,6 +29,7 @@ Start in the first folder. Its JSON files are in [`v1/`](https://raw.communitydr
 | [`v1/cherry-augments.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json) | Augments of Arena and ARAM: Mayhem | [Augments](augments.md) |
 | [`v1/queues.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/queues.json), [`v1/maps.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/maps.json) | Queues and maps | [Queues and maps](queues-and-maps.md) |
 | [`v1/summoner-icons.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/summoner-icons.json) and others | Icons, emotes, wards, banners | [Other cosmetics](cosmetics.md) |
+| [`game/data/characters/{name}/skins/`](https://raw.communitydragon.org/latest/game/data/characters/ahri/skins/) | Models, animations and effects of a skin | [Models and effects](effects.md) |
 
 ## How they fit together
 

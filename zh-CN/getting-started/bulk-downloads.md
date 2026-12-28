@@ -6,15 +6,17 @@ order: 6
 
 # 批量下载
 
-一个版本大约有 755,000 个文件，分布在 69,000 个文件夹里。不要逐个文件夹去读，有一个文本文件列出了全部内容：
+一个版本大约有 900,000 个文件，分布在 74,000 个文件夹里。不要逐个文件夹去读，有一个文本文件列出了全部内容：
 
 | `cdragon/` 里的文件 | 16.24 的行数 | 内容 |
 | --- | --- | --- |
 | [`files.exported.txt`](https://raw.communitydragon.org/latest/cdragon/files.exported.txt) | 755,573 | 这个版本的所有文件，61 MB，压缩后 6 MB |
+| [`files.extra.txt`](https://raw.communitydragon.org/latest/cdragon/files.extra.txt) | 151,716 | 后来加入的文件：骨骼、动作、[特效](../league/effects.md)和 3D 地图。只有 `latest`、`pbe` 和 16.24 起的版本才有 |
+| [`files.all.txt`](https://raw.communitydragon.org/latest/cdragon/files.all.txt) | 907,289 | 上面两份清单合在一起，74 MB，压缩后 7 MB。同样从 16.24 开始 |
 | [`files.links.txt`](https://raw.communitydragon.org/latest/cdragon/files.links.txt) | 77,248 | 和上一个版本相比没有变化的文件和文件夹 |
 | [`files.unknown.txt`](https://raw.communitydragon.org/latest/cdragon/files.unknown.txt) | 1,783 | 还没有人知道名称的文件的[哈希](../hashes.md) |
 
-第一个文件里的路径从版本文件夹内部开始写。`cdragon/` 自己的文件不在清单里。
+清单里的路径从版本文件夹内部开始写。`cdragon/` 自己的文件不在清单里。
 
 [其他游戏](../games/README.md)的每个版本里也有同样的 `cdragon/files.exported.txt`。
 

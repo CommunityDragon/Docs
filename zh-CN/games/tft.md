@@ -6,23 +6,25 @@ order: 1
 
 # 云顶之弈
 
-云顶之弈的文件有两个来源：
+| 内容 | 位置 |
+| --- | --- |
+| **数据文件**：第 19 赛季和大多数以前赛季的弈子、羁绊、装备和强化符文，带数值、文本和图标 | [`raw/latest/cdragon/tft/`](https://raw.communitydragon.org/cn/latest/cdragon/tft/) |
+| **独立客户端的文件**：图片、文本、声音和视频 | [`explore/tft/latest/`](https://explore.communitydragon.org/cn/tft/latest/) |
 
-| 来源 | 内容 | 位置 |
-| --- | --- | --- |
-| 英雄联盟 | 一个 JSON 文件，包含第 18 赛季及以前所有赛季的弈子、羁绊、装备和强化符文，带数值和文本 | [`raw/latest/cdragon/tft/`](https://raw.communitydragon.org/cn/latest/cdragon/tft/) |
-| 云顶之弈独立客户端 | 图片、文本、声音和视频，包括第 19 赛季 | [`explore/tft/latest/`](https://explore.communitydragon.org/cn/tft/latest/) |
+想先看看这些数据，可以打开 explore 上的[阵容规划器](https://explore.communitydragon.org/cn/tft/latest/?view=tftplan)。
 
-> [!IMPORTANT]
-> 云顶之弈已经改用独立客户端，英雄联盟里的文件没有跟上。在 16.24 版本，这个文件里完全没有第 19 赛季；第 18 赛季几乎所有弈子都缺少技能数值和技能图标。第 17 赛季及以前是完整的。第 19 赛季在独立客户端的文件里有图片和文本，但没有弈子的费用、羁绊和技能数值。
+> [!NOTE]
+> 从第 19 赛季开始，云顶之弈离开了英雄联盟客户端，改用独立客户端。数据文件把两边合在一起：第 18、19 赛季来自独立客户端，更早的赛季来自英雄联盟。如果使用英雄联盟的版本号，例如 `16.24/cdragon/tft/`，得到的只是英雄联盟客户端里原有的内容：没有第 19 赛季，第 18 赛季也缺少大部分技能数值。
 
 ## 数据文件
 
-`cdragon/tft/{language}.json` 由 CommunityDragon 生成，每种[语言](../getting-started/locales.md)一个，每个约 24 MB；程序支持 gzip 时只需要传输约 3 MB。请读取一次，然后保存起来。
+`cdragon/tft/{language}.json` 由 CommunityDragon 生成，每种[语言](../getting-started/locales.md)一个，每个约 12 MB；程序支持 gzip 时只需要传输约 2.5 MB。请读取一次，然后保存起来。
 
 ```text
 https://raw.communitydragon.org/latest/cdragon/tft/zh_cn.json
 ```
+
+把 `latest` 换成 `pbe` 就是测试服的数据。需要固定版本、只要那个赛季时，用 [`static.communitydragon.org/tft/19.2/cdragon/tft/zh_cn.json`](https://static.communitydragon.org/tft/19.2/cdragon/tft/zh_cn.json)。
 
 | 键 | 内容 |
 | --- | --- |
@@ -53,7 +55,7 @@ const units = set.champions.filter((unit) => unit.traits.length > 0 && unit.cost
 | --- | --- | --- |
 | `mutator` | string | 内部名称，例如 `TFTSet18` |
 | `number` | number | 赛季编号 |
-| `name` | string | 不是赛季标题。第 18 赛季写的是 `Set10` |
+| `name` | string | 不是赛季标题，只是 `Set 19` 或内部名称 |
 | `champions` | object[] | 弈子 |
 | `traits` | object[] | 羁绊 |
 | `items`, `augments` | string[] | 一组 `apiName`，请到上面的 `items` 总表里查找 |
@@ -74,11 +76,11 @@ const units = set.champions.filter((unit) => unit.traits.length > 0 && unit.cost
 | `role` | string, null | 例如 `ADCarry` |
 | `stats` | object | `hp`、`armor`、`damage`、`attackSpeed`、`mana`、`initialMana`、`range` 等 |
 | `ability` | object | `name`、`desc`、`icon` 和 `variables` |
-| `icon` | string | 横向原画 |
-| `squareIcon` | string | 原画的局部 |
-| `tileIcon` | string | 方形头像 |
+| `icon` | string, null | 横向原画 |
+| `squareIcon` | string, null | 原画的局部 |
+| `tileIcon` | string, null | 方形头像 |
 
-`ability.variables` 是技能描述用到的数值，形如 `{ "name": …, "value": […] }`。在 `value` 里的位置就是星级：`value[1]` 是一星。第 17 赛季的金克丝有 `ADDamage`，值为 `[3, 29, 44, 70, …]`，也就是一星 29，二星 44。第 18 赛季几乎所有弈子的这个列表都是空的。
+`ability.variables` 是技能描述用到的数值，形如 `{ "name": …, "value": […] }`。在 `value` 里的位置就是星级：`value[1]` 是一星。第 17 赛季的金克丝有 `ADDamage`，值为 `[3, 29, 44, 70, …]`，也就是一星 29，二星 44。
 
 ### 羁绊
 
@@ -123,7 +125,7 @@ const units = set.champions.filter((unit) => unit.traits.length > 0 && unit.cost
 
 ### 图片
 
-这个文件里的路径是游戏路径：转成小写，前面加上 `game/`，把扩展名换成 `.png`。
+这个文件里的路径是游戏路径：转成小写，前面加上 `game/`，把扩展名换成 `.png`。所有赛季都可以这样做，虽然第 18、19 赛季的图片来自独立客户端。
 
 ```js
 function tftIcon(path) {
@@ -161,7 +163,7 @@ Python 和 C# 的写法见[资源路径](../getting-started/asset-paths.md#规�
 
 ### 弈子的图片
 
-第 19 赛季的每个弈子在 [`set_19/content/champions/`](https://explore.communitydragon.org/cn/tft/latest/tft/plugins/gamefeatures/set_19/content/champions/) 里都有一个文件夹。以阿狸为例：
+弈子的常用图片，路径都在数据文件里。其他图片可以到文件夹里找：第 19 赛季的每个弈子在 [`set_19/content/champions/`](https://explore.communitydragon.org/cn/tft/latest/tft/plugins/gamefeatures/set_19/content/champions/) 里都有一个文件夹。以阿狸为例：
 
 | 图片 | `champions/ahri/ui/` 里的文件 |
 | --- | --- |

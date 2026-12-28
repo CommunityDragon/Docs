@@ -29,6 +29,7 @@ order: 30
 | [`v1/cherry-augments.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/cherry-augments.json) | 斗魂竞技场和海克斯大乱斗的强化符文 | [强化符文](augments.md) |
 | [`v1/queues.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/queues.json)、[`v1/maps.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/maps.json) | 队列和地图 | [队列和地图](queues-and-maps.md) |
 | [`v1/summoner-icons.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/summoner-icons.json) 等 | 图标、表情、守卫皮肤、旗帜 | [其他外观内容](cosmetics.md) |
+| [`game/data/characters/{name}/skins/`](https://raw.communitydragon.org/cn/latest/game/data/characters/ahri/skins/) | 皮肤的模型、动画和特效 | [模型和特效](effects.md) |
 
 ## 文件之间的关系
 

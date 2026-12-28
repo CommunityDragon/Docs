@@ -1,7 +1,7 @@
 ---
 title: 配合 Riot API 使用
 description: Riot API 对局数据里的每种 id，对应哪个文件里的名称和图片。
-order: 11
+order: 12
 ---
 
 # 配合 Riot API 使用

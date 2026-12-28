@@ -16,7 +16,7 @@ bin 文件保存游戏本体的设置：属性、技能、特效、装备、地�
 | 文件 | 内容 |
 | --- | --- |
 | `game/data/characters/{name}/{name}.bin.json` | 英雄的属性和技能 |
-| `game/data/characters/{name}/skins/skin{n}.bin.json` | 皮肤的模型、贴图和特效 |
+| `game/data/characters/{name}/skins/skin{n}.bin.json` | 皮肤的模型、贴图和特效，见[模型和特效](league/effects.md) |
 | [`game/items.cdtb.bin.json`](https://raw.communitydragon.org/latest/game/items.cdtb.bin.json) | 装备 |
 | [`game/maps/modespecificdata/`](https://raw.communitydragon.org/cn/latest/game/maps/modespecificdata/) | 各个模式的强化符文和其他规则 |
 

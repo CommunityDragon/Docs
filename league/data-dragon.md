@@ -1,7 +1,7 @@
 ---
 title: Coming from Data Dragon
 description: Which CommunityDragon file and field replaces each Data Dragon file, and when to stay with Data Dragon.
-order: 12
+order: 13
 ---
 
 # Coming from Data Dragon

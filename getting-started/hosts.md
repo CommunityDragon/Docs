@@ -34,13 +34,15 @@ cdn looks up the right file on raw and sends it, so a link keeps working when Ri
 
 ## explore
 
-Open a folder, search by name, look at pictures, listen to sounds and read JSON in the browser. For League there is more:
+Open a folder, search by name, look at pictures, listen to sounds and read JSON in the browser. There is more:
 
 | Page | What it does |
 | --- | --- |
-| [Search inside files](https://explore.communitydragon.org/lol/latest/?view=inside) | Finds a word in all JSON, text and script files of `latest` or `pbe` |
-| [Voice lines](https://explore.communitydragon.org/lol/latest/?view=sounds) | Plays the [voices and effects](../sounds.md#voices-and-effects-in-the-game) of every champion and skin |
-| [3D viewer](https://explore.communitydragon.org/lol/latest/game/data/characters/ahri/?view=model) | Shows a champion in 3D, with skins and animations, and saves the model as `.glb` |
+| [Search inside files](https://explore.communitydragon.org/lol/latest/?view=inside) | Finds a word in all JSON, text and script files of `latest` or `pbe`, for League and [for TFT](https://explore.communitydragon.org/tft/latest/?view=inside) |
+| [Voice lines](https://explore.communitydragon.org/lol/latest/?view=sounds) | Plays the [voices and effects](../sounds.md#voices-and-effects-in-the-game) of every League champion and skin |
+| [3D viewer](https://explore.communitydragon.org/lol/latest/game/data/characters/ahri/?view=model) | Shows a League champion in 3D, with skins and animations, and saves the model as `.glb` |
+| [Team planner](https://explore.communitydragon.org/tft/latest/?view=tftplan) | Puts a TFT team together, with its traits |
+| [Extensions](https://explore.communitydragon.org/lol/latest/?view=extensions) | Small additions you can switch on: the main colors of a picture, a folder as one sheet or as CSV, links in other forms, notes |
 
 When you have found your file, take its address for your program: League files are on raw under the same path, without `lol/`, and files of other games are on static under the same path.
 

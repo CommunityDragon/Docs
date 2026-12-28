@@ -6,15 +6,17 @@ order: 6
 
 # Bulk downloads
 
-A patch has about 755,000 files in 69,000 folders. Do not walk through the folders. One text file lists everything:
+A patch has about 900,000 files in 74,000 folders. Do not walk through the folders. One text file lists everything:
 
 | File in `cdragon/` | Lines at 16.24 | What it lists |
 | --- | --- | --- |
 | [`files.exported.txt`](https://raw.communitydragon.org/latest/cdragon/files.exported.txt) | 755,573 | Every file of the patch, 61 MB, 6 MB compressed |
+| [`files.extra.txt`](https://raw.communitydragon.org/latest/cdragon/files.extra.txt) | 151,716 | Files that came later: skeletons, animations, [effects](../league/effects.md) and maps in 3D. Only in `latest`, `pbe` and patches from 16.24 |
+| [`files.all.txt`](https://raw.communitydragon.org/latest/cdragon/files.all.txt) | 907,289 | Both lists in one, 74 MB, 7 MB compressed. Also from 16.24 |
 | [`files.links.txt`](https://raw.communitydragon.org/latest/cdragon/files.links.txt) | 77,248 | Files and folders that did not change since the patch before |
 | [`files.unknown.txt`](https://raw.communitydragon.org/latest/cdragon/files.unknown.txt) | 1,783 | [Hashes](../hashes.md) of files whose name nobody knows |
 
-The paths in the first file start inside the patch folder. Files in `cdragon/` itself are not in the list.
+The paths in the lists start inside the patch folder. Files in `cdragon/` itself are not in the list.
 
 The [other games](../games/README.md) have the same `cdragon/files.exported.txt` in each version.
 
