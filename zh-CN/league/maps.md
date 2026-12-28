@@ -6,7 +6,7 @@ order: 12
 
 # 3D 地图
 
-只想看地图，不需要读这一页：explore 上的[**3D 地图**](https://explore.communitydragon.org/cn/lol/latest/game/data/maps/mapgeometry/map11/?view=map)可以查看全部地图，包括每种元素龙改变后的召唤师峡谷。点击**下载 .glb**，可以把当前显示的地图保存下来，在 Blender 等 3D 软件里打开：贴图是原始大小，光照保存在顶点颜色里。这一页写给要自己读取这些文件的程序。
+只想看地图，不需要读这一页：explore 上的[**3D 地图**](https://explore.communitydragon.org/cn/lol/latest/game/data/maps/mapgeometry/map11/?view=map)可以查看全部地图，包括每种元素龙改变后的召唤师峡谷。点击**下载 .glb**，可以把当前显示的地图保存下来，在 Blender 等 3D 软件里打开：贴图是原始大小，光照保存在顶点颜色里，地图上的防御塔、野怪和小动物也在文件里。这一页写给要自己读取这些文件的程序。
 
 每张地图有两个文件：
 
@@ -210,7 +210,39 @@ texture × (light.rgb × lightMapColorScale + sunColor × slant × light.a)
 - `rule` 是材质文件里一个条目的[哈希值](../hashes.md)，它也能隐藏网格：在某种元素龙的版本里、纳什男爵的巢穴换了形状时，或者不在活动期间。`__type` 为 `ChildMapVisibilityController` 的条目把其他条目组合起来：`ParentMode` 为 1 时 `Parents` 里满足一个就行，为 3 时一个都不能满足，没有这个字段时必须全部满足。
 - 随玩家等级变化的棋盘，两个版本常常在同一位里。它们的材质带有 `stencilEnable`：一种没有颜色的材质写入 `StencilReferenceId` 这个数字，其他材质只在写入之前或之后显示。
 
-防御塔、水晶、野怪、流动的水和其他会动的东西不在文件里，由游戏另外加上。
+## 地图上站着什么
+
+防御塔、水晶、野怪、商店老板、小动物和云顶之弈棋盘旁边的角色都不在 `.mapgeo` 里。材质文件用 `__type` 为 `MapPlaceableContainer` 的条目列出它们，放在 `items` 里。这是嚎哭深渊的一座防御塔，数字经过四舍五入：
+
+```json
+"{cc789acd}": {
+  "transform": [[-0.695, 0, 0.719, 0], [0, 1, 0, 0], [-0.719, 0, -0.695, 0], [7885.1, -159, 7773.9, 1]],
+  "name": "{2801a50d}",
+  "Character": {
+    "CharacterRecord": "Characters/Turret/CharacterRecords/HA_Outer",
+    "Skin": "Characters/Turret/Skins/Skin29"
+  },
+  "Team": { "Team": 200 }
+}
+```
+
+一共有三类：
+
+| 种类 | 是哪个角色 | 是哪个皮肤 | 动画 |
+| --- | --- | --- | --- |
+| 防御塔、野怪、商店老板 | `Character.Skin` | 末尾的数字 | `CharacterMesh.IdleAnimationName` |
+| 云顶之弈棋盘旁边的角色 | `PropName` | `SkinID` | `IdleAnimationName` |
+| 蜗牛、魄罗等小动物，`type` 为 10 | `name` 去掉 `LevelProp_` 和末尾的数字 | `mapObjectSkinID` | |
+
+- 皮肤的文件是 `game/data/characters/{character}/skins/skin{number}.bin.json`，全部小写，内容见[模型和特效](effects.md)。里面的 `skinScale` 会在 `transform` 之外再放大或缩小模型。
+- 没有写皮肤编号时就是 0。没有写动画时，播放这个角色的第一个待机动画。
+- `transform` 有四行，最后一行是位置，坐标和地图一样是左手系。
+- `Team` 为 200 是红色方，300 是中立，蓝色方没有这个字段。
+- `mVisibilityFlags` 和网格的 `layers` 意思相同，没有写时是 255。`VisibilityController` 和 `rule` 意思相同。
+- 在召唤师峡谷，元素龙平时放在地图旁边，出场的位置是名为 `DragonCamp` 的条目。
+- 有些条目只是用来点击的，例如 `tft_generic_interaction`：它们的材质里 `Alpha` 为 0。
+
+流动的水和地图周围的特效在这些文件里没有形状，由游戏绘制。
 
 ## 其他程序
 

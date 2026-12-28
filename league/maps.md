@@ -6,7 +6,7 @@ order: 12
 
 # Maps in 3D
 
-To look at a map you need none of this: [**3D maps**](https://explore.communitydragon.org/lol/latest/game/data/maps/mapgeometry/map11/?view=map) on explore shows all of them, with the versions each dragon makes of Summoner's Rift. Its **Download .glb** button saves the map you see for Blender and other 3D programs: with all textures in full size, and with the light in the vertex colors. This page is for tools that read the files themselves.
+To look at a map you need none of this: [**3D maps**](https://explore.communitydragon.org/lol/latest/game/data/maps/mapgeometry/map11/?view=map) on explore shows all of them, with the versions each dragon makes of Summoner's Rift. Its **Download .glb** button saves the map you see for Blender and other 3D programs: with all textures in full size, the light in the vertex colors, and the turrets, monsters and animals that stand there. This page is for tools that read the files themselves.
 
 Every map has two files:
 
@@ -210,7 +210,39 @@ A file holds every version of its map at once, so drawing all of it gives a mess
 - `rule` is the [hash](../hashes.md) of an entry in the materials file that can hide the mesh as well: in a dragon's version, with another shape of the baron pit, or outside an event. Entries of `__type` `ChildMapVisibilityController` combine others: `ParentMode` 1 needs one of `Parents`, 3 none of them, and without it all of them.
 - A TFT arena that changes when the player levels up often has both versions in the same bit. Their materials have `stencilEnable`: a material without color writes the number `StencilReferenceId`, and others show only before or only after that.
 
-Towers, inhibitors, monsters, moving water and other animated things are not in the file. The game adds them.
+## What stands on the map
+
+Turrets, inhibitors, monsters, shopkeepers, animals and the figures beside a TFT arena are not in the `.mapgeo`. The materials file lists them in its entries of `__type` `MapPlaceableContainer`, as `items`. This is a turret on the Howling Abyss, with the numbers rounded:
+
+```json
+"{cc789acd}": {
+  "transform": [[-0.695, 0, 0.719, 0], [0, 1, 0, 0], [-0.719, 0, -0.695, 0], [7885.1, -159, 7773.9, 1]],
+  "name": "{2801a50d}",
+  "Character": {
+    "CharacterRecord": "Characters/Turret/CharacterRecords/HA_Outer",
+    "Skin": "Characters/Turret/Skins/Skin29"
+  },
+  "Team": { "Team": 200 }
+}
+```
+
+There are three kinds:
+
+| Kind | Which character | Which skin | Animation |
+| --- | --- | --- | --- |
+| Turrets, monsters, shopkeepers | `Character.Skin` | The number at its end | `CharacterMesh.IdleAnimationName` |
+| Figures beside a TFT arena | `PropName` | `SkinID` | `IdleAnimationName` |
+| Snails, poros and other animals, `type` 10 | `name` without `LevelProp_` and the number at its end | `mapObjectSkinID` | |
+
+- The skin's file is `game/data/characters/{character}/skins/skin{number}.bin.json`, in small letters. [Models and effects](effects.md) explains what is in it. `skinScale` there makes the model larger or smaller, on top of `transform`.
+- A skin number that is missing is 0. Without an animation it plays the first one the character has for standing still.
+- `transform` has four rows. The last one is the place, in the left-handed world of the map.
+- `Team` is 200 for red and 300 for what belongs to nobody. Blue has none.
+- `mVisibilityFlags` is the same as `layers` of a mesh, and 255 when it is missing. `VisibilityController` is the same as `rule`.
+- On Summoner's Rift the dragons wait beside the map. They come up at the item named `DragonCamp`.
+- Some items are only there to be clicked on, like `tft_generic_interaction`: their material has an `Alpha` of 0.
+
+Water that flows and the effects around the map are not in these files as shapes. The game draws them.
 
 ## Other programs
 
