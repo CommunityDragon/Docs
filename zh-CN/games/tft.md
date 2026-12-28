@@ -47,7 +47,7 @@ const units = set.champions.filter((unit) => unit.traits.length > 0 && unit.cost
 
 `units` 需要过滤，因为 `champions` 里还有野怪、铁砧和棋盘上的其他东西。
 
-<!-- check cdragon/tft/en_us.json setData[] -->
+<!-- check cdragon/tft/zh_cn.json setData[] -->
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
@@ -62,7 +62,7 @@ const units = set.champions.filter((unit) => unit.traits.length > 0 && unit.cost
 
 ### 弈子
 
-<!-- check cdragon/tft/en_us.json setData[].champions[] -->
+<!-- check cdragon/tft/zh_cn.json setData[].champions[] -->
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
@@ -82,7 +82,7 @@ const units = set.champions.filter((unit) => unit.traits.length > 0 && unit.cost
 
 ### 羁绊
 
-<!-- check cdragon/tft/en_us.json setData[].traits[] -->
+<!-- check cdragon/tft/zh_cn.json setData[].traits[] -->
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
@@ -92,7 +92,7 @@ const units = set.champions.filter((unit) => unit.traits.length > 0 && unit.cost
 | `icon` | string | 白色图标 |
 | `effects` | object[] | 羁绊的每一档各有一个条目 |
 
-<!-- check cdragon/tft/en_us.json setData[].traits[].effects[] -->
+<!-- check cdragon/tft/zh_cn.json setData[].traits[].effects[] -->
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
@@ -103,7 +103,7 @@ const units = set.champions.filter((unit) => unit.traits.length > 0 && unit.cost
 
 ### 装备和强化符文
 
-<!-- check cdragon/tft/en_us.json items[] -->
+<!-- check cdragon/tft/zh_cn.json items[] -->
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |

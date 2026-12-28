@@ -10,10 +10,11 @@ A field table is checked when this comment stands above it:
 
     <!-- check v1/items.json [] -->
 
-The first word is the file: `v1/...` is in the client data folder, anything
-else is a path in the patch folder, and a full address works too. The second
-is the place in the file: `.` is the file itself, `[]` every entry of a list,
-`{}` every value of an object, so `styles[].slots[]` is each slot of each style.
+The first word is the file: `v1/...` is in the client data folder (`zh_cn` for
+the pages in zh-CN, `default` for the others), anything else is a path in the
+patch folder, and a full address works too. The second is the place in the
+file: `.` is the file itself, `[]` every entry of a list, `{}` every value of an
+object, so `styles[].slots[]` is each slot of each style.
 """
 import gzip
 import json
@@ -27,7 +28,7 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PATCH = "https://raw.communitydragon.org/latest/"
-CLIENT = PATCH + "plugins/rcp-be-lol-game-data/global/default/"
+CLIENT = PATCH + "plugins/rcp-be-lol-game-data/global/"
 TYPES = {"number", "string", "boolean", "object", "array", "null",
          "number[]", "string[]", "object[]", "number[][]"}
 
@@ -149,9 +150,18 @@ def entries_at(data, place):
     return found
 
 
+def address(page, file):
+    if "://" in file:
+        return file
+    if not file.startswith("v1/"):
+        return PATCH + file
+    language = "zh_cn" if page.is_relative_to(ROOT / "zh-CN") else "default"
+    return f"{CLIENT}{language}/{file}"
+
+
 def check_table(page, file, place, rows, load):
     name = f"{file} {place}"
-    entries = entries_at(load(file), place)
+    entries = entries_at(load(address(page, file)), place)
     if not entries:
         return problem(page, f"{name}: nothing there")
     documented = set()
@@ -183,14 +193,13 @@ def check_table(page, file, place, rows, load):
 def check_fields():
     files = {}
 
-    def load(file):
-        if file not in files:
-            url = file if "://" in file else (CLIENT if file.startswith("v1/") else PATCH) + file
+    def load(url):
+        if url not in files:
             status, body = request(url)
             if status != 200:
                 sys.exit(f"{url}: {status}")
-            files[file] = json.loads(body)
-        return files[file]
+            files[url] = json.loads(body)
+        return files[url]
 
     count = 0
     for page in pages():

@@ -12,7 +12,7 @@ Augments are the upgrades of Arena and ARAM: Mayhem. (For TFT's augments, see [T
 | --- | --- |
 | [`v1/cherry-augments.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json) | Every augment of every mode: name, rarity, icon. No descriptions |
 | [`cdragon/arena/{language}.json`](https://raw.communitydragon.org/latest/cdragon/arena/en_us.json) | The Arena augments with description, tooltip and numbers |
-| [`v1/augment-lists.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/augment-lists.json) | Which augments a mode shares with others |
+| [`v1/augment-lists.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/augment-lists.json) | Which augments of the shared pool each mode uses |
 
 To put names and icons next to `playerAugment1` and so on from the Riot API, the first file is all you need.
 

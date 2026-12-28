@@ -12,7 +12,7 @@ order: 7
 | --- | --- |
 | [`v1/cherry-augments.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/cherry-augments.json) | 所有模式的全部强化符文：名称、稀有度、图标。没有描述 |
 | [`cdragon/arena/{language}.json`](https://raw.communitydragon.org/latest/cdragon/arena/zh_cn.json) | 斗魂竞技场的强化符文，带描述和数值 |
-| [`v1/augment-lists.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/augment-lists.json) | 每个模式使用哪些强化符文 |
+| [`v1/augment-lists.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/augment-lists.json) | 各个模式使用公用强化符文里的哪些 |
 
 如果只是给 Riot API 里的 `playerAugment1` 等字段配上名称和图标，第一个文件就够了。
 
@@ -41,7 +41,7 @@ order: 7
 
 `augment-lists.json` 的 `CHERRY` 列表里还有另外 57 个强化符文，不在这个文件里。
 
-<!-- check cdragon/arena/en_us.json augments[] -->
+<!-- check cdragon/arena/zh_cn.json augments[] -->
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
