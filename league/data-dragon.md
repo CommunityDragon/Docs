@@ -1,0 +1,99 @@
+---
+title: Coming from Data Dragon
+description: Which CommunityDragon file and field replaces each Data Dragon file, and when to stay with Data Dragon.
+order: 12
+---
+
+# Coming from Data Dragon
+
+[Data Dragon](https://developer.riotgames.com/docs/lol#data-dragon) is Riot's official set of static files. CommunityDragon has the files of the game itself. The ids are the same, so you can use both together.
+
+## Which one to use
+
+| You need | Use |
+| --- | --- |
+| Champion, item, rune and spell names, icons and texts | Either |
+| Stat shards, queue names, augments, chroma colours, skin lines, icon titles | CommunityDragon |
+| Exact ability numbers and ratios, TFT stats and effects | CommunityDragon |
+| Files for `pbe`, or for the other games | CommunityDragon |
+| Which map sells an item, sell prices, ally and enemy tips | Data Dragon |
+| Sprite sheets, one archive per patch, version per region | Data Dragon |
+
+## Versions
+
+Data Dragon has three numbers, CommunityDragon two: `16.24.1` is the folder `16.24`. Keep the first two. Data Dragon has no `latest`; here you can use it, and [Patches](../getting-started/patches.md) says when you should not.
+
+The [short links on cdn](../cdn.md) also take a Data Dragon version as it is: `https://cdn.communitydragon.org/16.24.1/champion/103/square`.
+
+## Languages
+
+| Data Dragon | Client data (`v1/…`) | `game/` and `cdragon/` files |
+| --- | --- | --- |
+| `en_US` | `default` | `en_us` |
+| `de_DE` | `de_de` | `de_de` |
+| `zh_CN` | `zh_cn` | `zh_cn` |
+
+Lower case, and American English is called `default` in the client data. [Languages](../getting-started/locales.md) has the full list.
+
+## Files
+
+| Data Dragon | CommunityDragon |
+| --- | --- |
+| `champion.json` | [`v1/champion-summary.json`](champions.md) |
+| `champion/{Name}.json` | [`v1/champions/{id}.json`](champions.md) |
+| `item.json` | [`v1/items.json`](items.md) |
+| `runesReforged.json` | [`v1/perkstyles.json` and `v1/perks.json`](runes.md) |
+| `summoner.json` | [`v1/summoner-spells.json`](summoner-spells.md) |
+| `profileicon.json` | [`v1/summoner-icons.json`](cosmetics.md#summoner-icons) |
+| `map.json` | [`v1/maps.json`](queues-and-maps.md) |
+| `tft-*.json` | [`cdragon/tft/{language}.json`](../games/tft.md) |
+
+## Fields
+
+Data Dragon files are objects with the name or id as key. CommunityDragon files are mostly lists.
+
+| Data Dragon | CommunityDragon |
+| --- | --- |
+| Champion `key` (`"62"`, text) | `id` (`62`, number) |
+| Champion `id` (`MonkeyKing`) | `alias`. Only Fiddlesticks differs: `FiddleSticks` here |
+| Champion `title` | `description` in the summary, `title` in the champion's file |
+| Champion `lore` | `shortBio` |
+| Champion `tags` (`Mage`) | `roles` (`mage`) |
+| Champion `stats` | The champion's [bin file](../binfile.md). `attackdamageperlevel` is 0 for every champion in Data Dragon 16.24.1; the bin file has the real value |
+| Spell `tooltip` with `{{ bonusdamagett }}` | `dynamicDescription` with `@BonusDamageTT@` |
+| Item `gold.base`, `gold.total` | `price`, `priceTotal` |
+| Item `into`, `tags` | `to`, `categories` |
+| Summoner spell `key` (`"4"`) | `id` (`4`) |
+| Summoner spell `cooldown` (`[300]`) | `cooldown` (`300`) |
+| Summoner spell `modes` | `gameModes` |
+| Skin `id` (`"62001"`) | `id` (`62001`) |
+| `image.full` | `iconPath`, `squarePortraitPath` and others: [asset paths](../getting-started/asset-paths.md) |
+
+## Pictures
+
+Data Dragon names pictures after the champion or id, so you can build the link yourself. Here the JSON gives you a path. If you prefer to build links, use cdn:
+
+| Data Dragon | cdn |
+| --- | --- |
+| `/cdn/16.24.1/img/champion/MonkeyKing.png` | `/16.24/champion/MonkeyKing/square` |
+| `/cdn/img/champion/splash/MonkeyKing_1.jpg` | `/16.24/champion/MonkeyKing/splash-art/skin/1` |
+| `/cdn/img/champion/loading/MonkeyKing_1.jpg` | `/16.24/champion/MonkeyKing/portrait/skin/1` |
+| `/cdn/16.24.1/img/item/3089.png` | `/16.24/item/3089` |
+| `/cdn/16.24.1/img/profileicon/588.png` | `/16.24/profile-icon/588` |
+
+## Both in one list
+
+```js
+const [dd, cd] = await Promise.all([
+  "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/champion.json",
+  "https://raw.communitydragon.org/16.24/plugins/rcp-be-lol-game-data/global/default/v1/champion-summary.json",
+].map(async (url) => (await fetch(url)).json()));
+
+const byId = new Map(cd.map((champion) => [champion.id, champion]));
+const champions = Object.values(dd.data).map((champion) => ({
+  ...champion,
+  portrait: byId.get(Number(champion.key)).squarePortraitPath,
+}));
+```
+
+Join on the number. Names are not unique in `champion-summary.json`, and they change with the language.

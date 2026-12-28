@@ -1,29 +1,54 @@
-# Introduction
-CommunityDragon (also referred to as cdragon) is an open-source organization which provides tools for scraping data from riot's content delivery network, as well as provide services around hosting scraped data.
+---
+title: CommunityDragon docs
+description: How to use the game files CommunityDragon publishes, with addresses, field references and working examples.
+order: 1
+---
 
-### Services
-If you're only looking for access to assets, CommunityDragon provides two main services for accessing those assets, that being [RAW](https://raw.communitydragon.org) and [CDN](https://cdn.communitydragon.org). 
+# CommunityDragon docs
 
-**raw.communitydragon.org**\
-The RAW service provides all data directly scraped from both the game client and the LCU (League Client Update), for both live patches and PBE. Although providing all data available in both clients, the data might be more difficult to access, since Riot's client data is slightly unstructured, and you'll have to fetch some JSON files beforehand in order to get the correct paths to certain assets. You can find commonly used paths in the [assets page](https://github.com/CommunityDragon/Docs/blob/master/assets.md).
+CommunityDragon takes the files of Riot's games apart and puts them online: images, JSON data, sounds and text, for every patch. You need no key and no account. These pages explain where everything is and what the fields mean.
 
-**cdn.communitydragon.org**\
-The CDN service provides assets in a more structured manner. It proxies the data directly from RAW. Beware that CDN will be deprecated in the future, in order to allow for versioning of the endpoints, improving uptime, and allowing multiple games from Riot (Valorant, Legends of Runeterra, Wild Rift) to be hosted through CDN. CommunityDragon will drop an announcement about the deprecation through both the blog and in discord announcements.
+```bash
+curl https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-summary.json
+```
 
-**raw.communitydragon.org/binviewer/**\
-An web UI to browse [bin files](https://github.com/CommunityDragon/Docs/blob/master/binfile.md) from PBE.
+That is the list of League champions of the newest patch. [Getting started](getting-started/README.md) goes on from here in JavaScript, Python and C#.
 
-### Tooling
-Currently, all scraping tools are located on GitHub under the name of [CDTB](https://github.com/communitydragon/CDTB) (short for CommunityDragon ToolBox). This toolbox is primarily focused on scraping and unpacking League of Legends data specifically. The toolbox does however also contain python scripts that allow for the scraping other games made by Riot, as Riot uses the same patcher for all of it's IPs.
+## Find your page
 
-A [Rust implementation](https://github.com/CommunityDragon/cdragon-rs) of most tools is also available.
+| You want to… | Read |
+| --- | --- |
+| Know which address to use | [Which host for what](getting-started/hosts.md) |
+| Stay on one patch, or follow the newest | [Patches, latest and pbe](getting-started/patches.md) |
+| Turn a path from a JSON file into a working link | [Asset paths](getting-started/asset-paths.md) |
+| Show names in another language | [Languages](getting-started/locales.md) |
+| Show a champion icon without reading any JSON first | [Short links on cdn](cdn.md) |
+| Read League champions, skins, items or runes | [League data files](league/README.md) |
+| Put names and icons next to Riot API match data | [Riot API fields](league/riot-api.md) |
+| Move from Data Dragon | [Coming from Data Dragon](league/data-dragon.md) |
+| Use TFT, VALORANT, 2XKO or Legends of Runeterra files | [Other games](games/README.md) |
+| Read exact ability numbers | [Bin files](binfile.md) and [tooltips](league/tooltips.md) |
+| Download many files | [Bulk downloads](getting-started/bulk-downloads.md) |
+| Find a tool someone already wrote | [Tools](tools.md) |
 
-### Bugs & Suggestions
-If you find any bugs, the community would appreciate reporting these bugs either through Discord or GitHub Issues. Issues found on the provided services should be reported through [Discord](https://discord.gg/rZQwuek) and pinging an online member of management. As for the tooling, issues can both be reported through the Discord community, or through GitHub Issues.
+## The games
 
-CommunityDragon is also open for suggestions. If you have any interesting suggestions or ideas, feel free to join the [Discord](https://discord.gg/rZQwuek) community and write it in *#suggestions*.
+| Game | Where | Versions |
+| --- | --- | --- |
+| League of Legends | [raw.communitydragon.org](https://raw.communitydragon.org/) | Every patch since 7.1, `latest` and `pbe` |
+| Teamfight Tactics | [data in the League folders](games/tft.md), [client files on explore](https://explore.communitydragon.org/tft/) | Data with every League patch, client files since 18.1 |
+| VALORANT | [explore.communitydragon.org/val](https://explore.communitydragon.org/val/) | Since 1.07 |
+| 2XKO | [explore.communitydragon.org/2xko](https://explore.communitydragon.org/2xko/) | Since 0.5.1 |
+| Legends of Runeterra | [explore.communitydragon.org/lor](https://explore.communitydragon.org/lor/) | Since 0.7.0 |
 
-### Legal
-First and foremost, **CommunityDragon was created under Riot Games' ["Legal Jibber Jabber"](https://www.riotgames.com/en/legal) policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.** While CommunityDragon functions within a gray area, this project has been acknowledged by Riot through the Riot Developer Portal. The usage of CommunityDragon does not pose a risk to your API key.
+## Questions and mistakes
 
-**CommunityDragon does not endorse, condone or support the usage of Riot's assets provided through CommunityDragon's services with the purpose of ill intent, such as scripting or hacking.** CommunityDragon operates on good faith, with the intention of providing developers assets and static data that Riot does not provide themselves.
+Ask on [Discord](https://discord.gg/rZQwuek), or start with the [FAQ](faq.md). Every page has a link to its source on [GitHub](https://github.com/CommunityDragon/Docs): if something is wrong or missing, open an issue or a pull request.
+
+When you report a broken file, include the full link, what you expected and what you got.
+
+## Legal
+
+CommunityDragon was created under Riot Games' ["Legal Jibber Jabber"](https://www.riotgames.com/en/legal) policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.
+
+The files are published so that developers can build things Riot does not offer data for. Do not use them for scripting, cheating or other harm.

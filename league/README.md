@@ -1,0 +1,48 @@
+---
+title: League of Legends
+description: Which League file holds what, and how the files fit together.
+order: 30
+---
+
+# League of Legends
+
+League comes in two parts, and each patch folder on raw holds both:
+
+| Folder | What it is | Use it for |
+| --- | --- | --- |
+| [`plugins/rcp-be-lol-game-data/global/default/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/) | Data of the League client: finished JSON files with names, texts and picture paths | Almost everything |
+| [`game/`](https://raw.communitydragon.org/latest/game/) | Files of the game itself: textures, [bin files](../binfile.md), text tables | Exact numbers, in-game pictures |
+| [`cdragon/`](https://raw.communitydragon.org/latest/cdragon/) | Files CommunityDragon builds from the two above | [TFT](../games/tft.md), [Arena augments](augments.md), [file lists](../getting-started/bulk-downloads.md) |
+
+Start in the first folder. Its JSON files are in [`v1/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/), and these pages shorten their addresses to `v1/…`.
+
+## The files you need most
+
+| File | Holds | Page |
+| --- | --- | --- |
+| [`v1/champion-summary.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-summary.json) | List of champions | [Champions](champions.md) |
+| [`v1/champions/{id}.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champions/103.json) | One champion with skins and abilities | [Champions](champions.md) |
+| [`v1/skins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/skins.json) | All skins and chromas | [Skins and chromas](skins.md) |
+| [`v1/items.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/items.json) | Items, prices and recipes | [Items](items.md) |
+| [`v1/perks.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/perks.json), [`v1/perkstyles.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/perkstyles.json) | Runes, stat shards and rune trees | [Runes](runes.md) |
+| [`v1/summoner-spells.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/summoner-spells.json) | Summoner spells | [Summoner spells](summoner-spells.md) |
+| [`v1/cherry-augments.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json) | Augments of Arena and ARAM: Mayhem | [Augments](augments.md) |
+| [`v1/queues.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/queues.json), [`v1/maps.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/maps.json) | Queues and maps | [Queues and maps](queues-and-maps.md) |
+| [`v1/summoner-icons.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/summoner-icons.json) and others | Icons, emotes, wards, banners | [Other cosmetics](cosmetics.md) |
+
+## How they fit together
+
+Every link between files is an `id`. A champion's id leads to its file, an item's `from` holds the ids of its parts, and match data of the Riot API uses the same ids. Look things up by id, never by name or by position in the list: names change with the language, and the order changes between patches.
+
+```js
+const base = "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/";
+const items = await (await fetch(base + "items.json")).json();
+const byId = new Map(items.map((item) => [item.id, item]));
+byId.get(3089).name; // "Rabadon's Deathcap"
+```
+
+Values that start with `/lol-game-data/assets/` are pictures, sounds or videos. [Asset paths](../getting-started/asset-paths.md) has the one rule that turns them into links.
+
+## Fields come and go
+
+Riot adds and removes fields without notice, because these files are made for its own client. The field tables in these pages are checked against patch 16.24. In your code, treat each field as something that may be missing, and [stay on a numbered patch](../getting-started/patches.md) when you need the shape to stay the same.
