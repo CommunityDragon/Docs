@@ -1,0 +1,182 @@
+---
+title: Teamfight Tactics
+description: TFT units, traits, items and augments with their numbers and icons, and the files of the TFT client.
+order: 1
+---
+
+# Teamfight Tactics
+
+TFT files come from two places:
+
+| Source | Holds | Where |
+| --- | --- | --- |
+| League | One JSON file with units, traits, items and augments of every set up to 18, with numbers and texts | [`raw/latest/cdragon/tft/`](https://raw.communitydragon.org/latest/cdragon/tft/) |
+| TFT's own client | Pictures, texts, sounds and videos, set 19 included | [`explore/tft/latest/`](https://explore.communitydragon.org/tft/latest/) |
+
+> [!IMPORTANT]
+> TFT moved to its own client, and the League file has not kept up. At patch 16.24 it has no set 19 at all, and for set 18 the ability numbers and ability icons of almost all units are missing. Sets up to 17 have them. For set 19 the client files have pictures and texts, but no costs, traits or ability numbers of a unit.
+
+## The data file
+
+`cdragon/tft/{language}.json` is made by CommunityDragon. There is one for each [language](../getting-started/locales.md), and each is about 24 MB, or 3 MB when your program accepts gzip. Load it once and keep it.
+
+```text
+https://raw.communitydragon.org/latest/cdragon/tft/en_us.json
+```
+
+| Key | What it is |
+| --- | --- |
+| `setData` | A list of sets, each with its own units, traits, and names of items and augments. Use this one |
+| `items` | Every item, augment and consumable of every set |
+| `sets` | The older form, with the set number as key. Special versions of a set are missing from it |
+
+### Get one set
+
+One set number can appear several times in `setData`: the normal set, a Double Up version, a revival. `mutator` tells them apart, and the normal set is `TFTSet` and the number.
+
+```js
+const url = "https://raw.communitydragon.org/latest/cdragon/tft/en_us.json";
+const tft = await (await fetch(url)).json();
+
+const set = tft.setData
+  .filter((entry) => /^TFTSet\d+$/.test(entry.mutator))
+  .sort((a, b) => b.number - a.number)[0];
+
+const units = set.champions.filter((unit) => unit.traits.length > 0 && unit.cost <= 5);
+```
+
+The filter on `units` is needed because `champions` also holds monsters, anvils and other things on the board.
+
+<!-- check cdragon/tft/en_us.json setData[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `mutator` | string | Internal name, such as `TFTSet18` |
+| `number` | number | The set number |
+| `name` | string | Not a title. For set 18 it says `Set10` |
+| `champions` | object[] | Units |
+| `traits` | object[] | Traits |
+| `items`, `augments` | string[] | `apiName`s. Look them up in the big `items` list |
+
+The title of a set, such as "Enchanted Wilds", is in [`v1/tftsets.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/tftsets.json).
+
+### Units
+
+<!-- check cdragon/tft/en_us.json setData[].champions[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `apiName` | string | The same as `character_id` in the Riot API |
+| `characterName` | string | Name of its folder in the game files |
+| `name` | string, null | Translated |
+| `cost` | number | 1 to 5 for units you can buy |
+| `traits` | string[] | Translated trait names, not `apiName`s |
+| `role` | string, null | Such as `ADCarry` |
+| `stats` | object | `hp`, `armor`, `damage`, `attackSpeed`, `mana`, `initialMana`, `range` and more |
+| `ability` | object | `name`, `desc`, `icon` and `variables` |
+| `icon` | string | Wide splash art |
+| `squareIcon` | string | Smaller part of the splash |
+| `tileIcon` | string | Square portrait |
+
+`ability.variables` holds the numbers for the text, as `{ "name": …, "value": […] }`. The place in `value` is the star level: `value[1]` is one star. Jinx in set 17 has `ADDamage` with `[3, 29, 44, 70, …]`, so 29 at one star and 44 at two. The list is empty for almost every unit of set 18.
+
+### Traits
+
+<!-- check cdragon/tft/en_us.json setData[].traits[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `apiName` | string | The same as `name` of a trait in the Riot API |
+| `name` | string | Translated |
+| `desc` | string | Text with placeholders |
+| `icon` | string | White icon |
+| `effects` | object[] | One entry for each level of the trait |
+
+<!-- check cdragon/tft/en_us.json setData[].traits[].effects[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `minUnits` | number, null | Units needed |
+| `maxUnits` | number | Last number of units for this level. `25000` means no limit |
+| `style` | number | 1 bronze, 3 silver, 4 unique, 5 gold, 6 prismatic |
+| `variables` | object | Numbers for the text |
+
+### Items and augments
+
+<!-- check cdragon/tft/en_us.json items[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `apiName` | string | The same as in `itemNames` and `augments` in the Riot API |
+| `name`, `desc` | string, null | Translated |
+| `isAugment` | boolean | `true` for augments |
+| `composition` | string[] | `apiName`s of the two components |
+| `effects` | object | Numbers for the text |
+| `icon` | string | Path of the picture |
+| `associatedTraits` | string[] | Traits it belongs to or gives |
+| `incompatibleTraits` | string[] | Traits whose units cannot hold it |
+| `tags` | string[] | Internal labels, some of them hashed |
+| `unique` | boolean | A unit can hold only one |
+| `id`, `from` | null | Always empty. Use `apiName` and `composition` |
+
+Some names of variables look like `{1543aa48}`. Those are [hashes](../hashes.md) of names nobody has found yet. The numbers next to them are right.
+
+### Pictures
+
+The paths in this file are game paths: write them in lower case, put `game/` in front, and change the ending to `.png`.
+
+```js
+function tftIcon(path) {
+  if (!path || path === "None" || path.startsWith("{")) return null; // no picture
+  const file = path.toLowerCase().replace(/\.(tex|dds)$/, ".png");
+  return "https://raw.communitydragon.org/latest/game/" + file;
+}
+
+tftIcon(units[0].tileIcon);
+```
+
+[Asset paths](../getting-started/asset-paths.md#rule-2-game-files) has the same rule in Python and C#.
+
+## More TFT files from League
+
+| File | Holds |
+| --- | --- |
+| [`v1/companions.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/companions.json) | Little Legends. `itemId` is `companion.item_ID` in the Riot API |
+| [`v1/tftmapskins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/tftmapskins.json) | Arenas |
+| [`v1/tftdamageskins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/tftdamageskins.json) | Booms |
+| [`v1/tftchampions-teamplanner.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/tftchampions-teamplanner.json) | Units with the codes of the team planner |
+
+## The TFT client
+
+Since version 18.1 we also publish the files of TFT's own client. Almost everything is in `tft/plugins/gamefeatures/`, with a folder for each part of the game:
+
+| Folder | Holds |
+| --- | --- |
+| `set_19/` | Units, traits, augments and music of set 19 |
+| `item_shared/` | Items that stay from set to set |
+| `augment_shared/` | Augments that stay from set to set |
+| `tactician_…/` | One tactician (Little Legend or Chibi) each |
+| `arena_…/` | One arena each |
+| `boom_…/`, `emote_…/`, `portal_…/` | One boom, emote or portal each |
+
+### Pictures of a unit
+
+Each unit of set 19 has a folder in [`set_19/content/champions/`](https://explore.communitydragon.org/tft/latest/tft/plugins/gamefeatures/set_19/content/champions/). For Ahri:
+
+| Picture | File in `champions/ahri/ui/` |
+| --- | --- |
+| Portrait in the team planner | [`t_19_ahri_teamplanner_portrait.png`](https://static.communitydragon.org/tft/latest/tft/plugins/gamefeatures/set_19/content/champions/ahri/ui/t_19_ahri_teamplanner_portrait.png) |
+| Splash in the team planner | [`t_19_ahri_teamplanner_splash.png`](https://static.communitydragon.org/tft/latest/tft/plugins/gamefeatures/set_19/content/champions/ahri/ui/t_19_ahri_teamplanner_splash.png) |
+| Shop, on a computer | [`t_19_ahri_pc.png`](https://static.communitydragon.org/tft/latest/tft/plugins/gamefeatures/set_19/content/champions/ahri/ui/t_19_ahri_pc.png) |
+| Shop, on a phone | [`t_19_ahri_mobile.png`](https://static.communitydragon.org/tft/latest/tft/plugins/gamefeatures/set_19/content/champions/ahri/ui/t_19_ahri_mobile.png) |
+| Ability | [`t_ahri19_ability.png`](https://static.communitydragon.org/tft/latest/tft/plugins/gamefeatures/set_19/content/champions/ahri/ui/t_ahri19_ability.png) |
+
+Not every unit follows this exactly, so look into the folder before you build a link.
+
+An item is in `item_shared/content/item/{name}/t_{name}.png`, such as [Infinity Edge](https://static.communitydragon.org/tft/latest/tft/plugins/gamefeatures/item_shared/content/item/infinityedge/t_infinityedge.png).
+
+### Texts
+
+[`tft/content/localization/game_locchunk1/en-us/game_locchunk1.json`](https://static.communitydragon.org/tft/latest/tft/content/localization/game_locchunk1/en-us/game_locchunk1.json) holds the names and descriptions of units, traits, items and cosmetics. There are 20 languages, written as `en-us`, `ko-kr`, `zh-cn`.
+
+The file is an object of groups, and each group is an object of keys and texts. Most texts are in the group with the empty name, `""`, under keys such as `DEF105684BF74E692C1BBAA770D98FAA` ("Infinity Edge"). The keys are the same in every language, so find a text in English and use its key in the other files.
