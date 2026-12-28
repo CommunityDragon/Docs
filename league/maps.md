@@ -6,7 +6,7 @@ order: 12
 
 # Maps in 3D
 
-To look at a map you need none of this: [**3D maps**](https://explore.communitydragon.org/lol/latest/game/data/maps/mapgeometry/map11/?view=map) on explore shows all of them, with the versions each dragon makes of Summoner's Rift. Its **Download .glb** button saves the map you see for Blender and other 3D programs: with all textures in full size, the light in the vertex colors, and the turrets, monsters and animals that stand there. This page is for tools that read the files themselves.
+To look at a map you need none of this: [**3D maps**](https://explore.communitydragon.org/lol/latest/game/data/maps/mapgeometry/map11/?view=map) on explore shows all of them, with the versions each dragon makes of Summoner's Rift, the figures and the effects. Its **Download .glb** button saves the map you see for Blender and other 3D programs: with all textures in full size, the light in the vertex colors, and the turrets, monsters and animals that stand there, but without effects. This page is for tools that read the files themselves.
 
 Every map has two files:
 
@@ -242,7 +242,29 @@ There are three kinds:
 - On Summoner's Rift the dragons wait beside the map. They come up at the item named `DragonCamp`.
 - Some items are only there to be clicked on, like `tft_generic_interaction`: their material has an `Alpha` of 0.
 
-Water that flows and the effects around the map are not in these files as shapes. The game draws them.
+## The effects of the map
+
+Fires, snow, waterfalls, neon signs and often the floor of a TFT arena are effects. They are in the same `items`, with `__type` `MapParticle`. This is snow on the Howling Abyss:
+
+```json
+"{435f6808}": {
+  "transform": [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [11065.7, -57, 5322.1, 1]],
+  "name": "Env_MB_Snow_01_4",
+  "system": "Maps/Particles/HA/Base/HA_Env_Snow_01",
+  "groupName": "snow",
+  "__type": "MapParticle"
+}
+```
+
+- `system` is a key in the same materials file: the effect itself, a `VfxSystemDefinitionData`. [What is in an effect](effects.md#what-is-in-an-effect) explains its fields.
+- `transform`, `mVisibilityFlags` and `VisibilityController` work as they do for figures. The matrix can also make the effect larger or turn it.
+- `colorModulate` is a color to multiply the effect with.
+- With `startDisabled` or `Transitional` it is not there from the start: the game turns it on when something happens, such as a dragon that changes the map.
+- `eyeCandy` marks the ones that disappear when "eye candy" is off.
+
+A TFT arena that changes when the player levels up has the effects of both versions too. An emitter with `stencilMode` 2 shows only where the number `StencilReferenceId` was written, and one with 3 only where it was not. The number is the same as in the [materials](#what-shows-when) of the arena.
+
+Water that flows is not in these files as a shape. The game draws it.
 
 ## Other programs
 

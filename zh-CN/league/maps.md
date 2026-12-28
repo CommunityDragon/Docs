@@ -6,7 +6,7 @@ order: 12
 
 # 3D 地图
 
-只想看地图，不需要读这一页：explore 上的[**3D 地图**](https://explore.communitydragon.org/cn/lol/latest/game/data/maps/mapgeometry/map11/?view=map)可以查看全部地图，包括每种元素龙改变后的召唤师峡谷。点击**下载 .glb**，可以把当前显示的地图保存下来，在 Blender 等 3D 软件里打开：贴图是原始大小，光照保存在顶点颜色里，地图上的防御塔、野怪和小动物也在文件里。这一页写给要自己读取这些文件的程序。
+只想看地图，不需要读这一页：explore 上的[**3D 地图**](https://explore.communitydragon.org/cn/lol/latest/game/data/maps/mapgeometry/map11/?view=map)可以查看全部地图，包括每种元素龙改变后的召唤师峡谷，以及地图上的角色和特效。点击**下载 .glb**，可以把当前显示的地图保存下来，在 Blender 等 3D 软件里打开：贴图是原始大小，光照保存在顶点颜色里，地图上的防御塔、野怪和小动物也在文件里，但不包括特效。这一页写给要自己读取这些文件的程序。
 
 每张地图有两个文件：
 
@@ -242,7 +242,29 @@ texture × (light.rgb × lightMapColorScale + sunColor × slant × light.a)
 - 在召唤师峡谷，元素龙平时放在地图旁边，出场的位置是名为 `DragonCamp` 的条目。
 - 有些条目只是用来点击的，例如 `tft_generic_interaction`：它们的材质里 `Alpha` 为 0。
 
-流动的水和地图周围的特效在这些文件里没有形状，由游戏绘制。
+## 地图上的特效
+
+火焰、雪、瀑布、霓虹灯，还有很多云顶之弈棋盘的地面，都是特效。它们也在 `items` 里，`__type` 是 `MapParticle`。这是嚎哭深渊的雪：
+
+```json
+"{435f6808}": {
+  "transform": [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [11065.7, -57, 5322.1, 1]],
+  "name": "Env_MB_Snow_01_4",
+  "system": "Maps/Particles/HA/Base/HA_Env_Snow_01",
+  "groupName": "snow",
+  "__type": "MapParticle"
+}
+```
+
+- `system` 是同一个材质文件里的键，对应特效本身，也就是一个 `VfxSystemDefinitionData`。各个字段的含义见[特效里有什么](effects.md#特效里有什么)。
+- `transform`、`mVisibilityFlags` 和 `VisibilityController` 与角色的用法相同。矩阵还可以放大或旋转特效。
+- `colorModulate` 是要和特效相乘的颜色。
+- 带有 `startDisabled` 或 `Transitional` 的特效开局时不显示，等到发生某件事时游戏才会打开它，例如元素龙改变地图。
+- `eyeCandy` 表示关闭“视觉特效”后这个特效会消失。
+
+随玩家等级变化的棋盘，两个版本的特效也都在文件里。`stencilMode` 为 2 的发射器只在写入过 `StencilReferenceId` 这个数字的地方显示，为 3 的只在没有写入过的地方显示。这个数字和棋盘[材质](#什么时候显示什么)里的是同一个。
+
+流动的水在这些文件里没有形状，由游戏绘制。
 
 ## 其他程序
 
