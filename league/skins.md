@@ -98,7 +98,7 @@ Chromas exist only inside their skin, in `chromas[]`.
 | `skinAugments` | object, optional | Borders, for a few chromas |
 
 > [!WARNING]
-> Until 16.22 most chroma pictures were at `v1/champion-chroma-images/{champion}/{chroma}.png`. Since 16.23 they are in the folder of the skin, and only 59 are left at the old place. Always read `chromaPath`.
+> Until 16.22 most chroma pictures were at `v1/champion-chroma-images/{champion}/{chroma}.png`. Since 16.23 they are in the folder of the skin, and only 59 are left at the old place. The old address still gives you the picture, because raw [looks for moved files](../getting-started/hosts.md#raw), but read `chromaPath` in new code.
 
 ## Rarity
 

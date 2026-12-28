@@ -43,6 +43,16 @@ comm -23 files-16.23.txt files-16.24.txt > removed.txt
 
 Between 16.23 and 16.24 that gives 7,647 new and 3,036 removed paths. Files that kept their name but have new contents are not in there: they are the ones that are missing from `files.links.txt`.
 
+## Download one folder
+
+explore packs a folder and everything below it into a zip. Use the button **Download folder** above the list, or the address: `/zip/`, then the path of the folder, then `.zip`.
+
+```bash
+curl -O https://explore.communitydragon.org/zip/lol/latest/game/assets/items/icons2d.zip
+```
+
+With `.json` instead of `.zip` you get its size first: `{"bytes":13984091,"files":836,"name":"icons2d.zip"}`. It works for all games, up to 10,000 files or 2 GB. A bigger folder answers with status 413: take the folders inside it one by one.
+
 ## Download many files
 
 ```python

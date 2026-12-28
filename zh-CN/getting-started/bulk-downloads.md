@@ -43,6 +43,16 @@ comm -23 files-16.23.txt files-16.24.txt > removed.txt
 
 16.23 和 16.24 相比，新增了 7,647 个路径，移除了 3,036 个。名称没变但内容变了的文件不会出现在这里：没有列在 `files.links.txt` 里的，就是变化过的。
 
+## 下载一个文件夹
+
+explore 可以把一个文件夹连同里面的所有内容打包成 zip。点击列表上方的**下载文件夹**，或者直接用地址：`/zip/`，接着是文件夹的路径，最后是 `.zip`。
+
+```bash
+curl -O https://explore.communitydragon.org/zip/lol/latest/game/assets/items/icons2d.zip
+```
+
+把 `.zip` 换成 `.json`，可以先看看有多大：`{"bytes":13984091,"files":836,"name":"icons2d.zip"}`。所有游戏都可以用，上限是 10,000 个文件或 2 GB。更大的文件夹会返回状态码 413，请逐个下载里面的子文件夹。
+
 ## 下载大量文件
 
 ```python
@@ -77,4 +87,4 @@ for path in paths:
 - 一次下载一个文件，中间稍微停一下就够了。不要同时开几十个连接。
 - 已经有的文件就跳过。
 - `quote` 会处理[特殊字符](asset-paths.md#特殊字符)。
-- 想要整个版本（几十万个文件），请先在 [KOOK](https://kook.vip/fCmYxX) 上问一下。往往有更好的办法，比如用 [CDTB](../tools.md) 解包你自己电脑上的游戏文件。
+- 想要整个版本（几十万个文件），请先在 [KOOK](https://kook.vip/q4dute) 上问一下。往往有更好的办法，比如用 [CDTB](../tools.md) 解包你自己电脑上的游戏文件。

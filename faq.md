@@ -41,7 +41,7 @@ After Riot released it and we have downloaded, unpacked and converted it. How lo
 
 ## How do I find a file?
 
-Search on [explore](https://explore.communitydragon.org/), look at the [list of common folders](assets.md), or search the [list of all files](getting-started/bulk-downloads.md#find-files).
+Search on [explore](https://explore.communitydragon.org/), look at the [list of common folders](assets.md), or search the [list of all files](getting-started/bulk-downloads.md#find-files). When you know a word that is in the file but not its name, use [search inside files](https://explore.communitydragon.org/lol/latest/?view=inside).
 
 ## Why is the name of a champion different in the paths?
 
@@ -49,7 +49,7 @@ Riot uses its first internal names. Wukong is `MonkeyKing`. Take the `alias` fro
 
 ## Where are the voice lines of a match?
 
-Not on CommunityDragon. [Sounds](sounds.md#voices-and-effects-in-the-game) says where to get them.
+On [explore](https://explore.communitydragon.org/lol/latest/?view=sounds), for every champion, skin and language. [Sounds](sounds.md#voices-and-effects-in-the-game) has the addresses for programs.
 
 ## Where are the ability numbers?
 

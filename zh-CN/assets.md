@@ -35,8 +35,8 @@ order: 60
 | 技能图标，包括所有形态 | [`game/assets/characters/{name}/hud/icons2d/`](https://raw.communitydragon.org/cn/latest/game/assets/characters/khazix/hud/icons2d/) |
 | 终极皮肤的个人主页背景，静态和动态 | [`v1/summoner-backdrops/`](https://raw.communitydragon.org/cn/latest/plugins/rcp-be-lol-game-data/global/default/v1/summoner-backdrops/) |
 | 炫彩图片 | [`v1/skins.json`](league/skins.md) 里的 `chromaPath` |
-| `.obj` 格式的 3D 模型 | [`game/assets/characters/{name}/skins/`](https://raw.communitydragon.org/cn/latest/game/assets/characters/lux/skins/)，和 `.skn` 文件在一起 |
-| 选用和禁用时的语音 | [声音](sounds.md#英雄联盟) |
+| 3D 模型 | [`game/assets/characters/{name}/skins/`](https://raw.communitydragon.org/cn/latest/game/assets/characters/lux/skins/)：`.skn` 和每个模型的 `.obj`，从 16.24 开始还有骨骼（`.skl`）和动画（`.anm`）。[3D 查看器](https://explore.communitydragon.org/cn/lol/latest/game/data/characters/lux/?view=model)可以直接查看，并保存为 `.glb` |
+| 语音和音效 | [声音](sounds.md#英雄联盟) |
 | 技能视频 | 在[英雄文件](league/champions.md)的 `abilityVideoPath` 前面加上 `https://d28xe8vt774jo5.cloudfront.net/`：[阿狸的 Q](https://d28xe8vt774jo5.cloudfront.net/champion-abilities/0103/ability_0103_Q1.webm)。这是拳头自己的服务器 |
 
 ## 装备、符文和图标
@@ -124,10 +124,9 @@ for name, s in sprites.items():
 
 | 内容 | 原因，以及去哪里找 |
 | --- | --- |
-| 对局里的语音和音效 | 我们不提供游戏的声音文件。英文 [Wiki](https://wiki.leagueoflegends.com/en-us/) 上有语音，见[声音](sounds.md) |
 | 价格、折扣和礼包 | 商城运行在拳头的服务器上，不在游戏文件里 |
 | 对局数据、玩家和胜率 | 使用 [Riot API](https://developer.riotgames.com/) |
-| 动画、骨骼和 3D 地图 | 不提供。可以用 [CDTB](https://github.com/CommunityDragon/CDTB) 从自己安装的游戏里提取 |
+| 3D 地图，以及 16.24 以前的骨骼和动画 | 不提供。可以用 [CDTB](https://github.com/CommunityDragon/CDTB) 从自己安装的游戏里提取 |
 | 新闻和当前活动的页面 | 客户端是从拳头的网站上读取的 |
 | 版本更新日期 | 文件里没有，见拳头的[更新时间表](https://support.riotgames.com/en-us/league-of-legends/gameplay/patch-schedule-league-of-legends)（英文，国服的时间可能不同） |
 

@@ -92,7 +92,7 @@ static string AssetUrl(string path, string patch = "latest")
 
 ## 还是 404？
 
-- **有大写字母**。这里所有路径都是小写。
+- **有大写字母**。这里所有路径都是小写。[写错时 raw 往往也能找到文件](hosts.md#raw)，但 cdn、explore 和 static 不行。
 - **路径是空的**。有些条目只有 `/lol-game-data/assets/` 或 `""`，表示没有图片。
 - **找错了地方**。有些图片只在客户端数据里（比如原画），有些只在游戏文件里。路径来自哪种文件，就用哪条规则。
 - **版本不对**。JSON 和图片要取自同一个版本文件夹。

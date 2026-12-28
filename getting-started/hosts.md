@@ -20,7 +20,9 @@ https://raw.communitydragon.org/latest/game/data/characters/ahri/ahri.bin.json
                                 └patch┘└─ path of the file ─────────────────┘
 ```
 
-Each patch is a folder. [Patches](patches.md) explains the names. Paths are in lower case, and capitals count: `/Latest/` does not exist.
+Each patch is a folder. [Patches](patches.md) explains the names. Paths are in lower case.
+
+When raw does not have a file at the address you ask for, it looks whether Riot moved it, and whether capitals or an ending such as `.tex` are the only thing wrong. If it finds the file, you get it, and the header `Content-Location` holds the right address. This keeps old apps working. In new code, use the right address: the search takes time, and it does not find everything.
 
 ## cdn
 
@@ -32,7 +34,15 @@ cdn looks up the right file on raw and sends it, so a link keeps working when Ri
 
 ## explore
 
-Open a folder, search by name, look at pictures, listen to sounds and read JSON in the browser. When you have found your file, take its address for your program: League files are on raw under the same path, without `lol/`, and files of other games are on static under the same path.
+Open a folder, search by name, look at pictures, listen to sounds and read JSON in the browser. For League there is more:
+
+| Page | What it does |
+| --- | --- |
+| [Search inside files](https://explore.communitydragon.org/lol/latest/?view=inside) | Finds a word in all JSON, text and script files of `latest` or `pbe` |
+| [Voice lines](https://explore.communitydragon.org/lol/latest/?view=sounds) | Plays the [voices and effects](../sounds.md#voices-and-effects-in-the-game) of every champion and skin |
+| [3D viewer](https://explore.communitydragon.org/lol/latest/game/data/characters/ahri/?view=model) | Shows a champion in 3D, with skins and animations, and saves the model as `.glb` |
+
+When you have found your file, take its address for your program: League files are on raw under the same path, without `lol/`, and files of other games are on static under the same path.
 
 | explore | For your program |
 | --- | --- |

@@ -20,7 +20,9 @@ https://raw.communitydragon.org/latest/game/data/characters/ahri/ahri.bin.json
                                 └版本─┘└─ 文件路径 ─────────────────────────┘
 ```
 
-每个版本是一个文件夹，名称的含义见[版本](patches.md)。路径全部是小写，而且区分大小写：`/Latest/` 是不存在的。
+每个版本是一个文件夹，名称的含义见[版本](patches.md)。路径全部是小写。
+
+如果请求的地址没有文件，raw 会看看拳头是不是把它移走了，或者是不是只写错了大小写或 `.tex` 这样的扩展名。找到了就直接把文件发给你，正确的地址写在响应头 `Content-Location` 里。这样旧程序可以继续使用。新代码请用正确的地址：查找需要时间，也不是每次都能找到。
 
 ## cdn
 
@@ -32,7 +34,15 @@ cdn 会在 raw 上找到对应的文件再发给你，所以即使拳头移动�
 
 ## explore
 
-在浏览器里打开文件夹、按名称搜索、看图片、听音频、读 JSON。找到文件以后，把地址换成程序用的地址：英雄联盟的文件在 raw 上，路径相同，只是没有 `lol/`；其他游戏的文件在 static 上，路径完全相同。
+在浏览器里打开文件夹、按名称搜索、看图片、听音频、读 JSON。英雄联盟还有这些页面：
+
+| 页面 | 用途 |
+| --- | --- |
+| [搜索文件内容](https://explore.communitydragon.org/cn/lol/latest/?view=inside) | 在 `latest` 或 `pbe` 的所有 JSON、文本和脚本文件里查找一个词 |
+| [英雄语音](https://explore.communitydragon.org/cn/lol/latest/?view=sounds) | 播放每位英雄、每款皮肤的[语音和音效](../sounds.md#对局里的语音和音效) |
+| [3D 查看器](https://explore.communitydragon.org/cn/lol/latest/game/data/characters/ahri/?view=model) | 查看英雄的 3D 模型、皮肤和动画，还能把模型保存为 `.glb` |
+
+找到文件以后，把地址换成程序用的地址：英雄联盟的文件在 raw 上，路径相同，只是没有 `lol/`；其他游戏的文件在 static 上，路径完全相同。
 
 | explore | 程序里使用 |
 | --- | --- |

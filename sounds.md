@@ -1,6 +1,6 @@
 ---
 title: Sounds
-description: Where voice lines, music and effects of each game are, in which format, and which ones are not there.
+description: Where voice lines, music and effects of each game are, in which format, and how programs read the voice lines of a match.
 order: 50
 ---
 
@@ -8,13 +8,13 @@ order: 50
 
 | Game | What there is | Format |
 | --- | --- | --- |
-| [League of Legends](#league-of-legends) | Pick and ban lines, sounds and music of the client. **No voices or effects of the game itself** | `.ogg` |
+| [League of Legends](#league-of-legends) | Voices, effects and music of the game and of the client | `.ogg`, `.wav` |
 | [Teamfight Tactics](#teamfight-tactics) | Voices, music and effects of TFT's client | `.binka` |
 | [VALORANT](#valorant) | Voices, music and effects | `.ogg` |
 | [2XKO](#2xko) | Voices, music and effects | `.zip` with `.ogg` or `.wav` |
 | [Legends of Runeterra](#legends-of-runeterra) | Voices, music and effects | `.ogg` |
 
-Safari has played `.ogg` files only since version 18.4. For older Apple devices, convert them.
+Safari has played `.ogg` files only since version 18.4. For older Apple devices, convert them, or use the `.wav` of the [sounds of the game](#voices-and-effects-in-the-game).
 
 ## League of Legends
 
@@ -42,10 +42,29 @@ The rest of the client's sounds, such as the ready check, honor or the music of 
 
 ### Voices and effects in the game
 
-What champions say in a match, and the sounds of their abilities, are not on CommunityDragon. The game keeps them in `.bnk` and `.wpk` files, which we do not publish. Two ways to get them:
+[Voice lines on explore](https://explore.communitydragon.org/lol/latest/?view=sounds) plays everything you can hear in a match: what champions say, the sounds of their abilities, announcers, music, monsters and Little Legends. Pick a champion, a skin and a language, listen, and download one sound or all of them.
 
-- The [League of Legends Wiki](https://wiki.leagueoflegends.com/en-us/) has pages with voice lines, such as [Aatrox](https://wiki.leagueoflegends.com/en-us/Aatrox/Audio).
-- Take them from your own copy of the game: [CDTB](https://github.com/CommunityDragon/CDTB) unpacks the archives, and [bnk-extract](https://github.com/Morilli/bnk-extract) reads the sound files.
+A program can read the same sounds. The addresses start with `https://explore.communitydragon.org/sounds/`:
+
+| Address | Answer |
+| --- | --- |
+| [`latest/`](https://explore.communitydragon.org/sounds/latest/) | Champions, languages and shared sounds (`game`) of a patch |
+| [`latest/en_us/ahri/14`](https://explore.communitydragon.org/sounds/latest/en_us/ahri/14) | All sounds of skin 14 of Ahri, by the event that plays them |
+| [`latest/en_us/ahri/14/966552668.ogg`](https://explore.communitydragon.org/sounds/latest/en_us/ahri/14/966552668.ogg) | One of them. With `.wav` at the end you get WAV |
+| `latest/en_us/ahri/14/voice.zip` | All voice lines of the skin. `effects.zip` has the other sounds |
+| [`latest/en_us/game/announcer_global_ahri_vo`](https://explore.communitydragon.org/sounds/latest/en_us/game/announcer_global_ahri_vo) | Shared sounds: announcers, music and so on, by their `id` from the first address |
+
+Champions are written as in the paths of the game (`monkeyking`), and skins with their number inside the champion: 103014 is `ahri/14`.
+
+```js
+const sounds = "https://explore.communitydragon.org/sounds/latest/en_us/ahri/14";
+const { banks } = await (await fetch(sounds)).json();
+const voice = banks.find((bank) => bank.kind === "voice");
+const event = voice.events[0]; // { name, label, sounds: [{ id, seconds, file }] }
+new Audio(`${sounds}/${event.sounds[0].file}`).play();
+```
+
+[`sounds/`](https://explore.communitydragon.org/sounds/) lists the patches. Only the newest ones are there, `latest` and `pbe` among them, and old patches go away. Keep a copy of what your project needs. For older patches, take the sounds from your own copy of the game: [CDTB](https://github.com/CommunityDragon/CDTB) unpacks the archives, and [bnk-extract](https://github.com/Morilli/bnk-extract) reads the sound files.
 
 ## Teamfight Tactics
 

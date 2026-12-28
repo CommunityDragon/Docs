@@ -104,4 +104,4 @@ The preview videos are not on raw. Put `https://d28xe8vt774jo5.cloudfront.net/` 
 | Sound effect of the pick | [`v1/champion-sfx-audios/{id}.ogg`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-sfx-audios/103.ogg) |
 
 > [!NOTE]
-> Splash art is not in `v1/champion-splashes/` any more. Old guides still build links from it, but that folder now holds only a `metadata.json` per champion. Take the paths from `skins[]`, or use the [short links on cdn](../cdn.md).
+> Splash art is not in `v1/champion-splashes/` any more. Old guides still build links from it, and raw [answers them](../getting-started/hosts.md#raw) with the picture from its new place, but that folder now holds only a `metadata.json` per champion. In new code, take the paths from `skins[]`, or use the [short links on cdn](../cdn.md).

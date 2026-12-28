@@ -107,4 +107,4 @@ const champions = summary.filter((c) => c.id > 0 && c.id < 60000);
 | 选用时的音效 | [`global/default/v1/champion-sfx-audios/{id}.ogg`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-sfx-audios/103.ogg) |
 
 > [!NOTE]
-> 原画已经不在 `v1/champion-splashes/` 里了。旧教程还在用这个地址，但现在每个英雄的文件夹里只剩一个 `metadata.json`。请从 `skins[]` 里读取路径，或者用 [cdn 短链接](../cdn.md)。
+> 原画已经不在 `v1/champion-splashes/` 里了。旧教程还在用这个地址，raw 也会[从新位置找到图片](../getting-started/hosts.md#raw)，但现在每个英雄的文件夹里只剩一个 `metadata.json`。新代码请从 `skins[]` 里读取路径，或者用 [cdn 短链接](../cdn.md)。

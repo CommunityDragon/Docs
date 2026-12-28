@@ -1,6 +1,6 @@
 ---
 title: 声音
-description: 各个游戏的语音、音乐和音效在哪里、是什么格式，以及哪些声音这里没有。
+description: 各个游戏的语音、音乐和音效在哪里、是什么格式，以及程序怎样读取对局里的语音。
 order: 50
 ---
 
@@ -8,13 +8,13 @@ order: 50
 
 | 游戏 | 有什么 | 格式 |
 | --- | --- | --- |
-| [英雄联盟](#英雄联盟) | 选用和禁用英雄的语音、客户端的音效和音乐。**没有对局里的语音和音效** | `.ogg` |
+| [英雄联盟](#英雄联盟) | 对局和客户端里的语音、音效和音乐 | `.ogg`、`.wav` |
 | [云顶之弈](#云顶之弈) | 独立客户端的语音、音乐和音效 | `.binka` |
 | [无畏契约](#无畏契约) | 语音、音乐和音效 | `.ogg` |
 | [2XKO](#2xko) | 语音、音乐和音效 | `.zip`，里面是 `.ogg` 或 `.wav` |
 | [符文大地传说](#符文大地传说) | 语音、音乐和音效 | `.ogg` |
 
-Safari 从 18.4 版本开始才能播放 `.ogg` 文件。要支持更旧的苹果设备，请先转换格式。
+Safari 从 18.4 版本开始才能播放 `.ogg` 文件。要支持更旧的苹果设备，请先转换格式，[对局里的声音](#对局里的语音和音效)也可以直接用 `.wav`。
 
 ## 英雄联盟
 
@@ -42,10 +42,29 @@ function playPick(championId, language = "zh_cn") {
 
 ### 对局里的语音和音效
 
-英雄在对局里说的话和技能音效，CommunityDragon 没有。游戏把它们放在 `.bnk` 和 `.wpk` 文件里，这些文件我们不提供。有两个办法：
+在 [explore 的英雄语音页面](https://explore.communitydragon.org/cn/lol/latest/?view=sounds)可以听到对局里的所有声音：英雄台词、技能音效、播报员、音乐、野怪和小小英雄。选好英雄、皮肤和语言就能试听，可以下载一个声音，也可以全部下载。
 
-- 英文的 [League of Legends Wiki](https://wiki.leagueoflegends.com/en-us/) 有语音页面，例如[亚托克斯](https://wiki.leagueoflegends.com/en-us/Aatrox/Audio)。
-- 从自己安装的游戏里提取：[CDTB](https://github.com/CommunityDragon/CDTB) 负责解包，[bnk-extract](https://github.com/Morilli/bnk-extract) 负责读取声音文件。
+程序也能读取同样的声音，地址都以 `https://explore.communitydragon.org/sounds/` 开头：
+
+| 地址 | 返回什么 |
+| --- | --- |
+| [`latest/`](https://explore.communitydragon.org/sounds/latest/) | 一个版本里的英雄、语言和公用声音（`game`） |
+| [`latest/zh_cn/ahri/14`](https://explore.communitydragon.org/sounds/latest/zh_cn/ahri/14) | 阿狸 14 号皮肤的所有声音，按触发它们的事件排列 |
+| [`latest/en_us/ahri/14/966552668.ogg`](https://explore.communitydragon.org/sounds/latest/en_us/ahri/14/966552668.ogg) | 其中一个声音。结尾换成 `.wav` 就得到 WAV |
+| `latest/zh_cn/ahri/14/voice.zip` | 这款皮肤的全部语音。`effects.zip` 是其余的音效 |
+| [`latest/zh_cn/game/announcer_global_ahri_vo`](https://explore.communitydragon.org/sounds/latest/zh_cn/game/announcer_global_ahri_vo) | 公用声音：播报员、音乐等，`id` 来自第一个地址 |
+
+英雄的写法和游戏路径里一样（孙悟空是 `monkeyking`），皮肤用它在英雄里的编号：103014 就是 `ahri/14`。
+
+```js
+const sounds = "https://explore.communitydragon.org/sounds/latest/zh_cn/ahri/14";
+const { banks } = await (await fetch(sounds)).json();
+const voice = banks.find((bank) => bank.kind === "voice");
+const event = voice.events[0]; // { name, label, sounds: [{ id, seconds, file }] }
+new Audio(`${sounds}/${event.sounds[0].file}`).play();
+```
+
+[`sounds/`](https://explore.communitydragon.org/sounds/) 列出了现有的版本。这里只保留最新的几个，包括 `latest` 和 `pbe`，旧版本会被移除，所以项目需要的声音请自己保存一份。更早的版本要从自己安装的游戏里提取：[CDTB](https://github.com/CommunityDragon/CDTB) 负责解包，[bnk-extract](https://github.com/Morilli/bnk-extract) 负责读取声音文件。
 
 ## 云顶之弈
 

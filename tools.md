@@ -10,7 +10,7 @@ order: 70
 
 | Tool | What it does |
 | --- | --- |
-| [explore](https://explore.communitydragon.org/) | Browse and search the files of all games in your browser |
+| [explore](https://explore.communitydragon.org/) | Browse and search the files of all games in your browser, listen to voice lines and look at champions [in 3D](getting-started/hosts.md#explore) |
 | [CDTB](https://github.com/CommunityDragon/CDTB) | Python toolbox and command line: downloads Riot's games, unpacks WAD archives, reads bin files and text tables |
 | [cdragon-rs](https://github.com/CommunityDragon/cdragon-rs) | Much of the same as Rust libraries and commands |
 | [Bin viewer](https://raw.communitydragon.org/binviewer/) | Browse the [bin files](binfile.md) of `pbe` in your browser |
@@ -19,7 +19,7 @@ order: 70
 
 ### Unpack your own game files
 
-If you need something we do not publish, such as animations, take it from your own copy of League. CDTB needs Python 3:
+If you need something we do not publish, take it from your own copy of League. CDTB needs Python 3:
 
 ```bash
 pip3 install cdtb

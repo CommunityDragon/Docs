@@ -101,7 +101,7 @@ async function findSkin(id) {
 | `skinAugments` | object, optional | 少数炫彩的边框 |
 
 > [!WARNING]
-> 16.22 及以前，大多数炫彩图片在 `v1/champion-chroma-images/{champion}/{chroma}.png`。从 16.23 开始，它们移到了各个皮肤的文件夹里，旧位置只剩 59 张。请始终读取 `chromaPath`。
+> 16.22 及以前，大多数炫彩图片在 `v1/champion-chroma-images/{champion}/{chroma}.png`。从 16.23 开始，它们移到了各个皮肤的文件夹里，旧位置只剩 59 张。旧地址仍然能得到图片，因为 raw 会[查找被移动的文件](../getting-started/hosts.md#raw)，但新代码请读取 `chromaPath`。
 
 ## 稀有度
 

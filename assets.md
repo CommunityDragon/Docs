@@ -35,8 +35,8 @@ The client first looks for a file made for its own region and language, and then
 | Ability icons, all forms | [`game/assets/characters/{name}/hud/icons2d/`](https://raw.communitydragon.org/latest/game/assets/characters/khazix/hud/icons2d/) |
 | Profile backgrounds of ultimate skins, still and moving | [`v1/summoner-backdrops/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/summoner-backdrops/) |
 | Chroma pictures | `chromaPath` in [`v1/skins.json`](league/skins.md) |
-| 3D models as `.obj` | [`game/assets/characters/{name}/skins/`](https://raw.communitydragon.org/latest/game/assets/characters/lux/skins/), next to the `.skn` files |
-| Voice lines of pick and ban | [Sounds](sounds.md#league-of-legends) |
+| 3D models | [`game/assets/characters/{name}/skins/`](https://raw.communitydragon.org/latest/game/assets/characters/lux/skins/): `.skn`, an `.obj` of each model, and since 16.24 the skeleton (`.skl`) and animations (`.anm`). The [3D viewer](https://explore.communitydragon.org/lol/latest/game/data/characters/lux/?view=model) shows them and saves a `.glb` |
+| Voice lines and effects | [Sounds](sounds.md#league-of-legends) |
 | Ability videos | Put `https://d28xe8vt774jo5.cloudfront.net/` in front of `abilityVideoPath` from the [champion file](league/champions.md): [Ahri's Q](https://d28xe8vt774jo5.cloudfront.net/champion-abilities/0103/ability_0103_Q1.webm). This is Riot's own server |
 
 ## Items, runes and icons
@@ -124,10 +124,9 @@ for name, s in sprites.items():
 
 | What | Why, and where to look instead |
 | --- | --- |
-| Voice lines and effects of a match | We do not publish the game's sound files. The [wiki](https://wiki.leagueoflegends.com/en-us/) has voice lines. See [Sounds](sounds.md) |
 | Prices, sales and store bundles | The store runs on Riot's servers and is not part of the game files |
 | Match data, players and win rates | Use the [Riot API](https://developer.riotgames.com/) |
-| Animations, skeletons and maps in 3D | Not published. [CDTB](https://github.com/CommunityDragon/CDTB) takes them from your own copy of the game |
+| Maps in 3D, and skeletons and animations before 16.24 | Not published. [CDTB](https://github.com/CommunityDragon/CDTB) takes them from your own copy of the game |
 | News and pages of current events | The client loads them from Riot's website |
 | Dates of patches | Not in the files. Riot's [patch schedule](https://support.riotgames.com/en-us/league-of-legends/gameplay/patch-schedule-league-of-legends) has them |
 

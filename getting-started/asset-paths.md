@@ -92,7 +92,7 @@ Encode once. If your link contains `%2520`, it was encoded twice.
 
 ## Still a 404?
 
-- **Capitals.** Every path here is in lower case.
+- **Capitals.** Every path here is in lower case. raw also finds many files when you [get this wrong](hosts.md#raw), but cdn, explore and static do not.
 - **An empty path.** Some entries have only `/lol-game-data/assets/` or `""`, which means there is no picture.
 - **The wrong half.** Some pictures are only in the client data (splash art) and others only in the game files. Follow the file the path came from.
 - **The wrong patch.** Take the JSON and the picture from the same patch folder.
