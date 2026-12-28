@@ -11,7 +11,7 @@ order: 6
 | `cdragon/` 里的文件 | 16.24 的行数 | 内容 |
 | --- | --- | --- |
 | [`files.exported.txt`](https://raw.communitydragon.org/latest/cdragon/files.exported.txt) | 755,573 | 这个版本的所有文件，61 MB，压缩后 6 MB |
-| [`files.extra.txt`](https://raw.communitydragon.org/latest/cdragon/files.extra.txt) | 151,716 | 后来加入的文件：骨骼、动作、[特效](../league/effects.md)和 3D 地图。只有 `latest`、`pbe` 和 16.24 起的版本才有 |
+| [`files.extra.txt`](https://raw.communitydragon.org/latest/cdragon/files.extra.txt) | 151,716 | 后来加入的文件：骨骼、动作、[特效](../league/effects.md)和 [3D 地图](../league/maps.md)。只有 `latest`、`pbe` 和 16.24 起的版本才有 |
 | [`files.all.txt`](https://raw.communitydragon.org/latest/cdragon/files.all.txt) | 907,289 | 上面两份清单合在一起，74 MB，压缩后 7 MB。同样从 16.24 开始 |
 | [`files.links.txt`](https://raw.communitydragon.org/latest/cdragon/files.links.txt) | 77,248 | 和上一个版本相比没有变化的文件和文件夹 |
 | [`files.unknown.txt`](https://raw.communitydragon.org/latest/cdragon/files.unknown.txt) | 1,783 | 还没有人知道名称的文件的[哈希](../hashes.md) |

@@ -85,7 +85,7 @@ The client first looks for a file made for its own region and language, and then
 | Unit pictures of the shop | [`game/assets/ux/tft/championsplashes/`](https://raw.communitydragon.org/latest/game/assets/ux/tft/championsplashes/) |
 | Trait icons | [`game/assets/ux/traiticons/`](https://raw.communitydragon.org/latest/game/assets/ux/traiticons/) |
 | Little Legends | [`assets/loadouts/companions/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/companions/) |
-| Arenas | [`assets/loadouts/tftmapskins/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/tftmapskins/) |
+| Arenas | [`assets/loadouts/tftmapskins/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/tftmapskins/), or [in 3D](league/maps.md) |
 | Parts of the interface | [`game/assets/ux/tft/`](https://raw.communitydragon.org/latest/game/assets/ux/tft/) |
 
 Pictures of set 19 are in the files of [TFT's own client](games/tft.md#the-tft-client).

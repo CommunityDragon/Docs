@@ -14,7 +14,7 @@ To look at a skin in 3D you need none of this: open its folder on explore, such 
 | `.skl` | The skeleton that moves it | 16.24 |
 | `.anm` | One animation | 16.24 |
 | `.scb`, `.sco` | A shape that an effect is made of, such as a ring or a cone | 16.24 |
-| `.mapgeo` | A whole map, in [`game/data/maps/mapgeometry/`](https://raw.communitydragon.org/latest/game/data/maps/mapgeometry/) | 16.24 |
+| `.mapgeo` | A whole map, see [Maps in 3D](maps.md) | 16.24 |
 | `.tex` | A texture. On raw it is a `.png` | always |
 
 `latest` and `pbe` have them all. Patches before 16.24 have only the models and the textures.

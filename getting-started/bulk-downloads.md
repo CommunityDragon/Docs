@@ -11,7 +11,7 @@ A patch has about 900,000 files in 74,000 folders. Do not walk through the folde
 | File in `cdragon/` | Lines at 16.24 | What it lists |
 | --- | --- | --- |
 | [`files.exported.txt`](https://raw.communitydragon.org/latest/cdragon/files.exported.txt) | 755,573 | Every file of the patch, 61 MB, 6 MB compressed |
-| [`files.extra.txt`](https://raw.communitydragon.org/latest/cdragon/files.extra.txt) | 151,716 | Files that came later: skeletons, animations, [effects](../league/effects.md) and maps in 3D. Only in `latest`, `pbe` and patches from 16.24 |
+| [`files.extra.txt`](https://raw.communitydragon.org/latest/cdragon/files.extra.txt) | 151,716 | Files that came later: skeletons, animations, [effects](../league/effects.md) and [maps in 3D](../league/maps.md). Only in `latest`, `pbe` and patches from 16.24 |
 | [`files.all.txt`](https://raw.communitydragon.org/latest/cdragon/files.all.txt) | 907,289 | Both lists in one, 74 MB, 7 MB compressed. Also from 16.24 |
 | [`files.links.txt`](https://raw.communitydragon.org/latest/cdragon/files.links.txt) | 77,248 | Files and folders that did not change since the patch before |
 | [`files.unknown.txt`](https://raw.communitydragon.org/latest/cdragon/files.unknown.txt) | 1,783 | [Hashes](../hashes.md) of files whose name nobody knows |

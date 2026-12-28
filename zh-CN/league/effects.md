@@ -14,7 +14,7 @@ order: 11
 | `.skl` | 带动模型的骨骼 | 16.24 |
 | `.anm` | 一段动画 | 16.24 |
 | `.scb`、`.sco` | 组成特效的形状，例如圆环或圆锥 | 16.24 |
-| `.mapgeo` | 整张地图，在 [`game/data/maps/mapgeometry/`](https://raw.communitydragon.org/cn/latest/game/data/maps/mapgeometry/) 里 | 16.24 |
+| `.mapgeo` | 整张地图，见 [3D 地图](maps.md) | 16.24 |
 | `.tex` | 贴图，在 raw 上是 `.png` | 一直都有 |
 
 `latest` 和 `pbe` 里这些都有。16.24 以前的版本只有模型和贴图。

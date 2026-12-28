@@ -85,7 +85,7 @@ order: 60
 | 商店里的弈子图片 | [`game/assets/ux/tft/championsplashes/`](https://raw.communitydragon.org/cn/latest/game/assets/ux/tft/championsplashes/) |
 | 羁绊图标 | [`game/assets/ux/traiticons/`](https://raw.communitydragon.org/cn/latest/game/assets/ux/traiticons/) |
 | 小小英雄 | [`assets/loadouts/companions/`](https://raw.communitydragon.org/cn/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/companions/) |
-| 棋盘 | [`assets/loadouts/tftmapskins/`](https://raw.communitydragon.org/cn/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/tftmapskins/) |
+| 棋盘 | [`assets/loadouts/tftmapskins/`](https://raw.communitydragon.org/cn/latest/plugins/rcp-be-lol-game-data/global/default/assets/loadouts/tftmapskins/)，也有 [3D 版本](league/maps.md) |
 | 界面素材 | [`game/assets/ux/tft/`](https://raw.communitydragon.org/cn/latest/game/assets/ux/tft/) |
 
 第 19 赛季的图片在[独立客户端](games/tft.md#独立客户端)的文件里。

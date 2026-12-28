@@ -41,6 +41,7 @@ cdn 会在 raw 上找到对应的文件再发给你，所以即使拳头移动�
 | [搜索文件内容](https://explore.communitydragon.org/cn/lol/latest/?view=inside) | 在 `latest` 或 `pbe` 的所有 JSON、文本和脚本文件里查找一个词，支持英雄联盟和[云顶之弈](https://explore.communitydragon.org/cn/tft/latest/?view=inside) |
 | [英雄语音](https://explore.communitydragon.org/cn/lol/latest/?view=sounds) | 播放英雄联盟每位英雄、每款皮肤的[语音和音效](../sounds.md#对局里的语音和音效) |
 | [3D 查看器](https://explore.communitydragon.org/cn/lol/latest/game/data/characters/ahri/?view=model) | 查看英雄联盟英雄的 3D 模型、皮肤和动画，还能把模型保存为 `.glb` |
+| [3D 地图](https://explore.communitydragon.org/cn/lol/latest/game/data/maps/mapgeometry/map11/?view=map) | 在 3D 里飞越召唤师峡谷（包括每种元素龙改变后的样子）、嚎哭深渊和所有云顶之弈棋盘 |
 | [阵容规划器](https://explore.communitydragon.org/cn/tft/latest/?view=tftplan) | 搭配云顶之弈阵容，查看羁绊 |
 | [扩展](https://explore.communitydragon.org/cn/lol/latest/?view=extensions) | 可以自己添加的小功能：提取图片的主要颜色，把文件夹排成一张图或导出 CSV，用其他格式复制链接，写笔记 |
 
