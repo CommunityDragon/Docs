@@ -44,7 +44,7 @@ async function findSkin(id) {
 | `name` | string | 有翻译 |
 | `contentId` | string | 拳头的内部 id |
 | `isBase` | boolean | 编号 0 时为 `true` |
-| `isLegacy` | boolean | 是否为绝版（珍藏）皮肤 |
+| `isLegacy` | boolean | 是否已绝版（Legacy） |
 | `rarity` | string | `kEpic` 等，见[稀有度](#稀有度) |
 | `description` | string, null | 皮肤的简短介绍 |
 | `featuresText` | string, null | 特效列表，带 HTML 标签 |
@@ -54,8 +54,9 @@ async function findSkin(id) {
 | `questSkinInfo` | object, optional | 少数会分阶段变化的皮肤的各个阶段 |
 | `skinAugments` | object, optional | 少数皮肤的边框 |
 | `skinFeaturePreviewData` | object[], optional | 少数皮肤的特殊技能图片和视频 |
-| `regionRarityId` | number | 目前没有有用的值 |
-| `rarityGemPath`, `emblems` | null | 目前没有有用的值 |
+| `regionRarityId` | number | 国服的稀有度，见[国服的稀有度](#国服的稀有度) |
+| `rarityGemPath` | string, null | 国服稀有度的宝石图标 |
+| `emblems` | object[], null | 国服皮肤的标志 |
 
 类型一栏里，`optional` 表示这个字段不一定存在，`null` 表示值可能为空。
 
@@ -104,20 +105,41 @@ async function findSkin(id) {
 
 ## 稀有度
 
-所有皮肤的 `rarityGemPath` 都是空的。宝石图标的地址要自己拼：去掉开头的 `k`，改成小写。
+`rarity` 有下面这些值。文件里没有对应的图标路径，地址要自己拼：去掉开头的 `k`，改成小写。国服客户端显示的是另一套稀有度，见[下文](#国服的稀有度)。
 
 | `rarity` | 16.24 的皮肤数 | 宝石图标 |
 | --- | --- | --- |
-| `kNoRarity` | 798 | 无 |
+| `kNoRarity` | 836 | 无 |
 | `kRare` | 19 | 无 |
-| `kEpic` | 1,010 | [`epic.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/epic.png) |
-| `kLegendary` | 129 | [`legendary.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/legendary.png) |
+| `kEpic` | 941 | [`epic.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/epic.png) |
+| `kLegendary` | 157 | [`legendary.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/legendary.png) |
 | `kUltimate` | 7 | [`ultimate.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/ultimate.png) |
-| `kMythic` | 173 | [`mythic.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/mythic.png) |
+| `kMythic` | 176 | [`mythic.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/mythic.png) |
 | `kExalted` | 5 | [`exalted.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/exalted.png) |
 | `kTranscendent` | 3 | [`transcendent.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/transcendent.png) |
 
 文件里没有价格。
+
+### 国服的稀有度
+
+国服里很多皮肤的稀有度和其他地区不同。这些信息只在 `zh_cn` 的文件里：1,009 个皮肤有 `regionRarityId`、`rarityGemPath` 和 `emblems`，部分皮肤的 `rarity` 和 `isLegacy` 也和英文文件不同。
+
+| `regionRarityId` | 客户端里的名称 | 16.24 的皮肤数 | 宝石图标 |
+| --- | --- | --- | --- |
+| 1 | 典藏 | 6 | [`1_large.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/1_large.png) |
+| 2 | 勇士 | 5 | [`2_large.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/2_large.png) |
+| 3 | 王者 | 7 | [`3_large.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/3_large.png) |
+| 4 | 史诗 | 215 | [`4_large.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/4_large.png) |
+| 5 | 传说 | 145 | [`5_large.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/5_large.png) |
+| 7 | 限定版 | 433 | [`7_large.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/7_large.png) |
+| 8 | 神话 | 183 | [`8_large.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/8_large.png) |
+| 9 | 终极 | 7 | [`9_large.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/9_large.png) |
+| 10 | 圣堂级 | 5 | [`10_large.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/10_large.png) |
+| 11 | 卓越 | 3 | [`11_large.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/11_large.png) |
+
+没有国服稀有度的皮肤，`regionRarityId` 是 0。`rarityGemPath` 就是上面宝石图标的[资源路径](../getting-started/asset-paths.md)。
+
+`emblems` 里的条目有 `name`（例如 `Limited`）和图片路径 `emblemPath`。客户端数据里只有这些图片不在 `default` 里，要在前面加上 `global/zh_cn/`，例如 [`zh_cn/v1/emblem-images/29.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/emblem-images/29.png)。
 
 ## 皮肤系列和宇宙
 

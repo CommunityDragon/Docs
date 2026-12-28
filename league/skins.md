@@ -54,8 +54,8 @@ async function findSkin(id) {
 | `questSkinInfo` | object, optional | Tiers of the few skins that change in steps |
 | `skinAugments` | object, optional | Borders of a few skins |
 | `skinFeaturePreviewData` | object[], optional | Pictures and videos of special abilities, for a few skins |
-| `regionRarityId` | number | No useful value today |
-| `rarityGemPath`, `emblems` | null | No useful value today |
+| `regionRarityId` | number | 0, except in the `zh_cn` files. See [Rarity on the Chinese servers](#rarity-on-the-chinese-servers) |
+| `rarityGemPath`, `emblems` | null | Empty, except in the `zh_cn` files |
 
 ### Pictures and videos
 
@@ -102,7 +102,7 @@ Chromas exist only inside their skin, in `chromas[]`.
 
 ## Rarity
 
-`rarityGemPath` is empty for every skin. Build the gem's address yourself: drop the `k` and use lower case.
+`rarityGemPath` is empty in every language but `zh_cn`. Build the gem's address yourself: drop the `k` and use lower case.
 
 | `rarity` | Skins at 16.24 | Gem |
 | --- | --- | --- |
@@ -116,6 +116,25 @@ Chromas exist only inside their skin, in `chromas[]`.
 | `kTranscendent` | 3 | [`transcendent.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/transcendent.png) |
 
 Prices are not in the files.
+
+### Rarity on the Chinese servers
+
+On the Chinese servers many skins have another rarity. It is only in the `zh_cn` files, such as [`zh_cn/v1/skins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/skins.json). There `regionRarityId`, `rarityGemPath` and `emblems` are filled for 1,009 skins, and `rarity` and `isLegacy` have other values for some skins.
+
+| `regionRarityId` | Name | Name in the client | Skins at 16.24 | Gem |
+| --- | --- | --- | --- | --- |
+| 1 | Historic | 典藏 | 6 | [`1_large.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/1_large.png) |
+| 2 | Hero | 勇士 | 5 | [`2_large.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/2_large.png) |
+| 3 | Emperor | 王者 | 7 | [`3_large.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/3_large.png) |
+| 4 | Epic | 史诗 | 215 | [`4_large.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/4_large.png) |
+| 5 | Legendary | 传说 | 145 | [`5_large.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/5_large.png) |
+| 7 | Limited | 限定版 | 433 | [`7_large.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/7_large.png) |
+| 8 | Mythic | 神话 | 183 | [`8_large.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/8_large.png) |
+| 9 | Ultimate | 终极 | 7 | [`9_large.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/9_large.png) |
+| 10 | Exalted | 圣堂级 | 5 | [`10_large.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/10_large.png) |
+| 11 | Transcendent | 卓越 | 3 | [`11_large.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/rarity-gem-icons/11_large.png) |
+
+Skins without one have the id 0. Each entry of `emblems` has a `name`, such as `Limited`, and an `emblemPath` with the picture. These pictures are the only ones of the client data that are not in `default`: put `global/zh_cn/` in front, as in [`zh_cn/v1/emblem-images/29.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/emblem-images/29.png).
 
 ## Skin lines and universes
 

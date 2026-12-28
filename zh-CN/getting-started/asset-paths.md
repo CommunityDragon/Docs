@@ -24,7 +24,7 @@ order: 3
 | 路径 | `/lol-game-data/assets/ASSETS/Characters/Aatrox/Skins/Base/AatroxLoadscreen.jpg` |
 | 链接 | [`…/global/default/assets/characters/aatrox/skins/base/aatroxloadscreen.jpg`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/aatrox/skins/base/aatroxloadscreen.jpg) |
 
-即使 JSON 来自 `zh_cn` 或其他语言，这里也要用 `global/default/`，因为图片只放在那里。
+即使 JSON 来自 `zh_cn` 或其他语言，这里也要用 `global/default/`，因为图片只放在那里。唯一的例外是 `v1/emblem-images/`，它在 `global/zh_cn/` 里。
 
 ## 规则二：游戏文件
 

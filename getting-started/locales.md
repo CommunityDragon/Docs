@@ -42,7 +42,7 @@ Not every language is in every patch. Indonesian starts at 15.5, Vietnamese was 
 | | |
 | --- | --- |
 | JSON files in `v1/` | Every language has the same files with the same ids |
-| Pictures | Only in `global/default/`. Use that folder for pictures in every language |
+| Pictures | Only in `global/default/`. Use that folder for pictures in every language. One exception: [emblems of the Chinese servers](../league/skins.md#rarity-on-the-chinese-servers) |
 | Voice lines of the champion select | `default` and 18 others. Not in `en_au`, `en_gb`, `en_ph`, `en_sg`, `id_id`, `th_th`, `vi_vn`, `zh_my`, `zh_tw` |
 
 So one page can take its texts from `global/ko_kr/` and its pictures from `global/default/`:

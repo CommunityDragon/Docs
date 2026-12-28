@@ -9,7 +9,7 @@ order: 11
 [Riot API](https://developer.riotgames.com/docs/lol) 返回的是 id：`championId` 103、`item0` 3089。这些 id 对应的名称和图片在 CommunityDragon 里。Riot API 需要自己申请密钥，这里不需要。
 
 > [!NOTE]
-> Riot API 不提供国服的数据。国服对局里的英雄、装备、符文等 id 和其他地区相同，所以只要能拿到这些 id，下面的对应关系同样适用。
+> Riot API 不包括国服，查不到国服的玩家和对局。
 
 ## match-v5
 
@@ -28,7 +28,7 @@ order: 11
 | `queueId` | `queues.json` | `id` | `name` | |
 | `mapId` | `maps.json` | `id` | `name` | |
 
-中文的英雄名在 `description` 里，`name` 是称号，原因见[英雄](champions.md)。
+中文的英雄名在 `description` 里，`name` 是称号，说明见[英雄](champions.md)。
 
 特殊的值：
 

@@ -43,7 +43,7 @@ order: 4
 | | |
 | --- | --- |
 | `v1/` 里的 JSON 文件 | 每种语言的文件和 id 都一样 |
-| 图片 | 只在 `global/default/` 里。不管显示什么语言，图片都从这里取 |
+| 图片 | 只在 `global/default/` 里。不管显示什么语言，图片都从这里取。唯一的例外是[国服皮肤的标志](../league/skins.md#国服的稀有度) |
 | 选英雄时的语音 | `default` 和另外 18 种语言，包括 `zh_cn`。`en_au`、`en_gb`、`en_ph`、`en_sg`、`id_id`、`th_th`、`vi_vn`、`zh_my`、`zh_tw` 没有 |
 
 所以同一个页面可以从 `global/zh_cn/` 读文本，从 `global/default/` 取图片：

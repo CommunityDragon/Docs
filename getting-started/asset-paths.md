@@ -24,7 +24,7 @@ The files are full of paths such as `/lol-game-data/assets/ASSETS/Characters/Ahr
 | Path | `/lol-game-data/assets/ASSETS/Characters/Aatrox/Skins/Base/AatroxLoadscreen.jpg` |
 | Link | [`…/global/default/assets/characters/aatrox/skins/base/aatroxloadscreen.jpg`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/characters/aatrox/skins/base/aatroxloadscreen.jpg) |
 
-Keep `global/default/` even when the JSON came from another language. Pictures are only there.
+Keep `global/default/` even when the JSON came from another language. Pictures are only there. The one exception is `v1/emblem-images/`, which is in `global/zh_cn/`.
 
 ## Rule 2: game files
 
