@@ -1,0 +1,182 @@
+---
+title: 云顶之弈
+description: 弈子、羁绊、装备和强化符文的数值与图标，以及云顶之弈独立客户端的文件。
+order: 1
+---
+
+# 云顶之弈
+
+云顶之弈的文件有两个来源：
+
+| 来源 | 内容 | 位置 |
+| --- | --- | --- |
+| 英雄联盟 | 一个 JSON 文件，包含第 18 赛季及以前所有赛季的弈子、羁绊、装备和强化符文，带数值和文本 | [`raw/latest/cdragon/tft/`](https://raw.communitydragon.org/cn/latest/cdragon/tft/) |
+| 云顶之弈独立客户端 | 图片、文本、声音和视频，包括第 19 赛季 | [`explore/tft/latest/`](https://explore.communitydragon.org/cn/tft/latest/) |
+
+> [!IMPORTANT]
+> 云顶之弈已经改用独立客户端，英雄联盟里的文件没有跟上。在 16.24 版本，这个文件里完全没有第 19 赛季；第 18 赛季几乎所有弈子都缺少技能数值和技能图标。第 17 赛季及以前是完整的。第 19 赛季在独立客户端的文件里有图片和文本，但没有弈子的费用、羁绊和技能数值。
+
+## 数据文件
+
+`cdragon/tft/{language}.json` 由 CommunityDragon 生成，每种[语言](../getting-started/locales.md)一个，每个约 24 MB；程序支持 gzip 时只需要传输约 3 MB。请读取一次，然后保存起来。
+
+```text
+https://raw.communitydragon.org/latest/cdragon/tft/zh_cn.json
+```
+
+| 键 | 内容 |
+| --- | --- |
+| `setData` | 赛季列表，每个赛季有自己的弈子、羁绊，以及装备和强化符文的名称。请使用这个 |
+| `items` | 所有赛季的全部装备、强化符文和消耗品 |
+| `sets` | 旧格式，以赛季编号为键，缺少一个赛季的特殊版本 |
+
+### 取出一个赛季
+
+同一个赛季编号在 `setData` 里可能出现多次：普通版本、双人作战版本、返场版本。用 `mutator` 区分，普通版本是 `TFTSet` 加上编号。
+
+```js
+const url = "https://raw.communitydragon.org/latest/cdragon/tft/zh_cn.json";
+const tft = await (await fetch(url)).json();
+
+const set = tft.setData
+  .filter((entry) => /^TFTSet\d+$/.test(entry.mutator))
+  .sort((a, b) => b.number - a.number)[0];
+
+const units = set.champions.filter((unit) => unit.traits.length > 0 && unit.cost <= 5);
+```
+
+`units` 需要过滤，因为 `champions` 里还有野怪、铁砧和棋盘上的其他东西。
+
+<!-- check cdragon/tft/en_us.json setData[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `mutator` | string | 内部名称，例如 `TFTSet18` |
+| `number` | number | 赛季编号 |
+| `name` | string | 不是赛季标题。第 18 赛季写的是 `Set10` |
+| `champions` | object[] | 弈子 |
+| `traits` | object[] | 羁绊 |
+| `items`, `augments` | string[] | 一组 `apiName`，请到上面的 `items` 总表里查找 |
+
+赛季的标题，例如“自然之力”，在 [`v1/tftsets.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/tftsets.json) 里。
+
+### 弈子
+
+<!-- check cdragon/tft/en_us.json setData[].champions[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `apiName` | string | 和 Riot API 的 `character_id` 相同 |
+| `characterName` | string | 游戏文件里对应文件夹的名称 |
+| `name` | string, null | 有翻译 |
+| `cost` | number | 可以购买的弈子是 1 到 5 |
+| `traits` | string[] | 翻译后的羁绊名称，不是 `apiName` |
+| `role` | string, null | 例如 `ADCarry` |
+| `stats` | object | `hp`、`armor`、`damage`、`attackSpeed`、`mana`、`initialMana`、`range` 等 |
+| `ability` | object | `name`、`desc`、`icon` 和 `variables` |
+| `icon` | string | 横向原画 |
+| `squareIcon` | string | 原画的局部 |
+| `tileIcon` | string | 方形头像 |
+
+`ability.variables` 是技能描述用到的数值，形如 `{ "name": …, "value": […] }`。在 `value` 里的位置就是星级：`value[1]` 是一星。第 17 赛季的金克丝有 `ADDamage`，值为 `[3, 29, 44, 70, …]`，也就是一星 29，二星 44。第 18 赛季几乎所有弈子的这个列表都是空的。
+
+### 羁绊
+
+<!-- check cdragon/tft/en_us.json setData[].traits[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `apiName` | string | 和 Riot API 里羁绊的 `name` 相同 |
+| `name` | string | 有翻译 |
+| `desc` | string | 带占位符的说明 |
+| `icon` | string | 白色图标 |
+| `effects` | object[] | 羁绊的每一档各有一个条目 |
+
+<!-- check cdragon/tft/en_us.json setData[].traits[].effects[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `minUnits` | number, null | 需要的弈子数量 |
+| `maxUnits` | number | 这一档的最大数量，`25000` 表示没有上限 |
+| `style` | number | 1 青铜、3 白银、4 独特、5 黄金、6 棱彩 |
+| `variables` | object | 说明文字用到的数值 |
+
+### 装备和强化符文
+
+<!-- check cdragon/tft/en_us.json items[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `apiName` | string | 和 Riot API 的 `itemNames`、`augments` 里相同 |
+| `name`, `desc` | string, null | 有翻译 |
+| `isAugment` | boolean | 强化符文为 `true` |
+| `composition` | string[] | 两个配件的 `apiName` |
+| `effects` | object | 说明文字用到的数值 |
+| `icon` | string | 图片路径 |
+| `associatedTraits` | string[] | 所属的羁绊，或者装备后获得的羁绊 |
+| `incompatibleTraits` | string[] | 有这些羁绊的弈子不能携带 |
+| `tags` | string[] | 内部标签，有一部分是哈希值 |
+| `unique` | boolean | 每个弈子只能携带一件 |
+| `id`, `from` | null | 总是空。请使用 `apiName` 和 `composition` |
+
+有些变量名是 `{1543aa48}` 这样的形式，这是还没有人还原出来的名称的[哈希值](../hashes.md)。旁边的数值是正确的。
+
+### 图片
+
+这个文件里的路径是游戏路径：转成小写，前面加上 `game/`，把扩展名换成 `.png`。
+
+```js
+function tftIcon(path) {
+  if (!path || path === "None" || path.startsWith("{")) return null; // 没有图片
+  const file = path.toLowerCase().replace(/\.(tex|dds)$/, ".png");
+  return "https://raw.communitydragon.org/latest/game/" + file;
+}
+
+tftIcon(units[0].tileIcon);
+```
+
+Python 和 C# 的写法见[资源路径](../getting-started/asset-paths.md#规则二游戏文件)。
+
+## 英雄联盟里的其他云顶之弈文件
+
+| 文件 | 内容 |
+| --- | --- |
+| [`v1/companions.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/companions.json) | 小小英雄。`itemId` 就是 Riot API 的 `companion.item_ID` |
+| [`v1/tftmapskins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/tftmapskins.json) | 棋盘 |
+| [`v1/tftdamageskins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/tftdamageskins.json) | 攻击特效 |
+| [`v1/tftchampions-teamplanner.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/tftchampions-teamplanner.json) | 弈子，以及它们在阵容规划器里的代码 |
+
+## 独立客户端
+
+从 18.1 版本开始，我们也提供云顶之弈独立客户端的文件。几乎所有内容都在 `tft/plugins/gamefeatures/` 里，游戏的每个部分各有一个文件夹：
+
+| 文件夹 | 内容 |
+| --- | --- |
+| `set_19/` | 第 19 赛季的弈子、羁绊、强化符文和音乐 |
+| `item_shared/` | 各赛季通用的装备 |
+| `augment_shared/` | 各赛季通用的强化符文 |
+| `tactician_…/` | 每个文件夹一个小小英雄 |
+| `arena_…/` | 每个文件夹一个棋盘 |
+| `boom_…/`、`emote_…/`、`portal_…/` | 每个文件夹一个攻击特效、表情或传送门 |
+
+### 弈子的图片
+
+第 19 赛季的每个弈子在 [`set_19/content/champions/`](https://explore.communitydragon.org/cn/tft/latest/tft/plugins/gamefeatures/set_19/content/champions/) 里都有一个文件夹。以阿狸为例：
+
+| 图片 | `champions/ahri/ui/` 里的文件 |
+| --- | --- |
+| 阵容规划器里的头像 | [`t_19_ahri_teamplanner_portrait.png`](https://static.communitydragon.org/tft/latest/tft/plugins/gamefeatures/set_19/content/champions/ahri/ui/t_19_ahri_teamplanner_portrait.png) |
+| 阵容规划器里的原画 | [`t_19_ahri_teamplanner_splash.png`](https://static.communitydragon.org/tft/latest/tft/plugins/gamefeatures/set_19/content/champions/ahri/ui/t_19_ahri_teamplanner_splash.png) |
+| 商店，电脑端 | [`t_19_ahri_pc.png`](https://static.communitydragon.org/tft/latest/tft/plugins/gamefeatures/set_19/content/champions/ahri/ui/t_19_ahri_pc.png) |
+| 商店，手机端 | [`t_19_ahri_mobile.png`](https://static.communitydragon.org/tft/latest/tft/plugins/gamefeatures/set_19/content/champions/ahri/ui/t_19_ahri_mobile.png) |
+| 技能 | [`t_ahri19_ability.png`](https://static.communitydragon.org/tft/latest/tft/plugins/gamefeatures/set_19/content/champions/ahri/ui/t_ahri19_ability.png) |
+
+并不是每个弈子都严格按照这个规律命名，拼地址之前请先看看文件夹。
+
+装备在 `item_shared/content/item/{name}/t_{name}.png`，例如[无尽之刃](https://static.communitydragon.org/tft/latest/tft/plugins/gamefeatures/item_shared/content/item/infinityedge/t_infinityedge.png)。
+
+### 文本
+
+[`tft/content/localization/game_locchunk1/zh-cn/game_locchunk1.json`](https://static.communitydragon.org/tft/latest/tft/content/localization/game_locchunk1/zh-cn/game_locchunk1.json) 里有弈子、羁绊、装备和外观内容的名称与描述。一共 20 种语言，写作 `zh-cn`、`en-us`、`ko-kr` 等。
+
+文件是由分组组成的对象，每个分组又是由键和文本组成的对象。大多数文本在名称为空的分组 `""` 里，键是 `DEF105684BF74E692C1BBAA770D98FAA`（“无尽之刃”）这样的形式。所有语言的键都相同，所以可以先在中文文件里找到一段文本，再用它的键去查其他语言。

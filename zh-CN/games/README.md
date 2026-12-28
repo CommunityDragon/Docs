@@ -1,0 +1,67 @@
+---
+title: 其他游戏
+description: 云顶之弈、无畏契约、2XKO 和符文大地传说的文件在哪里，文件夹怎样组织。
+order: 40
+---
+
+# 其他游戏
+
+除了英雄联盟，CommunityDragon 还提供另外四款游戏的文件。浏览用 explore，在程序里读取用 static：
+
+| 游戏 | 浏览 | 读取 | 说明 |
+| --- | --- | --- | --- |
+| 云顶之弈 | [explore/tft](https://explore.communitydragon.org/cn/tft/) | [static/tft](https://static.communitydragon.org/cn/tft/) | [云顶之弈](tft.md) |
+| 无畏契约 | [explore/val](https://explore.communitydragon.org/cn/val/) | [static/val](https://static.communitydragon.org/cn/val/) | [无畏契约](valorant.md) |
+| 2XKO | [explore/2xko](https://explore.communitydragon.org/cn/2xko/) | [static/2xko](https://static.communitydragon.org/cn/2xko/) | [2XKO](2xko.md) |
+| 符文大地传说 | [explore/lor](https://explore.communitydragon.org/cn/lor/) | [static/lor](https://static.communitydragon.org/cn/lor/) | [符文大地传说](runeterra.md) |
+
+两边的路径相同。explore 上的这个地址
+
+```text
+https://explore.communitydragon.org/cn/2xko/latest/lion/content/localization/game/en-us/game.json
+```
+
+在程序里对应的是：
+
+```text
+https://static.communitydragon.org/2xko/latest/lion/content/localization/game/en-us/game.json
+```
+
+## 版本
+
+每个版本都有自己的文件夹，用该游戏的版本号命名。`latest` 是最新的版本。
+
+| 游戏 | 最早 | 2026 年 12 月 28 日的最新版本 | 文件夹 |
+| --- | --- | --- | --- |
+| 云顶之弈 | `18.1` | `19.2` | 版本号、`latest` 和 `pbe` |
+| 无畏契约 | `01.07.00.0470745` | `13.10.00.5893614` | 版本号和 `latest` |
+| 2XKO | `0.5.1` | `1.3.3` | 版本号和 `latest` |
+| 符文大地传说 | `0.7.0.33` | `7.11.16` | 版本号和 `latest` |
+
+这些版本号和英雄联盟的版本没有关系。要列出所有文件夹，请读取 [`/json/` 列表](../getting-started/hosts.md#用-json-获取文件夹内容)：
+
+```js
+const list = await (await fetch("https://static.communitydragon.org/json/val/")).json();
+const versions = list.filter((entry) => entry.type === "directory").map((entry) => entry.name);
+```
+
+## 每个版本都有文件清单
+
+| 文件 | 内容 |
+| --- | --- |
+| `cdragon/files.exported.txt` | 文件夹里的所有路径，每行一个 |
+| `cdragon/export.json` | 文件夹的生成时间、文件数量和文件类型 |
+
+例如 [`tft/latest/cdragon/export.json`](https://static.communitydragon.org/tft/latest/cdragon/export.json)。一款游戏的文件清单可能有几十 MB，请只下载一次，然后在自己的副本里查找。做法见[批量下载](../getting-started/bulk-downloads.md)。
+
+## 文件已经转换过
+
+云顶之弈的独立客户端、无畏契约和 2XKO 使用虚幻引擎，符文大地传说使用 Unity。我们把文件转换成可以直接使用的格式：
+
+| 游戏里 | 这里 |
+| --- | --- |
+| 贴图 | `.png` |
+| 文本表 | `.json` |
+| 声音 | `.ogg`，有时放在 `.zip` 里，见[声音](../sounds.md) |
+
+这些游戏不像英雄联盟那样，有整理好的、带全部数值的角色或卡牌列表。能找到的是图片、文本和声音，以及有规律的文件夹名。每款游戏的规律写在它自己的页面里。
