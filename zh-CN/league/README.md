@@ -1,0 +1,48 @@
+---
+title: 英雄联盟
+description: 英雄联盟的哪个文件里有什么，以及这些文件之间的关系。
+order: 30
+---
+
+# 英雄联盟
+
+英雄联盟的文件分成两部分，raw 上的每个版本文件夹里两部分都有：
+
+| 文件夹 | 是什么 | 用来做什么 |
+| --- | --- | --- |
+| [`plugins/rcp-be-lol-game-data/global/`](https://raw.communitydragon.org/cn/latest/plugins/rcp-be-lol-game-data/global/) | 客户端的数据：整理好的 JSON 文件，带有名称、文本和图片路径 | 几乎所有用途 |
+| [`game/`](https://raw.communitydragon.org/cn/latest/game/) | 游戏本体的文件：贴图、[bin 文件](../binfile.md)、文本表 | 准确数值、游戏内图片 |
+| [`cdragon/`](https://raw.communitydragon.org/cn/latest/cdragon/) | CommunityDragon 根据前两部分生成的文件 | [云顶之弈](../games/tft.md)、[斗魂竞技场强化符文](augments.md)、[文件清单](../getting-started/bulk-downloads.md) |
+
+先从第一个文件夹看起。中文 JSON 在 [`zh_cn/v1/`](https://raw.communitydragon.org/cn/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/)，英文 JSON 和所有图片在 [`default/v1/`](https://raw.communitydragon.org/cn/latest/plugins/rcp-be-lol-game-data/global/default/v1/)。两边的文件名、字段和 id 完全相同。这几页里把地址简写成 `v1/…`，链接指向中文文件。
+
+## 最常用的文件
+
+| 文件 | 内容 | 说明 |
+| --- | --- | --- |
+| [`v1/champion-summary.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/champion-summary.json) | 英雄列表 | [英雄](champions.md) |
+| [`v1/champions/{id}.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/champions/103.json) | 单个英雄，含皮肤和技能 | [英雄](champions.md) |
+| [`v1/skins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/skins.json) | 所有皮肤和炫彩 | [皮肤和炫彩](skins.md) |
+| [`v1/items.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/items.json) | 装备、价格和合成路线 | [装备](items.md) |
+| [`v1/perks.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/perks.json)、[`v1/perkstyles.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/perkstyles.json) | 符文、属性碎片和符文系 | [符文](runes.md) |
+| [`v1/summoner-spells.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/summoner-spells.json) | 召唤师技能 | [召唤师技能](summoner-spells.md) |
+| [`v1/cherry-augments.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/cherry-augments.json) | 斗魂竞技场和海克斯大乱斗的强化符文 | [强化符文](augments.md) |
+| [`v1/queues.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/queues.json)、[`v1/maps.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/maps.json) | 队列和地图 | [队列和地图](queues-and-maps.md) |
+| [`v1/summoner-icons.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/summoner-icons.json) 等 | 图标、表情、守卫皮肤、旗帜 | [其他外观内容](cosmetics.md) |
+
+## 文件之间的关系
+
+文件之间全部通过 `id` 关联。英雄的 id 对应它的文件，装备的 `from` 里是配件的 id，Riot API 的对局数据用的也是同样的 id。查找时请用 id，不要用名称或在列表里的位置：名称随语言变化，顺序在不同版本里也会变。
+
+```js
+const base = "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/";
+const items = await (await fetch(base + "items.json")).json();
+const byId = new Map(items.map((item) => [item.id, item]));
+byId.get(3089).name; // "灭世者的死亡之帽"
+```
+
+以 `/lol-game-data/assets/` 开头的值是图片、音频或视频的路径。[资源路径](../getting-started/asset-paths.md)里有把它们变成链接的规则。
+
+## 字段会增加也会消失
+
+这些文件是拳头给自己的客户端用的，增删字段时不会通知。这份文档里的字段表按 16.24 版本核对过。写代码时要把每个字段都当作可能不存在；如果结构必须保持不变，请[固定使用某个数字版本](../getting-started/patches.md)。

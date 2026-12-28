@@ -1,0 +1,110 @@
+---
+title: 英雄
+description: 英雄列表和单个英雄的文件，逐个字段说明。
+order: 2
+---
+
+# 英雄
+
+| 文件 | 内容 |
+| --- | --- |
+| [`v1/champion-summary.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/champion-summary.json) | 每个英雄一个简短条目：id、名称、定位、头像。约 60 KB |
+| [`v1/champions/{id}.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/champions/103.json) | 单个英雄的全部内容：皮肤、技能、语音。`103` 是阿狸 |
+
+先读列表文件。它的 `id`、`name`、`alias`、`roles` 和头像与单个英雄的文件相同，所以做一个选英雄的界面，只要这一个请求就够了。
+
+> [!IMPORTANT]
+> 中文数据里的名称和英文是反过来的。`name` 是称号（九尾妖狐），列表里的 `description` 和单个英雄文件里的 `title` 才是名字（阿狸）。界面上通常应该显示后者。
+
+## 哪些条目是英雄
+
+16.24 的列表有 262 个条目，其中 173 个是大家熟悉的英雄。保留 id 大于 0 且小于 60000 的条目：
+
+```js
+const base = "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/";
+const summary = await (await fetch(base + "champion-summary.json")).json();
+const champions = summary.filter((c) => c.id > 0 && c.id < 60000);
+```
+
+- id `-1` 是名为“无”的占位条目，它的[图标](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/-1.png)适合用来表示空的禁用位。
+- 从 60001 开始的 id 是“经典召唤师峡谷”模式（内部代号 `jade`）的英雄。它们和普通英雄同名，id 是普通英雄的 id 加 60000：`60103` 也是阿狸。所以不要按名称过滤。
+
+## champion-summary.json
+
+<!-- check v1/champion-summary.json [] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id` | number | 英雄 id，Riot API 里叫 `championId` |
+| `name` | string | 显示名称，有翻译。中文里是称号 |
+| `description` | string | 英文里是称号，中文里是英雄的名字 |
+| `alias` | string | 内部名称，所有语言都一样。孙悟空是 `MonkeyKing` |
+| `contentId` | string | 拳头的内部 id |
+| `squarePortraitPath` | string | 方形头像的[资源路径](../getting-started/asset-paths.md) |
+| `roles` | string[] | 一到两个定位：`assassin` 刺客、`fighter` 战士、`mage` 法师、`marksman` 射手、`support` 辅助、`tank` 坦克 |
+
+### 用 id、名称还是别名
+
+请用 `id` 作为键。`name` 随语言变化；`alias` 和英文名也不总是一致：孙悟空（Wukong）是 `MonkeyKing`，努努和威朗普是 `Nunu`，烈娜塔 · 戈拉斯克是 `Renata`。访问 [`game/data/characters/monkeyking/`](https://raw.communitydragon.org/cn/latest/game/data/characters/monkeyking/) 这类文件夹时，需要用小写的别名。
+
+## champions/{id}.json
+
+<!-- check v1/champions/103.json . -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id` | number | 和列表里相同 |
+| `contentId`, `name`, `alias`, `squarePortraitPath` | string | 和列表里相同 |
+| `roles` | string[] | 和列表里相同 |
+| `title` | string | 和列表里的 `description` 相同，中文里是英雄的名字 |
+| `shortBio` | string | 简短的背景故事，有翻译 |
+| `tacticalInfo` | object | `damageType`（`kMagic` 魔法、`kPhysical` 物理、`kMixed` 混合）、`attackType`（`ranged` 远程或 `melee` 近战）、`difficulty` 难度 1 到 3、`style` |
+| `playstyleInfo` | object | 0 到 3 的评分：`damage` 伤害、`durability` 坚韧、`crowdControl` 控制、`mobility` 机动、`utility` 功能 |
+| `championTagInfo` | object | `championTagPrimary` 和 `championTagSecondary`，例如“持续伤害”和“自我治疗” |
+| `stingerSfxPath` | string | 选用时的音效 |
+| `chooseVoPath` | string | 选用时的语音 |
+| `banVoPath` | string | 禁用时的语音 |
+| `skins` | object[] | 所有皮肤，默认皮肤在最前，见[皮肤和炫彩](skins.md) |
+| `passive` | object | 被动技能 |
+| `spells` | object[] | Q、W、E、R |
+| `isVisibleInClient` | boolean | 全部是 `true`，不能用来过滤 |
+| `recommendedItemDefaults` | array | 全部为空 |
+
+彗（910）多一个字段 `spellbookOverride`：三个列表，分别是他的 Q、W、E 里面的技能。id 从 60001 开始的文件有 `relatedPrimeItemId`，也就是对应普通英雄的 id。
+
+## 技能
+
+`spells` 里的每个条目有下面这些字段。`passive` 只有名称、描述和三个路径。
+
+<!-- check v1/champions/103.json spells[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `spellKey` | string | `q`、`w`、`e` 或 `r` |
+| `name` | string | 有翻译 |
+| `description` | string | 不带数值的简短说明 |
+| `dynamicDescription` | string | 技能描述，数值的位置是 `@占位符@` |
+| `abilityIconPath` | string | 图标的[资源路径](../getting-started/asset-paths.md) |
+| `abilityVideoPath`, `abilityVideoImagePath` | string | 演示视频和它的封面，见下文 |
+| `cooldownCoefficients` | number[] | 每级的冷却时间，总是六个数 |
+| `costCoefficients` | number[] | 每级的消耗，总是六个数 |
+| `range` | number[] | 每级的施法距离 |
+| `cost`, `cooldown` | string | 文本模板，不是数字 |
+| `coefficients`, `effectAmounts`, `ammo` | object | 旧的数值字段，大多是 0 |
+| `maxLevel` | number | 总是 0 |
+
+普通技能有五级，大多数终极技能有三级，所以六个数里最后几个可以忽略。伤害数值和加成在英雄的 [bin 文件](../binfile.md)里，[技能描述](tooltips.md)一页讲怎样填进占位符。
+
+演示视频不在 raw 上。在 `abilityVideoPath` 前面加上 `https://d28xe8vt774jo5.cloudfront.net/` 就能打开：[阿狸的 Q](https://d28xe8vt774jo5.cloudfront.net/champion-abilities/0103/ability_0103_Q1.webm)。这是拳头自己的服务器。
+
+## 不读 JSON 也能用的图片和声音
+
+| 内容 | 地址 |
+| --- | --- |
+| 方形头像 | [`global/default/v1/champion-icons/{id}.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/103.png) |
+| 选用时的中文语音 | [`global/zh_cn/v1/champion-choose-vo/{id}.ogg`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/champion-choose-vo/103.ogg) |
+| 禁用时的中文语音 | [`global/zh_cn/v1/champion-ban-vo/{id}.ogg`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/champion-ban-vo/103.ogg) |
+| 选用时的音效 | [`global/default/v1/champion-sfx-audios/{id}.ogg`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-sfx-audios/103.ogg) |
+
+> [!NOTE]
+> 原画已经不在 `v1/champion-splashes/` 里了。旧教程还在用这个地址，但现在每个英雄的文件夹里只剩一个 `metadata.json`。请从 `skins[]` 里读取路径，或者用 [cdn 短链接](../cdn.md)。
