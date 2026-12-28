@@ -1,0 +1,84 @@
+---
+title: Which host for what
+description: The difference between raw, explore, cdn and static, and what each allows a browser to do.
+order: 1
+---
+
+# Which host for what
+
+| Address | What it is | Use it when |
+| --- | --- | --- |
+| [raw.communitydragon.org](https://raw.communitydragon.org/) | All League and TFT files, by patch | Your program loads files. This is the main address |
+| [cdn.communitydragon.org](https://cdn.communitydragon.org/) | Short links to League pictures, sounds and data | You know an id and do not want to look up a path |
+| [explore.communitydragon.org](https://explore.communitydragon.org/) | A website to browse and search the files of all games | You are looking for something |
+| [static.communitydragon.org](https://static.communitydragon.org/) | Plain files of TFT, VALORANT, 2XKO and Legends of Runeterra | Your program loads files of those games |
+
+## raw
+
+```text
+https://raw.communitydragon.org/latest/game/data/characters/ahri/ahri.bin.json
+                                └patch┘└─ path of the file ─────────────────┘
+```
+
+Each patch is a folder. [Patches](patches.md) explains the names. Paths are in lower case, and capitals count: `/Latest/` does not exist.
+
+## cdn
+
+```text
+https://cdn.communitydragon.org/latest/champion/103/square
+```
+
+cdn looks up the right file on raw and sends it, so a link keeps working when Riot moves a file. The [reference](../cdn.md) lists every link.
+
+## explore
+
+Open a folder, search by name, look at pictures, listen to sounds and read JSON in the browser. When you have found your file, take its address for your program: League files are on raw under the same path, without `lol/`, and files of other games are on static under the same path.
+
+| explore | For your program |
+| --- | --- |
+| `explore.communitydragon.org/lol/latest/game/…` | `raw.communitydragon.org/latest/game/…` |
+| `explore.communitydragon.org/val/latest/shootergame/…` | `static.communitydragon.org/val/latest/shootergame/…` |
+
+## static
+
+The same files as on explore, without the website around them. See [other games](../games/README.md).
+
+## Folder listings as JSON
+
+Put `/json` in front of a path to get the contents of a folder as data:
+
+| Folder | Listing |
+| --- | --- |
+| `raw.communitydragon.org/latest/cdragon/` | [`raw.communitydragon.org/json/latest/cdragon/`](https://raw.communitydragon.org/json/latest/cdragon/) |
+| `explore.communitydragon.org/lol/` | [`explore.communitydragon.org/json/lol/`](https://explore.communitydragon.org/json/lol/) |
+| `static.communitydragon.org/tft/` | [`static.communitydragon.org/json/tft/`](https://static.communitydragon.org/json/tft/) |
+
+```json
+[
+  { "name": "arena", "type": "directory", "mtime": "Wed, 09 Dec 2026 08:09:01 GMT" },
+  { "name": "files.exported.txt", "type": "file", "mtime": "Wed, 16 Dec 2026 03:53:45 GMT", "size": 61072318 }
+]
+```
+
+For more than a few folders, use the [file list](bulk-downloads.md) instead.
+
+## Requests from a web page
+
+A browser only lets a page read data from another address if that address allows it (CORS).
+
+| | Read files with `fetch` | Read `/json/` listings with `fetch` |
+| --- | --- | --- |
+| raw | Yes | No, use explore's `/json/lol/` |
+| cdn | Yes | |
+| explore | Yes | Yes |
+| static | Yes | Yes |
+
+Pictures in `<img>` work from everywhere.
+
+## In China
+
+Every address also has a Chinese edition under `/cn/`, with Chinese pages: `https://raw.communitydragon.org/cn/latest/`. The files are the same.
+
+## Is it down?
+
+[uptime.communitydragon.org](https://uptime.communitydragon.org/) shows whether the services answer.

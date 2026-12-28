@@ -1,0 +1,58 @@
+---
+title: Caching and fair use
+description: How long files are kept, how to ask whether a file changed, and what we ask of you.
+order: 5
+---
+
+# Caching and fair use
+
+There are no accounts and no limits per user. That works as long as everybody loads a file once and keeps it.
+
+## What we ask
+
+- **Keep what you load.** Fetch the data when your server starts or when a new patch is out, and not for each visitor.
+- **At most a few requests at the same time**, with a pause in long loops. For whole folders, read [Bulk downloads](bulk-downloads.md) first.
+- **Say who you are.** Set a `User-Agent` with the name of your project and a way to reach you. If something goes wrong we can then write to you instead of blocking you.
+- **Slow down on errors.** After a 429 or 5xx, wait before you try again, and wait longer each time.
+- **Do not ask again for a file that gave a 404.** It will not appear within the same patch.
+
+Linking pictures directly in your website or bot is fine. That is what the site is for.
+
+## How long files are kept
+
+Browsers and Cloudflare keep a copy for this long:
+
+| Address | Time |
+| --- | --- |
+| raw, numbered patch | 1 year |
+| raw, `latest` | 1 hour |
+| raw, `pbe` | Not kept |
+| cdn, `latest` and `pbe` | 1 hour |
+| cdn, the newest numbered patch | 1 day |
+| cdn, older patches | 30 days |
+
+So use numbered patches where you can: your visitors then load each picture once.
+
+## Has the file changed?
+
+Files have an `ETag`. Send it back and you get `304 Not Modified` with no content if you already have the newest version:
+
+```python
+import requests
+
+url = "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/items.json"
+first = requests.get(url, timeout=30)
+again = requests.get(url, headers={"If-None-Match": first.headers["ETag"]}, timeout=30)
+print(again.status_code)  # 304
+```
+
+For a whole patch it is simpler to look at one small file: [`latest/content-metadata.json`](https://raw.communitydragon.org/latest/content-metadata.json) has the version. If it has not changed, nothing has.
+
+## Smaller downloads
+
+- JSON files shrink to about a sixth when compressed. Browsers, `requests` and `fetch` ask for that by themselves. In curl, add `--compressed`. In C#, set `AutomaticDecompression = DecompressionMethods.All` on the `HttpClientHandler`.
+- `Range` requests work for pictures, sounds and videos. JSON and text files always come whole.
+
+## Rights
+
+The files belong to Riot Games. Riot's [Legal Jibber Jabber](https://www.riotgames.com/en/legal) says what fan projects may do with them and which legal line they must show. CommunityDragon cannot give you permission for anything beyond that.
