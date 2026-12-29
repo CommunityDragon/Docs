@@ -30,6 +30,7 @@ That is the list of League champions of the newest patch. [Getting started](gett
 | Use TFT, VALORANT, 2XKO or Legends of Runeterra files | [Other games](games/README.md) |
 | Read exact numbers of abilities, items, runes or augments | [Abilities](league/ability-numbers.md), [items, runes and augments](league/item-numbers.md) with their numbers, [the same for TFT](games/tft-numbers.md) |
 | Read Runeterra's cards, or the champions, relics and powers of The Path of Champions | [Runeterra cards and The Path of Champions](games/runeterra-cards.md) |
+| Read 2XKO's fighters, moves, skins or collectibles | [2XKO fighters and collectibles](games/2xko-fighters.md) |
 | Work out numbers from the game files yourself | [Bin files](binfile.md) and [tooltips](league/tooltips.md) |
 | Download many files | [Bulk downloads](getting-started/bulk-downloads.md) |
 | Count your requests, or let people log in to your site with their CommunityDragon account | [Keys and logins](accounts.md) |

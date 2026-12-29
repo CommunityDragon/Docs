@@ -6,6 +6,9 @@ order: 3
 
 # 2XKO
 
+> [!TIP]
+> 角色、招式、皮肤和全部收藏品有整理好的小文件：[2XKO 角色与收藏品](2xko-fighters.md)。这一页介绍的是游戏自己的文件。
+
 在 [explore.communitydragon.cn/2xko](https://explore.communitydragon.cn/2xko/latest/) 浏览文件，在程序里从 `static.communitydragon.org/2xko/latest/` 读取。游戏在自己的文件里叫 `lion`，所以所有内容都在 [`lion/`](https://explore.communitydragon.cn/2xko/latest/lion/) 里：
 
 | 文件夹 | 内容 |
@@ -34,7 +37,7 @@ order: 3
 | [`textures/ui/ui_t_ahri_xl.png`](https://static.communitydragon.org/2xko/latest/lion/plugins/gamefeatures/champions/ahri/champ_ahri/content/base/textures/ui/ui_t_ahri_xl.png) | 大图 |
 | [`movies/240612_2xko_commandlist_ahri_s2_client.mp4`](https://static.communitydragon.org/2xko/latest/lion/plugins/gamefeatures/champions/ahri/champ_ahri/content/base/movies/240612_2xko_commandlist_ahri_s2_client.mp4) | 出招表里的招式视频 |
 
-不同角色的文件名略有不同，拼地址之前请先看看 `textures/ui/` 文件夹。
+不同角色的文件名略有不同，请使用[整理好的文件](2xko-fighters.md#角色)里 `portraits` 的路径，或者先看看 `textures/ui/` 文件夹。
 
 ## 文本
 

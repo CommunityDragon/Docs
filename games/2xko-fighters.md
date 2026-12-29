@@ -1,0 +1,193 @@
+---
+title: 2XKO fighters and collectibles
+description: Fighters with their moves, skins and colours, and everything players collect in 2XKO, with finished texts, pictures and videos in 12 languages.
+order: 3.5
+---
+
+# 2XKO fighters and collectibles
+
+In the [game's own files](2xko.md) the texts are in one place and the pictures in another, and nothing you can read says what belongs together. These files are small, and everything in them is finished: names, texts, and the paths of pictures and videos.
+
+They are in `cdragon/` of every version from `0.5.1` on.
+
+| File in [`2xko/latest/`](https://explore.communitydragon.org/2xko/latest/) | What it holds |
+| --- | --- |
+| [`cdragon/fighters/{language}.json`](https://static.communitydragon.org/2xko/latest/cdragon/fighters/en_us.json) | Fighters with their story, portraits, moves and videos |
+| [`cdragon/skins/{language}.json`](https://static.communitydragon.org/2xko/latest/cdragon/skins/en_us.json) | Skins with their colours |
+| [`cdragon/taunts/{language}.json`](https://static.communitydragon.org/2xko/latest/cdragon/taunts/en_us.json) | Taunts |
+| [`cdragon/stickers/{language}.json`](https://static.communitydragon.org/2xko/latest/cdragon/stickers/en_us.json) | Stickers |
+| [`cdragon/cards/{language}.json`](https://static.communitydragon.org/2xko/latest/cdragon/cards/en_us.json), [`titles`](https://static.communitydragon.org/2xko/latest/cdragon/titles/en_us.json) | Player cards and the titles on them |
+| [`cdragon/avatar/{language}.json`](https://static.communitydragon.org/2xko/latest/cdragon/avatar/en_us.json), [`emotes`](https://static.communitydragon.org/2xko/latest/cdragon/emotes/en_us.json) | Clothes and emotes of the player's avatar |
+| [`cdragon/finishers/{language}.json`](https://static.communitydragon.org/2xko/latest/cdragon/finishers/en_us.json) | Finishers with a video |
+| [`cdragon/stages/{language}.json`](https://static.communitydragon.org/2xko/latest/cdragon/stages/en_us.json) | Stages |
+| [`cdragon/fuses/{language}.json`](https://static.communitydragon.org/2xko/latest/cdragon/fuses/en_us.json) | Fuses, the ways two fighters work as a team |
+| [`cdragon/names/{language}.json`](https://static.communitydragon.org/2xko/latest/cdragon/names/en_us.json) | Only the names of everything, for a search box |
+
+**Frame data and damage are not in them**, because they are not in the game's files that we have.
+
+`latest` is the newest version, and `1.3.3` stays as it is.
+
+```js
+const base = "https://static.communitydragon.org/2xko/latest/";
+const load = async (kind) => (await (await fetch(`${base}cdragon/${kind}/en_us.json`)).json())[kind];
+const [fighters, skins] = await Promise.all([load("fighters"), load("skins")]);
+
+const ahri = fighters.find(({ id }) => id === "ahri");
+ahri.nickname; // "The Nine-Tailed Fox"
+const move = ahri.moves.find(({ id }) => id === "foxfire_blast");
+move.name;     // "Foxfire Blast"
+move.input;    // "S1"
+new URL(move.video, base).href; // its video
+
+skins.filter(({ fighter }) => fighter === "ahri").map(({ name }) => name); // ["Arcade Ahri", "Arcana Ahri", …]
+```
+
+Each file is an object with the `version` and the list. Every field is in every version and every language. What the game does not have is `[]`, `""` or `null`.
+
+The `id` is the same in every language, and the files name each other by it. The makers of the game renamed a few things from one version to the next. To follow something through versions, use its `itemId`, which never changes.
+
+## Languages
+
+There are 12, written [as in League](../getting-started/locales.md): `ar_ae`, `de_de`, `en_us`, `es_es`, `es_mx`, `fr_fr`, `ja_jp`, `ko_kr`, `pt_br`, `th_th`, `tr_tr` and `zh_tw`. `0.5.1` has no `zh_tw`, and the game has no Simplified Chinese. What is not translated is in English. In Thai those are most of the names.
+
+The game writes some names only in capitals, such as `SKULLCRACK`. When it writes the same name normally anywhere else, you get that one. The others stay in capitals.
+
+## Fighters
+
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/fighters/en_us.json fighters[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id`, `itemId` | string | `ahri`, and the game's number for her |
+| `name`, `nickname` | string | |
+| `bio`, `story` | string | A short text about how they fight, and a longer one about who they are |
+| `skin`, `taunt` | string | Ids of the skin and the taunt a fighter comes with |
+| `portraits` | object | Paths of pictures, see below |
+| `moves` | object[] | See the next table |
+| `videos` | object[] | All videos of the command list |
+| `augments` | object[] | What this fighter can pick up in the survival mode: `id`, `name` and `description`. Since `1.2.3` |
+
+The portraits are `small` (in a fight), `large`, `largeGray`, `wide` (in the menus), `screen` and `talking`. The last two are `null` for some.
+
+Only fighters you can play are in the list.
+
+### Moves
+
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/fighters/en_us.json fighters[].moves[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id`, `name` | string | The `id` is made from the English name |
+| `kind` | string, null | `normal`, `special`, `super`, `ultimate`, `assist` or `superAssist` |
+| `input` | string, null | The [buttons](#buttons) |
+| `bars` | number, null | How many bars of the super meter it costs, when the game says so |
+| `description` | string | |
+| `notes` | string[] | Short texts beside the name, such as "(in Twilight Shroud)" |
+| `video` | string, null | |
+
+> [!IMPORTANT]
+> The game's own list of moves is not in the files we have, only its texts and its videos. We join them where the game says the buttons of a move somewhere, where both have the same name, or where only one super, ultimate or assist is left. For the others `input`, `kind` and `video` are `null`. In `1.3.3`, 124 of 401 moves have their buttons: all of Darius's, but only two of Yasuo's.
+
+The videos that belong to no move are still in `videos`:
+
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/fighters/en_us.json fighters[].videos[] -->
+
+| Field of a video | Type | Meaning |
+| --- | --- | --- |
+| `input` | string, null | The buttons it shows |
+| `label` | string | What the makers call it, such as `jS2` |
+| `move` | string, null | The `id` of the move, when we know it |
+| `video` | string | |
+
+### Buttons
+
+The game writes them in several ways. We write all of them in this one:
+
+| Written | Meaning |
+| --- | --- |
+| `L`, `M`, `H`, `S1`, `S2`, `T` | Light, medium, heavy, special 1, special 2 and tag |
+| `down+S1`, `down+forward+H` | A direction held while pressing the button. `forward` is towards the opponent |
+| `air L+M` | Two buttons pressed together |
+| `S1 > H` | One after another |
+| `super S1`, `super S2` | A super |
+| `S1+S2` | The ultimate |
+| `forward+T`, `back+T`, `down+T` | The two assists and the super assist |
+| `air S2`, `run H`, `hold S1` | In the air, while running, or held |
+| `wraith S1`, `unbreakable down+S2`… | Only in a special state of this fighter |
+
+## Skins
+
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/skins/en_us.json skins[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id`, `itemId`, `name`, `description` | string | |
+| `fighter` | string | The id of the fighter |
+| `rarity` | string, null | `common`, `uncommon`, `rare`, `epic`, `legendary`, `mythic` or `ultimate` |
+| `isBase` | boolean | The one a fighter comes with |
+| `picture` | string | |
+| `colours` | object[] | See the next table |
+
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/skins/en_us.json skins[].colours[] -->
+
+| Field of a colour | Type | Meaning |
+| --- | --- | --- |
+| `id`, `itemId`, `name` | string | |
+| `isDefault` | boolean | The skin as it is |
+| `rarity` | string, null | |
+| `picture` | string, null | Only the first colour and a few others have one |
+
+## Collectibles
+
+Taunts, stickers, cards, titles, clothes, emotes, finishers and stages all have these fields:
+
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/titles/en_us.json titles[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id`, `itemId`, `name` | string | |
+| `description` | string | Often empty, or only a word on where it comes from |
+| `fighter` | string, null | The id of the fighter it is about |
+| `rarity` | string, null | As for skins. `null` for many |
+
+Titles have nothing else. The others also have:
+
+| File | Field | Meaning |
+| --- | --- | --- |
+| `taunts` | `picture` | |
+| `stickers` | `picture`, `sheet` | `sheet` has all pictures of a moving sticker in one, and is `null` for the others |
+| `cards` | `icon`, `picture`, `background`, `foreground` | A moving card has a `background` and a `foreground`, and its `picture` is `null` |
+| `avatar` | `part`, `picture` | `part` is where it goes: `hat`, `hair`, `head`, `bodyUpper`, `bodyLower`, `hands`, `feet`… |
+| `emotes` | `isGroup`, `picture` | `isGroup` is `true` for the ones two players do together |
+| `finishers` | `picture`, `video` | |
+| `stages` | `icon`, `picture` | |
+
+## Fuses
+
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/fuses/en_us.json fuses[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id`, `itemId`, `name`, `description` | string | |
+| `isPlayable` | boolean | `false` for one that is still in the files but can no longer be picked |
+| `icon` | string | |
+
+## Names
+
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/names/de_de.json names[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `kind` | string | `fighter`, `move`, `skin`, `taunt`, `sticker`, `card`, `title`, `clothes`, `emote`, `finisher`, `stage` or `fuse` |
+| `key` | string | Its `id` in the other files. For a move with the fighter in front: `ahri/foxfire_blast` |
+| `name` | string | Translated |
+| `english` | string, optional | The English name, when it is a different one |
+| `about` | string, optional | The nickname of a fighter, or the fighter something belongs to |
+| `tier` | string, optional | The rarity |
+| `icon` | string, optional | |
+
+It works like the [file with League's names](../league/names.md).
+
+## Pictures and videos
+
+Put the address of the version in front of a path: `https://static.communitydragon.org/2xko/latest/` and the `picture`. Pictures are `.png` and videos are `.mp4`.

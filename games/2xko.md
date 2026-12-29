@@ -6,6 +6,9 @@ order: 3
 
 # 2XKO
 
+> [!TIP]
+> For fighters with their moves, skins and everything players collect there are small, finished files: [2XKO fighters and collectibles](2xko-fighters.md). This page is about the game's own files.
+
 Browse the files at [explore.communitydragon.org/2xko](https://explore.communitydragon.org/2xko/latest/) and load them from `static.communitydragon.org/2xko/latest/`. The game is called `lion` in its own files, so everything is in [`lion/`](https://explore.communitydragon.org/2xko/latest/lion/):
 
 | Folder | Holds |
@@ -34,7 +37,7 @@ For Ahri, these are in `lion/plugins/gamefeatures/champions/ahri/champ_ahri/cont
 | [`textures/ui/ui_t_ahri_xl.png`](https://static.communitydragon.org/2xko/latest/lion/plugins/gamefeatures/champions/ahri/champ_ahri/content/base/textures/ui/ui_t_ahri_xl.png) | Large picture |
 | [`movies/240612_2xko_commandlist_ahri_s2_client.mp4`](https://static.communitydragon.org/2xko/latest/lion/plugins/gamefeatures/champions/ahri/champ_ahri/content/base/movies/240612_2xko_commandlist_ahri_s2_client.mp4) | Video of a move, from the command list |
 
-The names differ a little from one fighter to the next, so look into the `textures/ui/` folder before you build a link.
+The names differ a little from one fighter to the next, so take the paths from `portraits` in the [finished files](2xko-fighters.md#fighters), or look into the `textures/ui/` folder.
 
 ## Texts
 

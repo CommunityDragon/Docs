@@ -1,0 +1,193 @@
+---
+title: 2XKO 角色与收藏品
+description: 2XKO 的角色、招式、皮肤和炫彩，以及玩家可以收集的全部内容，文本、图片和视频都已整理好，共 12 种语言。
+order: 3.5
+---
+
+# 2XKO 角色与收藏品
+
+在[游戏自己的文件](2xko.md)里，文本和图片放在不同的地方，也没有可以直接读取的文件说明哪些内容属于同一样东西。这里的文件体积小，而且内容都已经整理好：名称、说明，以及图片和视频的路径。
+
+`0.5.1` 起的每个版本的 `cdragon/` 里都有这些文件。
+
+| [`2xko/latest/`](https://explore.communitydragon.cn/2xko/latest/) 里的文件 | 内容 |
+| --- | --- |
+| [`cdragon/fighters/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/fighters/zh_tw.json) | 角色，带故事、头像、招式和视频 |
+| [`cdragon/skins/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/skins/zh_tw.json) | 皮肤和它们的炫彩 |
+| [`cdragon/taunts/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/taunts/zh_tw.json) | 嘲讽 |
+| [`cdragon/stickers/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/stickers/zh_tw.json) | 贴纸 |
+| [`cdragon/cards/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/cards/zh_tw.json)、[`titles`](https://static.communitydragon.org/2xko/latest/cdragon/titles/zh_tw.json) | 玩家卡面和称号 |
+| [`cdragon/avatar/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/avatar/zh_tw.json)、[`emotes`](https://static.communitydragon.org/2xko/latest/cdragon/emotes/zh_tw.json) | 虚拟形象的服装和表情动作 |
+| [`cdragon/finishers/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/finishers/zh_tw.json) | 终结特效，带视频 |
+| [`cdragon/stages/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/stages/zh_tw.json) | 场景 |
+| [`cdragon/fuses/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/fuses/zh_tw.json) | 引信（Fuse），也就是两名角色的组队方式 |
+| [`cdragon/names/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/names/zh_tw.json) | 只有所有内容的名称，适合搜索框 |
+
+**里面没有帧数和伤害数据**，因为我们能得到的游戏文件里没有。
+
+`latest` 是最新版本，`1.3.3` 这样的版本不会再变。
+
+```js
+const base = "https://static.communitydragon.org/2xko/latest/";
+const load = async (kind) => (await (await fetch(`${base}cdragon/${kind}/zh_tw.json`)).json())[kind];
+const [fighters, skins] = await Promise.all([load("fighters"), load("skins")]);
+
+const ahri = fighters.find(({ id }) => id === "ahri");
+ahri.nickname; // "九尾妖狐"
+const move = ahri.moves.find(({ id }) => id === "foxfire_blast");
+move.name;     // "魅火焚心"
+move.input;    // "S1"
+new URL(move.video, base).href; // 招式视频
+
+skins.filter(({ fighter }) => fighter === "ahri").map(({ name }) => name); // ["電玩女神 阿璃", "命運祕儀 阿璃", …]
+```
+
+每个文件都是一个对象，包含版本号 `version` 和列表。每个版本、每种语言都有全部字段，游戏里没有的内容是 `[]`、`""` 或 `null`。
+
+`id` 在所有语言里相同，文件之间用它互相引用。游戏的制作者在版本之间改过少数内容的名称。要跨版本跟踪同一样东西，请用不会改变的 `itemId`。
+
+## 语言
+
+一共有 12 种，写法[和英雄联盟一样](../getting-started/locales.md)：`ar_ae`、`de_de`、`en_us`、`es_es`、`es_mx`、`fr_fr`、`ja_jp`、`ko_kr`、`pt_br`、`th_th`、`tr_tr` 和 `zh_tw`。游戏**没有简体中文**，只有繁体中文（`zh_tw`），而 `0.5.1` 连繁体中文也没有。没有翻译的内容是英文，泰语里大部分名称都是这样。
+
+有些名称在游戏里只有全大写的写法，例如 `SKULLCRACK`。如果游戏在别处有同一名称的正常写法，这里就用正常写法，其余的保持全大写。
+
+## 角色
+
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/fighters/zh_tw.json fighters[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id`、`itemId` | string | 例如 `ahri`，以及她在游戏里的编号 |
+| `name`、`nickname` | string | 名称和称号 |
+| `bio`、`story` | string | 战斗风格的简短介绍，以及较长的背景故事 |
+| `skin`、`taunt` | string | 角色自带的皮肤和嘲讽的 `id` |
+| `portraits` | object | 图片路径，见下文 |
+| `moves` | object[] | 招式，见下一个表格 |
+| `videos` | object[] | 出招表里的全部视频 |
+| `augments` | object[] | 这名角色在生存模式里可以获得的强化：`id`、`name` 和 `description`。从 `1.2.3` 开始 |
+
+头像有 `small`（战斗中）、`large`、`largeGray`、`wide`（菜单里）、`screen` 和 `talking`。有些角色的最后两项是 `null`。
+
+列表里只有可以使用的角色。
+
+### 招式
+
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/fighters/zh_tw.json fighters[].moves[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id`、`name` | string | `id` 来自英文名 |
+| `kind` | string, null | `normal`、`special`、`super`、`ultimate`、`assist` 或 `superAssist` |
+| `input` | string, null | [按键](#按键) |
+| `bars` | number, null | 消耗几格能量，仅在游戏写明时才有 |
+| `description` | string | 说明 |
+| `notes` | string[] | 名称旁边的简短文字，例如使用条件 |
+| `video` | string, null | 视频 |
+
+> [!IMPORTANT]
+> 我们能得到的文件里没有招式列表本身，只有它的文本和视频。只有当游戏在某处写明了招式的按键、两者名称相同，或者超必杀技、终极技能、援护中只剩下一个没有对应时，我们才把它们对应起来。其他招式的 `input`、`kind` 和 `video` 是 `null`。在 `1.3.3` 里，401 个招式中有 124 个带按键：德莱厄斯的全部都有，亚索的只有两个。
+
+没有对应招式的视频仍然在 `videos` 里：
+
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/fighters/zh_tw.json fighters[].videos[] -->
+
+| 视频的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `input` | string, null | 视频里的按键 |
+| `label` | string | 制作者的叫法，例如 `jS2` |
+| `move` | string, null | 对应招式的 `id`，不确定时为 `null` |
+| `video` | string | |
+
+### 按键
+
+游戏里有好几种写法，这里统一成一种：
+
+| 写法 | 含义 |
+| --- | --- |
+| `L`、`M`、`H`、`S1`、`S2`、`T` | 轻攻击、中攻击、重攻击、必杀技 1、必杀技 2 和换人 |
+| `down+S1`、`down+forward+H` | 按住方向的同时按键。`forward` 是朝向对手的方向 |
+| `air L+M` | 两个键同时按下 |
+| `S1 > H` | 依次按下 |
+| `super S1`、`super S2` | 超必杀技 |
+| `S1+S2` | 终极技能 |
+| `forward+T`、`back+T`、`down+T` | 两种援护和超级援护 |
+| `air S2`、`run H`、`hold S1` | 在空中、奔跑时，或按住 |
+| `wraith S1`、`unbreakable down+S2`…… | 只在这名角色的特殊状态下可用 |
+
+## 皮肤
+
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/skins/zh_tw.json skins[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id`、`itemId`、`name`、`description` | string | |
+| `fighter` | string | 角色的 `id` |
+| `rarity` | string, null | 稀有度：`common`、`uncommon`、`rare`、`epic`、`legendary`、`mythic` 或 `ultimate` |
+| `isBase` | boolean | 是否为角色自带的皮肤 |
+| `picture` | string | |
+| `colours` | object[] | 炫彩，见下一个表格 |
+
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/skins/zh_tw.json skins[].colours[] -->
+
+| 炫彩的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id`、`itemId`、`name` | string | |
+| `isDefault` | boolean | 是否为皮肤原本的颜色 |
+| `rarity` | string, null | |
+| `picture` | string, null | 只有第一种颜色和少数其他颜色有图片 |
+
+## 收藏品
+
+嘲讽、贴纸、玩家卡面、称号、服装、表情动作、终结特效和场景都有这些字段：
+
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/titles/zh_tw.json titles[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id`、`itemId`、`name` | string | |
+| `description` | string | 常常为空，或者只简单写明来源 |
+| `fighter` | string, null | 相关角色的 `id` |
+| `rarity` | string, null | 和皮肤相同，很多是 `null` |
+
+称号没有其他字段。其余的还有：
+
+| 文件 | 字段 | 含义 |
+| --- | --- | --- |
+| `taunts` | `picture` | |
+| `stickers` | `picture`、`sheet` | `sheet` 是动态贴纸的所有画面拼成的一张图，其他贴纸为 `null` |
+| `cards` | `icon`、`picture`、`background`、`foreground` | 动态卡面有背景 `background` 和前景 `foreground`，`picture` 为 `null` |
+| `avatar` | `part`、`picture` | `part` 是穿戴的部位：`hat`、`hair`、`head`、`bodyUpper`、`bodyLower`、`hands`、`feet` 等 |
+| `emotes` | `isGroup`、`picture` | 两名玩家一起做的动作，`isGroup` 为 `true` |
+| `finishers` | `picture`、`video` | |
+| `stages` | `icon`、`picture` | |
+
+## 引信
+
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/fuses/zh_tw.json fuses[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id`、`itemId`、`name`、`description` | string | |
+| `isPlayable` | boolean | 仍在文件里但已经不能选择的为 `false` |
+| `icon` | string | |
+
+## 名称
+
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/names/zh_tw.json names[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `kind` | string | `fighter`、`move`、`skin`、`taunt`、`sticker`、`card`、`title`、`clothes`、`emote`、`finisher`、`stage` 或 `fuse` |
+| `key` | string | 在其他文件里的 `id`。招式前面带角色：`ahri/foxfire_blast` |
+| `name` | string | 翻译后的名称 |
+| `english` | string, optional | 英文名，和 `name` 不同时才有 |
+| `about` | string, optional | 角色的称号，或所属角色的名称 |
+| `tier` | string, optional | 稀有度 |
+| `icon` | string, optional | |
+
+用法和[英雄联盟的名称文件](../league/names.md)一样。
+
+## 图片和视频
+
+在路径前面加上版本的地址：`https://static.communitydragon.org/2xko/latest/` 加 `picture`。图片是 `.png`，视频是 `.mp4`。
