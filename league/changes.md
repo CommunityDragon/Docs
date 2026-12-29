@@ -36,11 +36,13 @@ const champions = numbers.find((group) => group.kind === "champions");
 for (const champion of champions?.entries ?? []) {
   for (const part of champion.parts) {
     for (const change of part.changes) {
-      console.log(champion.name.en, part.slot, change.what, change.from, "→", change.to);
+      if (change.what === "text") {
+        console.log(champion.name.en, part.slot, change.from?.en, "→", change.to?.en);
+      }
     }
   }
 }
-// Akshan E value.BaseDamage [ 8, 16 ] → [ 12, 21 ]
+// Akshan R Bullets execute minions and apply Lifesteal. … → Bullets execute minions and apply On-Hit … at 30% damage, …
 ```
 
 `numbers` has one group for each `kind` with changes: `champions`, `items`, `runes`, `augments`, `spells` (summoner spells), `units` (monsters, minions and turrets), `classic` (champions of League Classic) and `modes` (champions of other modes). A kind without changes is left out.
@@ -56,6 +58,7 @@ Each of its `entries` is one champion, item and so on:
 | `name` | object | `en` and `zh`. `zh` is left out when it is the same |
 | `picture` | string | Path below the folder of the patch on raw |
 | `parts` | object[] | A champion's abilities and base stats. Everything else has one part |
+| `modes` | string[], optional | The modes an augment is in: `CHERRY` is Arena and `KIWI` is ARAM: Mayhem |
 
 <!-- check https://explore.communitydragon.org/changes/lol/16.24.json numbers[].entries[].parts[] -->
 
@@ -75,21 +78,23 @@ Each change has a `what`, and the values `from` and `to`:
 | `ratio.TotalDamage.bonus ad` | How much of a stat is added to a number, here bonus attack damage |
 | `cooldown`, `cost`, `recharge` | Of an ability |
 | `price`, `combine`, `recipe` | Of an item. `combine` is the gold on top of its parts |
-| `text` | The description reads differently |
+| `text` | The sentences of the description that read differently, with their numbers filled in |
 
 - `from` and `to` are lists with one number per rank, or a single number when all ranks have the same. A list of 18 numbers has one per champion level.
 - One of them is `null` when the number is new or gone.
 - Shares are written as `0.6` for 60%.
-- For `text` they are objects with `en` and `zh`, and for `recipe` lists of items.
+- For `text` they are objects with `en` and `zh`, and for `recipe` lists of items. Each sentence is on a line of its own, and sentences that stayed the same are left out. Before patch 11.1 it is the whole description, with names such as `@TotalDamage@` in place of the numbers.
 - `mode` names the game mode when the number counts only there, and `by` the stat a number is multiplied with.
+
+Show the `text` first when there is one. A `value` alone can mislead, because Riot sometimes replaces one by another that means the opposite. In 16.24 Akshan's `OnHitDamageReduction` of 25% is gone and an `OnHitRatio` of 30% is new. The sentences say what that means: on-hit effects went from 25% to 30%.
 
 More names can appear with any patch. Show the ones you do not know as they are.
 
 ## New things
 
-`new` has a group for each kind of new things, such as `champions`, `skins`, `chromas`, `items`, `runes`, `icons`, `emotes`, `wards` and `companions` (Little Legends). `gone` counts the ones that were taken out.
+`new` has a group for each kind of new things, such as `champions`, `skins`, `chromas`, `items`, `runes`, `augments`, `icons`, `emotes`, `wards` and `companions` (Little Legends). `gone` counts the ones that were taken out.
 
-<!-- check https://explore.communitydragon.org/changes/lol/16.24.json new[].list[] -->
+<!-- check https://explore.communitydragon.org/changes/lol/16.21.json new[].list[] -->
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -99,6 +104,7 @@ More names can appear with any patch. Show the ones you do not know as they are.
 | `champion` | string, optional | Whose skin it is |
 | `rarity` | string, optional | Such as `epic` |
 | `count` | number, optional | For chromas, how many new ones the skin has |
+| `modes` | string[], optional | The modes an augment is in |
 
 ## The list of files
 

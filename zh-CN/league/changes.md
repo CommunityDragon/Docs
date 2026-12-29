@@ -36,11 +36,15 @@ const champions = numbers.find((group) => group.kind === "champions");
 for (const champion of champions?.entries ?? []) {
   for (const part of champion.parts) {
     for (const change of part.changes) {
-      console.log(champion.name.zh, part.slot, change.what, change.from, "→", change.to);
+      if (change.what === "text") {
+        const from = change.from?.zh ?? change.from?.en;
+        const to = change.to?.zh ?? change.to?.en;
+        console.log(champion.name.zh, part.slot, from, "→", to);
+      }
     }
   }
 }
-// 影哨 阿克尚 E value.BaseDamage [ 8, 16 ] → [ 12, 21 ]
+// 影哨 阿克尚 E … 摆荡时，攻击特效的效能为25%。 … → … 攻击施加命中和攻击特效的效能为30%。 …
 ```
 
 `numbers` 按 `kind` 分组，每组是一种有改动的内容：`champions`（英雄）、`items`（装备）、`runes`（符文）、`augments`（强化符文）、`spells`（召唤师技能）、`units`（野怪、小兵和防御塔）、`classic`（League Classic 的英雄）和 `modes`（其他模式的英雄）。没有改动的种类不会出现。
@@ -56,6 +60,7 @@ for (const champion of champions?.entries ?? []) {
 | `name` | object | `en` 和 `zh`。两者相同时没有 `zh` |
 | `picture` | string | raw 上该版本文件夹下的路径 |
 | `parts` | object[] | 英雄的技能和基础属性。其他内容只有一项 |
+| `modes` | string[], optional | 强化符文出现在哪些模式：`CHERRY` 是斗魂竞技场，`KIWI` 是海克斯大乱斗 |
 
 <!-- check https://explore.communitydragon.org/changes/lol/16.24.json numbers[].entries[].parts[] -->
 
@@ -75,21 +80,23 @@ for (const champion of champions?.entries ?? []) {
 | `ratio.TotalDamage.bonus ad` | 数值的加成，这里是额外攻击力加成 |
 | `cooldown`、`cost`、`recharge` | 技能的冷却时间、消耗和充能时间 |
 | `price`、`combine`、`recipe` | 装备的总价、合成费用和配方 |
-| `text` | 描述文字变了 |
+| `text` | 描述里有变化的句子，数值已经填好 |
 
 - `from` 和 `to` 是列表，每个技能等级一个数；所有等级都相同时只有一个数。有 18 个数的列表对应英雄的 18 个等级。
 - 数值是新增的或被删除时，其中一个是 `null`。
 - 比例写成 `0.6`，表示 60%。
-- `text` 的值是带 `en` 和 `zh` 的对象，`recipe` 的值是装备列表。
+- `text` 的值是带 `en` 和 `zh` 的对象，`recipe` 的值是装备列表。`text` 里每个句子占一行，没有变化的句子不会列出。11.1 之前的版本是整段描述，数值的位置是 `@TotalDamage@` 这样的名称。
 - `mode` 表示这个数值只在哪个模式里有效，`by` 表示数值与哪个属性相乘。
+
+有 `text` 时请先显示它。单看一个 `value` 可能会误解，因为拳头有时会用意思相反的数值替换原来的数值。在 16.24 里，阿克尚的 `OnHitDamageReduction`（25%）被删除，新增了 `OnHitRatio`（30%）。句子说明了实际的改动：攻击特效的效能从 25% 变成 30%。
 
 每个版本都可能出现新的名称。遇到不认识的，原样显示即可。
 
 ## 新增内容
 
-`new` 也按 `kind` 分组，例如 `champions`、`skins`（皮肤）、`chromas`（炫彩）、`items`、`runes`、`icons`（图标）、`emotes`（表情）、`wards`（守卫皮肤）和 `companions`（小小英雄）。`gone` 是被移除的数量。
+`new` 也按 `kind` 分组，例如 `champions`、`skins`（皮肤）、`chromas`（炫彩）、`items`、`runes`、`augments`（强化符文）、`icons`（图标）、`emotes`（表情）、`wards`（守卫皮肤）和 `companions`（小小英雄）。`gone` 是被移除的数量。
 
-<!-- check https://explore.communitydragon.org/changes/lol/16.24.json new[].list[] -->
+<!-- check https://explore.communitydragon.org/changes/lol/16.21.json new[].list[] -->
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
@@ -99,6 +106,7 @@ for (const champion of champions?.entries ?? []) {
 | `champion` | string, optional | 皮肤属于哪个英雄 |
 | `rarity` | string, optional | 例如 `epic` |
 | `count` | number, optional | 炫彩：这款皮肤新增了几个 |
+| `modes` | string[], optional | 强化符文出现在哪些模式 |
 
 ## 文件列表
 
