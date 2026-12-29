@@ -1,0 +1,182 @@
+---
+title: 版本改动
+description: 用 JSON 读取英雄联盟每个版本改动了哪些英雄、装备和符文，新增了什么，以及哪些文件不同。
+order: 15
+---
+
+# 版本改动
+
+[explore 上的“版本改动”](https://explore.communitydragon.cn/lol/latest/?view=changes)把英雄联盟的每个版本与上一个版本对比，也把测试服与正式服对比。页面上的内容全部来自几个文件，你的程序也可以直接读取。从 7.2 起的每个版本都有。
+
+地址都以 `https://explore.communitydragon.org/changes/lol/` 开头：
+
+| 文件 | 内容 |
+| --- | --- |
+| [`index.json`](https://explore.communitydragon.org/changes/lol/index.json) | 所有版本，最新的在前，以及每个版本改动的数量。`pbe` 排在最前面 |
+| [`16.24.json`](https://explore.communitydragon.org/changes/lol/16.24.json) | 一个版本：新增内容和改动的数值 |
+| [`pbe.json`](https://explore.communitydragon.org/changes/lol/pbe.json) | 测试服与正式服的不同之处 |
+| [`history/champions/ahri.json`](https://explore.communitydragon.org/changes/lol/history/champions/ahri.json) | 所有改动过阿狸的版本，最新的在前 |
+| [`16.24.files.txt`](https://explore.communitydragon.org/changes/lol/16.24.files.txt) | 所有新增、不同、移动或删除的文件 |
+
+这些内容来自游戏文件，而不是拳头的版本公告。所以这里也有没有公布过的改动；反过来，如果某个机制变了，但数值和描述都没有变，这里就看不到。新版本的文件夹在 raw 上准备好之后，大约一小时内就会出现在这里。
+
+## 一个版本的数值
+
+```js
+const changes = "https://explore.communitydragon.org/changes/lol/";
+const { numbers } = await (await fetch(changes + "16.24.json")).json();
+
+const champions = numbers.find((group) => group.kind === "champions");
+for (const champion of champions?.entries ?? []) {
+  for (const part of champion.parts) {
+    for (const change of part.changes) {
+      console.log(champion.name.zh, part.slot, change.what, change.from, "→", change.to);
+    }
+  }
+}
+// 影哨 阿克尚 E value.BaseDamage [ 8, 16 ] → [ 12, 21 ]
+```
+
+`numbers` 按 `kind` 分组，每组是一种有改动的内容：`champions`（英雄）、`items`（装备）、`runes`（符文）、`augments`（强化符文）、`spells`（召唤师技能）、`units`（野怪、小兵和防御塔）、`classic`（League Classic 的英雄）和 `modes`（其他模式的英雄）。没有改动的种类不会出现。
+
+`entries` 里的每一项是一个英雄、一件装备等等：
+
+<!-- check https://explore.communitydragon.org/changes/lol/16.24.json numbers[].entries[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id` | number | 与其他文件里相同的 id。`units` 没有 id |
+| `key` | string, optional | 英雄或单位在文件里的名称，例如 `MonkeyKing`。改成小写就是 `history/` 里的文件名；其他内容用 `id` 作文件名 |
+| `name` | object | `en` 和 `zh`。两者相同时没有 `zh` |
+| `picture` | string | raw 上该版本文件夹下的路径 |
+| `parts` | object[] | 英雄的技能和基础属性。其他内容只有一项 |
+
+<!-- check https://explore.communitydragon.org/changes/lol/16.24.json numbers[].entries[].parts[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `slot` | string, optional | `base` 是基础属性，`attack` 是普通攻击，`P` 是被动，其余是 `Q`、`W`、`E`、`R` |
+| `name` | object, optional | 技能的名称 |
+| `picture` | string, optional | 技能的图标 |
+| `changes` | object[] | 不同之处 |
+
+每个改动都有 `what`，以及改动前后的值 `from` 和 `to`：
+
+| `what` | 含义 |
+| --- | --- |
+| `stat.armor` | 英雄或装备的属性，这里是护甲 |
+| `value.BaseDamage` | 技能的一个数值，名称是拳头起的 |
+| `ratio.TotalDamage.bonus ad` | 数值的加成，这里是额外攻击力加成 |
+| `cooldown`、`cost`、`recharge` | 技能的冷却时间、消耗和充能时间 |
+| `price`、`combine`、`recipe` | 装备的总价、合成费用和配方 |
+| `text` | 描述文字变了 |
+
+- `from` 和 `to` 是列表，每个技能等级一个数；所有等级都相同时只有一个数。有 18 个数的列表对应英雄的 18 个等级。
+- 数值是新增的或被删除时，其中一个是 `null`。
+- 比例写成 `0.6`，表示 60%。
+- `text` 的值是带 `en` 和 `zh` 的对象，`recipe` 的值是装备列表。
+- `mode` 表示这个数值只在哪个模式里有效，`by` 表示数值与哪个属性相乘。
+
+每个版本都可能出现新的名称。遇到不认识的，原样显示即可。
+
+## 新增内容
+
+`new` 也按 `kind` 分组，例如 `champions`、`skins`（皮肤）、`chromas`（炫彩）、`items`、`runes`、`icons`（图标）、`emotes`（表情）、`wards`（守卫皮肤）和 `companions`（小小英雄）。`gone` 是被移除的数量。
+
+<!-- check https://explore.communitydragon.org/changes/lol/16.24.json new[].list[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id` | number | 客户端文件里的 id，见[皮肤](skins.md)、[装备](items.md)和[其他外观](cosmetics.md) |
+| `name` | object | `en` 和 `zh` |
+| `picture` | string | raw 上该版本文件夹下的路径 |
+| `champion` | string, optional | 皮肤属于哪个英雄 |
+| `rarity` | string, optional | 例如 `epic` |
+| `count` | number, optional | 炫彩：这款皮肤新增了几个 |
+
+## 文件列表
+
+`16.24.files.txt` 每行一个文件，第一个字符表示它怎么了：
+
+| 行 | 含义 |
+| --- | --- |
+| `+ 路径` | 新增 |
+| `~ 路径` | 内容不同 |
+| `- 路径` | 已删除 |
+| `> 旧路径`、制表符、`新路径` | 同一个文件换了名称 |
+
+路径从 [raw](https://raw.communitydragon.cn/16.24/) 上该版本的文件夹算起。一个列表可能超过 50,000 行。下面的例子列出一个版本的新原画：
+
+```python
+import urllib.request
+
+url = "https://explore.communitydragon.org/changes/lol/16.24.files.txt"
+request = urllib.request.Request(url, headers={"User-Agent": "my-league-tool"})
+for line in urllib.request.urlopen(request).read().decode().splitlines():
+    if line.startswith("+ ") and "_splash_uncentered_" in line:
+        print("https://raw.communitydragon.org/16.24/" + line[2:])
+```
+
+## 哪些版本动过一个文件
+
+把文件在版本文件夹下的路径接在 `https://explore.communitydragon.org/changes/lol/files/` 后面。以阿狸的数据为例，就是 [`game/data/characters/ahri/ahri.bin`](https://explore.communitydragon.org/changes/lol/files/game/data/characters/ahri/ahri.bin)：
+
+<!-- check https://explore.communitydragon.org/changes/lol/files/game/data/characters/ahri/ahri.bin . -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `path` | string | 你查询的路径 |
+| `since` | string | 对比过的最早版本 |
+| `patches` | object[] | 动过这个文件的版本，从新到旧。没有版本动过它时为空，从未存在过的路径也是如此 |
+
+<!-- check https://explore.communitydragon.org/changes/lol/files/game/assets/characters/brand/skins/base/particles/brand_base_cape_nebula.brand_vfx_vu.png patches[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `patch` | string | 版本号，或 `pbe` |
+| `fate` | string | `added`（新增）、`changed`（改动）、`moved`（移动）或 `removed`（删除） |
+| `from` | string, optional | 文件被移动时，它之前的路径。列表中更早的版本说的都是那个路径 |
+| `to` | string, optional | 文件离开这个路径时，它去了哪里 |
+
+## 云顶之弈
+
+[云顶之弈的版本改动](https://explore.communitydragon.cn/tft/latest/?view=changes)使用相同结构的文件，地址以 `https://explore.communitydragon.org/changes/tft/` 开头：
+
+| 文件 | 内容 |
+| --- | --- |
+| [`index.json`](https://explore.communitydragon.org/changes/tft/index.json) | 所有版本，最新的在前 |
+| [`19.2.json`](https://explore.communitydragon.org/changes/tft/19.2.json)、[`pbe.json`](https://explore.communitydragon.org/changes/tft/pbe.json) | 一个版本，或者测试服与正式服的不同之处 |
+| [`history/champions/aphelios19.json`](https://explore.communitydragon.org/changes/tft/history/champions/aphelios19.json) | 所有改动过第 19 赛季厄斐琉斯的版本 |
+| [`champions.json`](https://explore.communitydragon.org/changes/tft/champions.json) | 这些文件里每个赛季的英雄，最新的赛季在前 |
+
+云顶之弈没有文件列表。与英雄联盟不同的地方：
+
+- 种类有 `champions`（英雄）、`traits`（羁绊）、`items`（装备）和 `augments`（强化符文）。每一项有 `key`，没有 `id`；`history/` 里的文件名就是这个 `key`。
+- 英雄的 `parts` 里，`slot` 是 `base`（基础属性）或 `ability`（技能）。
+- `per` 说明多个数值分别对应什么：`star` 是一星、二星和三星；`units` 是 `units` 字段里的英雄数量，例如 `[2, 4, 6]`。
+- 游戏里以百分比显示的数值，`percent` 为 `true`：`0.15` 就是 15%。
+- `what` 还可能是 `gold`（英雄费用）、`traits`（羁绊）、`role`（定位）、`tier`（强化符文的品质）或 `units`（羁绊需要的英雄数量）。
+- `text` 里的数值已经填好。
+
+<!-- check https://explore.communitydragon.org/changes/tft/champions.json [] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `key` | string | 英雄在文件里的名称，带赛季编号：`aphelios19` |
+| `name` | object | `en` 和 `zh` |
+| `picture` | string | 头像在 `patch` 文件夹下的路径 |
+| `patch` | string | 有这个英雄的最新版本 |
+| `set` | number | 所属赛季 |
+| `cost` | number | 费用（金币） |
+
+## 文件内部有什么不同
+
+在 explore 上选中一个文件，然后在详情里点击“对比版本”。页面会把两个版本并排显示：JSON 和 `.bin` 文件逐个数值对比，文本文件逐行对比，图片并排显示并标出不同的地方。explore 上的每个游戏、任意两个版本都可以对比。
+
+地址里写明了文件和版本，所以可以直接分享链接。下面是 16.6 中的阿狸与 16.5 的对比：
+
+```text
+https://explore.communitydragon.cn/lol/16.6/game/data/characters/ahri/?view=compare&file=ahri.bin.json&with=16.5
+```
+
+不写 `with` 时，会与前一个版本对比。
