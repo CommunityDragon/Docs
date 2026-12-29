@@ -64,4 +64,4 @@ TFT's own client, VALORANT and 2XKO are made with Unreal Engine, and Legends of 
 | Text tables | `.json` |
 | Sounds | `.ogg`, sometimes in a `.zip`. See [Sounds](../sounds.md) |
 
-There are no finished lists of characters or cards with all their numbers, as League has them. What you get is pictures, texts and sounds, and folder names that follow a pattern. Each page explains the pattern of its game.
+TFT also has [lists of its champions, traits, items and augments](tft-numbers.md) with all their numbers. For the other three there are no such lists: what you get is pictures, texts and sounds, and folder names that follow a pattern. Each page explains the pattern of its game.

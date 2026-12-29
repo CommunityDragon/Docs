@@ -12,7 +12,7 @@ order: 30
 | --- | --- | --- |
 | [`plugins/rcp-be-lol-game-data/global/`](https://raw.communitydragon.cn/latest/plugins/rcp-be-lol-game-data/global/) | 客户端的数据：整理好的 JSON 文件，带有名称、文本和图片路径 | 几乎所有用途 |
 | [`game/`](https://raw.communitydragon.cn/latest/game/) | 游戏本体的文件：贴图、[bin 文件](../binfile.md)、文本表 | 准确数值、游戏内图片 |
-| [`cdragon/`](https://raw.communitydragon.cn/latest/cdragon/) | CommunityDragon 根据前两部分生成的文件 | [带数值的技能描述](ability-numbers.md)、[装备、符文和强化符文](item-numbers.md)、[云顶之弈](../games/tft.md)、[斗魂竞技场强化符文](augments.md)、[文件清单](../getting-started/bulk-downloads.md) |
+| [`cdragon/`](https://raw.communitydragon.cn/latest/cdragon/) | CommunityDragon 根据前两部分生成的文件 | [带数值的技能描述](ability-numbers.md)、[装备、符文和强化符文](item-numbers.md)、[云顶之弈](../games/tft-numbers.md)、[斗魂竞技场强化符文](augments.md)、[文件清单](../getting-started/bulk-downloads.md) |
 
 先从第一个文件夹看起。中文 JSON 在 [`zh_cn/v1/`](https://raw.communitydragon.cn/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/)，英文 JSON 和所有图片在 [`default/v1/`](https://raw.communitydragon.cn/latest/plugins/rcp-be-lol-game-data/global/default/v1/)。两边的文件名和 id 完全相同，只有皮肤的[稀有度](skins.md#国服的稀有度)不一样。这几页里把地址简写成 `v1/…`，链接指向中文文件。
 

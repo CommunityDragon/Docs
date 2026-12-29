@@ -35,7 +35,7 @@ found[0]; // { kind: "item", key: "3078", name: "Stärke der Dreieinigkeit", eng
 | `about` | string, optional | A champion's title, the champion of an ability, or the tree of a rune |
 | `icon` | string | Path of the picture in the patch folder |
 
-With the `key` you find the rest. Look at the `kind` too: the item Trinity Force and an augment are both `3078`.
+TFT has [such a file too](../games/tft-numbers.md#names). With the `key` you find the rest. Look at the `kind` too: the item Trinity Force and an augment are both `3078`.
 
 | Kind | File |
 | --- | --- |

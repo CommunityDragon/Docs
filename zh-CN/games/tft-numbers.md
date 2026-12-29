@@ -1,0 +1,164 @@
+---
+title: 带数值的弈子、羁绊、装备和强化符文
+description: 最新赛季云顶之弈的全部内容：说明里已填好数值，每个星级都有，共 20 种语言。
+order: 1.5
+---
+
+# 带数值的弈子、羁绊、装备和强化符文
+
+[大数据文件](tft.md#数据文件)包含所有赛季，数值要自己填进说明。这里的文件只有一个赛季，体积小，而且说明已经填好数值：
+
+```text
+变为蜘蛛形态，获得280/330/400 (法术加成)生命值。
+```
+
+`19.1` 起的每个版本以及 `18.7` 的 `cdragon/` 里都有这些文件。explore 上的[云顶之弈英雄与羁绊](https://explore.communitydragon.cn/tft/latest/?view=tftset)可以直接查看这些内容。
+
+| [`tft/latest/`](https://explore.communitydragon.cn/tft/latest/) 里的文件 | 内容 |
+| --- | --- |
+| [`cdragon/champions/{语言}.json`](https://static.communitydragon.org/tft/latest/cdragon/champions/zh_cn.json) | 弈子，带一星、二星、三星的属性和技能 |
+| [`cdragon/traits/{语言}.json`](https://static.communitydragon.org/tft/latest/cdragon/traits/zh_cn.json) | 羁绊，以及每一档的效果 |
+| [`cdragon/items/{语言}.json`](https://static.communitydragon.org/tft/latest/cdragon/items/zh_cn.json) | 散件、成装、纹章、光明装备、奥恩神器等 |
+| [`cdragon/augments/{语言}.json`](https://static.communitydragon.org/tft/latest/cdragon/augments/zh_cn.json) | 强化符文，带等级 |
+| [`cdragon/names/{语言}.json`](https://static.communitydragon.org/tft/latest/cdragon/names/zh_cn.json) | 只有以上所有内容的名称，适合搜索框 |
+
+`latest` 是正式服当前的赛季，`pbe` 是测试服的赛季，`19.2` 这样的版本不会再变。语言是云顶之弈自带的 20 种，写法[和英雄联盟一样](../getting-started/locales.md)，但没有希腊语、罗马尼亚语和印尼语，另有新加坡中文 `zh_sg`。
+
+```js
+const base = "https://static.communitydragon.org/tft/latest/";
+const load = async (kind) => (await (await fetch(`${base}cdragon/${kind}/zh_cn.json`)).json())[kind];
+const [champions, traits] = await Promise.all([load("champions"), load("traits")]);
+
+const elise = champions.find(({ key }) => key === "elise");
+elise.stats.health;        // [700, 1260, 2268]
+elise.ability.description; // "变为蜘蛛形态，获得280/330/400 (法术加成)生命值。…"
+elise.traits.map((key) => traits.find((trait) => trait.key === key).name); // ["离子火花", "主唱"]
+base + elise.portrait;     // 头像
+```
+
+每个文件都是一个对象，包含赛季编号 `set` 和列表。每一项都有简短的 `key`，所有语言相同，文件之间用它互相引用。`id` 是 Riot API 和大数据文件里的名称。
+
+## 说明
+
+| 字段 | 含义 |
+| --- | --- |
+| `description` | 带数值的说明。`90/135/200` 是一星、二星、三星的数值 |
+| `markup` | 保留游戏标签的说明，可以用来上色；[每个数值](../league/ability-numbers.md#描述里的数值)外面也有一个标签 |
+| `values` | 所有数值，以游戏里的名称为键：列表里有一个数值，或每个星级各一个 |
+| `live` | 只有对局进行时才知道的占位符，例如随阶段提高的伤害。它们仍然以 `@Name@` 的形式留在说明里 |
+
+## 弈子
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/champions/zh_cn.json champions[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `key`, `id`, `name` | string | 名称有翻译 |
+| `cost` | number | 费用 |
+| `role` | string | `APCaster`、`ADTank` 等 |
+| `traits` | string[] | 羁绊的 `key` |
+| `icon`, `portrait`, `splash` | string | 图片路径，见[下文](#图片) |
+| `stats` | object | 见下表 |
+| `ability` | object | `name`、`icon` 和[说明](#说明) |
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/champions/zh_cn.json champions[].stats -->
+
+| 属性 | 类型 | 说明 |
+| --- | --- | --- |
+| `health` | number[], null | 一星、二星、三星的生命值。少数弈子（例如提伯斯）的生命值不在文件里，为 `null` |
+| `attackDamage` | number[] | 一星、二星、三星的攻击力 |
+| `attackSpeed` | number | 每秒攻击次数 |
+| `armor`, `magicResist` | number | |
+| `mana`, `startingMana` | number | 施放技能需要的法力值，以及回合开始时的法力值 |
+| `range` | number | 以格为单位 |
+| `critChance`, `critDamage` | number | `0.25` 是 25%，`1.4` 是 140% |
+
+## 羁绊
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/traits/zh_cn.json traits[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `key`, `id`, `name`, `icon` | string | 图标是透明背景上的白色图案 |
+| `isUnique` | boolean | 只属于一名弈子 |
+| `description` | string | 完整说明 |
+| `intro` | string | 不含各档效果的说明 |
+| `levels` | object[] | 见下表 |
+| `champions` | string[] | 拥有该羁绊的弈子的 `key` |
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/traits/zh_cn.json traits[].levels[] -->
+
+| 每一档的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `units` | number | 需要的数量 |
+| `upTo` | number, null | 到下一档之前的最大数量，最高一档为 `null` |
+| `counts` | string | `champions`；如果羁绊计算的是弈子的星级总和，则为 `stars` |
+| `style` | string | `bronze`、`silver`、`gold`、`prismatic` 或 `unique` |
+| `description`, `markup` | string | 这一档的效果 |
+| `values` | object | 这一档的数值 |
+
+## 装备
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/items/zh_cn.json items[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `key`, `id`, `name`, `icon` | string | |
+| `kind` | string | `component`（散件）、`craftable`（两件散件合成）、`emblem`（纹章）、`radiant`（光明装备）、`artifact`、`support`、`consumable` 或 `special` |
+| `stats` | object | 提供的属性：`health`、`armor`、`magicResist`、`mana` 和 `manaRegen` 与游戏显示相同，其他都是比例：`0.6` 是 60% |
+| `from`, `to` | string[] | 两件散件的 `key`，以及能合成的装备的 `key` |
+| `isUnique` | boolean | 一名弈子只能携带一件 |
+| `trait` | string, optional | 纹章提供的羁绊的 `key` |
+| `radiant`, `normal` | string, optional | 光明版本或普通版本的 `key` |
+| `description`, `markup` | string | [说明](#说明) |
+| `values` | object | |
+| `live` | string[], optional | |
+
+## 强化符文
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/augments/zh_cn.json augments[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `key`, `id`, `name`, `icon` | string | |
+| `tier` | string | `silver`、`gold` 或 `prismatic` |
+| `traits` | string[] | 相关羁绊的 `key` |
+| `description`, `markup` | string | [说明](#说明) |
+| `values` | object | |
+| `live` | string[], optional | |
+
+## 名称
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/names/zh_cn.json names[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `kind` | string | `champion`、`ability`、`trait`、`item` 或 `augment` |
+| `key` | string | 在其他文件里的 `key`。技能用的是所属弈子的 `key` |
+| `name` | string | 有翻译 |
+| `english` | string, optional | 与译名不同时的英文名 |
+| `about` | string, optional | 弈子的羁绊，或技能所属的弈子 |
+| `tier` | string, optional | 只有强化符文才有 |
+| `icon` | string | |
+
+用法和[英雄联盟的名称文件](../league/names.md)一样。
+
+## 图片
+
+在路径前面加上版本的地址：`https://static.communitydragon.org/tft/latest/` 加 `icon`。
+
+强化符文的图标是**黑底红色图案，带蓝色光晕**，因为游戏会按等级上色。在浏览器里用 SVG 滤镜可以做到同样的效果。下面的例子显示为金色：
+
+```html
+<svg width="0" height="0">
+  <filter id="gold" color-interpolation-filters="sRGB">
+    <feColorMatrix values="0 0 0 0 1  0 0 0 0 .82  0 0 0 0 .38  1 0 .4 0 0" />
+  </filter>
+</svg>
+<img style="filter: url(#gold)" alt="值得等待"
+  src="https://static.communitydragon.org/tft/latest/tft/plugins/gamefeatures/augment_shared/content/worththewait/t_augmenticon_worththewait.png">
+```
+
+## 已经在读取 raw 的程序
+
+已经使用 raw 的程序在那里也能找到同样的文件：[`latest`](https://raw.communitydragon.org/latest/cdragon/tft/champions/zh_cn.json) 和 [`pbe`](https://raw.communitydragon.org/pbe/cdragon/tft/champions/zh_cn.json) 的 `cdragon/tft/champions/zh_cn.json`，就在大数据文件旁边。这时图片在 `game/` 下面：`https://raw.communitydragon.org/latest/game/` 加 `icon`。

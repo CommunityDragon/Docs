@@ -8,10 +8,11 @@ order: 1
 
 | What | Where |
 | --- | --- |
+| **Finished lists**: champions, traits, items and augments of the newest set with the numbers in their texts | [TFT with its numbers](tft-numbers.md) |
 | **The data file**: units, traits, items and augments of set 19 and most earlier sets, with numbers, texts and icons | [`raw/latest/cdragon/tft/`](https://raw.communitydragon.org/latest/cdragon/tft/) |
 | **The files of the TFT client**: pictures, texts, sounds and videos | [`explore/tft/latest/`](https://explore.communitydragon.org/tft/latest/) |
 
-To try the data first, use the [team planner](https://explore.communitydragon.org/tft/latest/?view=tftplan) on explore.
+To see the data first, open [TFT champions and traits](https://explore.communitydragon.org/tft/latest/?view=tftset) or the [team planner](https://explore.communitydragon.org/tft/latest/?view=tftplan) on explore.
 
 > [!NOTE]
 > TFT left the League client with set 19 and has a client of its own. The data file joins both: sets 18 and 19 from the TFT client, earlier sets from League. Under a League patch number, such as `16.24/cdragon/tft/`, you get only what League had: no set 19, and set 18 without most ability numbers.

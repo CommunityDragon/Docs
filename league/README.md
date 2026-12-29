@@ -12,7 +12,7 @@ League comes in two parts, and each patch folder on raw holds both:
 | --- | --- | --- |
 | [`plugins/rcp-be-lol-game-data/global/default/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/) | Data of the League client: finished JSON files with names, texts and picture paths | Almost everything |
 | [`game/`](https://raw.communitydragon.org/latest/game/) | Files of the game itself: textures, [bin files](../binfile.md), text tables | Exact numbers, in-game pictures |
-| [`cdragon/`](https://raw.communitydragon.org/latest/cdragon/) | Files CommunityDragon builds from the two above | [Abilities](ability-numbers.md), [items, runes and augments](item-numbers.md) with their numbers, [TFT](../games/tft.md), [Arena augments](augments.md), [file lists](../getting-started/bulk-downloads.md) |
+| [`cdragon/`](https://raw.communitydragon.org/latest/cdragon/) | Files CommunityDragon builds from the two above | [Abilities](ability-numbers.md), [items, runes and augments](item-numbers.md) with their numbers, [TFT](../games/tft-numbers.md), [Arena augments](augments.md), [file lists](../getting-started/bulk-downloads.md) |
 
 Start in the first folder. Its JSON files are in [`v1/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/), and these pages shorten their addresses to `v1/…`.
 

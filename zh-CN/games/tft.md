@@ -8,10 +8,11 @@ order: 1
 
 | 内容 | 位置 |
 | --- | --- |
+| **整理好的列表**：最新赛季的弈子、羁绊、装备和强化符文，说明里已填好数值 | [带数值的云顶之弈数据](tft-numbers.md) |
 | **数据文件**：第 19 赛季和大多数以前赛季的弈子、羁绊、装备和强化符文，带数值、文本和图标 | [`raw/latest/cdragon/tft/`](https://raw.communitydragon.cn/latest/cdragon/tft/) |
 | **独立客户端的文件**：图片、文本、声音和视频 | [`explore/tft/latest/`](https://explore.communitydragon.cn/tft/latest/) |
 
-想先看看这些数据，可以打开 explore 上的[阵容规划器](https://explore.communitydragon.cn/tft/latest/?view=tftplan)。
+想先看看这些数据，可以打开 explore 上的[云顶之弈英雄与羁绊](https://explore.communitydragon.cn/tft/latest/?view=tftset)或[阵容规划器](https://explore.communitydragon.cn/tft/latest/?view=tftplan)。
 
 > [!NOTE]
 > 从第 19 赛季开始，云顶之弈离开了英雄联盟客户端，改用独立客户端。数据文件把两边合在一起：第 18、19 赛季来自独立客户端，更早的赛季来自英雄联盟。如果使用英雄联盟的版本号，例如 `16.24/cdragon/tft/`，得到的只是英雄联盟客户端里原有的内容：没有第 19 赛季，第 18 赛季也缺少大部分技能数值。

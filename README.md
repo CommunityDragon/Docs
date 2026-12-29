@@ -28,7 +28,7 @@ That is the list of League champions of the newest patch. [Getting started](gett
 | See what a League or TFT patch changed | [What changed in a patch](league/changes.md) |
 | Move from Data Dragon | [Coming from Data Dragon](league/data-dragon.md) |
 | Use TFT, VALORANT, 2XKO or Legends of Runeterra files | [Other games](games/README.md) |
-| Read exact numbers of abilities, items, runes or augments | [Abilities](league/ability-numbers.md), [items, runes and augments](league/item-numbers.md) with their numbers |
+| Read exact numbers of abilities, items, runes or augments | [Abilities](league/ability-numbers.md), [items, runes and augments](league/item-numbers.md) with their numbers, [the same for TFT](games/tft-numbers.md) |
 | Work out numbers from the game files yourself | [Bin files](binfile.md) and [tooltips](league/tooltips.md) |
 | Download many files | [Bulk downloads](getting-started/bulk-downloads.md) |
 | Count your requests, or let people log in to your site with their CommunityDragon account | [Keys and logins](accounts.md) |
@@ -39,7 +39,7 @@ That is the list of League champions of the newest patch. [Getting started](gett
 | Game | Where | Versions |
 | --- | --- | --- |
 | League of Legends | [raw.communitydragon.org](https://raw.communitydragon.org/) | Every patch since 7.1, `latest` and `pbe` |
-| Teamfight Tactics | [data in the League folders](games/tft.md), [client files on explore](https://explore.communitydragon.org/tft/) | Data with every League patch, client files since 18.1 |
+| Teamfight Tactics | [data](games/tft.md), [client files on explore](https://explore.communitydragon.org/tft/) | Data with every League patch, client files since 18.1 |
 | VALORANT | [explore.communitydragon.org/val](https://explore.communitydragon.org/val/) | Since 1.07 |
 | 2XKO | [explore.communitydragon.org/2xko](https://explore.communitydragon.org/2xko/) | Since 0.5.1 |
 | Legends of Runeterra | [explore.communitydragon.org/lor](https://explore.communitydragon.org/lor/) | Since 0.7.0 |

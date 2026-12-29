@@ -28,7 +28,7 @@ curl https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/
 | 查看英雄联盟或云顶之弈某个版本改了什么 | [版本改动](league/changes.md) |
 | 从 Data Dragon 迁移过来 | [从 Data Dragon 迁移](league/data-dragon.md) |
 | 使用云顶之弈、无畏契约、2XKO 或符文大地传说的文件 | [其他游戏](games/README.md) |
-| 读取技能、装备、符文或强化符文的准确数值 | [带数值的技能描述](league/ability-numbers.md)、[装备、符文和强化符文](league/item-numbers.md) |
+| 读取技能、装备、符文或强化符文的准确数值 | [带数值的技能描述](league/ability-numbers.md)、[装备、符文和强化符文](league/item-numbers.md)、[云顶之弈](games/tft-numbers.md) |
 | 自己从游戏文件里计算数值 | [bin 文件](binfile.md)和[技能描述](league/tooltips.md) |
 | 下载大量文件 | [批量下载](getting-started/bulk-downloads.md) |
 | 统计自己的请求次数，或让用户用 CommunityDragon 账号登录你的网站 | [密钥和登录](accounts.md) |
@@ -39,7 +39,7 @@ curl https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/
 | 游戏 | 地址 | 版本 |
 | --- | --- | --- |
 | 英雄联盟 | [raw.communitydragon.cn](https://raw.communitydragon.cn/) | 7.1 起的每个版本，以及 `latest` 和 `pbe` |
-| 云顶之弈 | [英雄联盟目录里的数据](games/tft.md)、[explore 上的客户端文件](https://explore.communitydragon.cn/tft/) | 数据随英雄联盟的每个版本更新，客户端文件从 18.1 开始 |
+| 云顶之弈 | [数据](games/tft.md)、[explore 上的客户端文件](https://explore.communitydragon.cn/tft/) | 数据随英雄联盟的每个版本更新，客户端文件从 18.1 开始 |
 | 无畏契约 | [explore.communitydragon.cn/val](https://explore.communitydragon.cn/val/) | 从 1.07 开始 |
 | 2XKO | [explore.communitydragon.cn/2xko](https://explore.communitydragon.cn/2xko/) | 从 0.5.1 开始 |
 | 符文大地传说 | [explore.communitydragon.cn/lor](https://explore.communitydragon.cn/lor/) | 从 0.7.0 开始 |

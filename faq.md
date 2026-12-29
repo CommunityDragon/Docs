@@ -53,7 +53,7 @@ On [explore](https://explore.communitydragon.org/lol/latest/?view=sounds), for e
 
 ## Where are the ability numbers?
 
-[Abilities with their numbers](league/ability-numbers.md) has every ability text with the numbers in it, and there are such files for [items, runes and augments](league/item-numbers.md). Everything else is in the bin files: [Tooltips](league/tooltips.md) explains how to fill the numbers into the text.
+[Abilities with their numbers](league/ability-numbers.md) has every ability text with the numbers in it, and there are such files for [items, runes and augments](league/item-numbers.md) and for [TFT](games/tft-numbers.md). Everything else is in the bin files: [Tooltips](league/tooltips.md) explains how to fill the numbers into the text.
 
 ## What do `{1543aa48}` and similar names mean?
 
