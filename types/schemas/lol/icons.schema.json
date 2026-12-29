@@ -47,7 +47,10 @@
     },
     "isLegacy": {
      "description": "No longer available. `null` before `8.14`",
-     "type": "boolean"
+     "type": [
+      "boolean",
+      "null"
+     ]
     },
     "since": {
      "description": "The first patch with it",

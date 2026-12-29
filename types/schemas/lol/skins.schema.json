@@ -52,7 +52,10 @@
     },
     "isLegacy": {
      "description": "In the legacy vault. `null` before `7.14`",
-     "type": "boolean"
+     "type": [
+      "boolean",
+      "null"
+     ]
     },
     "rarity": {
      "description": "`rare`, `epic`, `legendary`, `mythic`, `ultimate`, `exalted` or `transcendent`",
@@ -112,19 +115,31 @@
     },
     "splash": {
      "description": "The full splash art",
-     "type": "string"
+     "type": [
+      "string",
+      "null"
+     ]
     },
     "centered": {
      "description": "The splash art with the champion in the middle",
-     "type": "string"
+     "type": [
+      "string",
+      "null"
+     ]
     },
     "tile": {
      "description": "A square part of it",
-     "type": "string"
+     "type": [
+      "string",
+      "null"
+     ]
     },
     "loading": {
      "description": "The tall picture of the loading screen",
-     "type": "string"
+     "type": [
+      "string",
+      "null"
+     ]
     },
     "loadingOld": {
      "description": "The same with the old border",
@@ -167,7 +182,10 @@
     },
     "folder": {
      "description": "The folder with the model and the textures. `null` where a patch has none",
-     "type": "string"
+     "type": [
+      "string",
+      "null"
+     ]
     },
     "previews": {
      "description": "Videos of its abilities",
@@ -266,7 +284,10 @@
    "properties": {
     "splash": {
      "description": "Videos: `splash`, `centered` and `card`. Each can be `null`",
-     "type": "string"
+     "type": [
+      "string",
+      "null"
+     ]
     },
     "centered": {
      "description": "Videos: `splash`, `centered` and `card`. Each can be `null`",

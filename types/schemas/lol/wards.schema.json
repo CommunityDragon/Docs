@@ -40,7 +40,10 @@
     },
     "isLegacy": {
      "description": "No longer available. `null` before `8.14`",
-     "type": "boolean"
+     "type": [
+      "boolean",
+      "null"
+     ]
     },
     "since": {
      "description": "The first patch with it",
@@ -58,11 +61,17 @@
     },
     "picture": {
      "description": "Path of a picture",
-     "type": "string"
+     "type": [
+      "string",
+      "null"
+     ]
     },
     "shadow": {
      "description": "Its shadow, to put underneath",
-     "type": "string"
+     "type": [
+      "string",
+      "null"
+     ]
     }
    },
    "required": [

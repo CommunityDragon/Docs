@@ -479,7 +479,7 @@ export interface LeagueSkin {
   /** What the champion looks like without a skin */
   isBase: boolean;
   /** In the legacy vault. `null` before `7.14` */
-  isLegacy: boolean;
+  isLegacy: boolean | null;
   /** `rare`, `epic`, `legendary`, `mythic`, `ultimate`, `exalted` or `transcendent` */
   rarity: "rare" | "epic" | "legendary" | "mythic" | "ultimate" | "exalted" | "transcendent" | null;
   /** An object with `id`, `name` and `picture` in `zh_cn`: China has its own */
@@ -493,13 +493,13 @@ export interface LeagueSkin {
   /** What is new about it. The game says it for very few */
   features: string[];
   /** The full splash art */
-  splash: string;
+  splash: string | null;
   /** The splash art with the champion in the middle */
-  centered: string;
+  centered: string | null;
   /** A square part of it */
-  tile: string;
+  tile: string | null;
   /** The tall picture of the loading screen */
-  loading: string;
+  loading: string | null;
   /** The same with the old border */
   loadingOld: string | null;
   /** The skin itself, drawn like its chromas. `null` for skins without chromas */
@@ -511,7 +511,7 @@ export interface LeagueSkin {
   /** A link to a video */
   youtube: string | null;
   /** The folder with the model and the textures. `null` where a patch has none */
-  folder: string;
+  folder: string | null;
   /** Videos of its abilities */
   previews: LeagueSkinPreview[];
   chromas: LeagueSkinChroma[];
@@ -540,7 +540,7 @@ export interface LeagueSkinEmblem {
 /** Videos: `splash`, `centered` and `card`. Each can be `null` */
 export interface LeagueSkinAnimated {
   /** Videos: `splash`, `centered` and `card`. Each can be `null` */
-  splash: string;
+  splash: string | null;
   /** Videos: `splash`, `centered` and `card`. Each can be `null` */
   centered: string;
   /** Videos: `splash`, `centered` and `card`. Each can be `null` */
@@ -668,7 +668,7 @@ export interface LeagueIcon {
   /** When it came. Not known for all, and for none before `8.13` */
   year: number | null;
   /** No longer available. `null` before `8.14` */
-  isLegacy: boolean;
+  isLegacy: boolean | null;
   /** The first patch with it */
   since: string | null;
   /** Names of the sets it belongs to */
@@ -738,15 +738,15 @@ export interface LeagueWard {
   /** Translated */
   description: string;
   /** No longer available. `null` before `8.14` */
-  isLegacy: boolean;
+  isLegacy: boolean | null;
   /** The first patch with it */
   since: string | null;
   /** Names of the sets it belongs to */
   sets: string[];
   /** Path of a picture */
-  picture: string;
+  picture: string | null;
   /** Its shadow, to put underneath */
-  shadow: string;
+  shadow: string | null;
 }
 
 /** Banners of the profile, and the prizes of Clash. See https://www.communitydragon.org/docs/league/collection */
@@ -849,7 +849,7 @@ export interface LeagueCollectible {
   english?: string;
   /** The champion of a skin or an emote, or the set of an icon or a ward. Empty for the others */
   about: string;
-  icon: string;
+  icon: string | null;
 }
 
 /** Champions with the stats and the ability for one, two and three stars. See https://www.communitydragon.org/docs/games/tft-numbers */

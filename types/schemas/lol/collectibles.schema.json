@@ -56,7 +56,10 @@
      "type": "string"
     },
     "icon": {
-     "type": "string"
+     "type": [
+      "string",
+      "null"
+     ]
     }
    },
    "required": [
