@@ -101,7 +101,7 @@ for (const champion of champions?.entries ?? []) {
 | `id` | number, optional | 与其他文件里相同的 id。`units` 没有 id |
 | `ids` | number[], optional | 同一件装备的其他 id，改动相同。很多装备在每个模式里各有一个 id |
 | `key` | string, optional | 英雄或单位在文件里的名称，例如 `MonkeyKing`。改成小写就是 `history/` 里的文件名；其他内容用 `id` 作文件名 |
-| `name` | object | `en` 和 `zh`。两者相同时没有 `zh`；游戏文件里没有名称时，两个都没有 |
+| `name` | object | `en` 和 `zh`。两者相同时没有 `zh`；游戏文件里没有名称时，两个都没有。英雄的其他形态写在括号里，例如 `Nidalee (Cougar)` |
 | `picture` | string, optional | raw 上该版本文件夹下的路径 |
 | `parts` | object[] | 英雄的技能和基础属性。其他内容只有一项 |
 | `modes` | string[], optional | 强化符文出现在哪些模式：`CHERRY` 是斗魂竞技场，`KIWI` 是海克斯大乱斗 |

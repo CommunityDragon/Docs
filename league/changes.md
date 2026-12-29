@@ -99,7 +99,7 @@ for (const champion of champions?.entries ?? []) {
 | `id` | number, optional | The id used everywhere else. `units` have none |
 | `ids` | number[], optional | Other ids of the same item with the same changes. Many items have one for each mode |
 | `key` | string, optional | The name of a champion or a unit in the files, such as `MonkeyKing`. In small letters it is the name of the file in `history/`. The others have their `id` there |
-| `name` | object | `en` and `zh`. `zh` is left out when it is the same, and both when the game's files have no name for it |
+| `name` | object | `en` and `zh`. `zh` is left out when it is the same, and both when the game's files have no name for it. The other form of a champion has it in brackets, such as `Nidalee (Cougar)` |
 | `picture` | string, optional | Path below the folder of the patch on raw |
 | `parts` | object[] | A champion's abilities and base stats. Everything else has one part |
 | `modes` | string[], optional | The modes an augment is in: `CHERRY` is Arena and `KIWI` is ARAM: Mayhem |
