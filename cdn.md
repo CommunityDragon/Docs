@@ -1,19 +1,21 @@
 ---
 title: Short links on cdn
-description: Every link of cdn.communitydragon.org, for champions, items, runes, summoner spells, icons, honor and TFT.
+description: Every link of cdn.communitydragon.org, for League of Legends, Teamfight Tactics, VALORANT, 2XKO and Legends of Runeterra.
 order: 20
 ---
 
 # Short links on cdn
 
-`cdn.communitydragon.org` gives you a League picture, sound or piece of data by its id or name. You need no JSON first, and the link stays the same when Riot moves the file.
+`cdn.communitydragon.org` gives you a picture, sound or piece of data of Riot's games by its id or name. You need no JSON first, and the link stays the same when Riot moves the file.
 
 ```html
 <img src="https://cdn.communitydragon.org/latest/champion/ahri/square" alt="Ahri">
 <img src="https://cdn.communitydragon.org/latest/item/3089" alt="Rabadon's Deathcap">
 ```
 
-Every link starts with a patch, and the tables below leave it out:
+This page starts with League of Legends. The links of [Teamfight Tactics](#teamfight-tactics), [VALORANT](#valorant), [2XKO](#2xko) and [Legends of Runeterra](#legends-of-runeterra) are [further down](#links-of-the-other-games).
+
+Every link of League starts with a patch, and the tables below leave it out:
 
 ```text
 https://cdn.communitydragon.org/{patch}/{link}
@@ -107,21 +109,202 @@ Names work here too: `perk/electrocute`, `perk-style/domination`, `stat-mod/adap
 
 The older links without `emblem`, such as `honor/3`, still work.
 
+## Links of the other games
+
+The links of League start with the patch. Those of the other games start with the game, and then go on in the same way:
+
+```text
+https://cdn.communitydragon.org/{game}/{version}/{link}
+```
+
+| Game | `{game}` | `{version}` |
+| --- | --- | --- |
+| [Teamfight Tactics](#teamfight-tactics) | `tft` | `latest`, `pbe`, `18.7` and from `19.1` on |
+| [VALORANT](#valorant) | `val` | `latest`, and from `1.07` on |
+| [2XKO](#2xko) | `2xko` | `latest`, and from `0.5.1` on |
+| [Legends of Runeterra](#legends-of-runeterra) | `lor` | `latest`, and from `1.11.18` on |
+
+A short version is the newest one that starts with it: `/val/13/` is the last version `13.…`. [`versions.json`](https://static.communitydragon.org/versions.json) has them all.
+
+`{champion}`, `{agent}` and so on are the id, Riot's key or the name that players see. Letter case, spaces and punctuation do not matter, so `B.F. Sword`, `bf-sword` and `bfsword` are the same. In a link with [`?lang=`](#options) the name can also be in that language.
+
+Sometimes several things have the same name:
+
+- An id or key always comes first, so use it when you have it. It is in the lists and in `names`.
+- Of things with one name you get the one that is in the game today, such as the champion in the shop of the current set, and otherwise the one with the lowest id.
+
+Add `/data` to get the entry of one thing as JSON. The game does not have every picture for everything. Then the answer is a 404 that says so.
+
 ## Teamfight Tactics
+
+The links start with `/tft/latest/`, and the data is from [these files](games/tft-numbers.md).
 
 | Link | Gives |
 | --- | --- |
-| [`tft/champion/{apiName}`](https://cdn.communitydragon.org/latest/tft/champion/TFT16_Ahri) | Champion icon, PNG |
-| [`tft/trait/{apiName}`](https://cdn.communitydragon.org/latest/tft/trait/TFT16_Sorcerer) | Trait icon, PNG |
-| [`tft/item/{apiName}`](https://cdn.communitydragon.org/latest/tft/item/TFT_Item_InfinityEdge) | Icon of an item or augment, PNG |
+| [`champion/{champion}/square`](https://cdn.communitydragon.org/tft/latest/champion/ahri/square) | Square icon, PNG |
+| [`champion/{champion}/tile`](https://cdn.communitydragon.org/tft/latest/champion/ahri/tile) | Square part of the splash art, PNG |
+| [`champion/{champion}/splash-art`](https://cdn.communitydragon.org/tft/latest/champion/ahri/splash-art) | Splash art, PNG |
+| [`champion/{champion}/ability-icon`](https://cdn.communitydragon.org/tft/latest/champion/ahri/ability-icon) | Icon of the ability, PNG |
+| [`champion/{champion}/data`](https://cdn.communitydragon.org/tft/latest/champion/ahri/data) | The champion with all numbers |
+| [`champions`](https://cdn.communitydragon.org/tft/latest/champions) | All champions of the set |
+| [`trait/{trait}`](https://cdn.communitydragon.org/tft/latest/trait/pentakill) | Trait icon, PNG |
+| [`trait/{trait}/data`](https://cdn.communitydragon.org/tft/latest/trait/pentakill/data) | The trait |
+| [`traits`](https://cdn.communitydragon.org/tft/latest/traits) | All traits of the set |
+| [`item/{item}`](https://cdn.communitydragon.org/tft/latest/item/infinity-edge) | Item icon, PNG |
+| [`item/{item}/data`](https://cdn.communitydragon.org/tft/latest/item/infinity-edge/data) | The item |
+| [`items`](https://cdn.communitydragon.org/tft/latest/items) | All items |
+| [`augment/{augment}`](https://cdn.communitydragon.org/tft/latest/augment/pilfer) | Augment icon, PNG |
+| [`augment/{augment}/data`](https://cdn.communitydragon.org/tft/latest/augment/pilfer/data) | The augment |
+| [`augments`](https://cdn.communitydragon.org/tft/latest/augments) | All augments |
+| [`rules`](https://cdn.communitydragon.org/tft/latest/rules) | Odds of the shop, levels, income and rounds |
+| [`names`](https://cdn.communitydragon.org/tft/latest/names) | The names of everything |
 
-`{apiName}` is the name the Riot API uses for TFT, such as `TFT16_Ahri`. See [Teamfight Tactics](games/tft.md).
+A version has the champions and traits of its own set. For those of an older set, use a version of that time.
+
+### Older TFT links
+
+TFT was part of the League client until patch `16.18`. The links from that time start with the League patch and still work:
+
+| Link | Gives |
+| --- | --- |
+| [`/latest/tft/champion/{apiName}`](https://cdn.communitydragon.org/latest/tft/champion/TFT19_Ahri) | Champion icon, PNG |
+| [`/latest/tft/trait/{apiName}`](https://cdn.communitydragon.org/latest/tft/trait/TFT19_Arcanist) | Trait icon, PNG |
+| [`/latest/tft/item/{apiName}`](https://cdn.communitydragon.org/latest/tft/item/TFT_Item_InfinityEdge) | Icon of an item or augment, PNG |
+
+`{apiName}` is the name the Riot API uses for TFT. With `latest`, `pbe` or a patch after `16.18` they give today's picture, also when Riot has renamed the key since, and for an older set the picture it had at its end: [`TFT16_Ahri`](https://cdn.communitydragon.org/latest/tft/champion/TFT16_Ahri). A patch up to `16.18` gives the picture of that patch.
+
+## VALORANT
+
+The links start with `/val/latest/`, and the data is from [these files](games/valorant-agents.md). All pictures are PNG.
+
+### Agents
+
+| Link | Gives |
+| --- | --- |
+| [`agent/{agent}/square`](https://cdn.communitydragon.org/val/latest/agent/gekko/square) | Square icon |
+| [`agent/{agent}/portrait`](https://cdn.communitydragon.org/val/latest/agent/gekko/portrait) | The whole agent |
+| [`agent/{agent}/minimap`](https://cdn.communitydragon.org/val/latest/agent/gekko/minimap) | Icon on the minimap |
+| [`agent/{agent}/killfeed`](https://cdn.communitydragon.org/val/latest/agent/gekko/killfeed) | Picture in the list of kills |
+| [`agent/{agent}/role-icon`](https://cdn.communitydragon.org/val/latest/agent/gekko/role-icon) | Icon of the role |
+| [`agent/{agent}/ability-icon/{ability}`](https://cdn.communitydragon.org/val/latest/agent/gekko/ability-icon/q) | Ability icon. `{ability}` is the key (`q`, `e`, `c`, `x`), `passive` or the name |
+| [`agent/{agent}/data`](https://cdn.communitydragon.org/val/latest/agent/gekko/data) | The agent with the abilities |
+| [`agents`](https://cdn.communitydragon.org/val/latest/agents) | All agents |
+
+### Weapons and skins
+
+| Link | Gives |
+| --- | --- |
+| [`weapon/{weapon}`](https://cdn.communitydragon.org/val/latest/weapon/vandal) | Picture of the weapon |
+| [`weapon/{weapon}/icon`](https://cdn.communitydragon.org/val/latest/weapon/vandal/icon) | Its icon in the list of kills |
+| [`skin/{skin}`](https://cdn.communitydragon.org/val/latest/skin/prime-vandal) | Picture of the skin |
+| [`skin/{skin}/level/{level}`](https://cdn.communitydragon.org/val/latest/skin/prime-vandal/level/1) | The skin at a level, from 1. Only for levels that look different |
+| [`skin/{skin}/colour/{colour}`](https://cdn.communitydragon.org/val/latest/skin/prime-vandal/colour/1) | The skin in another colour, by its place from 0, id or name |
+| [`skin/{skin}/colour/{colour}/swatch`](https://cdn.communitydragon.org/val/latest/skin/prime-vandal/colour/1/swatch) | The small picture to choose the colour with |
+| [`theme/{theme}`](https://cdn.communitydragon.org/val/latest/theme/kuronami) | Picture of a collection of skins |
+| [`theme/{theme}/symbol`](https://cdn.communitydragon.org/val/latest/theme/kuronami/symbol) | Its symbol |
+| [`tier/{tier}`](https://cdn.communitydragon.org/val/latest/tier/ultra) | Icon of an edition, such as Ultra |
+
+You may write `color` for `colour`. Lists are at [`weapons`](https://cdn.communitydragon.org/val/latest/weapons), [`skins`](https://cdn.communitydragon.org/val/latest/skins), [`themes`](https://cdn.communitydragon.org/val/latest/themes) and [`tiers`](https://cdn.communitydragon.org/val/latest/tiers). One entry is at `…/data`, such as [`skin/prime-vandal/data`](https://cdn.communitydragon.org/val/latest/skin/prime-vandal/data).
+
+### Collection
+
+| Link | Gives |
+| --- | --- |
+| [`card/{card}`](https://cdn.communitydragon.org/val/latest/card/signature-card) | Player card |
+| [`card/{card}/wide`](https://cdn.communitydragon.org/val/latest/card/signature-card/wide) | The wide one |
+| [`card/{card}/small`](https://cdn.communitydragon.org/val/latest/card/signature-card/small) | The small one |
+| [`spray/{spray}`](https://cdn.communitydragon.org/val/latest/spray/nap-stack-tower-spray) | Spray |
+| [`buddy/{buddy}`](https://cdn.communitydragon.org/val/latest/buddy/chilling-nugget-buddy) | Gun buddy |
+| [`flex/{flex}`](https://cdn.communitydragon.org/val/latest/flex/boom-ball-flex) | Flex |
+| [`border/{border}`](https://cdn.communitydragon.org/val/latest/border/level-100-border) | Level border |
+| [`title/{title}/data`](https://cdn.communitydragon.org/val/latest/title/clown-title/data) | Title. It has no picture |
+
+Lists are at [`cards`](https://cdn.communitydragon.org/val/latest/cards), [`sprays`](https://cdn.communitydragon.org/val/latest/sprays), [`buddies`](https://cdn.communitydragon.org/val/latest/buddies), [`flex`](https://cdn.communitydragon.org/val/latest/flex), [`borders`](https://cdn.communitydragon.org/val/latest/borders) and [`titles`](https://cdn.communitydragon.org/val/latest/titles). `…/data` works for each of them.
+
+### Maps, modes and ranks
+
+| Link | Gives |
+| --- | --- |
+| [`map/{map}`](https://cdn.communitydragon.org/val/latest/map/ascent) | Picture of the map |
+| [`map/{map}/background`](https://cdn.communitydragon.org/val/latest/map/ascent/background) | Background |
+| [`map/{map}/preview`](https://cdn.communitydragon.org/val/latest/map/ascent/preview) | Small preview |
+| [`map/{map}/minimap`](https://cdn.communitydragon.org/val/latest/map/ascent/minimap) | The map from above |
+| [`mode/{mode}`](https://cdn.communitydragon.org/val/latest/mode/deathmatch) | Picture of the mode |
+| [`mode/{mode}/icon`](https://cdn.communitydragon.org/val/latest/mode/deathmatch/icon) | Its icon |
+| [`rank/{rank}`](https://cdn.communitydragon.org/val/latest/rank/radiant) | Rank. `{rank}` is the name, the id or the number: `gold-1`, `12` |
+| [`rank/{rank}/up`](https://cdn.communitydragon.org/val/latest/rank/radiant/up) | Arrow for going up. `down` is the other one |
+| [`shield/{shield}`](https://cdn.communitydragon.org/val/latest/shield/heavy-armor) | Shield |
+| [`currency/{currency}`](https://cdn.communitydragon.org/val/latest/currency/valorant-points) | Currency |
+| [`names`](https://cdn.communitydragon.org/val/latest/names) | The names of everything |
+
+Lists are at [`maps`](https://cdn.communitydragon.org/val/latest/maps), [`modes`](https://cdn.communitydragon.org/val/latest/modes), [`ranks`](https://cdn.communitydragon.org/val/latest/ranks), [`shields`](https://cdn.communitydragon.org/val/latest/shields) and [`currencies`](https://cdn.communitydragon.org/val/latest/currencies). `…/data` works for each of them.
+
+## 2XKO
+
+The links start with `/2xko/latest/`, and the data is from [these files](games/2xko-fighters.md). All pictures are PNG.
+
+| Link | Gives |
+| --- | --- |
+| [`fighter/{fighter}/square`](https://cdn.communitydragon.org/2xko/latest/fighter/ahri/square) | Square icon |
+| [`fighter/{fighter}/portrait`](https://cdn.communitydragon.org/2xko/latest/fighter/ahri/portrait) | Portrait. Add `/grey`, `/wide`, `/screen` or `/talking` for the others |
+| [`fighter/{fighter}/data`](https://cdn.communitydragon.org/2xko/latest/fighter/ahri/data) | The fighter with all moves |
+| [`fighters`](https://cdn.communitydragon.org/2xko/latest/fighters) | All fighters |
+| [`skin/{skin}`](https://cdn.communitydragon.org/2xko/latest/skin/snow-moon-ahri) | Skin |
+| [`taunt/{taunt}`](https://cdn.communitydragon.org/2xko/latest/taunt/tea-time) | Taunt |
+| [`finisher/{finisher}`](https://cdn.communitydragon.org/2xko/latest/finisher/arcade-game-over) | Finisher |
+| [`sticker/{sticker}`](https://cdn.communitydragon.org/2xko/latest/sticker/if-you-dare) | Sticker |
+| [`sticker/{sticker}/sheet`](https://cdn.communitydragon.org/2xko/latest/sticker/mind-blown/sheet) | All frames of a moving sticker in one picture |
+| [`card/{card}`](https://cdn.communitydragon.org/2xko/latest/card/pool-party-senna) | Player card |
+| [`card/{card}/icon`](https://cdn.communitydragon.org/2xko/latest/card/pool-party-senna/icon) | Its icon |
+| [`card/{card}/background`](https://cdn.communitydragon.org/2xko/latest/card/high-arcana-vi/background) | Background of a moving card, which has no single picture. `foreground` is the other half |
+| [`title/{title}/data`](https://cdn.communitydragon.org/2xko/latest/title/local-legend/data) | Title. It has no picture |
+| [`avatar/{avatar}`](https://cdn.communitydragon.org/2xko/latest/avatar/arctic-fox-tail) | Piece of an avatar |
+| [`emote/{emote}`](https://cdn.communitydragon.org/2xko/latest/emote/peace-out) | Emote |
+| [`fuse/{fuse}`](https://cdn.communitydragon.org/2xko/latest/fuse/double-down) | Fuse |
+| [`stage/{stage}`](https://cdn.communitydragon.org/2xko/latest/stage/the-stage) | Stage. Add `/icon` for the small one |
+| [`names`](https://cdn.communitydragon.org/2xko/latest/names) | The names of everything |
+
+`…/data` works for all of them, such as [`skin/snow-moon-ahri/data`](https://cdn.communitydragon.org/2xko/latest/skin/snow-moon-ahri/data). Lists are at [`skins`](https://cdn.communitydragon.org/2xko/latest/skins), [`taunts`](https://cdn.communitydragon.org/2xko/latest/taunts), [`finishers`](https://cdn.communitydragon.org/2xko/latest/finishers), [`stickers`](https://cdn.communitydragon.org/2xko/latest/stickers), [`cards`](https://cdn.communitydragon.org/2xko/latest/cards), [`titles`](https://cdn.communitydragon.org/2xko/latest/titles), [`avatar`](https://cdn.communitydragon.org/2xko/latest/avatar), [`emotes`](https://cdn.communitydragon.org/2xko/latest/emotes), [`fuses`](https://cdn.communitydragon.org/2xko/latest/fuses) and [`stages`](https://cdn.communitydragon.org/2xko/latest/stages).
+
+## Legends of Runeterra
+
+The links start with `/lor/latest/`, and the data is from [these files](games/runeterra-cards.md). All pictures are PNG.
+
+### Cards
+
+| Link | Gives |
+| --- | --- |
+| [`card/{card}/art`](https://cdn.communitydragon.org/lor/latest/card/01PZ040/art) | The art of the card, without the frame and texts |
+| [`card/{card}/data`](https://cdn.communitydragon.org/lor/latest/card/01PZ040/data) | The card with its texts |
+| [`cards`](https://cdn.communitydragon.org/lor/latest/cards) | All cards |
+| [`region/{region}`](https://cdn.communitydragon.org/lor/latest/region/demacia) | Region icon. Add `/grey` for the grey one |
+| [`set/{set}`](https://cdn.communitydragon.org/lor/latest/set/foundations) | Set icon |
+| [`keyword/{keyword}`](https://cdn.communitydragon.org/lor/latest/keyword/elusive) | Keyword icon. Most keywords have none |
+
+`{card}` is best the code, such as `01PZ040`: many cards have the same name. Lists are at [`regions`](https://cdn.communitydragon.org/lor/latest/regions), [`sets`](https://cdn.communitydragon.org/lor/latest/sets), [`keywords`](https://cdn.communitydragon.org/lor/latest/keywords) and [`words`](https://cdn.communitydragon.org/lor/latest/words), and one entry is at `…/data`.
+
+### The Path of Champions
+
+| Link | Gives |
+| --- | --- |
+| [`champion/{champion}/splash-art`](https://cdn.communitydragon.org/lor/latest/champion/jinx/splash-art) | Splash art |
+| [`champion/{champion}/background`](https://cdn.communitydragon.org/lor/latest/champion/jinx/background) | Background |
+| [`champion/{champion}/data`](https://cdn.communitydragon.org/lor/latest/champion/jinx/data) | The champion with the star powers |
+| [`relic/{relic}`](https://cdn.communitydragon.org/lor/latest/relic/ravenous-hydra) | Relic |
+| [`power/{power}`](https://cdn.communitydragon.org/lor/latest/power/stance-mastery-ii) | Power |
+| [`item/{item}`](https://cdn.communitydragon.org/lor/latest/item/brain-worm) | Item for a card |
+| [`rune/{rune}`](https://cdn.communitydragon.org/lor/latest/rune/gemcrafting) | Rune |
+| [`adventure/{adventure}`](https://cdn.communitydragon.org/lor/latest/adventure/the-star-forger) | Adventure |
+| [`encounter/{encounter}/data`](https://cdn.communitydragon.org/lor/latest/encounter/back-alley-barkeep/data) | Encounter. It has no picture |
+| [`names`](https://cdn.communitydragon.org/lor/latest/names) | The names of everything |
+
+`…/data` works for each of them. Lists are at [`champions`](https://cdn.communitydragon.org/lor/latest/champions), [`relics`](https://cdn.communitydragon.org/lor/latest/relics), [`powers`](https://cdn.communitydragon.org/lor/latest/powers), [`items`](https://cdn.communitydragon.org/lor/latest/items), [`runes`](https://cdn.communitydragon.org/lor/latest/runes), [`adventures`](https://cdn.communitydragon.org/lor/latest/adventures) and [`encounters`](https://cdn.communitydragon.org/lor/latest/encounters).
 
 ## Options
 
-- **Language.** Add `?lang=de_de` to data and voice lines. English is the default. An unknown language gives a 400 with the list of valid ones. Pictures are the same in every language.
+- **Language.** Add `?lang=de_de` to data and voice lines. English is the default. An unknown language gives a 400 with the list of valid ones. Pictures are the same in every language; for the other games `?lang=` lets you use names of that language there.
 - **File endings.** You may add the right one, for programs that insist on it: [`item/3089.png`](https://cdn.communitydragon.org/latest/item/3089.png).
-- **Chinese.** On `https://cdn.communitydragon.cn/` data and voice lines are Chinese without `?lang=`, and Chinese names work in links.
+- **Chinese.** On `https://cdn.communitydragon.cn/` data and voice lines are Chinese without `?lang=`, and Chinese names work in links. 2XKO has no simplified Chinese, so there it is `zh_tw`.
 - **Other websites.** Every answer may be read by scripts of any website (CORS).
 
 ## Errors
@@ -129,7 +312,7 @@ The older links without `emblem`, such as `honor/3`, still work.
 | Status | Meaning |
 | --- | --- |
 | 400 | Unknown language |
-| 404 | No such champion, item, file or patch. The answer says which |
+| 404 | No such champion, item, file or version. The answer says which |
 | 503 | Our source is not reachable. Wait as many seconds as `Retry-After` says |
 
 ```json
@@ -138,11 +321,11 @@ The older links without `emblem`, such as `honor/3`, still work.
 
 ## For programs
 
-- [`/endpoints`](https://cdn.communitydragon.org/endpoints) lists every link as JSON, and [`/endpoints/categorized`](https://cdn.communitydragon.org/endpoints/categorized) adds names and groups.
-- [`/patches`](https://cdn.communitydragon.org/patches) is Riot's list of versions since season 7. A new version can be in it before its files are here.
+- [`/endpoints`](https://cdn.communitydragon.org/endpoints) lists every link as JSON, and [`/endpoints/categorized`](https://cdn.communitydragon.org/endpoints/categorized) adds names and groups. They have the links of League; for another game add its word: [`/endpoints/tft`](https://cdn.communitydragon.org/endpoints/tft) and [`/endpoints/tft/categorized`](https://cdn.communitydragon.org/endpoints/tft/categorized).
+- [`/patches`](https://cdn.communitydragon.org/patches) is Riot's list of versions of League since season 7. A new version can be in it before its files are here.
 
 Copies are kept [for an hour to 30 days](getting-started/caching.md#how-long-files-are-kept), depending on the patch.
 
 ## cdn or raw?
 
-Use cdn for a picture when you know the id. Use [raw](getting-started/hosts.md#raw) when you read the JSON anyway: it has the paths, and it has far more files.
+Use cdn for a picture when you know the id or the name. Use [raw](getting-started/hosts.md#raw), or [static](getting-started/hosts.md#static) for the other games, when you read the JSON anyway: it has the paths, and there are far more files.

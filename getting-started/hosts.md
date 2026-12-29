@@ -9,7 +9,7 @@ order: 1
 | Address | What it is | Use it when |
 | --- | --- | --- |
 | [raw.communitydragon.org](https://raw.communitydragon.org/) | All League and TFT files, by patch | Your program loads files. This is the main address |
-| [cdn.communitydragon.org](https://cdn.communitydragon.org/) | Short links to League pictures, sounds and data | You know an id and do not want to look up a path |
+| [cdn.communitydragon.org](https://cdn.communitydragon.org/) | Short links to pictures and data of all games, and to League's champion voices | You know an id or a name and do not want to look up a path |
 | [explore.communitydragon.org](https://explore.communitydragon.org/) | A website to browse and search the files of all games | You are looking for something |
 | [static.communitydragon.org](https://static.communitydragon.org/) | Plain files of TFT, VALORANT, 2XKO and Legends of Runeterra | Your program loads files of those games |
 
@@ -30,7 +30,7 @@ When raw does not have a file at the address you ask for, it looks whether Riot 
 https://cdn.communitydragon.org/latest/champion/103/square
 ```
 
-cdn looks up the right file on raw and sends it, so a link keeps working when Riot moves a file. The [reference](../cdn.md) lists every link.
+cdn looks up the right file on raw or static and sends it, so a link keeps working when Riot moves a file. For the other games the link starts with the game, such as `https://cdn.communitydragon.org/val/latest/agent/gekko/square`. The [reference](../cdn.md) lists every link.
 
 ## explore
 

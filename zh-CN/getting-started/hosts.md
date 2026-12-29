@@ -9,7 +9,7 @@ order: 1
 | 地址 | 是什么 | 适合什么时候用 |
 | --- | --- | --- |
 | [raw.communitydragon.cn](https://raw.communitydragon.cn/) | 英雄联盟和云顶之弈的全部文件，按版本存放 | 程序读取文件。这是最主要的地址 |
-| [cdn.communitydragon.cn](https://cdn.communitydragon.cn/) | 英雄联盟图片、音频和数据的短链接 | 知道 id，不想去查路径 |
+| [cdn.communitydragon.cn](https://cdn.communitydragon.cn/) | 所有游戏的图片和数据，以及英雄联盟英雄语音的短链接 | 知道 id 或名称，不想去查路径 |
 | [explore.communitydragon.cn](https://explore.communitydragon.cn/) | 浏览和搜索所有游戏文件的网站 | 想找某个文件 |
 | [static.communitydragon.cn](https://static.communitydragon.cn/) | 云顶之弈、无畏契约、2XKO 和符文大地传说的原始文件地址 | 程序读取这些游戏的文件 |
 
@@ -30,7 +30,7 @@ https://raw.communitydragon.org/latest/game/data/characters/ahri/ahri.bin.json
 https://cdn.communitydragon.org/latest/champion/103/square
 ```
 
-cdn 会在 raw 上找到对应的文件再发给你，所以即使拳头移动了文件，链接也照样能用。全部链接见[短链接列表](../cdn.md)。
+cdn 会在 raw 或 static 上找到对应的文件再发给你，所以即使拳头移动了文件，链接也照样能用。其他游戏的链接以游戏开头，例如 `https://cdn.communitydragon.org/val/latest/agent/gekko/square`。全部链接见[短链接列表](../cdn.md)。
 
 ## explore
 

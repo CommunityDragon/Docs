@@ -1,19 +1,21 @@
 ---
 title: cdn 短链接
-description: cdn.communitydragon.org 的全部链接：英雄、装备、符文、召唤师技能、图标、荣誉和云顶之弈。
+description: cdn.communitydragon.org 的全部链接：英雄联盟、云顶之弈、无畏契约、2XKO 和符文大地传说。
 order: 20
 ---
 
 # cdn 短链接
 
-`cdn.communitydragon.org` 让你用 id 或名称直接得到英雄联盟的图片、音频或数据。不需要先读 JSON，而且拳头移动文件之后链接也不会变。
+`cdn.communitydragon.org` 让你用 id 或名称直接得到拳头各款游戏的图片、音频或数据。不需要先读 JSON，而且拳头移动文件之后链接也不会变。
 
 ```html
 <img src="https://cdn.communitydragon.org/latest/champion/ahri/square" alt="阿狸">
 <img src="https://cdn.communitydragon.org/latest/item/3089" alt="灭世者的死亡之帽">
 ```
 
-每个链接都以版本开头，下面的表格里省略了这一部分：
+本页先介绍英雄联盟。[云顶之弈](#云顶之弈)、[无畏契约](#无畏契约)、[2XKO](#2xko) 和[符文大地传说](#符文大地传说)的链接在[后面](#其他游戏的链接)。
+
+英雄联盟的每个链接都以版本开头，下面的表格里省略了这一部分：
 
 ```text
 https://cdn.communitydragon.org/{patch}/{link}
@@ -107,20 +109,201 @@ https://cdn.communitydragon.org/{patch}/{link}
 
 不带 `emblem` 的旧链接（例如 `honor/3`）仍然可用。
 
+## 其他游戏的链接
+
+英雄联盟的链接以版本开头。其他游戏的链接先写游戏，后面的写法相同：
+
+```text
+https://cdn.communitydragon.org/{game}/{version}/{link}
+```
+
+| 游戏 | `{game}` | `{version}` |
+| --- | --- | --- |
+| [云顶之弈](#云顶之弈) | `tft` | `latest`、`pbe`、`18.7`，以及 `19.1` 起的版本 |
+| [无畏契约](#无畏契约) | `val` | `latest`，以及 `1.07` 起的版本 |
+| [2XKO](#2xko) | `2xko` | `latest`，以及 `0.5.1` 起的版本 |
+| [符文大地传说](#符文大地传说) | `lor` | `latest`，以及 `1.11.18` 起的版本 |
+
+版本号可以只写前面一部分，得到的是符合的最新版本：`/val/13/` 就是最新的 `13.…`。全部版本见 [`versions.json`](https://static.communitydragon.org/versions.json)。
+
+`{champion}`、`{agent}` 等可以是 id、拳头的代号，或者玩家看到的名称。不区分大小写，空格和标点可以省略，所以 `B.F. Sword`、`bf-sword` 和 `bfsword` 是同一件装备。链接带有 [`?lang=zh_cn`](#选项) 时，或者在 `cdn.communitydragon.cn` 上，也可以写中文名。
+
+有时几样东西的名称相同：
+
+- id 和代号总是优先于名称，所以知道 id 时请用 id。列表和 `names` 里都有。
+- 名称相同时，得到的是游戏里现在有的那一个，例如当前赛季商店里的弈子；否则是 id 最小的那一个。
+
+在链接后面加上 `/data`，就能得到对应条目的 JSON。有些东西在游戏里没有某种图片，这时会返回 404，并说明原因。
+
 ## 云顶之弈
+
+链接以 `/tft/latest/` 开头，数据来自[这些文件](games/tft-numbers.md)。
 
 | 链接 | 内容 |
 | --- | --- |
-| [`tft/champion/{apiName}`](https://cdn.communitydragon.org/latest/tft/champion/TFT16_Ahri) | 弈子图标，PNG |
-| [`tft/trait/{apiName}`](https://cdn.communitydragon.org/latest/tft/trait/TFT16_Sorcerer) | 羁绊图标，PNG |
-| [`tft/item/{apiName}`](https://cdn.communitydragon.org/latest/tft/item/TFT_Item_InfinityEdge) | 装备或强化符文的图标，PNG |
+| [`champion/{champion}/square`](https://cdn.communitydragon.org/tft/latest/champion/ahri/square) | 方形头像，PNG |
+| [`champion/{champion}/tile`](https://cdn.communitydragon.org/tft/latest/champion/ahri/tile) | 原画中的方形部分，PNG |
+| [`champion/{champion}/splash-art`](https://cdn.communitydragon.org/tft/latest/champion/ahri/splash-art) | 原画，PNG |
+| [`champion/{champion}/ability-icon`](https://cdn.communitydragon.org/tft/latest/champion/ahri/ability-icon) | 技能图标，PNG |
+| [`champion/{champion}/data`](https://cdn.communitydragon.org/tft/latest/champion/ahri/data?lang=zh_cn) | 弈子和它的全部数值 |
+| [`champions`](https://cdn.communitydragon.org/tft/latest/champions?lang=zh_cn) | 当前赛季的全部弈子 |
+| [`trait/{trait}`](https://cdn.communitydragon.org/tft/latest/trait/pentakill) | 羁绊图标，PNG |
+| [`trait/{trait}/data`](https://cdn.communitydragon.org/tft/latest/trait/pentakill/data?lang=zh_cn) | 羁绊 |
+| [`traits`](https://cdn.communitydragon.org/tft/latest/traits?lang=zh_cn) | 当前赛季的全部羁绊 |
+| [`item/{item}`](https://cdn.communitydragon.org/tft/latest/item/infinity-edge) | 装备图标，PNG |
+| [`item/{item}/data`](https://cdn.communitydragon.org/tft/latest/item/infinity-edge/data?lang=zh_cn) | 装备 |
+| [`items`](https://cdn.communitydragon.org/tft/latest/items?lang=zh_cn) | 全部装备 |
+| [`augment/{augment}`](https://cdn.communitydragon.org/tft/latest/augment/pilfer) | 强化符文图标，PNG |
+| [`augment/{augment}/data`](https://cdn.communitydragon.org/tft/latest/augment/pilfer/data?lang=zh_cn) | 强化符文 |
+| [`augments`](https://cdn.communitydragon.org/tft/latest/augments?lang=zh_cn) | 全部强化符文 |
+| [`rules`](https://cdn.communitydragon.org/tft/latest/rules) | 商店概率、等级、收入和回合 |
+| [`names`](https://cdn.communitydragon.org/tft/latest/names?lang=zh_cn) | 以上所有内容的名称 |
 
-`{apiName}` 是 Riot API 在云顶之弈里使用的名称，例如 `TFT16_Ahri`，见[云顶之弈](games/tft.md)。
+每个版本只有自己赛季的弈子和羁绊。需要以前赛季的内容时，请用当时的版本。
+
+### 云顶之弈的旧链接
+
+在 `16.18` 版本之前（含 `16.18`），云顶之弈是英雄联盟客户端的一部分。当时的链接以英雄联盟的版本开头，现在仍然可用：
+
+| 链接 | 内容 |
+| --- | --- |
+| [`/latest/tft/champion/{apiName}`](https://cdn.communitydragon.org/latest/tft/champion/TFT19_Ahri) | 弈子图标，PNG |
+| [`/latest/tft/trait/{apiName}`](https://cdn.communitydragon.org/latest/tft/trait/TFT19_Arcanist) | 羁绊图标，PNG |
+| [`/latest/tft/item/{apiName}`](https://cdn.communitydragon.org/latest/tft/item/TFT_Item_InfinityEdge) | 装备或强化符文的图标，PNG |
+
+`{apiName}` 是 Riot API 在云顶之弈里使用的名称。用 `latest`、`pbe` 或 `16.18` 之后的版本时，得到的是现在的图片，即使拳头后来改了代号也一样；以前赛季的内容则是该赛季最后的图片，例如 [`TFT16_Ahri`](https://cdn.communitydragon.org/latest/tft/champion/TFT16_Ahri)。用 `16.18` 及更早的版本时，得到的是那个版本的图片。
+
+## 无畏契约
+
+链接以 `/val/latest/` 开头，数据来自[这些文件](games/valorant-agents.md)。图片都是 PNG。
+
+### 特工
+
+| 链接 | 内容 |
+| --- | --- |
+| [`agent/{agent}/square`](https://cdn.communitydragon.org/val/latest/agent/gekko/square) | 方形头像 |
+| [`agent/{agent}/portrait`](https://cdn.communitydragon.org/val/latest/agent/gekko/portrait) | 全身立绘 |
+| [`agent/{agent}/minimap`](https://cdn.communitydragon.org/val/latest/agent/gekko/minimap) | 小地图上的头像 |
+| [`agent/{agent}/killfeed`](https://cdn.communitydragon.org/val/latest/agent/gekko/killfeed) | 击杀信息里的头像 |
+| [`agent/{agent}/role-icon`](https://cdn.communitydragon.org/val/latest/agent/gekko/role-icon) | 定位图标 |
+| [`agent/{agent}/ability-icon/{ability}`](https://cdn.communitydragon.org/val/latest/agent/gekko/ability-icon/q) | 技能图标。`{ability}` 是按键（`q`、`e`、`c`、`x`）、`passive` 或技能的英文名 |
+| [`agent/{agent}/data`](https://cdn.communitydragon.org/val/latest/agent/gekko/data?lang=zh_cn) | 特工和技能 |
+| [`agents`](https://cdn.communitydragon.org/val/latest/agents?lang=zh_cn) | 全部特工 |
+
+### 武器和皮肤
+
+| 链接 | 内容 |
+| --- | --- |
+| [`weapon/{weapon}`](https://cdn.communitydragon.org/val/latest/weapon/vandal) | 武器图片 |
+| [`weapon/{weapon}/icon`](https://cdn.communitydragon.org/val/latest/weapon/vandal/icon) | 击杀信息里的武器图标 |
+| [`skin/{skin}`](https://cdn.communitydragon.org/val/latest/skin/prime-vandal) | 皮肤图片 |
+| [`skin/{skin}/level/{level}`](https://cdn.communitydragon.org/val/latest/skin/prime-vandal/level/1) | 某个等级的皮肤，从 1 开始。只有外观不同的等级才有图片 |
+| [`skin/{skin}/colour/{colour}`](https://cdn.communitydragon.org/val/latest/skin/prime-vandal/colour/1) | 皮肤的炫彩。`{colour}` 是从 0 开始的序号、id 或英文名 |
+| [`skin/{skin}/colour/{colour}/swatch`](https://cdn.communitydragon.org/val/latest/skin/prime-vandal/colour/1/swatch) | 选择炫彩时的小色块 |
+| [`theme/{theme}`](https://cdn.communitydragon.org/val/latest/theme/kuronami) | 皮肤系列的图片 |
+| [`theme/{theme}/symbol`](https://cdn.communitydragon.org/val/latest/theme/kuronami/symbol) | 皮肤系列的标志 |
+| [`tier/{tier}`](https://cdn.communitydragon.org/val/latest/tier/ultra) | 皮肤品质的图标 |
+
+`colour` 也可以写成 `color`。列表是 [`weapons`](https://cdn.communitydragon.org/val/latest/weapons?lang=zh_cn)、[`skins`](https://cdn.communitydragon.org/val/latest/skins?lang=zh_cn)、[`themes`](https://cdn.communitydragon.org/val/latest/themes?lang=zh_cn) 和 [`tiers`](https://cdn.communitydragon.org/val/latest/tiers?lang=zh_cn)。单个条目在 `…/data`，例如 [`skin/prime-vandal/data`](https://cdn.communitydragon.org/val/latest/skin/prime-vandal/data?lang=zh_cn)。
+
+### 收藏品
+
+| 链接 | 内容 |
+| --- | --- |
+| [`card/{card}`](https://cdn.communitydragon.org/val/latest/card/signature-card) | 玩家卡面 |
+| [`card/{card}/wide`](https://cdn.communitydragon.org/val/latest/card/signature-card/wide) | 横版卡面 |
+| [`card/{card}/small`](https://cdn.communitydragon.org/val/latest/card/signature-card/small) | 小卡面 |
+| [`spray/{spray}`](https://cdn.communitydragon.org/val/latest/spray/nap-stack-tower-spray) | 喷漆 |
+| [`buddy/{buddy}`](https://cdn.communitydragon.org/val/latest/buddy/chilling-nugget-buddy) | 挂饰 |
+| [`flex/{flex}`](https://cdn.communitydragon.org/val/latest/flex/boom-ball-flex) | 盘盘（Flex） |
+| [`border/{border}`](https://cdn.communitydragon.org/val/latest/border/level-100-border) | 等级边框 |
+| [`title/{title}/data`](https://cdn.communitydragon.org/val/latest/title/clown-title/data?lang=zh_cn) | 称号，没有图片 |
+
+列表是 [`cards`](https://cdn.communitydragon.org/val/latest/cards?lang=zh_cn)、[`sprays`](https://cdn.communitydragon.org/val/latest/sprays?lang=zh_cn)、[`buddies`](https://cdn.communitydragon.org/val/latest/buddies?lang=zh_cn)、[`flex`](https://cdn.communitydragon.org/val/latest/flex?lang=zh_cn)、[`borders`](https://cdn.communitydragon.org/val/latest/borders?lang=zh_cn) 和 [`titles`](https://cdn.communitydragon.org/val/latest/titles?lang=zh_cn)，每一种都可以加上 `/data`。
+
+### 地图、模式和段位
+
+| 链接 | 内容 |
+| --- | --- |
+| [`map/{map}`](https://cdn.communitydragon.org/val/latest/map/ascent) | 地图图片 |
+| [`map/{map}/background`](https://cdn.communitydragon.org/val/latest/map/ascent/background) | 背景图 |
+| [`map/{map}/preview`](https://cdn.communitydragon.org/val/latest/map/ascent/preview) | 小预览图 |
+| [`map/{map}/minimap`](https://cdn.communitydragon.org/val/latest/map/ascent/minimap) | 俯视的小地图 |
+| [`mode/{mode}`](https://cdn.communitydragon.org/val/latest/mode/deathmatch) | 模式图片 |
+| [`mode/{mode}/icon`](https://cdn.communitydragon.org/val/latest/mode/deathmatch/icon) | 模式图标 |
+| [`rank/{rank}`](https://cdn.communitydragon.org/val/latest/rank/radiant) | 段位。`{rank}` 是名称、id 或编号：`gold-1`、`12` |
+| [`rank/{rank}/up`](https://cdn.communitydragon.org/val/latest/rank/radiant/up) | 段位上升的箭头，下降的是 `down` |
+| [`shield/{shield}`](https://cdn.communitydragon.org/val/latest/shield/heavy-armor) | 护甲 |
+| [`currency/{currency}`](https://cdn.communitydragon.org/val/latest/currency/valorant-points) | 货币 |
+| [`names`](https://cdn.communitydragon.org/val/latest/names?lang=zh_cn) | 以上所有内容的名称 |
+
+列表是 [`maps`](https://cdn.communitydragon.org/val/latest/maps?lang=zh_cn)、[`modes`](https://cdn.communitydragon.org/val/latest/modes?lang=zh_cn)、[`ranks`](https://cdn.communitydragon.org/val/latest/ranks?lang=zh_cn)、[`shields`](https://cdn.communitydragon.org/val/latest/shields?lang=zh_cn) 和 [`currencies`](https://cdn.communitydragon.org/val/latest/currencies?lang=zh_cn)，每一种都可以加上 `/data`。
+
+## 2XKO
+
+链接以 `/2xko/latest/` 开头，数据来自[这些文件](games/2xko-fighters.md)。图片都是 PNG。游戏没有简体中文，中文数据请用 `zh_tw`。
+
+| 链接 | 内容 |
+| --- | --- |
+| [`fighter/{fighter}/square`](https://cdn.communitydragon.org/2xko/latest/fighter/ahri/square) | 方形头像 |
+| [`fighter/{fighter}/portrait`](https://cdn.communitydragon.org/2xko/latest/fighter/ahri/portrait) | 立绘。加上 `/grey`、`/wide`、`/screen` 或 `/talking` 可以得到其他几种 |
+| [`fighter/{fighter}/data`](https://cdn.communitydragon.org/2xko/latest/fighter/ahri/data?lang=zh_tw) | 角色和全部招式 |
+| [`fighters`](https://cdn.communitydragon.org/2xko/latest/fighters?lang=zh_tw) | 全部角色 |
+| [`skin/{skin}`](https://cdn.communitydragon.org/2xko/latest/skin/snow-moon-ahri) | 皮肤 |
+| [`taunt/{taunt}`](https://cdn.communitydragon.org/2xko/latest/taunt/tea-time) | 嘲讽 |
+| [`finisher/{finisher}`](https://cdn.communitydragon.org/2xko/latest/finisher/arcade-game-over) | 终结特效 |
+| [`sticker/{sticker}`](https://cdn.communitydragon.org/2xko/latest/sticker/if-you-dare) | 贴纸 |
+| [`sticker/{sticker}/sheet`](https://cdn.communitydragon.org/2xko/latest/sticker/mind-blown/sheet) | 动态贴纸的全部画面，排在一张图里 |
+| [`card/{card}`](https://cdn.communitydragon.org/2xko/latest/card/pool-party-senna) | 玩家卡面 |
+| [`card/{card}/icon`](https://cdn.communitydragon.org/2xko/latest/card/pool-party-senna/icon) | 卡面图标 |
+| [`card/{card}/background`](https://cdn.communitydragon.org/2xko/latest/card/high-arcana-vi/background) | 动态卡面的背景，前景是 `foreground`。动态卡面没有完整的单张图片 |
+| [`title/{title}/data`](https://cdn.communitydragon.org/2xko/latest/title/local-legend/data?lang=zh_tw) | 称号，没有图片 |
+| [`avatar/{avatar}`](https://cdn.communitydragon.org/2xko/latest/avatar/arctic-fox-tail) | 虚拟形象的部件 |
+| [`emote/{emote}`](https://cdn.communitydragon.org/2xko/latest/emote/peace-out) | 表情动作 |
+| [`fuse/{fuse}`](https://cdn.communitydragon.org/2xko/latest/fuse/double-down) | 引信 |
+| [`stage/{stage}`](https://cdn.communitydragon.org/2xko/latest/stage/the-stage) | 场景。加上 `/icon` 是小图 |
+| [`names`](https://cdn.communitydragon.org/2xko/latest/names?lang=zh_tw) | 以上所有内容的名称 |
+
+每一种都可以加上 `/data`，例如 [`skin/snow-moon-ahri/data`](https://cdn.communitydragon.org/2xko/latest/skin/snow-moon-ahri/data?lang=zh_tw)。列表是 [`skins`](https://cdn.communitydragon.org/2xko/latest/skins?lang=zh_tw)、[`taunts`](https://cdn.communitydragon.org/2xko/latest/taunts?lang=zh_tw)、[`finishers`](https://cdn.communitydragon.org/2xko/latest/finishers?lang=zh_tw)、[`stickers`](https://cdn.communitydragon.org/2xko/latest/stickers?lang=zh_tw)、[`cards`](https://cdn.communitydragon.org/2xko/latest/cards?lang=zh_tw)、[`titles`](https://cdn.communitydragon.org/2xko/latest/titles?lang=zh_tw)、[`avatar`](https://cdn.communitydragon.org/2xko/latest/avatar?lang=zh_tw)、[`emotes`](https://cdn.communitydragon.org/2xko/latest/emotes?lang=zh_tw)、[`fuses`](https://cdn.communitydragon.org/2xko/latest/fuses?lang=zh_tw) 和 [`stages`](https://cdn.communitydragon.org/2xko/latest/stages?lang=zh_tw)。
+
+## 符文大地传说
+
+链接以 `/lor/latest/` 开头，数据来自[这些文件](games/runeterra-cards.md)。图片都是 PNG。
+
+### 卡牌
+
+| 链接 | 内容 |
+| --- | --- |
+| [`card/{card}/art`](https://cdn.communitydragon.org/lor/latest/card/01PZ040/art) | 卡牌原画，不含卡框和文字 |
+| [`card/{card}/data`](https://cdn.communitydragon.org/lor/latest/card/01PZ040/data?lang=zh_cn) | 卡牌和它的说明 |
+| [`cards`](https://cdn.communitydragon.org/lor/latest/cards?lang=zh_cn) | 全部卡牌 |
+| [`region/{region}`](https://cdn.communitydragon.org/lor/latest/region/demacia) | 阵营图标。加上 `/grey` 是灰色的 |
+| [`set/{set}`](https://cdn.communitydragon.org/lor/latest/set/foundations) | 系列图标 |
+| [`keyword/{keyword}`](https://cdn.communitydragon.org/lor/latest/keyword/elusive) | 关键词图标。大多数关键词没有图标 |
+
+`{card}` 最好用卡牌代码，例如 `01PZ040`，因为很多卡牌同名。列表是 [`regions`](https://cdn.communitydragon.org/lor/latest/regions?lang=zh_cn)、[`sets`](https://cdn.communitydragon.org/lor/latest/sets?lang=zh_cn)、[`keywords`](https://cdn.communitydragon.org/lor/latest/keywords?lang=zh_cn) 和 [`words`](https://cdn.communitydragon.org/lor/latest/words?lang=zh_cn)，单个条目在 `…/data`。
+
+### 英雄之路
+
+| 链接 | 内容 |
+| --- | --- |
+| [`champion/{champion}/splash-art`](https://cdn.communitydragon.org/lor/latest/champion/jinx/splash-art) | 英雄原画 |
+| [`champion/{champion}/background`](https://cdn.communitydragon.org/lor/latest/champion/jinx/background) | 背景图 |
+| [`champion/{champion}/data`](https://cdn.communitydragon.org/lor/latest/champion/jinx/data?lang=zh_cn) | 英雄和星级能力 |
+| [`relic/{relic}`](https://cdn.communitydragon.org/lor/latest/relic/ravenous-hydra) | 圣物 |
+| [`power/{power}`](https://cdn.communitydragon.org/lor/latest/power/stance-mastery-ii) | 能力 |
+| [`item/{item}`](https://cdn.communitydragon.org/lor/latest/item/brain-worm) | 装在卡牌上的道具 |
+| [`rune/{rune}`](https://cdn.communitydragon.org/lor/latest/rune/gemcrafting) | 符文 |
+| [`adventure/{adventure}`](https://cdn.communitydragon.org/lor/latest/adventure/the-star-forger) | 冒险 |
+| [`encounter/{encounter}/data`](https://cdn.communitydragon.org/lor/latest/encounter/back-alley-barkeep/data?lang=zh_cn) | 遭遇，没有图片 |
+| [`names`](https://cdn.communitydragon.org/lor/latest/names?lang=zh_cn) | 以上所有内容的名称 |
+
+每一种都可以加上 `/data`。列表是 [`champions`](https://cdn.communitydragon.org/lor/latest/champions?lang=zh_cn)、[`relics`](https://cdn.communitydragon.org/lor/latest/relics?lang=zh_cn)、[`powers`](https://cdn.communitydragon.org/lor/latest/powers?lang=zh_cn)、[`items`](https://cdn.communitydragon.org/lor/latest/items?lang=zh_cn)、[`runes`](https://cdn.communitydragon.org/lor/latest/runes?lang=zh_cn)、[`adventures`](https://cdn.communitydragon.org/lor/latest/adventures?lang=zh_cn) 和 [`encounters`](https://cdn.communitydragon.org/lor/latest/encounters?lang=zh_cn)。
 
 ## 选项
 
-- **语言**。数据和语音可以加 `?lang=zh_cn`，默认是英文。语言写错会得到 400，并列出可用的语言。图片不分语言。
-- **中文版**。在 `https://cdn.communitydragon.cn/` 下，数据和语音不加 `?lang=` 也是中文，链接里还可以直接写中文名：[`/latest/champion/齐天大圣/square`](https://cdn.communitydragon.cn/latest/champion/%E9%BD%90%E5%A4%A9%E5%A4%A7%E5%9C%A3/square)。
+- **语言**。数据和语音可以加 `?lang=zh_cn`，默认是英文。语言写错会得到 400，并列出可用的语言。图片不分语言；对其他游戏的图片，`?lang=` 的作用是让链接里可以写那种语言的名称。
+- **中文版**。在 `https://cdn.communitydragon.cn/` 下，数据和语音不加 `?lang=` 也是中文（2XKO 没有简体中文，所以是 `zh_tw`），链接里还可以直接写中文名：[`/latest/champion/齐天大圣/square`](https://cdn.communitydragon.cn/latest/champion/%E9%BD%90%E5%A4%A9%E5%A4%A7%E5%9C%A3/square)。
 - **文件扩展名**。有些程序要求链接带扩展名，可以加上正确的那个：[`item/3089.png`](https://cdn.communitydragon.org/latest/item/3089.png)。
 - **跨域访问**。任何网站的脚本都可以读取返回的内容（CORS）。
 
@@ -138,11 +321,11 @@ https://cdn.communitydragon.org/{patch}/{link}
 
 ## 给程序使用
 
-- [`/endpoints`](https://cdn.communitydragon.org/endpoints) 用 JSON 列出所有链接，[`/endpoints/categorized`](https://cdn.communitydragon.org/endpoints/categorized) 还带有名称和分组。
-- [`/patches`](https://cdn.communitydragon.org/patches) 是拳头从第 7 赛季起的版本列表。新版本可能已经在列表里，但文件还没有准备好。
+- [`/endpoints`](https://cdn.communitydragon.org/endpoints) 用 JSON 列出英雄联盟的所有链接，[`/endpoints/categorized`](https://cdn.communitydragon.org/endpoints/categorized) 还带有名称和分组。其他游戏要加上游戏的写法：[`/endpoints/tft`](https://cdn.communitydragon.org/endpoints/tft) 和 [`/endpoints/tft/categorized`](https://cdn.communitydragon.org/endpoints/tft/categorized)。
+- [`/patches`](https://cdn.communitydragon.org/patches) 是拳头从第 7 赛季起的英雄联盟版本列表。新版本可能已经在列表里，但文件还没有准备好。
 
 根据版本不同，副本会保留[一小时到 30 天](getting-started/caching.md#文件会缓存多久)。
 
 ## 用 cdn 还是 raw？
 
-知道 id、只想要一张图片时，用 cdn。反正要读 JSON 时，用 [raw](getting-started/hosts.md#raw)：路径就在 JSON 里，而且文件多得多。
+知道 id 或名称、只想要一张图片时，用 cdn。反正要读 JSON 时，用 [raw](getting-started/hosts.md#raw)，其他游戏用 [static](getting-started/hosts.md#static)：路径就在 JSON 里，而且文件多得多。
