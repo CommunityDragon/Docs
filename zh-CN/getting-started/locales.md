@@ -12,7 +12,7 @@ order: 4
 | --- | --- | --- | --- |
 | 客户端数据（`v1/*.json`） | `default` | `zh_cn` | [`…/global/zh_cn/v1/items.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/items.json) |
 | `cdragon/tft`、`cdragon/arena` | `en_us` | `zh_cn` | [`cdragon/arena/zh_cn.json`](https://raw.communitydragon.org/latest/cdragon/arena/zh_cn.json) |
-| 游戏的[文本表](../league/tooltips.md#文本表) | `en_us` | `zh_cn` | `game/zh_cn/data/menu/en_us/lol.stringtable.json` |
+| 游戏的[文本](../league/tooltips.md#文本表) | `en_us` | `zh_cn` | [`cdragon/texts/lol/zh_cn.json`](https://raw.communitydragon.org/latest/cdragon/texts/lol/zh_cn.json) |
 | cdn | 不写 | `?lang=zh_cn` | [`…/champion/103/data?lang=zh_cn`](https://cdn.communitydragon.org/latest/champion/103/data?lang=zh_cn) |
 | 云顶之弈客户端、无畏契约 | `en-us` | `zh-cn` | `shootergame/content/localization/game/zh-cn/game.json` |
 | 2XKO | `en-us` | 没有，只有 `zh-tw` | `lion/content/localization/game/zh-tw/game.json` |

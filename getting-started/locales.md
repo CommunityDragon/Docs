@@ -12,7 +12,7 @@ Languages are in the address. How a language is written depends on the file:
 | --- | --- | --- | --- |
 | Client data (`v1/*.json`) | `default` | `de_de` | [`…/global/de_de/v1/items.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/de_de/v1/items.json) |
 | `cdragon/tft`, `cdragon/arena` | `en_us` | `de_de` | [`cdragon/arena/de_de.json`](https://raw.communitydragon.org/latest/cdragon/arena/de_de.json) |
-| [Text tables](../league/tooltips.md#text-tables) of the game | `en_us` | `de_de` | `game/de_de/data/menu/en_us/lol.stringtable.json` |
+| [Texts](../league/tooltips.md#text-tables) of the game | `en_us` | `de_de` | [`cdragon/texts/lol/de_de.json`](https://raw.communitydragon.org/latest/cdragon/texts/lol/de_de.json) |
 | cdn | nothing | `?lang=de_de` | [`…/champion/103/data?lang=de_de`](https://cdn.communitydragon.org/latest/champion/103/data?lang=de_de) |
 | TFT client, VALORANT, 2XKO | `en-us` | `de-de` | `shootergame/content/localization/game/de-de/game.json` |
 | Legends of Runeterra | `en_us` | `de_de` | `gameplaydata/localizedtext_de_de.json` |

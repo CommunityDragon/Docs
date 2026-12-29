@@ -87,7 +87,7 @@ def text_key(key, bits=38):
 text_key("Spell_TFT16_AhriSpell_Name")  # "237fb4b028"
 ```
 
-Use this when a bin file names a text and the [text table](league/tooltips.md#text-tables) does not have the key: look for `{` + the hash + `}` as well.
+Use this when a bin file names a text and the [text table](league/tooltips.md#text-tables) does not have the key: look for `{` + the hash + `}` as well. The files in [`cdragon/texts/`](league/tooltips.md#text-tables) have every name that is known today, for old patches too.
 
 | Patch | Hash | Bits |
 | --- | --- | --- |

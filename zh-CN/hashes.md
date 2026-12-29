@@ -87,7 +87,7 @@ def text_key(key, bits=38):
 text_key("Spell_TFT16_AhriSpell_Name")  # "237fb4b028"
 ```
 
-当 bin 文件引用了一段文本，而[文本表](league/tooltips.md#文本表)里找不到这个键时就要用到它：再查一次 `{` + 哈希值 + `}`。
+当 bin 文件引用了一段文本，而[文本表](league/tooltips.md#文本表)里找不到这个键时就要用到它：再查一次 `{` + 哈希值 + `}`。[`cdragon/texts/`](league/tooltips.md#文本表) 里的文件带有今天已知的全部名称，旧版本也一样。
 
 | 版本 | 算法 | 位数 |
 | --- | --- | --- |

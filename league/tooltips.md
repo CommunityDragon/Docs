@@ -149,14 +149,14 @@ It covers the common cases. For all champions you also need:
 
 ## Text tables
 
-All texts of the game are in two files per language:
+CommunityDragon keeps all texts of the game at the same address for every patch since 11.1:
 
 | File | Holds |
 | --- | --- |
-| [`game/en_us/data/menu/en_us/lol.stringtable.json`](https://raw.communitydragon.org/latest/game/en_us/data/menu/en_us/lol.stringtable.json) | League, about 33 MB |
-| [`game/en_us/data/menu/en_us/tft.stringtable.json`](https://raw.communitydragon.org/latest/game/en_us/data/menu/en_us/tft.stringtable.json) | TFT, about 25 MB |
+| [`cdragon/texts/lol/en_us.json`](https://raw.communitydragon.org/latest/cdragon/texts/lol/en_us.json) | League, about 33 MB |
+| [`cdragon/texts/tft/en_us.json`](https://raw.communitydragon.org/latest/cdragon/texts/tft/en_us.json) | TFT, about 25 MB |
 
-For another language change the **first** folder only: `game/de_de/data/menu/en_us/lol.stringtable.json` is German.
+For another language or patch change only that part: `14.1/cdragon/texts/lol/de_de.json`. Up to 14.14 the game had one table for both, so the two files are the same there.
 
 The texts are in `entries`, with keys in lower case:
 
@@ -172,14 +172,34 @@ The texts are in `entries`, with keys in lower case:
 
 A bin file names its texts in `mClientData.mTooltipData.mLocKeys`, for example `"keyTooltip": "Spell_AatroxQ_Tooltip"`. Make the key lower case and look it up. If it is not there, its name is not known yet and it is stored as a [hash](../hashes.md#text-keys) such as `{00003bb5e4}`.
 
-Older patches keep the texts elsewhere:
+The game stores only hashes. These files have all names that are known today, for old patches too: 16.24 has 10,000 texts without a name out of 140,000, and 13.12 has 4,000 out of 87,000. The files are sorted and have one text on each line, so you can compare two patches with any diff tool.
+
+### New texts in a patch
+
+[`cdragon/texts/changes/lol/en_us.json`](https://raw.communitydragon.org/latest/cdragon/texts/changes/lol/en_us.json) lists every text that is not the same as in the patch before. For TFT put `tft` in place of `lol`. The file of [`pbe`](https://raw.communitydragon.org/pbe/cdragon/texts/changes/lol/en_us.json) compares the test server with the newest live patch.
+
+```json
+{
+  "from": "15.1",
+  "to": "15.2",
+  "added": { "buff_meleroot_name": "Solar Snare" },
+  "changed": { "feat_ping_wrapper": { "from": "@SrcNameWithColon@ @WrappedMessage@", "to": "@SrcNameWithColon@@WrappedMessage@" } },
+  "removed": {}
+}
+```
+
+Texts without a name are in there under their hash. Riot stores the texts in another way since 14.15, so that patch cannot be compared fully: it lists no removed texts, and no new ones without a name.
+
+### The game's own files
+
+They have the same form, with the names that were known when the patch came out. For another language change the **first** folder only: `game/de_de/data/menu/en_us/lol.stringtable.json` is German.
 
 | Patches | English file |
 | --- | --- |
 | 11.1 to 12.22 | `game/data/menu/fontconfig_en_us.txt.json`. Before 11.1 there is only the binary `.txt` |
 | 12.23 to 14.3 | `game/data/menu/main_en_us.stringtable.json` |
 | 14.4 to 14.14 | `game/en_us/data/menu/en_us/main.stringtable.json` |
-| since 14.15 | `lol.stringtable.json` and `tft.stringtable.json` as above |
+| since 14.15 | [`game/en_us/data/menu/en_us/lol.stringtable.json`](https://raw.communitydragon.org/latest/game/en_us/data/menu/en_us/lol.stringtable.json) and [`tft.stringtable.json`](https://raw.communitydragon.org/latest/game/en_us/data/menu/en_us/tft.stringtable.json) |
 
 ## Markup in the texts
 

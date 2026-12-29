@@ -20,6 +20,8 @@ The addresses start with `https://explore.communitydragon.org/changes/lol/`:
 
 They are made from the files of the game, not from Riot's patch notes. So they also have changes nobody announced, and they miss changes in how something works that no number or text shows. A new patch is there within about an hour after its folder on raw is ready.
 
+Every new or different text, with all languages, is in [another file](tooltips.md#new-texts-in-a-patch).
+
 ## The numbers of a patch
 
 ```js

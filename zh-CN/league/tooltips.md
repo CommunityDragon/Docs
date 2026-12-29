@@ -149,14 +149,14 @@ fill("造成@QDamage@物理伤害，边缘命中造成@QEdgeDamage@", q, at);
 
 ## 文本表
 
-游戏的全部文本，每种语言有两个文件：
+从 11.1 起，每个版本的全部游戏文本都在同一个地址：
 
 | 文件 | 内容 |
 | --- | --- |
-| [`game/zh_cn/data/menu/en_us/lol.stringtable.json`](https://raw.communitydragon.org/latest/game/zh_cn/data/menu/en_us/lol.stringtable.json) | 英雄联盟，约 33 MB |
-| [`game/zh_cn/data/menu/en_us/tft.stringtable.json`](https://raw.communitydragon.org/latest/game/zh_cn/data/menu/en_us/tft.stringtable.json) | 云顶之弈，约 25 MB |
+| [`cdragon/texts/lol/zh_cn.json`](https://raw.communitydragon.org/latest/cdragon/texts/lol/zh_cn.json) | 英雄联盟，约 33 MB |
+| [`cdragon/texts/tft/zh_cn.json`](https://raw.communitydragon.org/latest/cdragon/texts/tft/zh_cn.json) | 云顶之弈，约 25 MB |
 
-换语言时只改**第一个**文件夹，后面的 `en_us` 不变：`game/en_us/data/menu/en_us/lol.stringtable.json` 是英文。
+换语言或版本时只改对应的部分：`14.1/cdragon/texts/lol/en_us.json`。14.14 及以前，两个游戏共用一张表，所以这两个文件内容相同。
 
 文本在 `entries` 里，键都是小写：
 
@@ -172,14 +172,34 @@ fill("造成@QDamage@物理伤害，边缘命中造成@QEdgeDamage@", q, at);
 
 bin 文件在 `mClientData.mTooltipData.mLocKeys` 里写明使用哪些文本，例如 `"keyTooltip": "Spell_AatroxQ_Tooltip"`。把键转成小写再查找。如果找不到，说明这个名称还没有被还原，它是以 `{00003bb5e4}` 这样的[哈希值](../hashes.md#文本键)保存的。
 
-旧版本的文本在别的位置：
+游戏里只存哈希值。这些文件用上了今天已知的全部名称，旧版本也一样：16.24 的 14 万条文本里还有 1 万条没有名称，13.12 的 8.7 万条里还有 4 千条。文件按键排序，每行一条文本，用任何对比工具都能比较两个版本。
+
+### 版本里的新文本
+
+[`cdragon/texts/changes/lol/zh_cn.json`](https://raw.communitydragon.org/latest/cdragon/texts/changes/lol/zh_cn.json) 列出与上一个版本不同的全部文本。云顶之弈把 `lol` 换成 `tft`。[`pbe`](https://raw.communitydragon.org/pbe/cdragon/texts/changes/lol/zh_cn.json) 里的文件比较的是测试服和最新的正式版本。
+
+```json
+{
+  "from": "15.1",
+  "to": "15.2",
+  "added": { "buff_meleroot_name": "阳炎涡旋" },
+  "changed": { "feat_ping_wrapper": { "from": "@SrcNameWithColon@ @WrappedMessage@", "to": "@SrcNameWithColon@@WrappedMessage@" } },
+  "removed": {}
+}
+```
+
+没有名称的文本以哈希值列出。14.15 换了存储方式，无法完整比较：那个版本不列出删除的文本，也不列出没有名称的新文本。
+
+### 游戏自己的文件
+
+格式相同，但只有版本发布时已知的名称。换语言时只改**第一个**文件夹：`game/en_us/data/menu/en_us/lol.stringtable.json` 是英文。
 
 | 版本 | 简体中文文件 |
 | --- | --- |
 | 11.1 到 12.22 | `game/data/menu/fontconfig_zh_cn.txt.json`。11.1 之前只有二进制的 `.txt` |
 | 12.23 到 14.3 | `game/data/menu/main_zh_cn.stringtable.json` |
 | 14.4 到 14.14 | `game/zh_cn/data/menu/en_us/main.stringtable.json` |
-| 14.15 起 | 上面的 `lol.stringtable.json` 和 `tft.stringtable.json` |
+| 14.15 起 | [`game/zh_cn/data/menu/en_us/lol.stringtable.json`](https://raw.communitydragon.org/latest/game/zh_cn/data/menu/en_us/lol.stringtable.json) 和 [`tft.stringtable.json`](https://raw.communitydragon.org/latest/game/zh_cn/data/menu/en_us/tft.stringtable.json) |
 
 ## 文本里的标记
 
