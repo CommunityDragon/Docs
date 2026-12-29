@@ -35,6 +35,18 @@
      "description": "Its short name, `elise19`",
      "type": "string"
     },
+    "name": {
+     "description": "What the game calls it, in English: \"Dark Star Lumie\"",
+     "type": "string"
+    },
+    "itemId": {
+     "description": "For little legends and arenas, the number the game knows it by. `companion.item_ID` in Riot's match data is this number",
+     "type": "number"
+    },
+    "champion": {
+     "description": "For champions, the `key` in the file with all champions",
+     "type": "string"
+    },
     "kind": {
      "description": "`champion`, `character` (what a champion puts on the board), `minion` (monsters), `tactician` (little legends) or `arena`",
      "type": "string",

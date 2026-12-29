@@ -2404,6 +2404,12 @@ export interface TftModels {
 export interface TftModelsModel {
   /** Its short name, `elise19` */
   key: string;
+  /** What the game calls it, in English: "Dark Star Lumie" */
+  name?: string;
+  /** For little legends and arenas, the number the game knows it by. `companion.item_ID` in Riot's match data is this number */
+  itemId?: number;
+  /** For champions, the `key` in the file with all champions */
+  champion?: string;
   /** `champion`, `character` (what a champion puts on the board), `minion` (monsters), `tactician` (little legends) or `arena` */
   kind: "champion" | "character" | "minion" | "tactician" | "arena";
   /** The `.glb`, next to the list */
@@ -2648,7 +2654,7 @@ export interface ChangesNumbersGroup {
 export interface ChangesEntry {
   /** The id used everywhere else. `units` have none */
   id?: number;
-  /** `en` and `zh`. `zh` is left out when it is the same, and both when the game's files have no name for it */
+  /** `en` and `zh`. `zh` is left out when it is the same, and both when the game's files have no name for it. The other form of a champion has it in brackets, such as `Nidalee (Cougar)` */
   name: ChangesName;
   /** Path below the folder of the patch on raw */
   picture?: string;

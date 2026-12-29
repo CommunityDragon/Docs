@@ -28,6 +28,9 @@ order: 1.6
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
 | `key` | string | 简短的名称，如 `elise19` |
+| `name` | string, optional | 游戏里的英文名称，如 "Dark Star Lumie" |
+| `itemId` | number, optional | 小小英雄和竞技场在游戏里的编号。Riot 对局数据里的 `companion.item_ID` 就是这个编号 |
+| `champion` | string, optional | 弈子在[弈子文件](tft-numbers.md#弈子)里的 `key` |
 | `kind` | string | `champion`（弈子）、`character`（弈子放到棋盘上的东西）、`minion`（野怪）、`tactician`（小小英雄）或 `arena`（竞技场） |
 | `file` | string, optional | `.glb` 文件，和列表在同一个文件夹 |
 | `bytes` | number, optional | 文件大小 |
@@ -40,6 +43,8 @@ order: 1.6
 | `problems` | string[], optional | 本应包含但读不出来的内容 |
 
 无法生成的模型没有 `file`，原因写在 `error` 里。
+
+需要其他语言的名称时，用 `champion` 在[对应语言的弈子文件](tft-numbers.md#弈子)里查，用 `itemId` 在客户端自己的 [`companions.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/companions.json) 或 [`tftmapskins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/tftmapskins.json) 里查。
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/models/models.json models[].parts[] -->
 

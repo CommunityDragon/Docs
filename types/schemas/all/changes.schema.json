@@ -222,7 +222,7 @@
      "type": "integer"
     },
     "name": {
-     "description": "`en` and `zh`. `zh` is left out when it is the same, and both when the game's files have no name for it",
+     "description": "`en` and `zh`. `zh` is left out when it is the same, and both when the game's files have no name for it. The other form of a champion has it in brackets, such as `Nidalee (Cougar)`",
      "$ref": "#/$defs/ChangesName"
     },
     "picture": {

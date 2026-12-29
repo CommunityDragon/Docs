@@ -28,6 +28,9 @@ Teamfight Tactics has a client of its own, with new models. We turn them into `.
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `key` | string | Its short name, `elise19` |
+| `name` | string, optional | What the game calls it, in English: "Dark Star Lumie" |
+| `itemId` | number, optional | For little legends and arenas, the number the game knows it by. `companion.item_ID` in Riot's match data is this number |
+| `champion` | string, optional | For champions, the `key` in [the file with all champions](tft-numbers.md#champions) |
 | `kind` | string | `champion`, `character` (what a champion puts on the board), `minion` (monsters), `tactician` (little legends) or `arena` |
 | `file` | string, optional | The `.glb`, next to the list |
 | `bytes` | number, optional | The size of the file |
@@ -40,6 +43,8 @@ Teamfight Tactics has a client of its own, with new models. We turn them into `.
 | `problems` | string[], optional | What should have been in it but could not be read |
 
 A model that could not be made has no `file`, and an `error` with the reason.
+
+For names in another language, look up `champion` in [that language's champions](tft-numbers.md#champions), and `itemId` in the client's own [`companions.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/de_de/v1/companions.json) or [`tftmapskins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/de_de/v1/tftmapskins.json).
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/models/models.json models[].parts[] -->
 
