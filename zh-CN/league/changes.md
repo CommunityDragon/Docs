@@ -181,7 +181,7 @@ for line in urllib.request.urlopen(request).read().decode().splitlines():
 | --- | --- |
 | [`val/index.json`](https://explore.communitydragon.org/changes/val/index.json)、[`2xko/index.json`](https://explore.communitydragon.org/changes/2xko/index.json)、[`lor/index.json`](https://explore.communitydragon.org/changes/lor/index.json) | 所有版本，最新的在前 |
 | [`val/13.09.00.5804228.json`](https://explore.communitydragon.org/changes/val/13.09.00.5804228.json)、[`2xko/1.3.3.json`](https://explore.communitydragon.org/changes/2xko/1.3.3.json)、[`lor/7.11.16.json`](https://explore.communitydragon.org/changes/lor/7.11.16.json) | 一个版本，与 `previous` 里的版本对比 |
-| [`val/history/agents/rift.json`](https://explore.communitydragon.org/changes/val/history/agents/rift.json) | 所有改动过星礈的版本。文件名就是 `key` |
+| [`val/history/agents/rift.json`](https://explore.communitydragon.org/changes/val/history/agents/rift.json) | 所有改动过星礈的版本。文件名就是小写的 `key` |
 
 这里没有 `pbe.json`，也没有文件列表。`kind` 大多就是我们整理的文件的名称（[无畏契约](../games/valorant-agents.md)、[2XKO](../games/2xko-fighters.md)、[符文大地传说](../games/runeterra-cards.md)），`key` 就是那些文件里的 `id`。符文大地传说另外还有两种：`created` 是由其他卡牌生成的卡牌，`foes` 是敌人的能力。
 

@@ -181,7 +181,7 @@ These three have the same files under their own names. The pages are [VALORANT](
 | --- | --- |
 | [`val/index.json`](https://explore.communitydragon.org/changes/val/index.json), [`2xko/index.json`](https://explore.communitydragon.org/changes/2xko/index.json), [`lor/index.json`](https://explore.communitydragon.org/changes/lor/index.json) | All versions, newest first |
 | [`val/13.09.00.5804228.json`](https://explore.communitydragon.org/changes/val/13.09.00.5804228.json), [`2xko/1.3.3.json`](https://explore.communitydragon.org/changes/2xko/1.3.3.json), [`lor/7.11.16.json`](https://explore.communitydragon.org/changes/lor/7.11.16.json) | One version, compared with the one in `previous` |
-| [`val/history/agents/rift.json`](https://explore.communitydragon.org/changes/val/history/agents/rift.json) | Every version that changed Astra. The name of the file is the `key` |
+| [`val/history/agents/rift.json`](https://explore.communitydragon.org/changes/val/history/agents/rift.json) | Every version that changed Astra. The name of the file is the `key` in small letters |
 
 There is no `pbe.json` and no list of files. The words in `kind` are mostly the names of the finished files of [VALORANT](../games/valorant-agents.md), [2XKO](../games/2xko-fighters.md) and [Runeterra](../games/runeterra-cards.md), and `key` is the `id` in them. Runeterra has two more: `created` for cards that other cards create, and `foes` for the powers of opponents.
 
