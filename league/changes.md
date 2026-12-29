@@ -192,6 +192,7 @@ A key is the `kind` and the name of the thing's file in `history/`. An ability h
 | `items/3153` | An item, also one that is only part of a recipe that changed |
 | `champions/akshan/E` | An ability |
 | `skins/83059` | A new skin |
+| `units/sru_dragon_elder` | A monster, minion or turret |
 
 This prints what changed on abilities in German:
 

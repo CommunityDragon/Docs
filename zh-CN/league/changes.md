@@ -194,6 +194,7 @@ for (const champion of champions?.entries ?? []) {
 | `items/3153` | 一件装备，也可能只是某个改动过的合成公式里的一件 |
 | `champions/akshan/E` | 一个技能 |
 | `skins/83059` | 一款新皮肤 |
+| `units/sru_dragon_elder` | 一个野怪、小兵或防御塔 |
 
 下面的代码用德语输出技能的改动：
 

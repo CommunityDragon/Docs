@@ -44,7 +44,7 @@ order: 2
 - [一个文件包含全部名称](league/names.md)，适合搜索框和机器人。
 - 英雄、装备、符文或强化符文在这些版本里的[全部改动历史](league/history.md)。
 - [按名称整理的全部文本](league/tooltips.md#文本表)，以及[一个版本的新文本](league/tooltips.md#版本里的新文本)。
-- [版本改动](league/changes.md)。从 `11.1` 起，`text` 里是描述中有变化的句子，数值已经填好。海克斯大乱斗的强化符文和每个版本新增的强化符文也在里面。野怪、小兵和防御塔现在有名称了，例如“苍蓝雕纹魔像”，以前只有 `sru_blue`。
+- [版本改动](league/changes.md)。从 `11.1` 起，`text` 里是描述中有变化的句子，数值已经填好。海克斯大乱斗的强化符文和每个版本新增的强化符文也在里面。野怪、小兵和防御塔现在有各种语言的名称了，例如“苍蓝雕纹魔像”，以前只有 `sru_blue`。
 - 这些改动的名称和句子还有[另外 20 种语言](league/changes.md#其他语言的名称和句子)，云顶之弈有 17 种。
 - `11.1` 之前的版本现在也有技能加成的改动。
 - 装备、召唤师技能和符文的图标也可以直接用编号打开，例如闪现是 [`v1/summoner-spells/4.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/summoner-spells/4.png)。
