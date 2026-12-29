@@ -13,6 +13,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 **VALORANT**
 
 - [Agents with their abilities, weapons, skins with levels and colours, maps, ranks and everything players collect](games/valorant-agents.md), finished with names and pictures in 18 languages, for every version since `1.07`.
+- [A page with all of it](https://explore.communitydragon.org/val/latest/?view=agents) on explore: abilities by key, every skin with its colours and levels, and the cards, sprays and buddies to look through.
 
 **2XKO and Legends of Runeterra**
 

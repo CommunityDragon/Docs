@@ -8,7 +8,7 @@ order: 2.5
 
 In the [game's own files](valorant.md) the texts are in one place and the pictures in another, and nothing says what belongs together. These files are small, and everything in them is finished: names, texts, and the paths of pictures.
 
-They are in `cdragon/` of every version from `1.07` on.
+They are in `cdragon/` of every version from `1.07` on. [VALORANT agents](https://explore.communitydragon.org/val/latest/?view=agents) on explore shows what is in them.
 
 | File in [`val/latest/`](https://explore.communitydragon.org/val/latest/) | What it holds |
 | --- | --- |

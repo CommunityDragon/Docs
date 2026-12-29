@@ -86,7 +86,7 @@ vgmstream-cli -o ahri.wav a_ahriskin04_move2dfirst01.binka
 | --- | --- |
 | `media/` | 音乐和音效 |
 | `media/{language}/` | 语音，一共 14 种语言，例如 `zh-cn` 和 `en-us` |
-| `{language}/sb_char_{agent}_vo.zip` | 某个特工的另外一些语音，用[内部代号](games/valorant.md#内部代号)命名 |
+| `{language}/sb_char_{agent}_vo.zip` | 某个英雄的另外一些语音，用[内部代号](games/valorant.md#内部代号)命名 |
 | `sb_….zip` | 更多音乐和音效 |
 | `event/` | 不含声音的 `.bnk` 文件，记录每个动作使用哪些声音 |
 

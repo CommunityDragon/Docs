@@ -12,7 +12,8 @@ order: 2
 
 **无畏契约**
 
-- [特工和技能、武器、带等级和炫彩的皮肤、地图、段位和全部收藏品](games/valorant-agents.md)，名称和图片都已整理好，共 18 种语言，从 `1.07` 起的每个版本都有。
+- [英雄和技能、武器、带等级和炫彩的皮肤、地图、段位和全部收藏品](games/valorant-agents.md)，名称和图片都已整理好，共 18 种语言，从 `1.07` 起的每个版本都有。
+- explore 上有[一个页面](https://explore.communitydragon.cn/val/latest/?view=agents)可以查看全部内容：按键位排列的技能、每款皮肤的炫彩和等级，以及所有卡面、喷漆和挂饰。
 
 **2XKO 和符文大地传说**
 
@@ -36,7 +37,7 @@ order: 2
 **所有游戏**
 
 - 云顶之弈、无畏契约、2XKO 和符文大地传说也有[版本改动](league/changes.md#无畏契约2xko-和符文大地传说)了，从各自最早的版本开始。
-- [单个内容的全部改动](league/changes.md)也有了自己的页面，例如[破败王者之刃](https://explore.communitydragon.cn/lol/latest/?view=changes&of=items/3153)和[星礈](https://explore.communitydragon.cn/val/latest/?view=changes&of=agents/rift)。装备、符文、特工、斗士、卡牌以及“版本改动”里的其他内容都可以这样查看。
+- [单个内容的全部改动](league/changes.md)也有了自己的页面，例如[破败王者之刃](https://explore.communitydragon.cn/lol/latest/?view=changes&of=items/3153)和[星礈](https://explore.communitydragon.cn/val/latest/?view=changes&of=agents/rift)。装备、符文、英雄、斗士、卡牌以及“版本改动”里的其他内容都可以这样查看。
 - [`versions.json` 和订阅源](getting-started/patches.md#怎样知道新版本已经准备好)会告诉你新版本和我们整理的文件什么时候准备好。
 - [密钥和登录](accounts.md)：用密钥统计自己的请求次数，或者让用户用 CommunityDragon 账号登录你的网站。使用文件本身仍然不需要密钥和账号。
 

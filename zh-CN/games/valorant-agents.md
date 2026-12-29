@@ -1,18 +1,18 @@
 ---
-title: 无畏契约特工、皮肤与收藏品
-description: 无畏契约的特工和技能、武器和全部皮肤、地图，以及玩家可以收集的全部内容，名称和图片都已整理好，共 18 种语言。
+title: 无畏契约英雄、皮肤与收藏品
+description: 无畏契约的英雄和技能、武器和全部皮肤、地图，以及玩家可以收集的全部内容，名称和图片都已整理好，共 18 种语言。
 order: 2.5
 ---
 
-# 无畏契约特工、皮肤与收藏品
+# 无畏契约英雄、皮肤与收藏品
 
 在[游戏自己的文件](valorant.md)里，文本和图片放在不同的地方，也没有文件说明哪些内容属于同一样东西。这里的文件体积小，而且内容都已经整理好：名称、说明，以及图片的路径。
 
-`1.07` 起的每个版本的 `cdragon/` 里都有这些文件。
+`1.07` 起的每个版本的 `cdragon/` 里都有这些文件。explore 上的[无畏契约英雄](https://explore.communitydragon.cn/val/latest/?view=agents)可以直接查看这些内容。
 
 | [`val/latest/`](https://explore.communitydragon.cn/val/latest/) 里的文件 | 内容 |
 | --- | --- |
-| [`cdragon/agents/{语言}.json`](https://static.communitydragon.org/val/latest/cdragon/agents/zh_cn.json) | 特工，带定位、头像和技能 |
+| [`cdragon/agents/{语言}.json`](https://static.communitydragon.org/val/latest/cdragon/agents/zh_cn.json) | 英雄，带定位、头像和技能 |
 | [`cdragon/weapons/{语言}.json`](https://static.communitydragon.org/val/latest/cdragon/weapons/zh_cn.json) | 武器 |
 | [`cdragon/skins/{语言}.json`](https://static.communitydragon.org/val/latest/cdragon/skins/zh_cn.json) | 武器皮肤，带等级和炫彩 |
 | [`cdragon/themes/{语言}.json`](https://static.communitydragon.org/val/latest/cdragon/themes/zh_cn.json) | 皮肤系列，例如“掠影” |
@@ -58,7 +58,7 @@ skins.filter(({ theme }) => theme === oni.theme).length; // “般若假面”�
 
 一共有 18 种，写法[和英雄联盟一样](../getting-started/locales.md)：`ar_ae`、`de_de`、`en_us`、`es_es`、`es_mx`、`fr_fr`、`id_id`、`it_it`、`ja_jp`、`ko_kr`、`pl_pl`、`pt_br`、`ru_ru`、`th_th`、`tr_tr`、`vi_vn`、`zh_cn` 和 `zh_tw`。没有翻译的内容是英文。
 
-## 特工
+## 英雄
 
 <!-- check https://static.communitydragon.org/val/latest/cdragon/agents/zh_cn.json agents[] -->
 
@@ -201,10 +201,10 @@ skins.filter(({ theme }) => theme === oni.theme).length; // “般若假面”�
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
 | `kind` | string | `agent`、`ability`、`weapon`、`skin`、`theme`、`card`、`spray`、`buddy`、`flex`、`title`、`border`、`map`、`mode`、`rank`、`tier`、`shield` 或 `currency` |
-| `key` | string | 在其他文件里的 `id`。技能前面带特工：`wushu/Q` |
+| `key` | string | 在其他文件里的 `id`。技能前面带英雄：`wushu/Q` |
 | `name` | string | 翻译后的名称 |
 | `english` | string, optional | 英文名，和 `name` 不同时才有 |
-| `about` | string, optional | 特工的定位、技能所属的特工、武器的类别，或皮肤所属的武器 |
+| `about` | string, optional | 英雄的定位、技能所属的英雄、武器的类别，或皮肤所属的武器 |
 | `icon` | string, optional | |
 
 用法和[英雄联盟的名称文件](../league/names.md)一样。

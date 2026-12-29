@@ -1,19 +1,19 @@
 ---
 title: 无畏契约
-description: 无畏契约的图片、文本和声音，以及路径里特工、地图和武器的内部代号。
+description: 无畏契约的图片、文本和声音，以及路径里英雄、地图和武器的内部代号。
 order: 2
 ---
 
 # 无畏契约
 
 > [!TIP]
-> 特工和技能、皮肤、地图和全部收藏品有整理好的小文件：[无畏契约特工、皮肤与收藏品](valorant-agents.md)。这一页介绍的是游戏自己的文件。
+> 英雄和技能、皮肤、地图和全部收藏品有整理好的小文件：[无畏契约英雄、皮肤与收藏品](valorant-agents.md)。这一页介绍的是游戏自己的文件。
 
 在 [explore.communitydragon.cn/val](https://explore.communitydragon.cn/val/latest/) 浏览文件，在程序里从 `static.communitydragon.org/val/latest/` 读取。几乎所有内容都在 [`shootergame/content/`](https://explore.communitydragon.cn/val/latest/shootergame/content/) 里：
 
 | 文件夹 | 内容 |
 | --- | --- |
-| `characters/` | 特工：贴图、特效、技能图标 |
+| `characters/` | 英雄：贴图、特效、技能图标 |
 | `equippables/` | 武器和武器皮肤、挂饰 |
 | `personalization/` | 玩家卡面、喷漆、称号等外观内容 |
 | `ui/` | 图标、头像、菜单、小地图、段位 |
@@ -29,8 +29,8 @@ order: 2
 
 | 图片 | 例子 |
 | --- | --- |
-| 特工头像 | [`ui/shared/icons/character/thumbnails/tx_character_thumb_wraith.png`](https://static.communitydragon.org/val/latest/shootergame/content/ui/shared/icons/character/thumbnails/tx_character_thumb_wraith.png) |
-| 特工全身图 | [`ui/shared/icons/character/full_portraits/tx_character_fullportrait_wraith2.png`](https://static.communitydragon.org/val/latest/shootergame/content/ui/shared/icons/character/full_portraits/tx_character_fullportrait_wraith2.png) |
+| 英雄头像 | [`ui/shared/icons/character/thumbnails/tx_character_thumb_wraith.png`](https://static.communitydragon.org/val/latest/shootergame/content/ui/shared/icons/character/thumbnails/tx_character_thumb_wraith.png) |
+| 英雄全身图 | [`ui/shared/icons/character/full_portraits/tx_character_fullportrait_wraith2.png`](https://static.communitydragon.org/val/latest/shootergame/content/ui/shared/icons/character/full_portraits/tx_character_fullportrait_wraith2.png) |
 | 技能 | [`ui/ingame/hud/abilities/assets/shippingicons/wraith/tx_wraith_nearsightmissle.png`](https://static.communitydragon.org/val/latest/shootergame/content/ui/ingame/hud/abilities/assets/shippingicons/wraith/tx_wraith_nearsightmissle.png) |
 | 小地图 | [`ui/ingame/minimap/maps/bonsai/tx_map_bonsai_revealed.png`](https://static.communitydragon.org/val/latest/shootergame/content/ui/ingame/minimap/maps/bonsai/tx_map_bonsai_revealed.png) |
 | 段位 | [`ui/shared/competitive/competitivetiers/large/tx_competitivetier_large_10.png`](https://static.communitydragon.org/val/latest/shootergame/content/ui/shared/competitive/competitivetiers/large/tx_competitivetier_large_10.png) |
@@ -38,15 +38,15 @@ order: 2
 
 玩家卡面有三种尺寸：`_s` 是方形，`_w` 是横向，`_l` 是竖向。
 
-大多数文件名使用特工或地图的内部代号，但也有例外：一些较新的文件用的是公开的英文名，例如 `tx_character_thumb_gekko.png`。请使用[整理好的文件](valorant-agents.md)里的路径，或者先看看文件夹。
+大多数文件名使用英雄或地图的内部代号，但也有例外：一些较新的文件用的是公开的英文名，例如 `tx_character_thumb_gekko.png`。请使用[整理好的文件](valorant-agents.md)里的路径，或者先看看文件夹。
 
 ## 内部代号
 
-拳头给文件夹命名时，特工和地图还没有正式名称。
+拳头给文件夹命名时，英雄和地图还没有正式名称。
 
-### 特工
+### 英雄
 
-| 特工 | 文件夹 | 特工 | 文件夹 |
+| 英雄 | 文件夹 | 英雄 | 文件夹 |
 | --- | --- | --- | --- |
 | 星礈（Astra） | `rift` | K/O（KAY/O） | `grenadier` |
 | 铁臂（Breach） | `breach` | 奇乐（Killjoy） | `killjoy` |

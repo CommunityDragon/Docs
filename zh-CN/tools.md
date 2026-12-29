@@ -42,7 +42,7 @@ cdtb wad-extract "C:/Riot Games/League of Legends/Game/DATA/FINAL/Champions/Aatr
 | [cslol-manager](https://github.com/LeagueToolkit/cslol-manager) | 在自己的游戏里显示自制皮肤 |
 | [bnk-extract](https://github.com/Morilli/bnk-extract) | 从 `.bnk` 和 `.wpk` 文件里提取声音 |
 | [vgmstream](https://github.com/vgmstream/vgmstream) | 播放和转换游戏里的声音格式，包括 `.wem` 和 `.binka` |
-| [valorant-api.com](https://valorant-api.com/) | 无畏契约的特工、地图、武器和皮肤列表，JSON 格式 |
+| [valorant-api.com](https://valorant-api.com/) | 无畏契约的英雄、地图、武器和皮肤列表，JSON 格式 |
 
 ## 拳头自己的服务
 
