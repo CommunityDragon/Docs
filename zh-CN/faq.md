@@ -65,6 +65,12 @@ cdn 的短链接认识每种野怪的名称：[`objective/raptor`](https://cdn.c
 
 英雄技能见[带数值的技能描述](league/ability-numbers.md)，每个描述里都有数值；[装备、符文和强化符文](league/item-numbers.md)以及[云顶之弈](games/tft-numbers.md)也有这样的文件。其他内容在 bin 文件里，怎样把数值填进描述，见[技能描述](league/tooltips.md)。
 
+## 极地大乱斗的平衡性调整在哪里？
+
+英雄在极地大乱斗里造成和承受的伤害增减多少，不在游戏文件里。文件里只有提示框的文字，没有数值。拳头会在版本更新公告里列出这些调整。
+
+在某个模式里数值不同的技能、装备和强化符文，文件里是有的。请看[技能数值](league/ability-numbers.md)和[装备数值](league/item-numbers.md)里的 `modes`。
+
 ## `{1543aa48}` 这样的名称是什么意思？
 
 这是还没有人找到的名称的[哈希值](hashes.md)。

@@ -61,6 +61,12 @@ The short links on cdn know every monster by its name: [`objective/raptor`](http
 
 [Abilities with their numbers](league/ability-numbers.md) has every ability text with the numbers in it, and there are such files for [items, runes and augments](league/item-numbers.md) and for [TFT](games/tft-numbers.md). Everything else is in the bin files: [Tooltips](league/tooltips.md) explains how to fill the numbers into the text.
 
+## Where are the balance changes of ARAM?
+
+How much more or less damage a champion deals and takes in ARAM is not in the game's files. They only have the words of that tooltip, such as "Damage Dealt", and no numbers. Riot lists the changes in the patch notes.
+
+Abilities, items and augments that have other numbers in a mode are in the files. Look for `modes` in [Ability numbers](league/ability-numbers.md) and in [Item numbers](league/item-numbers.md).
+
 ## What do `{1543aa48}` and similar names mean?
 
 They are [hashes](hashes.md) of names that nobody has found yet.
