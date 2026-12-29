@@ -16,6 +16,7 @@ order: 15
 | [`16.24.json`](https://explore.communitydragon.org/changes/lol/16.24.json) | 一个版本：新增内容和改动的数值 |
 | [`pbe.json`](https://explore.communitydragon.org/changes/lol/pbe.json) | 测试服与正式服的不同之处 |
 | [`history/champions/ahri.json`](https://explore.communitydragon.org/changes/lol/history/champions/ahri.json) | 所有改动过阿狸的版本，最新的在前 |
+| [`words/16.24/de_de.json`](https://explore.communitydragon.org/changes/lol/words/16.24/de_de.json) | 一个版本的名称和句子的[其他语言](#其他语言的名称和句子) |
 | [`16.24.files.txt`](https://explore.communitydragon.org/changes/lol/16.24.files.txt) | 所有新增、不同、移动或删除的文件 |
 
 这些内容来自游戏文件，而不是拳头的版本公告。所以这里也有没有公布过的改动；反过来，如果某个机制变了，但数值和描述都没有变，这里就看不到。新版本的文件夹在 raw 上准备好之后，大约一小时内就会出现在这里。
@@ -108,6 +109,40 @@ for (const champion of champions?.entries ?? []) {
 | `count` | number, optional | 炫彩：这款皮肤新增了几个 |
 | `modes` | string[], optional | 强化符文出现在哪些模式 |
 
+## 其他语言的名称和句子
+
+上面的文件只有英文和中文。其他语言放在旁边的文件里，每个版本每种语言一个。[`words/16.24/languages.json`](https://explore.communitydragon.org/changes/lol/words/16.24/languages.json) 列出一个版本有哪些语言，例如 `de_de`、`ko_kr` 和 `zh_tw`（繁体中文）。
+
+<!-- check https://explore.communitydragon.org/changes/lol/words/16.24/de_de.json . -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `names` | object | 按键名存放的名称。和英文相同的名称不会列出 |
+| `texts` | object | 每个 `text` 改动的前后两边，也按键名存放，分别是 `from` 和 `to`。句子是新增或删除的，就只有其中一边；没有句子改动时没有 `texts` |
+
+键名由 `kind` 加上 `history/` 里的文件名组成。技能在后面再加 `slot`，新增内容用 `id`：
+
+| 键名 | 属于 |
+| --- | --- |
+| `items/3153` | 一件装备，也可能只是某个改动过的合成公式里的一件 |
+| `champions/akshan/E` | 一个技能 |
+| `skins/83059` | 一款新皮肤 |
+
+下面的代码用德语输出技能的改动：
+
+```js
+const changes = "https://explore.communitydragon.org/changes/lol/";
+const { names, texts } = await (await fetch(changes + "words/16.24/de_de.json")).json();
+
+for (const [key, { from, to }] of Object.entries(texts)) {
+  if (key.startsWith("champions/")) {
+    console.log(names[key] ?? key, from, "→", to);
+  }
+}
+```
+
+想要一个英雄或一件装备在所有版本里的内容，把语言和历史文件的名称写在 `words-of/` 后面：[`words-of/de_de/champions/akshan`](https://explore.communitydragon.org/changes/lol/words-of/de_de/champions/akshan)。返回的每个版本都有同样的字段：`{ "16.24": { "names": …, "texts": … } }`。
+
 ## 文件列表
 
 `16.24.files.txt` 每行一个文件，第一个字符表示它怎么了：
@@ -171,6 +206,7 @@ for line in urllib.request.urlopen(request).read().decode().splitlines():
 - 游戏里以百分比显示的数值，`percent` 为 `true`：`0.15` 就是 15%。
 - `what` 还可能是 `gold`（英雄费用）、`traits`（羁绊）、`role`（定位）、`tier`（强化符文的品质）或 `units`（羁绊需要的英雄数量）。
 - `text` 里的数值已经填好。
+- [其他语言](#其他语言的名称和句子)也有同样的文件，例如 [`words/19.2/ko_kr.json`](https://explore.communitydragon.org/changes/tft/words/19.2/ko_kr.json) 和 [`words-of/ko_kr/champions/19_ahri`](https://explore.communitydragon.org/changes/tft/words-of/ko_kr/champions/19_ahri)。新增内容在那里也有 `key`。
 
 <!-- check https://explore.communitydragon.org/changes/tft/champions.json [] -->
 

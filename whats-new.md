@@ -32,6 +32,8 @@ This page is about our own files and addresses. For what a patch changed in the 
 - [The history of a champion, item, rune or augment](league/history.md) through all these patches.
 - [All texts by name](league/tooltips.md#text-tables), and [the new texts of a patch](league/tooltips.md#new-texts-in-a-patch).
 - [What changed in a patch](league/changes.md). A `text` now has the sentences of a description that changed, with their numbers, for every patch since `11.1`. Augments of ARAM: Mayhem are in it too, and the new augments of each patch.
+- The names and sentences of these changes in [20 more languages](league/changes.md#names-and-sentences-in-other-languages), and in 17 for Teamfight Tactics.
+- Changed ability ratios of the patches before `11.1` are in these files now.
 - Icons of items, summoner spells and runes also answer by their number, such as [`v1/summoner-spells/4.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/summoner-spells/4.png) for Flash.
 
 **For all games**

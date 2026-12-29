@@ -16,6 +16,7 @@ The addresses start with `https://explore.communitydragon.org/changes/lol/`:
 | [`16.24.json`](https://explore.communitydragon.org/changes/lol/16.24.json) | One patch: new things and changed numbers |
 | [`pbe.json`](https://explore.communitydragon.org/changes/lol/pbe.json) | What the test server has that the live game does not |
 | [`history/champions/ahri.json`](https://explore.communitydragon.org/changes/lol/history/champions/ahri.json) | Every patch that changed Ahri, newest first |
+| [`words/16.24/de_de.json`](https://explore.communitydragon.org/changes/lol/words/16.24/de_de.json) | The names and sentences of a patch in [another language](#names-and-sentences-in-other-languages) |
 | [`16.24.files.txt`](https://explore.communitydragon.org/changes/lol/16.24.files.txt) | Every file that is new, different, moved or gone |
 
 They are made from the files of the game, not from Riot's patch notes. So they also have changes nobody announced, and they miss changes in how something works that no number or text shows. A new patch is there within about an hour after its folder on raw is ready.
@@ -106,6 +107,40 @@ More names can appear with any patch. Show the ones you do not know as they are.
 | `count` | number, optional | For chromas, how many new ones the skin has |
 | `modes` | string[], optional | The modes an augment is in |
 
+## Names and sentences in other languages
+
+The files above have English and Chinese. The other languages are in files next to them, one for each patch and language. [`words/16.24/languages.json`](https://explore.communitydragon.org/changes/lol/words/16.24/languages.json) lists the languages a patch has, such as `de_de`, `ko_kr` and `zh_tw`.
+
+<!-- check https://explore.communitydragon.org/changes/lol/words/16.24/de_de.json . -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `names` | object | Names by key. A name that is the same as in English is left out |
+| `texts` | object | Both sides of each `text` change by key, as `from` and `to`. One of them is missing when the sentence is new or gone, and `texts` is missing when no sentence changed |
+
+A key is the `kind` and the name of the thing's file in `history/`. An ability has its `slot` behind that, and new things have their `id`:
+
+| Key | Belongs to |
+| --- | --- |
+| `items/3153` | An item, also one that is only part of a recipe that changed |
+| `champions/akshan/E` | An ability |
+| `skins/83059` | A new skin |
+
+This prints what changed on abilities in German:
+
+```js
+const changes = "https://explore.communitydragon.org/changes/lol/";
+const { names, texts } = await (await fetch(changes + "words/16.24/de_de.json")).json();
+
+for (const [key, { from, to }] of Object.entries(texts)) {
+  if (key.startsWith("champions/")) {
+    console.log(names[key] ?? key, from, "→", to);
+  }
+}
+```
+
+For all patches of one champion or item, put the language and the name of its history file behind `words-of/`: [`words-of/de_de/champions/akshan`](https://explore.communitydragon.org/changes/lol/words-of/de_de/champions/akshan). The answer has the same fields for each patch: `{ "16.24": { "names": …, "texts": … } }`.
+
 ## The list of files
 
 `16.24.files.txt` has one line per file, and the first character says what happened to it:
@@ -169,6 +204,7 @@ There is no list of files for TFT. These things are different from League:
 - `percent` is `true` when the game shows a share as a percentage: `0.15` is 15%.
 - `what` can also be `gold` (what a champion costs), `traits`, `role`, `tier` (of an augment) or `units` (how many champions a trait needs).
 - `text` has its numbers filled in.
+- The [other languages](#names-and-sentences-in-other-languages) have the same files here, such as [`words/19.2/ko_kr.json`](https://explore.communitydragon.org/changes/tft/words/19.2/ko_kr.json) and [`words-of/ko_kr/champions/19_ahri`](https://explore.communitydragon.org/changes/tft/words-of/ko_kr/champions/19_ahri). New things have their `key` there too.
 
 <!-- check https://explore.communitydragon.org/changes/tft/champions.json [] -->
 
