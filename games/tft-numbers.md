@@ -1,6 +1,6 @@
 ---
 title: TFT champions, traits, items and augments with their numbers
-description: Everything of the newest TFT set with finished texts, numbers for each star and short keys, in 20 languages.
+description: Everything of the newest TFT set with finished texts, numbers for each star and short keys, in 20 languages, and the odds of the shop.
 order: 1.5
 ---
 
@@ -21,6 +21,7 @@ They are in `cdragon/` of every version from `19.1` on, and of `18.7`. [TFT cham
 | [`cdragon/items/{language}.json`](https://static.communitydragon.org/tft/latest/cdragon/items/en_us.json) | Components, finished items, emblems, radiant items, artifacts and the rest |
 | [`cdragon/augments/{language}.json`](https://static.communitydragon.org/tft/latest/cdragon/augments/en_us.json) | Augments with their tier |
 | [`cdragon/names/{language}.json`](https://static.communitydragon.org/tft/latest/cdragon/names/en_us.json) | Only the names of all of them, for a search box |
+| [`cdragon/rules.json`](https://static.communitydragon.org/tft/latest/cdragon/rules.json) | The odds of the shop, copies of a champion, levels, income and rounds. It has no texts, so there is one for all languages |
 
 `latest` is the set people play now, `pbe` the one on the test server, and `19.2` stays as it is. The languages are the 20 that TFT itself has. They are written [as in League](../getting-started/locales.md), but there is no Greek, Romanian or Indonesian, and `zh_sg` is Chinese for Singapore.
 
@@ -55,6 +56,7 @@ Each file is an object with the number of the `set` and the list. Everything has
 | --- | --- | --- |
 | `key`, `id`, `name` | string | The name is translated |
 | `cost` | number | In gold |
+| `copies` | number | How many of it all players share. It can be `null`: set 18 has champions with a second form that the shop never offers, such as Elise's spider |
 | `role` | string | `APCaster`, `ADTank`… |
 | `traits` | string[] | Keys of its traits |
 | `icon`, `portrait`, `splash` | string | Paths of the pictures, see [below](#pictures) |
@@ -127,6 +129,51 @@ Each file is an object with the number of the `set` and the list. Everything has
 | `values` | object | |
 | `live` | string[], optional | |
 
+## The shop, levels and rounds
+
+`rules.json` has the numbers of a match that are the same for everybody. The chance to see one certain champion in a slot of the shop is the chance of its cost, times the copies of it that are left, divided by all copies of that cost that are left.
+
+```js
+const rules = await (await fetch(`${base}cdragon/rules.json`)).json();
+
+const level = rules.levels.find((one) => one.level === 7);
+level.odds[3 - 1];             // 0.43, so 43% of the slots have a champion that costs 3
+rules.costs[3 - 1].copies;     // 18 of each of them
+rules.stages[2 - 1].rounds[3]; // "carousel", which is round 2-4
+```
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json . -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `set` | number | |
+| `player` | object | What everybody starts with, see the next table |
+| `levels` | object[] | For each level its number, the `experience` from there to the next (`null` for the last), and the `odds` of each cost, from 1 gold up. `0.43` is 43% |
+| `costs` | object[] | For each `cost` the `copies` of one champion, and what it `sellsFor` with one, two and three stars |
+| `income` | object | See below |
+| `stages` | object[] | For each `stage` its `rounds`, and the `damage` a lost round does on top of the damage for the enemy's champions |
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json player -->
+
+| Field of `player` | Type | Meaning |
+| --- | --- | --- |
+| `health` | number | |
+| `maxLevel` | number | `levels` can have more than this, because the game has odds for them |
+| `rerollPrice` | number | Gold for a new shop |
+| `experiencePrice`, `experienceBought` | number | Gold for a click on the button, and the experience it gives |
+| `experiencePerRound` | number | What every round gives for free |
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json income -->
+
+| Field of `income` | Type | Meaning |
+| --- | --- | --- |
+| `rounds` | number[] | Gold for each round, from 1-1 on |
+| `wins`, `losses` | number[] | Gold on top of it for a streak of 1, 2, 3… |
+
+The last number of these three lists counts for everything after it. Interest is not in the file: the game's tables do not have it.
+
+A round is `players`, `monsters`, `carousel`, `augment` (choosing one) or `encounter`.
+
 ## Names
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/names/de_de.json names[] -->
@@ -161,4 +208,4 @@ The sign of an augment is **red with a blue glow on black**, because the game co
 
 ## Programs that read raw
 
-They find the same files there: `cdragon/tft/champions/en_us.json` in [`latest`](https://raw.communitydragon.org/latest/cdragon/tft/champions/en_us.json) and [`pbe`](https://raw.communitydragon.org/pbe/cdragon/tft/champions/en_us.json), next to the big data file. Pictures are below `game/` then: `https://raw.communitydragon.org/latest/game/` and the `icon`.
+They find the same files there: `cdragon/tft/champions/en_us.json` in [`latest`](https://raw.communitydragon.org/latest/cdragon/tft/champions/en_us.json) and [`pbe`](https://raw.communitydragon.org/pbe/cdragon/tft/champions/en_us.json), next to the big data file, and `cdragon/tft/rules.json`. Pictures are below `game/` then: `https://raw.communitydragon.org/latest/game/` and the `icon`.

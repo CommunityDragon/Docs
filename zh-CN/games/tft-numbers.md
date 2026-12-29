@@ -1,6 +1,6 @@
 ---
 title: 带数值的弈子、羁绊、装备和强化符文
-description: 最新赛季云顶之弈的全部内容：说明里已填好数值，每个星级都有，共 20 种语言。
+description: 最新赛季云顶之弈的全部内容：说明里已填好数值，每个星级都有，共 20 种语言，另有商店概率。
 order: 1.5
 ---
 
@@ -21,6 +21,7 @@ order: 1.5
 | [`cdragon/items/{语言}.json`](https://static.communitydragon.org/tft/latest/cdragon/items/zh_cn.json) | 散件、成装、纹章、光明装备、奥恩神器等 |
 | [`cdragon/augments/{语言}.json`](https://static.communitydragon.org/tft/latest/cdragon/augments/zh_cn.json) | 强化符文，带等级 |
 | [`cdragon/names/{语言}.json`](https://static.communitydragon.org/tft/latest/cdragon/names/zh_cn.json) | 只有以上所有内容的名称，适合搜索框 |
+| [`cdragon/rules.json`](https://static.communitydragon.org/tft/latest/cdragon/rules.json) | 商店概率、卡池数量、等级、金币收入和回合。里面没有文字，所以所有语言共用一个文件 |
 
 `latest` 是正式服当前的赛季，`pbe` 是测试服的赛季，`19.2` 这样的版本不会再变。语言是云顶之弈自带的 20 种，写法[和英雄联盟一样](../getting-started/locales.md)，但没有希腊语、罗马尼亚语和印尼语，另有新加坡中文 `zh_sg`。
 
@@ -55,6 +56,7 @@ base + elise.portrait;     // 头像
 | --- | --- | --- |
 | `key`, `id`, `name` | string | 名称有翻译 |
 | `cost` | number | 费用 |
+| `copies` | number | 所有玩家共用的卡池里有多少张。也可能是 `null`：第 18 赛季有些弈子有第二形态，不会出现在商店里，例如伊莉丝的蜘蛛形态 |
 | `role` | string | `APCaster`、`ADTank` 等 |
 | `traits` | string[] | 羁绊的 `key` |
 | `icon`, `portrait`, `splash` | string | 图片路径，见[下文](#图片) |
@@ -127,6 +129,51 @@ base + elise.portrait;     // 头像
 | `values` | object | |
 | `live` | string[], optional | |
 
+## 商店、等级和回合
+
+`rules.json` 是一局游戏里对所有玩家都相同的数值。商店的一个格子出现某名弈子的概率，等于这个费用的概率，乘以这名弈子剩余的张数，再除以这个费用所有弈子剩余的总张数。
+
+```js
+const rules = await (await fetch(`${base}cdragon/rules.json`)).json();
+
+const level = rules.levels.find((one) => one.level === 7);
+level.odds[3 - 1];             // 0.43，即 43% 的格子是 3 费弈子
+rules.costs[3 - 1].copies;     // 每名 3 费弈子有 18 张
+rules.stages[2 - 1].rounds[3]; // "carousel"，即 2-4 回合
+```
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json . -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `set` | number | |
+| `player` | object | 每名玩家的初始数值，见下表 |
+| `levels` | object[] | 每个等级的编号、升到下一级需要的经验 `experience`（最后一级为 `null`），以及从 1 费开始每个费用的概率 `odds`。`0.43` 是 43% |
+| `costs` | object[] | 每个费用 `cost` 对应一名弈子的张数 `copies`，以及一星、二星、三星的出售价格 `sellsFor` |
+| `income` | object | 见下文 |
+| `stages` | object[] | 每个阶段 `stage` 的回合 `rounds`，以及战败时的基础伤害 `damage`，对方存活弈子造成的伤害另算 |
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json player -->
+
+| `player` 的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `health` | number | |
+| `maxLevel` | number | `levels` 里的等级可能比它多，因为游戏里也有那些等级的概率 |
+| `rerollPrice` | number | 刷新商店需要的金币 |
+| `experiencePrice`, `experienceBought` | number | 购买一次经验需要的金币，以及得到的经验 |
+| `experiencePerRound` | number | 每回合自动获得的经验 |
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json income -->
+
+| `income` 的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `rounds` | number[] | 从 1-1 开始每回合的金币 |
+| `wins`, `losses` | number[] | 连胜或连败 1、2、3…… 次时额外获得的金币 |
+
+这三个列表的最后一个数值适用于之后的所有情况。文件里没有利息，因为游戏的数据表里没有。
+
+回合有 `players`（玩家对战）、`monsters`（野怪）、`carousel`（选秀）、`augment`（选择强化符文）和 `encounter`（奇遇）。
+
 ## 名称
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/names/zh_cn.json names[] -->
@@ -161,4 +208,4 @@ base + elise.portrait;     // 头像
 
 ## 已经在读取 raw 的程序
 
-已经使用 raw 的程序在那里也能找到同样的文件：[`latest`](https://raw.communitydragon.org/latest/cdragon/tft/champions/zh_cn.json) 和 [`pbe`](https://raw.communitydragon.org/pbe/cdragon/tft/champions/zh_cn.json) 的 `cdragon/tft/champions/zh_cn.json`，就在大数据文件旁边。这时图片在 `game/` 下面：`https://raw.communitydragon.org/latest/game/` 加 `icon`。
+已经使用 raw 的程序在那里也能找到同样的文件：[`latest`](https://raw.communitydragon.org/latest/cdragon/tft/champions/zh_cn.json) 和 [`pbe`](https://raw.communitydragon.org/pbe/cdragon/tft/champions/zh_cn.json) 的 `cdragon/tft/champions/zh_cn.json`，就在大数据文件旁边，`cdragon/tft/rules.json` 也在那里。这时图片在 `game/` 下面：`https://raw.communitydragon.org/latest/game/` 加 `icon`。

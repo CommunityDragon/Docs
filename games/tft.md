@@ -8,7 +8,7 @@ order: 1
 
 | What | Where |
 | --- | --- |
-| **Finished lists**: champions, traits, items and augments of the newest set with the numbers in their texts | [TFT with its numbers](tft-numbers.md) |
+| **Finished lists**: champions, traits, items and augments of the newest set with the numbers in their texts, and the odds of the shop | [TFT with its numbers](tft-numbers.md) |
 | **The data file**: units, traits, items and augments of set 19 and most earlier sets, with numbers, texts and icons | [`raw/latest/cdragon/tft/`](https://raw.communitydragon.org/latest/cdragon/tft/) |
 | **The files of the TFT client**: pictures, texts, sounds and videos | [`explore/tft/latest/`](https://explore.communitydragon.org/tft/latest/) |
 
