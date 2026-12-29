@@ -12,7 +12,7 @@ The [game's own card file](runeterra.md#cards) is 93 MB, has hashes instead of n
 Game Start: Summon 2 Armed Gearhead.
 ```
 
-They are in `cdragon/` of every version from `1.11.18` on.
+They are in `cdragon/` of every version from `1.11.18` on. [Runeterra cards](https://explore.communitydragon.org/lor/latest/?view=cards) on explore shows what is in them.
 
 | File in [`lor/latest/`](https://explore.communitydragon.org/lor/latest/) | What it holds |
 | --- | --- |

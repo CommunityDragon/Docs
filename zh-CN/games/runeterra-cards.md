@@ -12,7 +12,7 @@ order: 4.5
 游戏开始时：召唤两个武装机械爱好者。
 ```
 
-`1.11.18` 起的每个版本的 `cdragon/` 里都有这些文件。
+`1.11.18` 起的每个版本的 `cdragon/` 里都有这些文件。explore 上的[符文大地卡牌](https://explore.communitydragon.cn/lor/latest/?view=cards)可以直接查看这些内容。
 
 | [`lor/latest/`](https://explore.communitydragon.cn/lor/latest/) 里的文件 | 内容 |
 | --- | --- |

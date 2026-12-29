@@ -8,7 +8,7 @@ order: 3.5
 
 In the [game's own files](2xko.md) the texts are in one place and the pictures in another, and nothing you can read says what belongs together. These files are small, and everything in them is finished: names, texts, and the paths of pictures and videos.
 
-They are in `cdragon/` of every version from `0.5.1` on.
+They are in `cdragon/` of every version from `0.5.1` on. [2XKO fighters](https://explore.communitydragon.org/2xko/latest/?view=fighters) on explore shows what is in them.
 
 | File in [`2xko/latest/`](https://explore.communitydragon.org/2xko/latest/) | What it holds |
 | --- | --- |

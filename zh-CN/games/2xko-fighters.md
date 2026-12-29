@@ -8,7 +8,7 @@ order: 3.5
 
 在[游戏自己的文件](2xko.md)里，文本和图片放在不同的地方，也没有可以直接读取的文件说明哪些内容属于同一样东西。这里的文件体积小，而且内容都已经整理好：名称、说明，以及图片和视频的路径。
 
-`0.5.1` 起的每个版本的 `cdragon/` 里都有这些文件。
+`0.5.1` 起的每个版本的 `cdragon/` 里都有这些文件。explore 上的[2XKO 英雄](https://explore.communitydragon.cn/2xko/latest/?view=fighters)可以直接查看这些内容。
 
 | [`2xko/latest/`](https://explore.communitydragon.cn/2xko/latest/) 里的文件 | 内容 |
 | --- | --- |
