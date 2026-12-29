@@ -16,7 +16,7 @@ When did Ahri's Q get weaker, and what did it do before? For every champion, ite
 | `latest/cdragon/history/augments/{language}/{id}.json` | An augment |
 
 > [!TIP]
-> On explore, [Champions and items](https://explore.communitydragon.org/lol/latest/?view=numbers&champion=ahri) has "History" under each ability, item, rune and augment. It is made with these files.
+> On explore, [Champions and items](https://explore.communitydragon.org/lol/latest/?view=numbers&champion=ahri) has "History" under each ability, item, rune and augment, and a [History page](https://explore.communitydragon.org/lol/latest/?view=numbers&champion=ahri&show=history) for each of them, with a chart of every number. Both are made with these files.
 
 They are only in `latest`, and they are made again after each patch. The [languages](../getting-started/locales.md) are the same as elsewhere, and English is `en_us`.
 
