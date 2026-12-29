@@ -1,0 +1,282 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/2xko/fighters.schema.json",
+ "title": "TwoXkoFightersFile",
+ "description": "Fighters with their story, portraits, moves and videos. See https://www.communitydragon.org/docs/games/2xko-fighters",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game that the file is from",
+   "type": "string"
+  },
+  "fighters": {
+   "description": "Fighters with their story, portraits, moves and videos",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TwoXkoFighter"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "fighters"
+ ],
+ "$defs": {
+  "TwoXkoFighter": {
+   "description": "Fighters. See https://www.communitydragon.org/docs/games/2xko-fighters#fighters",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "itemId": {
+     "description": "The game's own number for it. It never changes",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "nickname": {
+     "description": "\"The Nine-Tailed Fox\". Translated",
+     "type": "string"
+    },
+    "bio": {
+     "description": "A short text about how they fight",
+     "type": "string"
+    },
+    "story": {
+     "description": "A longer text about who they are",
+     "type": "string"
+    },
+    "skin": {
+     "description": "The id of the skin a fighter comes with",
+     "type": "string"
+    },
+    "taunt": {
+     "description": "The id of the taunt a fighter comes with",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "portraits": {
+     "description": "Paths of pictures",
+     "$ref": "#/$defs/TwoXkoFighterPortraits"
+    },
+    "moves": {
+     "description": "What the command list has, see Moves",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TwoXkoFighterMove"
+     }
+    },
+    "videos": {
+     "description": "All videos of the command list",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TwoXkoFighterVideo"
+     }
+    },
+    "augments": {
+     "description": "What this fighter can pick up in the survival mode: `id`, `name` and `description`. Since `1.2.3`",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TwoXkoFighterAugment"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "itemId",
+    "name",
+    "nickname",
+    "bio",
+    "story",
+    "skin",
+    "taunt",
+    "portraits",
+    "moves",
+    "videos",
+    "augments"
+   ]
+  },
+  "TwoXkoFighterPortraits": {
+   "description": "Fighters. See https://www.communitydragon.org/docs/games/2xko-fighters#fighters",
+   "type": "object",
+   "properties": {
+    "small": {
+     "description": "From a fight",
+     "type": "string"
+    },
+    "large": {
+     "description": "The biggest one",
+     "type": "string"
+    },
+    "largeGray": {
+     "description": "The same without colour",
+     "type": "string"
+    },
+    "wide": {
+     "description": "From the menus",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "screen": {
+     "description": "`null` for some fighters",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "talking": {
+     "description": "`null` for some fighters",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "small",
+    "large",
+    "largeGray",
+    "wide",
+    "screen",
+    "talking"
+   ]
+  },
+  "TwoXkoFighterMove": {
+   "description": "Moves. See https://www.communitydragon.org/docs/games/2xko-fighters#moves",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "Made from the English name",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "kind": {
+     "description": "`normal`, `special`, `super`, `ultimate`, `assist` or `superAssist`",
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "normal",
+      "special",
+      "super",
+      "ultimate",
+      "assist",
+      "superAssist",
+      null
+     ]
+    },
+    "input": {
+     "description": "The buttons",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "bars": {
+     "description": "How many bars of the super meter it costs, when the game says so",
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "description": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "notes": {
+     "description": "Short texts beside the name, such as \"(in Twilight Shroud)\"",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "video": {
+     "description": "Path of a video",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "kind",
+    "input",
+    "bars",
+    "description",
+    "notes",
+    "video"
+   ]
+  },
+  "TwoXkoFighterVideo": {
+   "description": "A video. See https://www.communitydragon.org/docs/games/2xko-fighters#moves",
+   "type": "object",
+   "properties": {
+    "input": {
+     "description": "The buttons it shows",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "label": {
+     "description": "What the makers call it, such as `jS2`",
+     "type": "string"
+    },
+    "move": {
+     "description": "The `id` of the move, when we know it",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "video": {
+     "description": "Path of a video",
+     "type": "string"
+    }
+   },
+   "required": [
+    "input",
+    "label",
+    "move",
+    "video"
+   ]
+  },
+  "TwoXkoFighterAugment": {
+   "description": "What this fighter can pick up in the survival mode: `id`, `name` and `description`. Since `1.2.3`",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "description": {
+     "description": "Translated",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "description"
+   ]
+  }
+ }
+}

@@ -1,0 +1,227 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lol/augments.schema.json",
+ "title": "LeagueAugmentsFile",
+ "description": "Augments of Arena and ARAM: Mayhem. See https://www.communitydragon.org/docs/league/item-numbers",
+ "type": "object",
+ "properties": {
+  "augments": {
+   "description": "Augments of Arena and ARAM: Mayhem",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LeagueAugment"
+   }
+  }
+ },
+ "required": [
+  "augments"
+ ],
+ "$defs": {
+  "LeagueAugment": {
+   "description": "Augments. See https://www.communitydragon.org/docs/league/item-numbers#augments",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The value in match data",
+     "type": "integer"
+    },
+    "alias": {
+     "description": "Internal name, the same in every language",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "rarity": {
+     "description": "`silver`, `gold`, `prismatic` or `eventchoice`",
+     "type": "string",
+     "enum": [
+      "silver",
+      "gold",
+      "prismatic",
+      "eventchoice"
+     ]
+    },
+    "icon": {
+     "description": "Paths of the pictures. They are white on a transparent background",
+     "type": "string"
+    },
+    "iconLarge": {
+     "description": "Paths of the pictures. They are white on a transparent background",
+     "type": "string"
+    },
+    "tags": {
+     "description": "`damage`, `utility`, `resilience`, `speed`…",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "playedIn": {
+     "description": "`CHERRY` (Arena), `KIWI` (ARAM: Mayhem), `KIWI_JADE` (Mayhem with the items of Classic Rift)",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "levels": {
+     "description": "How often you can upgrade it, counted from 1",
+     "type": "integer"
+    },
+    "summary": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "description": {
+     "description": "The text with its numbers. Empty for items that only give stats",
+     "type": "string"
+    },
+    "markup": {
+     "description": "`description` with the game's own tags, for colours, and a tag around every number",
+     "type": "string"
+    },
+    "live": {
+     "description": "Placeholders only the running game can fill. They are still in the text, as `@f1@`",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "values": {
+     "description": "The numbers behind the text, as for an ability",
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "formulas": {
+     "description": "The numbers behind the text, as for an ability",
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/LeagueFormula"
+     }
+    },
+    "modes": {
+     "description": "What is different in a mode: the `values` and `formulas` that change there, and a `description` and `markup` when the text changes",
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/LeagueAugmentMode"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "alias",
+    "name",
+    "rarity",
+    "icon",
+    "iconLarge",
+    "tags",
+    "playedIn",
+    "levels",
+    "description"
+   ]
+  },
+  "LeagueFormula": {
+   "description": "A formula. See https://www.communitydragon.org/docs/league/ability-numbers#formulas",
+   "type": "object",
+   "properties": {
+    "text": {
+     "description": "The result as it stands in the text. Translated",
+     "type": "string"
+    },
+    "parts": {
+     "description": "What is added up. Empty when the result is always 0",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueFormulaPart"
+     }
+    },
+    "percent": {
+     "description": "`true` when the game shows the result as a percentage: 0.25 is 25%",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "text",
+    "parts"
+   ]
+  },
+  "LeagueFormulaPart": {
+   "description": "A part. See https://www.communitydragon.org/docs/league/ability-numbers#formulas",
+   "type": "object",
+   "properties": {
+    "values": {
+     "description": "The number per rank",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "levels": {
+     "description": "In place of `values` when the number grows with the champion's level: 18 numbers, for level 1 to 18",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "ranksAndLevels": {
+     "description": "In place of `values` when it does both: a list of 18 numbers for every rank",
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "by": {
+     "description": "What the number is multiplied with. Without it, it counts as it is",
+     "type": "string"
+    },
+    "text": {
+     "description": "The part as it stands between brackets in the text. Only parts with a `by` have it. Translated",
+     "type": "string"
+    }
+   }
+  },
+  "LeagueAugmentMode": {
+   "description": "What is different in a mode: the `values` and `formulas` that change there, and a `description` and `markup` when the text changes",
+   "type": "object",
+   "properties": {
+    "description": {
+     "description": "The text with its numbers. Empty for items that only give stats",
+     "type": "string"
+    },
+    "markup": {
+     "description": "`description` with the game's own tags, for colours, and a tag around every number",
+     "type": "string"
+    },
+    "values": {
+     "description": "The numbers behind the text, as for an ability",
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "formulas": {
+     "description": "The numbers behind the text, as for an ability",
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/LeagueFormula"
+     }
+    }
+   },
+   "required": [
+    "values"
+   ]
+  }
+ }
+}

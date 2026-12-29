@@ -1,0 +1,93 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/2xko/avatar.schema.json",
+ "title": "TwoXkoAvatarFile",
+ "description": "Clothes and emotes of the player's avatar. See https://www.communitydragon.org/docs/games/2xko-fighters",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game that the file is from",
+   "type": "string"
+  },
+  "avatar": {
+   "description": "Clothes and emotes of the player's avatar",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TwoXkoClothes"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "avatar"
+ ],
+ "$defs": {
+  "TwoXkoClothes": {
+   "description": "Collectibles. See https://www.communitydragon.org/docs/games/2xko-fighters#collectibles",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "itemId": {
+     "description": "The game's own number for it. It never changes",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "description": {
+     "description": "Often empty, or only a word on where it comes from",
+     "type": "string"
+    },
+    "fighter": {
+     "description": "The id of the fighter it is about",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "rarity": {
+     "description": "As for skins. `null` for many",
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "common",
+      "uncommon",
+      "rare",
+      "epic",
+      "legendary",
+      "mythic",
+      "ultimate",
+      null
+     ]
+    },
+    "part": {
+     "description": "`part` is where it goes: `hat`, `hair`, `head`, `bodyUpper`, `bodyLower`, `hands`, `feet`…",
+     "type": "string"
+    },
+    "picture": {
+     "description": "`part` is where it goes: `hat`, `hair`, `head`, `bodyUpper`, `bodyLower`, `hands`, `feet`…",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "itemId",
+    "name",
+    "description",
+    "fighter",
+    "rarity",
+    "part",
+    "picture"
+   ]
+  }
+ }
+}

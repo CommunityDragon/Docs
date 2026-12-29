@@ -1,0 +1,80 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/val/names.schema.json",
+ "title": "ValorantNamesFile",
+ "description": "Only the names of everything, for a search box. See https://www.communitydragon.org/docs/games/valorant-agents",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game that the file is from",
+   "type": "string"
+  },
+  "names": {
+   "description": "Only the names of everything, for a search box",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/ValorantName"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "names"
+ ],
+ "$defs": {
+  "ValorantName": {
+   "description": "Names. See https://www.communitydragon.org/docs/games/valorant-agents#names",
+   "type": "object",
+   "properties": {
+    "kind": {
+     "description": "`agent`, `ability`, `weapon`, `skin`, `theme`, `card`, `spray`, `buddy`, `flex`, `title`, `border`, `map`, `mode`, `rank`, `tier`, `shield` or `currency`",
+     "type": "string",
+     "enum": [
+      "agent",
+      "ability",
+      "weapon",
+      "skin",
+      "theme",
+      "card",
+      "spray",
+      "buddy",
+      "flex",
+      "title",
+      "border",
+      "map",
+      "mode",
+      "rank",
+      "tier",
+      "shield",
+      "currency"
+     ]
+    },
+    "key": {
+     "description": "Its `id` in the other files. For an ability with the agent in front: `wushu/Q`",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "english": {
+     "description": "The English name, when it is a different one",
+     "type": "string"
+    },
+    "about": {
+     "description": "The role of an agent, the agent of an ability, the class of a weapon or the weapon of a skin",
+     "type": "string"
+    },
+    "icon": {
+     "description": "Path of a picture",
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind",
+    "key",
+    "name"
+   ]
+  }
+ }
+}

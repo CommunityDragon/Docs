@@ -1,0 +1,146 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/all/versions.schema.json",
+ "title": "Versions",
+ "description": "Know when a new version is ready. See https://www.communitydragon.org/docs/getting-started/patches#know-when-a-new-version-is-ready",
+ "type": "object",
+ "properties": {
+  "games": {
+   "description": "An entry for each game: `lol`, `tft`, `val`, `2xko` and `lor`",
+   "$ref": "#/$defs/VersionsGames"
+  }
+ },
+ "required": [
+  "games"
+ ],
+ "$defs": {
+  "VersionsGames": {
+   "description": "An entry for each game: `lol`, `tft`, `val`, `2xko` and `lor`",
+   "type": "object",
+   "properties": {
+    "lol": {
+     "description": "An entry for each game: `lol`, `tft`, `val`, `2xko` and `lor`",
+     "$ref": "#/$defs/GameVersions"
+    },
+    "tft": {
+     "description": "An entry for each game: `lol`, `tft`, `val`, `2xko` and `lor`",
+     "$ref": "#/$defs/GameVersions"
+    },
+    "val": {
+     "description": "An entry for each game: `lol`, `tft`, `val`, `2xko` and `lor`",
+     "$ref": "#/$defs/GameVersions"
+    },
+    "2xko": {
+     "description": "An entry for each game: `lol`, `tft`, `val`, `2xko` and `lor`",
+     "$ref": "#/$defs/GameVersions"
+    },
+    "lor": {
+     "description": "An entry for each game: `lol`, `tft`, `val`, `2xko` and `lor`",
+     "$ref": "#/$defs/GameVersions"
+    }
+   },
+   "required": [
+    "lol",
+    "tft",
+    "val",
+    "2xko",
+    "lor"
+   ]
+  },
+  "GameVersions": {
+   "description": "A game. See https://www.communitydragon.org/docs/getting-started/patches#know-when-a-new-version-is-ready",
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "The name of the game",
+     "type": "string"
+    },
+    "latest": {
+     "description": "The live game",
+     "$ref": "#/$defs/GameVersion"
+    },
+    "pbe": {
+     "description": "The test server, with the same fields. `null` for games without one",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/GameVersion"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "versions": {
+     "description": "All versions with a folder, newest first: `version` (such as `16.24`) and `date` (the day it came out, `null` when we do not know it)",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/GameVersionDate"
+     }
+    }
+   },
+   "required": [
+    "name",
+    "latest",
+    "pbe",
+    "versions"
+   ]
+  },
+  "GameVersion": {
+   "description": "Know when a new version is ready. See https://www.communitydragon.org/docs/getting-started/patches#know-when-a-new-version-is-ready",
+   "type": "object",
+   "properties": {
+    "version": {
+     "description": "The version. For the live game it is also the name of its folder",
+     "type": "string"
+    },
+    "build": {
+     "description": "Changes with every build, also when Riot fixes something within a patch. Only compare whether it is the same",
+     "type": "string"
+    },
+    "url": {
+     "description": "The folder of the files",
+     "type": "string"
+    },
+    "ready": {
+     "description": "When all files of this build were here, in UTC",
+     "type": "string"
+    },
+    "finished": {
+     "description": "When the files in `cdragon/` were made from this build. `null` until then, usually for less than an hour, and for games that have none",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "version",
+    "build",
+    "url",
+    "ready",
+    "finished"
+   ]
+  },
+  "GameVersionDate": {
+   "description": "All versions with a folder, newest first: `version` (such as `16.24`) and `date` (the day it came out, `null` when we do not know it)",
+   "type": "object",
+   "properties": {
+    "version": {
+     "description": "such as `16.24`",
+     "type": "string"
+    },
+    "date": {
+     "description": "the day it came out, `null` when we do not know it",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "version",
+    "date"
+   ]
+  }
+ }
+}

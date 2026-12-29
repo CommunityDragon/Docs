@@ -1,0 +1,78 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lor/regions.schema.json",
+ "title": "RuneterraRegionsFile",
+ "description": "Regions and sets with their icons. See https://www.communitydragon.org/docs/games/runeterra-cards",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game that the file is from",
+   "type": "string"
+  },
+  "regions": {
+   "description": "Ids of the regions",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/RuneterraRegion"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "regions"
+ ],
+ "$defs": {
+  "RuneterraRegion": {
+   "description": "A region. See https://www.communitydragon.org/docs/games/runeterra-cards#regions-sets-and-words",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "abbreviation": {
+     "description": "`PZ`",
+     "type": "string"
+    },
+    "color": {
+     "description": "`#e57021`",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "isListed": {
+     "description": "Players see it in the lists of the game",
+     "type": "boolean"
+    },
+    "icon": {
+     "description": "In colour",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "greyIcon": {
+     "description": "Without colour",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "abbreviation",
+    "color",
+    "isListed",
+    "icon",
+    "greyIcon"
+   ]
+  }
+ }
+}

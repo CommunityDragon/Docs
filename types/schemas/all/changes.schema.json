@@ -1,0 +1,416 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/all/changes.schema.json",
+ "title": "Changes",
+ "description": "A patch. See https://www.communitydragon.org/docs/league/changes#what-is-in-a-file",
+ "type": "object",
+ "properties": {
+  "format": {
+   "description": "The version of the format of this file",
+   "type": "integer"
+  },
+  "patch": {
+   "description": "The patch, or `pbe`",
+   "type": "string"
+  },
+  "previous": {
+   "description": "The patch it is compared with",
+   "type": "string"
+  },
+  "files": {
+   "description": "How many files are `added`, `changed`, `moved` or `removed`. Only League has it",
+   "$ref": "#/$defs/ChangesFileCounts"
+  },
+  "new": {
+   "description": "New things, a group for each kind",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/ChangesNewGroup"
+   }
+  },
+  "numbers": {
+   "description": "Changed numbers and texts, a group for each kind",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/ChangesNumbersGroup"
+   }
+  }
+ },
+ "required": [
+  "format",
+  "patch",
+  "previous",
+  "new",
+  "numbers"
+ ],
+ "$defs": {
+  "ChangesFileCounts": {
+   "description": "How many files are `added`, `changed`, `moved` or `removed`. Only League has it",
+   "type": "object",
+   "properties": {
+    "added": {
+     "description": "How many files are `added`, `changed`, `moved` or `removed`. Only League has it",
+     "type": "integer"
+    },
+    "changed": {
+     "description": "How many files are `added`, `changed`, `moved` or `removed`. Only League has it",
+     "type": "integer"
+    },
+    "moved": {
+     "description": "How many files are `added`, `changed`, `moved` or `removed`. Only League has it",
+     "type": "integer"
+    },
+    "removed": {
+     "description": "How many files are `added`, `changed`, `moved` or `removed`. Only League has it",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "added",
+    "changed",
+    "moved",
+    "removed"
+   ]
+  },
+  "ChangesNewGroup": {
+   "description": "A group. See https://www.communitydragon.org/docs/league/changes#new-things",
+   "type": "object",
+   "properties": {
+    "kind": {
+     "description": "`champions`, `skins`, `chromas`, `items`, `runes`, `icons`, `emotes`, `wards`, `companions` (Little Legends)…",
+     "type": "string"
+    },
+    "list": {
+     "description": "The new things",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ChangesNewThing"
+     }
+    },
+    "gone": {
+     "description": "How many were taken out",
+     "type": "integer"
+    },
+    "removed": {
+     "description": "What was taken out, with the same fields as in `list`. League and TFT only count them",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ChangesNewThing"
+     }
+    }
+   },
+   "required": [
+    "kind",
+    "list"
+   ]
+  },
+  "ChangesNewThing": {
+   "description": "A new thing. See https://www.communitydragon.org/docs/league/changes#new-things",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The id in the client's files. See skins, items and other cosmetics",
+     "type": "integer"
+    },
+    "name": {
+     "description": "`en` and `zh`",
+     "$ref": "#/$defs/ChangesName"
+    },
+    "picture": {
+     "description": "Path below the folder of the patch on raw",
+     "type": "string"
+    },
+    "champion": {
+     "description": "Whose skin it is",
+     "type": "string"
+    },
+    "rarity": {
+     "description": "Such as `epic`",
+     "type": "string"
+    },
+    "count": {
+     "description": "For chromas, how many new ones the skin has. For cards, how many look the same",
+     "type": "integer"
+    },
+    "key": {
+     "description": "The name of its file in `history/`",
+     "type": "string"
+    },
+    "cost": {
+     "description": "What a new champion costs in gold",
+     "type": "integer"
+    },
+    "about": {
+     "description": "What it belongs to, in `en` and `zh`: the weapon of a skin, the fighter of a taunt, the region of a card",
+     "$ref": "#/$defs/ChangesText"
+    },
+    "pictureOf": {
+     "description": "The version that has the picture, when this one does not",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "name"
+   ]
+  },
+  "ChangesName": {
+   "description": "`en` and `zh`",
+   "type": "object",
+   "properties": {
+    "en": {
+     "description": "`en` and `zh`",
+     "type": "string"
+    },
+    "zh": {
+     "description": "`en` and `zh`",
+     "type": "string"
+    }
+   }
+  },
+  "ChangesText": {
+   "description": "`en` and `zh`",
+   "type": "object",
+   "properties": {
+    "en": {
+     "description": "`en` and `zh`",
+     "type": "string"
+    },
+    "zh": {
+     "description": "`en` and `zh`",
+     "type": "string"
+    }
+   },
+   "required": [
+    "en"
+   ]
+  },
+  "ChangesNumbersGroup": {
+   "description": "A group. See https://www.communitydragon.org/docs/league/changes#the-numbers-of-a-patch",
+   "type": "object",
+   "properties": {
+    "kind": {
+     "description": "`champions`, `items`, `runes`…",
+     "type": "string"
+    },
+    "entries": {
+     "description": "One for each champion, item and so on",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ChangesEntry"
+     }
+    }
+   },
+   "required": [
+    "kind",
+    "entries"
+   ]
+  },
+  "ChangesEntry": {
+   "description": "An entry. See https://www.communitydragon.org/docs/league/changes#the-numbers-of-a-patch",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The id used everywhere else. `units` have none",
+     "type": "integer"
+    },
+    "name": {
+     "description": "`en` and `zh`. `zh` is left out when it is the same, and both when the game's files have no name for it",
+     "$ref": "#/$defs/ChangesName"
+    },
+    "picture": {
+     "description": "Path below the folder of the patch on raw",
+     "type": "string"
+    },
+    "key": {
+     "description": "The name of a champion or a unit in the files, such as `MonkeyKing`. In small letters it is the name of the file in `history/`. The others have their `id` there",
+     "type": "string"
+    },
+    "about": {
+     "description": "What it belongs to, in `en` and `zh`: the weapon of a skin, the fighter of a taunt, the region of a card",
+     "$ref": "#/$defs/ChangesText"
+    },
+    "pictureOf": {
+     "description": "The version that has the picture, when this one does not",
+     "type": "string"
+    },
+    "ids": {
+     "description": "Other ids of the same item with the same changes. Many items have one for each mode",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "parts": {
+     "description": "A champion's abilities and base stats. Everything else has one part",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ChangesPart"
+     }
+    }
+   },
+   "required": [
+    "name",
+    "parts"
+   ]
+  },
+  "ChangesPart": {
+   "description": "A part. See https://www.communitydragon.org/docs/league/changes#the-numbers-of-a-patch",
+   "type": "object",
+   "properties": {
+    "slot": {
+     "description": "`base` for the base stats, `attack`, `P` for the passive, `Q`, `W`, `E` or `R`",
+     "type": "string"
+    },
+    "name": {
+     "description": "Name of the ability",
+     "$ref": "#/$defs/ChangesText"
+    },
+    "picture": {
+     "description": "Its icon",
+     "type": "string"
+    },
+    "changes": {
+     "description": "What is different",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Change"
+     }
+    },
+    "key": {
+     "description": "The `id` of the ability, move or star in the finished files",
+     "type": "string"
+    },
+    "fate": {
+     "description": "`added` or `removed` when the part itself is new or gone, such as a move that a fighter got",
+     "type": "string",
+     "enum": [
+      "added",
+      "removed"
+     ]
+    }
+   },
+   "required": [
+    "changes"
+   ]
+  },
+  "Change": {
+   "description": "A change. See https://www.communitydragon.org/docs/league/changes#the-numbers-of-a-patch",
+   "type": "object",
+   "properties": {
+    "what": {
+     "description": "The number or text that is different",
+     "type": "string"
+    },
+    "from": {
+     "description": "The value before and after. `null` when it is new or gone",
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/ChangesListedThing"
+       }
+      },
+      {
+       "$ref": "#/$defs/ChangesText"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "to": {
+     "description": "The value before and after. `null` when it is new or gone",
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/ChangesListedThing"
+       }
+      },
+      {
+       "$ref": "#/$defs/ChangesText"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "by": {
+     "description": "The stat a number is multiplied with",
+     "type": "string"
+    },
+    "mode": {
+     "description": "The game mode, when the number counts only there",
+     "type": "string"
+    },
+    "percent": {
+     "description": "`true` when the game shows a share as a percentage: `0.15` is 15%",
+     "type": "boolean"
+    },
+    "per": {
+     "description": "What several numbers are for: `star` for one, two and three stars, or `units` for how many champions of a trait there are",
+     "type": "string",
+     "enum": [
+      "star",
+      "units"
+     ]
+    },
+    "units": {
+     "description": "These numbers of champions, such as `[2, 4, 6]`",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    }
+   },
+   "required": [
+    "what",
+    "from",
+    "to"
+   ]
+  },
+  "ChangesListedThing": {
+   "description": "The value before and after. `null` when it is new or gone",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The id in the client's files. See skins, items and other cosmetics",
+     "type": "integer"
+    },
+    "name": {
+     "description": "`en` and `zh`",
+     "$ref": "#/$defs/ChangesText"
+    },
+    "picture": {
+     "description": "Path below the folder of the patch on raw",
+     "type": "string"
+    },
+    "count": {
+     "description": "For chromas, how many new ones the skin has. For cards, how many look the same",
+     "type": "integer"
+    },
+    "key": {
+     "description": "The name of its file in `history/`",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "name"
+   ]
+  }
+ }
+}

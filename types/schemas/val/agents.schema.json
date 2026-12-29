@@ -1,0 +1,187 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/val/agents.schema.json",
+ "title": "ValorantAgentsFile",
+ "description": "Agents with their role, portraits and abilities. See https://www.communitydragon.org/docs/games/valorant-agents",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game that the file is from",
+   "type": "string"
+  },
+  "agents": {
+   "description": "Agents with their role, portraits and abilities",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/ValorantAgent"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "agents"
+ ],
+ "$defs": {
+  "ValorantAgent": {
+   "description": "Agents. See https://www.communitydragon.org/docs/games/valorant-agents#agents",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The game's own name for it, in small letters and the same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "asset": {
+     "description": "The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them",
+     "type": "string"
+    },
+    "description": {
+     "description": "Who they are",
+     "type": "string"
+    },
+    "role": {
+     "description": "`id` (`duelist`, `initiator`, `sentinel` or `controller`), `name`, `description` and `icon`",
+     "$ref": "#/$defs/ValorantAgentRole"
+    },
+    "portraits": {
+     "description": "Paths of four pictures: `full`, `icon`, `minimap` and `killfeed`",
+     "$ref": "#/$defs/ValorantAgentPortraits"
+    },
+    "abilities": {
+     "description": "Four or five",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ValorantAgentAbility"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "asset",
+    "description",
+    "role",
+    "portraits",
+    "abilities"
+   ]
+  },
+  "ValorantAgentRole": {
+   "description": "`id` (`duelist`, `initiator`, `sentinel` or `controller`), `name`, `description` and `icon`",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "`duelist`, `initiator`, `sentinel` or `controller`",
+     "type": "string",
+     "enum": [
+      "duelist",
+      "initiator",
+      "sentinel",
+      "controller"
+     ]
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "description": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "icon": {
+     "description": "Path of a picture",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "description",
+    "icon"
+   ]
+  },
+  "ValorantAgentPortraits": {
+   "description": "Paths of four pictures: `full`, `icon`, `minimap` and `killfeed`",
+   "type": "object",
+   "properties": {
+    "full": {
+     "description": "Paths of four pictures: `full`, `icon`, `minimap` and `killfeed`",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "icon": {
+     "description": "Path of a picture",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "minimap": {
+     "description": "Paths of four pictures: `full`, `icon`, `minimap` and `killfeed`",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "killfeed": {
+     "description": "Paths of four pictures: `full`, `icon`, `minimap` and `killfeed`",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "full",
+    "icon",
+    "minimap",
+    "killfeed"
+   ]
+  },
+  "ValorantAgentAbility": {
+   "description": "An ability. See https://www.communitydragon.org/docs/games/valorant-agents#agents",
+   "type": "object",
+   "properties": {
+    "slot": {
+     "description": "The key players press at first: `C`, `Q`, `E` or `X`. An ability that works by itself is `passive`",
+     "type": "string",
+     "enum": [
+      "C",
+      "Q",
+      "E",
+      "X",
+      "passive"
+     ]
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "description": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "picture": {
+     "description": "A white drawing. Most passive ones have none",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "slot",
+    "name",
+    "description",
+    "picture"
+   ]
+  }
+ }
+}

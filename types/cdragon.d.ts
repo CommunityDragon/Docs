@@ -1,0 +1,2672 @@
+// Types of the files that CommunityDragon makes, for TypeScript.
+// How to use them: https://www.communitydragon.org/docs/types
+// Made by scripts/make_types.py from the field tables of the documentation and the live files.
+
+/** All champions in one file, about 2 MB. See https://www.communitydragon.org/docs/league/ability-numbers */
+export interface LeagueChampionsFile {
+  /** All champions in one file, about 2 MB */
+  champions: LeagueChampion[];
+}
+
+/** A champion. See https://www.communitydragon.org/docs/league/ability-numbers#a-champion */
+export interface LeagueChampion {
+  /** Champion id, the same as in the client's files */
+  id: number;
+  /** Internal name. Wukong is `MonkeyKing` */
+  alias: string;
+  /** The champion's own name. Translated */
+  name: string;
+  /** "the Nine-Tailed Fox". Translated */
+  title: string;
+  /** The same as in the client's files */
+  roles: string[];
+  /** Path of the square portrait in the patch folder */
+  icon: string;
+  /** What the champion casts with: "Mana", "Energy", "Fury". Left out when abilities are free */
+  resource?: string;
+  /** Base stats */
+  stats: LeagueChampionStats;
+  /** Always five: passive, Q, W, E, R */
+  abilities: LeagueAbility[];
+}
+
+/** Base stats. See https://www.communitydragon.org/docs/league/ability-numbers#base-stats */
+export interface LeagueChampionStats {
+  /** As the game shows it */
+  health: number;
+  /** As the game shows it */
+  attackDamage: number;
+  /** As the game shows it */
+  armor: number;
+  /** As the game shows it */
+  magicResist: number;
+  /** As the game shows it */
+  moveSpeed: number;
+  /** As the game shows it */
+  attackRange: number;
+  /** The length of the bar, whatever the resource is */
+  mana?: number;
+  /** Per second. The game shows it per 5 seconds */
+  healthRegen: number;
+  /** Per second. The game shows it per 5 seconds */
+  manaRegen?: number;
+  /** Attacks per second */
+  attackSpeed: number;
+  /** Bonus attack speed is multiplied with it */
+  attackSpeedRatio: number;
+  /** `2` is twice the damage */
+  critDamage?: number;
+  /** What each level adds. Left out when the stat never grows */
+  healthPerLevel: number;
+  /** What each level adds. Left out when the stat never grows */
+  manaPerLevel?: number;
+  /** What each level adds. Left out when the stat never grows */
+  healthRegenPerLevel?: number;
+  /** What each level adds. Left out when the stat never grows */
+  manaRegenPerLevel?: number;
+  /** What each level adds. Left out when the stat never grows */
+  attackDamagePerLevel?: number;
+  /** What each level adds. Left out when the stat never grows */
+  armorPerLevel?: number;
+  /** What each level adds. Left out when the stat never grows */
+  magicResistPerLevel?: number;
+  /** What each level adds, in percent */
+  attackSpeedPerLevel?: number;
+}
+
+/** An ability. See https://www.communitydragon.org/docs/league/ability-numbers#an-ability */
+export interface LeagueAbility {
+  /** `P`, `Q`, `W`, `E` or `R` */
+  slot: "P" | "Q" | "W" | "E" | "R";
+  /** Name of the spell in the bin file */
+  spell: string;
+  /** Translated */
+  name: string;
+  /** The text with its numbers. Translated */
+  description: string;
+  /** One or two sentences without numbers. Translated */
+  summary?: string;
+  /** The extra lines the game shows while you hold Shift */
+  details?: string;
+  /** `description` with the game's own tags, such as `<magicDamage>`, for colours, and a tag around every number */
+  markup?: string;
+  /** Path of the picture in the patch folder */
+  icon: string;
+  /** How many ranks it has: 1 for passives */
+  ranks: number;
+  /** Per rank. Left out when there is none */
+  cooldown?: number[];
+  /** Per rank. Left out when there is none */
+  cost?: number[];
+  /** Per rank. Left out when there is none */
+  range?: number[];
+  /** "55/65/75/85/95 Mana" */
+  costText?: string;
+  /** How many can be stored, per rank */
+  charges?: number[];
+  /** Seconds until the next one is stored, per rank */
+  recharge?: number[];
+  /** What the game lists when you can learn the next rank: `name` ("Damage") and `text` ("35/60/85/110/135") */
+  levelUp?: LeagueAbilityLevelUp[];
+  /** All named numbers of the ability, per rank */
+  values?: Record<string, number[]>;
+  /** The calculations behind the texts */
+  formulas?: Record<string, LeagueFormula>;
+  /** What is different in a mode: `ARAM`, `CHERRY` (Arena), `KIWI` (ARAM: Mayhem), `SWIFTPLAY`, `URF`. Each has only the `values` and `formulas` that change there, and a `description` and `markup` when the text changes */
+  modes?: Record<string, LeagueAbilityMode>;
+  /** The same key in another form: Nidalee as a cougar, Hwei's nine spells */
+  shapes?: LeagueAbilityShape[];
+  /** Placeholders only the running game can fill, such as how many stacks you have. They are still in the text, as `@f1@` */
+  live?: string[];
+}
+
+/** What the game lists when you can learn the next rank: `name` ("Damage") and `text` ("35/60/85/110/135") */
+export interface LeagueAbilityLevelUp {
+  /** "Damage" */
+  name: string;
+  /** "35/60/85/110/135" */
+  text: string;
+}
+
+/** A formula. See https://www.communitydragon.org/docs/league/ability-numbers#formulas */
+export interface LeagueFormula {
+  /** The result as it stands in the text. Translated */
+  text: string;
+  /** What is added up. Empty when the result is always 0 */
+  parts: LeagueFormulaPart[];
+  /** `true` when the game shows the result as a percentage: 0.25 is 25% */
+  percent?: boolean;
+}
+
+/** A part. See https://www.communitydragon.org/docs/league/ability-numbers#formulas */
+export interface LeagueFormulaPart {
+  /** The number per rank */
+  values?: number[];
+  /** In place of `values` when the number grows with the champion's level: 18 numbers, for level 1 to 18 */
+  levels?: number[];
+  /** In place of `values` when it does both: a list of 18 numbers for every rank */
+  ranksAndLevels?: number[][];
+  /** What the number is multiplied with. Without it, it counts as it is */
+  by?: string;
+  /** The part as it stands between brackets in the text. Only parts with a `by` have it. Translated */
+  text?: string;
+}
+
+/** What is different in a mode: `ARAM`, `CHERRY` (Arena), `KIWI` (ARAM: Mayhem), `SWIFTPLAY`, `URF`. Each has only the `values` and `formulas` that change there, and a `description` and `markup` when the text changes */
+export interface LeagueAbilityMode {
+  /** The text with its numbers. Translated */
+  description?: string;
+  /** `description` with the game's own tags, such as `<magicDamage>`, for colours, and a tag around every number */
+  markup?: string;
+  /** All named numbers of the ability, per rank */
+  values: Record<string, number[]>;
+  /** The calculations behind the texts */
+  formulas?: Record<string, LeagueFormula>;
+}
+
+/** The same key in another form: Nidalee as a cougar, Hwei's nine spells */
+export interface LeagueAbilityShape {
+  /** `P`, `Q`, `W`, `E` or `R` */
+  slot: "P" | "Q" | "W" | "E" | "R";
+  /** Name of the spell in the bin file */
+  spell: string;
+  /** Translated */
+  name: string;
+  /** The text with its numbers. Translated */
+  description: string;
+  /** One or two sentences without numbers. Translated */
+  summary?: string;
+  /** The extra lines the game shows while you hold Shift */
+  details?: string;
+  /** `description` with the game's own tags, such as `<magicDamage>`, for colours, and a tag around every number */
+  markup?: string;
+  /** Path of the picture in the patch folder */
+  icon?: string;
+  /** How many ranks it has: 1 for passives */
+  ranks: number;
+  /** Per rank. Left out when there is none */
+  cooldown?: number[];
+  /** Per rank. Left out when there is none */
+  cost?: number[];
+  /** Per rank. Left out when there is none */
+  range?: number[];
+  /** "55/65/75/85/95 Mana" */
+  costText?: string;
+  /** How many can be stored, per rank */
+  charges?: number[];
+  /** Seconds until the next one is stored, per rank */
+  recharge?: number[];
+  /** What the game lists when you can learn the next rank: `name` ("Damage") and `text` ("35/60/85/110/135") */
+  levelUp?: LeagueAbilityLevelUp[];
+  /** All named numbers of the ability, per rank */
+  values?: Record<string, number[]>;
+  /** The calculations behind the texts */
+  formulas?: Record<string, LeagueFormula>;
+  /** What is different in a mode: `ARAM`, `CHERRY` (Arena), `KIWI` (ARAM: Mayhem), `SWIFTPLAY`, `URF`. Each has only the `values` and `formulas` that change there, and a `description` and `markup` when the text changes */
+  modes?: Record<string, LeagueAbilityMode>;
+  /** Placeholders only the running game can fill, such as how many stacks you have. They are still in the text, as `@f1@` */
+  live?: string[];
+}
+
+/** Every item of every mode. See https://www.communitydragon.org/docs/league/item-numbers */
+export interface LeagueItemsFile {
+  /** Every item of every mode */
+  items: LeagueItem[];
+}
+
+/** Items. See https://www.communitydragon.org/docs/league/item-numbers#items */
+export interface LeagueItem {
+  /** The same as in `v1/items.json` and in match data */
+  id: number;
+  /** Translated */
+  name: string;
+  /** Path of the picture in the patch folder */
+  icon: string;
+  /** Translated */
+  summary?: string;
+  /** Cost of the last step */
+  price: number;
+  /** Cost of everything */
+  priceTotal: number;
+  /** Ids of the parts */
+  from: number[];
+  /** Ids of what it builds into */
+  to: number[];
+  /** `Health`, `SpellDamage`, `Boots`… */
+  categories: string[];
+  /** Can be bought in at least one mode */
+  inStore: boolean;
+  /** The modes that have the item: `CLASSIC` (Summoner's Rift), `SWIFTPLAY`, `ARAM`, `CHERRY` (Arena), `KIWI` (ARAM: Mayhem), `JADE` (Classic Rift) and others. Empty for items that are in the files and in no mode */
+  playedIn: string[];
+  /** What the item gives */
+  stats: LeagueItemStats;
+  /** The text with its numbers. Empty for items that only give stats */
+  description: string;
+  /** The extra lines the game shows while you hold Shift. Only items have them */
+  details?: string;
+  /** `description` with the game's own tags, for colours, and a tag around every number */
+  markup?: string;
+  /** Placeholders only the running game can fill. They are still in the text, as `@f1@` */
+  live?: string[];
+  /** The numbers behind the text, as for an ability */
+  values?: Record<string, number[]>;
+  /** The numbers behind the text, as for an ability */
+  formulas?: Record<string, LeagueFormula>;
+  /** What is different in a mode: the `values` and `formulas` that change there, and a `description` and `markup` when the text changes */
+  modes?: Record<string, LeagueItemMode>;
+}
+
+/** Items. See https://www.communitydragon.org/docs/league/item-numbers#items */
+export interface LeagueItemStats {
+  /** As the game shows it */
+  health?: number;
+  /** As the game shows it */
+  mana?: number;
+  /** As the game shows it */
+  attackDamage?: number;
+  /** As the game shows it */
+  abilityPower?: number;
+  /** As the game shows it */
+  armor?: number;
+  /** As the game shows it */
+  magicResist?: number;
+  /** As the game shows it */
+  abilityHaste?: number;
+  /** As the game shows it */
+  lethality?: number;
+  /** As the game shows it */
+  magicPenetration?: number;
+  /** As the game shows it */
+  armorPenetration?: number;
+  /** As the game shows it */
+  moveSpeed?: number;
+  /** As the game shows it */
+  attackRange?: number;
+  /** `0.3` is 30% */
+  attackSpeed?: number;
+  /** `0.3` is 30% */
+  critChance?: number;
+  /** `0.3` is 30% */
+  critDamage?: number;
+  /** `0.3` is 30% */
+  lifeSteal?: number;
+  /** `0.3` is 30% */
+  omnivamp?: number;
+  /** `0.3` is 30% */
+  tenacity?: number;
+  /** `0.3` is 30% */
+  slowResist?: number;
+  /** `0.3` is 30% */
+  healAndShieldPower?: number;
+  /** `0.3` is 30%. The flat stat has the name without `Percent` */
+  moveSpeedPercent?: number;
+  /** `0.3` is 30%. The flat stat has the name without `Percent` */
+  armorPenetrationPercent?: number;
+  /** `0.3` is 30%. The flat stat has the name without `Percent` */
+  magicPenetrationPercent?: number;
+  /** `0.15` makes attack speed from all sources 15% higher */
+  totalAttackSpeedPercent?: number;
+  /** `1` is "100% Base Health Regen" */
+  baseHealthRegenPercent?: number;
+  /** `1` is "100% Base Health Regen" */
+  baseManaRegenPercent?: number;
+  /** Per second */
+  healthRegen?: number;
+  /** Per second */
+  manaRegen?: number;
+  /** Only a few internal entries have it */
+  cooldown?: number;
+}
+
+/** What is different in a mode: the `values` and `formulas` that change there, and a `description` and `markup` when the text changes */
+export interface LeagueItemMode {
+  /** The text with its numbers. Empty for items that only give stats */
+  description?: string;
+  /** `description` with the game's own tags, for colours, and a tag around every number */
+  markup?: string;
+  /** The numbers behind the text, as for an ability */
+  values: Record<string, number[]>;
+  /** The numbers behind the text, as for an ability */
+  formulas?: Record<string, LeagueFormula>;
+}
+
+/** Runes and stat shards. See https://www.communitydragon.org/docs/league/item-numbers */
+export interface LeagueRunesFile {
+  /** Runes and stat shards */
+  runes: LeagueRune[];
+}
+
+/** Runes. See https://www.communitydragon.org/docs/league/item-numbers#runes */
+export interface LeagueRune {
+  /** The same as in `v1/perks.json` and in match data */
+  id: number;
+  /** Translated */
+  name: string;
+  /** Path of the picture in the patch folder */
+  icon: string;
+  /** Id of its tree */
+  tree?: number;
+  /** Translated */
+  treeName?: string;
+  /** `keystone`, `1`, `2`, `3`, or `shard` for a stat shard. Runes without a row are old ones and internal entries */
+  row?: "keystone" | "1" | "2" | "3" | "shard";
+  /** Translated */
+  summary?: string;
+  /** The text with its numbers. Empty for items that only give stats */
+  description: string;
+  /** `description` with the game's own tags, for colours, and a tag around every number */
+  markup?: string;
+  /** Placeholders only the running game can fill. They are still in the text, as `@f1@` */
+  live?: string[];
+  /** The numbers behind the text, as for an ability */
+  values?: Record<string, number[]>;
+  /** The numbers behind the text, as for an ability */
+  formulas?: Record<string, LeagueFormula>;
+  /** What is different in a mode: the `values` and `formulas` that change there, and a `description` and `markup` when the text changes */
+  modes?: Record<string, LeagueRuneMode>;
+}
+
+/** What is different in a mode: the `values` and `formulas` that change there, and a `description` and `markup` when the text changes */
+export interface LeagueRuneMode {
+  /** The text with its numbers. Empty for items that only give stats */
+  description?: string;
+  /** `description` with the game's own tags, for colours, and a tag around every number */
+  markup?: string;
+  /** The numbers behind the text, as for an ability */
+  values: Record<string, number[]>;
+  /** The numbers behind the text, as for an ability */
+  formulas?: Record<string, LeagueFormula>;
+}
+
+/** Augments of Arena and ARAM: Mayhem. See https://www.communitydragon.org/docs/league/item-numbers */
+export interface LeagueAugmentsFile {
+  /** Augments of Arena and ARAM: Mayhem */
+  augments: LeagueAugment[];
+}
+
+/** Augments. See https://www.communitydragon.org/docs/league/item-numbers#augments */
+export interface LeagueAugment {
+  /** The value in match data */
+  id: number;
+  /** Internal name, the same in every language */
+  alias: string;
+  /** Translated */
+  name: string;
+  /** `silver`, `gold`, `prismatic` or `eventchoice` */
+  rarity: "silver" | "gold" | "prismatic" | "eventchoice";
+  /** Paths of the pictures. They are white on a transparent background */
+  icon: string;
+  /** Paths of the pictures. They are white on a transparent background */
+  iconLarge: string;
+  /** `damage`, `utility`, `resilience`, `speed`… */
+  tags: string[];
+  /** `CHERRY` (Arena), `KIWI` (ARAM: Mayhem), `KIWI_JADE` (Mayhem with the items of Classic Rift) */
+  playedIn: string[];
+  /** How often you can upgrade it, counted from 1 */
+  levels: number;
+  /** Translated */
+  summary?: string;
+  /** The text with its numbers. Empty for items that only give stats */
+  description: string;
+  /** `description` with the game's own tags, for colours, and a tag around every number */
+  markup?: string;
+  /** Placeholders only the running game can fill. They are still in the text, as `@f1@` */
+  live?: string[];
+  /** The numbers behind the text, as for an ability */
+  values?: Record<string, number[]>;
+  /** The numbers behind the text, as for an ability */
+  formulas?: Record<string, LeagueFormula>;
+  /** What is different in a mode: the `values` and `formulas` that change there, and a `description` and `markup` when the text changes */
+  modes?: Record<string, LeagueAugmentMode>;
+}
+
+/** What is different in a mode: the `values` and `formulas` that change there, and a `description` and `markup` when the text changes */
+export interface LeagueAugmentMode {
+  /** The text with its numbers. Empty for items that only give stats */
+  description?: string;
+  /** `description` with the game's own tags, for colours, and a tag around every number */
+  markup?: string;
+  /** The numbers behind the text, as for an ability */
+  values: Record<string, number[]>;
+  /** The numbers behind the text, as for an ability */
+  formulas?: Record<string, LeagueFormula>;
+}
+
+/** Find things by name. See https://www.communitydragon.org/docs/league/README */
+export interface LeagueNamesFile {
+  /** Find things by name */
+  names: LeagueName[];
+}
+
+/** Fields. See https://www.communitydragon.org/docs/league/names#fields */
+export interface LeagueName {
+  /** `champion`, `ability`, `item`, `rune` or `augment` */
+  kind: "champion" | "ability" | "item" | "rune" | "augment";
+  /** What it is called in the other files: `ahri`, or the id of an item, rune or augment. An ability has the key of its champion */
+  key: string;
+  /** Only for abilities: `P` for the passive, `Q`, `W`, `E` or `R` */
+  slot?: "P" | "Q" | "W" | "E" | "R";
+  /** Translated */
+  name: string;
+  /** The English name, when it is a different one */
+  english?: string;
+  /** A champion's title, the champion of an ability, or the tree of a rune */
+  about?: string;
+  /** Path of the picture in the patch folder */
+  icon: string;
+}
+
+/** Champions with the stats and the ability for one, two and three stars. See https://www.communitydragon.org/docs/games/tft-numbers */
+export interface TftChampionsFile {
+  /** The number of the set */
+  set: number;
+  /** Champions with the stats and the ability for one, two and three stars */
+  champions: TftChampion[];
+}
+
+/** Champions. See https://www.communitydragon.org/docs/games/tft-numbers#champions */
+export interface TftChampion {
+  /** A short name, the same in every language. The files name each other by it */
+  key: string;
+  /** What the Riot API and the big data file call it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** In gold */
+  cost: number;
+  /** How many of it all players share. It can be `null`: set 18 has champions with a second form that the shop never offers, such as Elise's spider */
+  copies: number | null;
+  /** `APCaster`, `ADTank`… */
+  role: string;
+  /** Keys of its traits */
+  traits: string[];
+  /** Paths of the pictures */
+  icon: string;
+  /** Paths of the pictures */
+  portrait: string;
+  /** Paths of the pictures */
+  splash: string;
+  /** Its base stats */
+  stats: TftChampionStats;
+  /** Its ability: `name`, `icon` and the text */
+  ability: TftChampionAbility;
+}
+
+/** Champions. See https://www.communitydragon.org/docs/games/tft-numbers#champions */
+export interface TftChampionStats {
+  /** For one, two and three stars. `null` for the few whose health is not in the files, such as Tibbers */
+  health: number[] | null;
+  /** For one, two and three stars */
+  attackDamage: number[];
+  /** Attacks per second */
+  attackSpeed: number;
+  /** The same for any number of stars */
+  armor: number;
+  /** The same for any number of stars */
+  magicResist: number;
+  /** What a cast needs */
+  mana: number;
+  /** What it starts a round with */
+  startingMana: number;
+  /** In hexes */
+  range: number;
+  /** `0.25` is 25% */
+  critChance: number;
+  /** `1.4` is 140% */
+  critDamage: number;
+}
+
+/** Its ability: `name`, `icon` and the text */
+export interface TftChampionAbility {
+  /** Translated */
+  name: string;
+  /** Path of the picture */
+  icon: string;
+  /** The text with its numbers. `90/135/200` are the numbers of one, two and three stars */
+  description: string;
+  /** The same with the game's own tags, for colours, and a tag around every number */
+  markup: string;
+  /** Every number by the name the game has for it: a list with one number, or one for each star */
+  values: Record<string, number[]>;
+  /** Placeholders only a running match can fill, such as damage that grows with the stage. They are still in the text, as `@Name@` */
+  live?: string[];
+}
+
+/** Traits with what each level does. See https://www.communitydragon.org/docs/games/tft-numbers */
+export interface TftTraitsFile {
+  /** The number of the set */
+  set: number;
+  /** Traits with what each level does */
+  traits: TftTrait[];
+}
+
+/** Traits. See https://www.communitydragon.org/docs/games/tft-numbers#traits */
+export interface TftTrait {
+  /** A short name, the same in every language. The files name each other by it */
+  key: string;
+  /** What the Riot API and the big data file call it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** Path of the picture. It is white on a transparent background */
+  icon: string;
+  /** It belongs to a single champion */
+  isUnique: boolean;
+  /** The whole text */
+  description: string;
+  /** The text without what each level does */
+  intro: string;
+  /** What it does with more and more champions */
+  levels: TftTraitLevel[];
+  /** Keys of the champions that have it */
+  champions: string[];
+}
+
+/** A level. See https://www.communitydragon.org/docs/games/tft-numbers#traits */
+export interface TftTraitLevel {
+  /** How many it takes */
+  units: number;
+  /** The last number before the next level, `null` for the highest */
+  upTo: number | null;
+  /** `champions`, or `stars` for a trait that counts the stars of its champions */
+  counts: "champions" | "stars";
+  /** `bronze`, `silver`, `gold`, `prismatic` or `unique` */
+  style: "bronze" | "silver" | "gold" | "prismatic" | "unique";
+  /** What this level does */
+  description: string;
+  /** What this level does */
+  markup: string;
+  /** Its numbers */
+  values: Record<string, number[]>;
+}
+
+/** Components, finished items, emblems, radiant items, artifacts and the rest. See https://www.communitydragon.org/docs/games/tft-numbers */
+export interface TftItemsFile {
+  /** The number of the set */
+  set: number;
+  /** Components, finished items, emblems, radiant items, artifacts and the rest */
+  items: TftItem[];
+}
+
+/** Items. See https://www.communitydragon.org/docs/games/tft-numbers#items */
+export interface TftItem {
+  /** A short name, the same in every language. The files name each other by it */
+  key: string;
+  /** What the Riot API and the big data file call it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** Path of the picture */
+  icon: string;
+  /** `component`, `craftable` (made of two components), `emblem`, `radiant`, `artifact`, `support`, `consumable` or `special` */
+  kind: "component" | "craftable" | "emblem" | "radiant" | "artifact" | "support" | "consumable" | "special";
+  /** What it gives */
+  stats: TftItemStats;
+  /** Keys of the two components */
+  from: string[];
+  /** Keys of what it is a part of */
+  to: string[];
+  /** A champion can hold only one */
+  isUnique: boolean;
+  /** The key of the trait an emblem gives */
+  trait?: string;
+  /** The key of its radiant version */
+  radiant?: string;
+  /** The key of the plain version of a radiant item */
+  normal?: string;
+  /** The text with its numbers. `90/135/200` are the numbers of one, two and three stars */
+  description: string;
+  /** The same with the game's own tags, for colours, and a tag around every number */
+  markup: string;
+  /** Every number by the name the game has for it: a list with one number, or one for each star */
+  values: Record<string, number[]>;
+  /** Placeholders only a running match can fill, such as damage that grows with the stage. They are still in the text, as `@Name@` */
+  live?: string[];
+}
+
+/** Items. See https://www.communitydragon.org/docs/games/tft-numbers#items */
+export interface TftItemStats {
+  critDamage?: number;
+  /** As the game shows it */
+  health?: number;
+  /** As the game shows it */
+  armor?: number;
+  /** As the game shows it */
+  magicResist?: number;
+  /** As the game shows it */
+  mana?: number;
+  /** As the game shows it */
+  manaRegen?: number;
+  /** A share, as all others: `0.6` is 60% */
+  attackDamage?: number;
+  /** A share, as all others: `0.6` is 60% */
+  abilityPower?: number;
+  /** A share, as all others: `0.6` is 60% */
+  attackSpeed?: number;
+  /** A share, as all others: `0.6` is 60% */
+  critChance?: number;
+  /** A share, as all others: `0.6` is 60% */
+  omnivamp?: number;
+  /** A share, as all others: `0.6` is 60% */
+  durability?: number;
+  /** A share, as all others: `0.6` is 60% */
+  damageAmp?: number;
+}
+
+/** Augments with their tier. See https://www.communitydragon.org/docs/games/tft-numbers */
+export interface TftAugmentsFile {
+  /** The number of the set */
+  set: number;
+  /** Augments with their tier */
+  augments: TftAugment[];
+}
+
+/** Augments. See https://www.communitydragon.org/docs/games/tft-numbers#augments */
+export interface TftAugment {
+  /** A short name, the same in every language. The files name each other by it */
+  key: string;
+  /** What the Riot API and the big data file call it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** Path of the picture */
+  icon: string;
+  /** `silver`, `gold` or `prismatic` */
+  tier: "silver" | "gold" | "prismatic";
+  /** Keys of the traits it is for */
+  traits: string[];
+  /** The text with its numbers. `90/135/200` are the numbers of one, two and three stars */
+  description: string;
+  /** The same with the game's own tags, for colours, and a tag around every number */
+  markup: string;
+  /** Every number by the name the game has for it: a list with one number, or one for each star */
+  values: Record<string, number[]>;
+  /** Placeholders only a running match can fill, such as damage that grows with the stage. They are still in the text, as `@Name@` */
+  live?: string[];
+}
+
+/** Only the names of all of them, for a search box. See https://www.communitydragon.org/docs/games/tft-numbers */
+export interface TftNamesFile {
+  /** The number of the set */
+  set: number;
+  /** Only the names of all of them, for a search box */
+  names: TftName[];
+}
+
+/** Names. See https://www.communitydragon.org/docs/games/tft-numbers#names */
+export interface TftName {
+  /** `champion`, `ability`, `trait`, `item` or `augment` */
+  kind: "champion" | "ability" | "trait" | "item" | "augment";
+  /** Its key in the other files. An ability has the key of its champion */
+  key: string;
+  /** Translated */
+  name: string;
+  /** The English name, when it is a different one */
+  english?: string;
+  /** The traits of a champion, or the champion of an ability */
+  about?: string;
+  /** Only for augments */
+  tier?: "silver" | "gold" | "prismatic";
+  /** Path of the picture */
+  icon: string;
+}
+
+/** Agents with their role, portraits and abilities. See https://www.communitydragon.org/docs/games/valorant-agents */
+export interface ValorantAgentsFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Agents with their role, portraits and abilities */
+  agents: ValorantAgent[];
+}
+
+/** Agents. See https://www.communitydragon.org/docs/games/valorant-agents#agents */
+export interface ValorantAgent {
+  /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
+  asset: string;
+  /** Who they are */
+  description: string;
+  /** `id` (`duelist`, `initiator`, `sentinel` or `controller`), `name`, `description` and `icon` */
+  role: ValorantAgentRole;
+  /** Paths of four pictures: `full`, `icon`, `minimap` and `killfeed` */
+  portraits: ValorantAgentPortraits;
+  /** Four or five */
+  abilities: ValorantAgentAbility[];
+}
+
+/** `id` (`duelist`, `initiator`, `sentinel` or `controller`), `name`, `description` and `icon` */
+export interface ValorantAgentRole {
+  /** `duelist`, `initiator`, `sentinel` or `controller` */
+  id: "duelist" | "initiator" | "sentinel" | "controller";
+  /** Translated */
+  name: string;
+  /** Translated */
+  description: string;
+  /** Path of a picture */
+  icon: string | null;
+}
+
+/** Paths of four pictures: `full`, `icon`, `minimap` and `killfeed` */
+export interface ValorantAgentPortraits {
+  /** Paths of four pictures: `full`, `icon`, `minimap` and `killfeed` */
+  full: string | null;
+  /** Path of a picture */
+  icon: string | null;
+  /** Paths of four pictures: `full`, `icon`, `minimap` and `killfeed` */
+  minimap: string | null;
+  /** Paths of four pictures: `full`, `icon`, `minimap` and `killfeed` */
+  killfeed: string | null;
+}
+
+/** An ability. See https://www.communitydragon.org/docs/games/valorant-agents#agents */
+export interface ValorantAgentAbility {
+  /** The key players press at first: `C`, `Q`, `E` or `X`. An ability that works by itself is `passive` */
+  slot: "C" | "Q" | "E" | "X" | "passive";
+  /** Translated */
+  name: string;
+  /** Translated */
+  description: string;
+  /** A white drawing. Most passive ones have none */
+  picture: string | null;
+}
+
+/** Weapons. See https://www.communitydragon.org/docs/games/valorant-agents */
+export interface ValorantWeaponsFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Weapons */
+  weapons: ValorantWeapon[];
+}
+
+/** Weapons. See https://www.communitydragon.org/docs/games/valorant-agents#weapons */
+export interface ValorantWeapon {
+  /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
+  asset: string;
+  /** `id` (`sidearm`, `smg`, `shotgun`, `rifle`, `sniper`, `heavy` or `melee`) and `name` */
+  class: ValorantWeaponClass;
+  /** The id of the skin it comes with */
+  skin: string;
+  /** The weapon in colour */
+  picture: string | null;
+  /** A small white picture */
+  icon: string | null;
+}
+
+/** `id` (`sidearm`, `smg`, `shotgun`, `rifle`, `sniper`, `heavy` or `melee`) and `name` */
+export interface ValorantWeaponClass {
+  /** `sidearm`, `smg`, `shotgun`, `rifle`, `sniper`, `heavy` or `melee` */
+  id: "sidearm" | "smg" | "shotgun" | "rifle" | "sniper" | "heavy" | "melee";
+  /** Translated */
+  name: string;
+}
+
+/** Weapon skins with their levels and colours. See https://www.communitydragon.org/docs/games/valorant-agents */
+export interface ValorantSkinsFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Weapon skins with their levels and colours */
+  skins: ValorantSkin[];
+}
+
+/** Skins. See https://www.communitydragon.org/docs/games/valorant-agents#skins */
+export interface ValorantSkin {
+  /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
+  asset: string;
+  /** The id of the weapon */
+  weapon: string;
+  /** The id of the skin line in `themes`. `null` for the skins the weapons come with */
+  theme: string | null;
+  /** The one a weapon comes with */
+  isStandard: boolean;
+  /** Path of a picture */
+  picture: string | null;
+  /** What you can upgrade */
+  levels: ValorantSkinLevel[];
+  /** The same skin in other colours */
+  colours: ValorantSkinColour[];
+}
+
+/** A level. See https://www.communitydragon.org/docs/games/valorant-agents#skins */
+export interface ValorantSkinLevel {
+  /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
+  asset: string;
+  /** Counted from 1 */
+  level: number;
+  /** What is new. The game says it for very few */
+  description: string;
+  /** `null` for most levels after the first, which only add an effect */
+  picture: string | null;
+}
+
+/** A colour. See https://www.communitydragon.org/docs/games/valorant-agents#skins */
+export interface ValorantSkinColour {
+  /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
+  asset: string;
+  /** What stands in brackets in the name, such as "Variant 1 Kumo" */
+  colour: string;
+  /** The skin as it is */
+  isStandard: boolean;
+  /** Path of a picture */
+  picture: string | null;
+  /** A small picture to choose the colour with. A skin with only one colour has none */
+  swatch: string | null;
+}
+
+/** Skin lines, such as Reaver. See https://www.communitydragon.org/docs/games/valorant-agents */
+export interface ValorantThemesFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Skin lines, such as Reaver */
+  themes: ValorantTheme[];
+}
+
+/** Themes. See https://www.communitydragon.org/docs/games/valorant-agents#themes */
+export interface ValorantTheme {
+  /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
+  asset: string;
+  /** Ids of the skins */
+  skins: string[];
+  /** The picture of the bundle in the store */
+  picture: string | null;
+  /** A sign the store shows for it. Many themes share one */
+  symbol: string | null;
+}
+
+/** Player cards, titles and level borders. See https://www.communitydragon.org/docs/games/valorant-agents */
+export interface ValorantCardsFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Player cards, titles and level borders */
+  cards: ValorantCard[];
+}
+
+/** Collectibles. See https://www.communitydragon.org/docs/games/valorant-agents#collectibles */
+export interface ValorantCard {
+  /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
+  asset: string;
+  /** Tall, wide and square. A few moving cards have no `large` */
+  large: string | null;
+  /** Tall, wide and square. A few moving cards have no `large` */
+  wide: string | null;
+  /** Tall, wide and square. A few moving cards have no `large` */
+  small: string | null;
+}
+
+/** Player cards, titles and level borders. See https://www.communitydragon.org/docs/games/valorant-agents */
+export interface ValorantTitlesFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Player cards, titles and level borders */
+  titles: ValorantTitle[];
+}
+
+/** Collectibles. See https://www.communitydragon.org/docs/games/valorant-agents#collectibles */
+export interface ValorantTitle {
+  /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
+  asset: string;
+  /** What stands below the player's name. The `name` is the one in the collection: "Fortune Title" */
+  text: string;
+}
+
+/** Player cards, titles and level borders. See https://www.communitydragon.org/docs/games/valorant-agents */
+export interface ValorantBordersFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Player cards, titles and level borders */
+  borders: ValorantBorder[];
+}
+
+/** Collectibles. See https://www.communitydragon.org/docs/games/valorant-agents#collectibles */
+export interface ValorantBorder {
+  /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
+  asset: string;
+  /** The account level from which a player has it. They have no name before `7.06` */
+  level: number;
+  /** The account level from which a player has it. They have no name before `7.06` */
+  picture: string | null;
+}
+
+/** Sprays, gun buddies and flex items. See https://www.communitydragon.org/docs/games/valorant-agents */
+export interface ValorantSpraysFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Sprays, gun buddies and flex items */
+  sprays: ValorantSpray[];
+}
+
+/** Collectibles. See https://www.communitydragon.org/docs/games/valorant-agents#collectibles */
+export interface ValorantSpray {
+  /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
+  asset: string;
+  /** Path of a picture */
+  picture: string | null;
+}
+
+/** Sprays, gun buddies and flex items. See https://www.communitydragon.org/docs/games/valorant-agents */
+export interface ValorantBuddiesFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Sprays, gun buddies and flex items */
+  buddies: ValorantBuddy[];
+}
+
+/** Collectibles. See https://www.communitydragon.org/docs/games/valorant-agents#collectibles */
+export interface ValorantBuddy {
+  /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
+  asset: string;
+  /** Path of a picture */
+  picture: string | null;
+}
+
+/** Sprays, gun buddies and flex items. See https://www.communitydragon.org/docs/games/valorant-agents */
+export interface ValorantFlexFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Sprays, gun buddies and flex items */
+  flex: ValorantFlex[];
+}
+
+/** Collectibles. See https://www.communitydragon.org/docs/games/valorant-agents#collectibles */
+export interface ValorantFlex {
+  /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
+  asset: string;
+  /** Path of a picture */
+  picture: string | null;
+}
+
+/** Maps and game modes. See https://www.communitydragon.org/docs/games/valorant-agents */
+export interface ValorantMapsFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Maps and game modes */
+  maps: ValorantMap[];
+}
+
+/** A map. See https://www.communitydragon.org/docs/games/valorant-agents#maps-and-modes */
+export interface ValorantMap {
+  /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
+  asset: string;
+  /** As on the loading screen. Empty for the small maps */
+  coordinates: string;
+  /** The loading screen */
+  picture: string | null;
+  /** The picture behind the lobby */
+  background: string | null;
+  /** A narrow picture for lists */
+  preview: string | null;
+  /** The map from above */
+  minimap: string | null;
+}
+
+/** Maps and game modes. See https://www.communitydragon.org/docs/games/valorant-agents */
+export interface ValorantModesFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Maps and game modes */
+  modes: ValorantMode[];
+}
+
+/** A mode. See https://www.communitydragon.org/docs/games/valorant-agents#maps-and-modes */
+export interface ValorantMode {
+  /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
+  asset: string;
+  /** Translated */
+  description: string;
+  /** Path of a picture */
+  icon: string | null;
+  /** Path of a picture */
+  picture: string | null;
+}
+
+/** Ranks, from Unranked to Radiant. See https://www.communitydragon.org/docs/games/valorant-agents */
+export interface ValorantRanksFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Ranks, from Unranked to Radiant */
+  ranks: ValorantRank[];
+}
+
+/** Ranks. See https://www.communitydragon.org/docs/games/valorant-agents#ranks */
+export interface ValorantRank {
+  /** `gold_2` */
+  id: string;
+  /** Translated. The game writes it in capitals */
+  name: string;
+  /** The number the game counts with, from 0 for Unranked to 27 for Radiant. 1 and 2 are not used */
+  number: number;
+  /** Path of a picture */
+  picture: string | null;
+  /** A triangle of an act rank that points up or down. Unranked has none */
+  up: string | null;
+  /** A triangle of an act rank that points up or down. Unranked has none */
+  down: string | null;
+}
+
+/** Editions of skins, shields and currencies. See https://www.communitydragon.org/docs/games/valorant-agents */
+export interface ValorantTiersFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Editions of skins, shields and currencies */
+  tiers: ValorantTier[];
+}
+
+/** Tiers, shields and currencies. See https://www.communitydragon.org/docs/games/valorant-agents#tiers-shields-and-currencies */
+export interface ValorantTier {
+  /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
+  asset: string;
+  /** Path of a picture */
+  icon: string | null;
+}
+
+/** Editions of skins, shields and currencies. See https://www.communitydragon.org/docs/games/valorant-agents */
+export interface ValorantShieldsFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Editions of skins, shields and currencies */
+  shields: ValorantShield[];
+}
+
+/** Tiers, shields and currencies. See https://www.communitydragon.org/docs/games/valorant-agents#tiers-shields-and-currencies */
+export interface ValorantShield {
+  /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
+  asset: string;
+  /** Path of a picture */
+  icon: string | null;
+  /** What it does */
+  description: string;
+}
+
+/** Editions of skins, shields and currencies. See https://www.communitydragon.org/docs/games/valorant-agents */
+export interface ValorantCurrenciesFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Editions of skins, shields and currencies */
+  currencies: ValorantCurrency[];
+}
+
+/** Tiers, shields and currencies. See https://www.communitydragon.org/docs/games/valorant-agents#tiers-shields-and-currencies */
+export interface ValorantCurrency {
+  /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
+  asset: string;
+  /** Path of a picture */
+  picture: string | null;
+}
+
+/** Only the names of everything, for a search box. See https://www.communitydragon.org/docs/games/valorant-agents */
+export interface ValorantNamesFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Only the names of everything, for a search box */
+  names: ValorantName[];
+}
+
+/** Names. See https://www.communitydragon.org/docs/games/valorant-agents#names */
+export interface ValorantName {
+  /** `agent`, `ability`, `weapon`, `skin`, `theme`, `card`, `spray`, `buddy`, `flex`, `title`, `border`, `map`, `mode`, `rank`, `tier`, `shield` or `currency` */
+  kind: "agent" | "ability" | "weapon" | "skin" | "theme" | "card" | "spray" | "buddy" | "flex" | "title" | "border" | "map" | "mode" | "rank" | "tier" | "shield" | "currency";
+  /** Its `id` in the other files. For an ability with the agent in front: `wushu/Q` */
+  key: string;
+  /** Translated */
+  name: string;
+  /** The English name, when it is a different one */
+  english?: string;
+  /** The role of an agent, the agent of an ability, the class of a weapon or the weapon of a skin */
+  about?: string;
+  /** Path of a picture */
+  icon?: string;
+}
+
+/** Fighters with their story, portraits, moves and videos. See https://www.communitydragon.org/docs/games/2xko-fighters */
+export interface TwoXkoFightersFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Fighters with their story, portraits, moves and videos */
+  fighters: TwoXkoFighter[];
+}
+
+/** Fighters. See https://www.communitydragon.org/docs/games/2xko-fighters#fighters */
+export interface TwoXkoFighter {
+  /** The same in every language. The files name each other by it */
+  id: string;
+  /** The game's own number for it. It never changes */
+  itemId: string;
+  /** Translated */
+  name: string;
+  /** "The Nine-Tailed Fox". Translated */
+  nickname: string;
+  /** A short text about how they fight */
+  bio: string;
+  /** A longer text about who they are */
+  story: string;
+  /** The id of the skin a fighter comes with */
+  skin: string;
+  /** The id of the taunt a fighter comes with */
+  taunt: string | null;
+  /** Paths of pictures */
+  portraits: TwoXkoFighterPortraits;
+  /** What the command list has, see Moves */
+  moves: TwoXkoFighterMove[];
+  /** All videos of the command list */
+  videos: TwoXkoFighterVideo[];
+  /** What this fighter can pick up in the survival mode: `id`, `name` and `description`. Since `1.2.3` */
+  augments: TwoXkoFighterAugment[];
+}
+
+/** Fighters. See https://www.communitydragon.org/docs/games/2xko-fighters#fighters */
+export interface TwoXkoFighterPortraits {
+  /** From a fight */
+  small: string;
+  /** The biggest one */
+  large: string;
+  /** The same without colour */
+  largeGray: string;
+  /** From the menus */
+  wide: string | null;
+  /** `null` for some fighters */
+  screen: string | null;
+  /** `null` for some fighters */
+  talking: string | null;
+}
+
+/** Moves. See https://www.communitydragon.org/docs/games/2xko-fighters#moves */
+export interface TwoXkoFighterMove {
+  /** Made from the English name */
+  id: string;
+  /** Translated */
+  name: string;
+  /** `normal`, `special`, `super`, `ultimate`, `assist` or `superAssist` */
+  kind: "normal" | "special" | "super" | "ultimate" | "assist" | "superAssist" | null;
+  /** The buttons */
+  input: string | null;
+  /** How many bars of the super meter it costs, when the game says so */
+  bars: number | null;
+  /** Translated */
+  description: string;
+  /** Short texts beside the name, such as "(in Twilight Shroud)" */
+  notes: string[];
+  /** Path of a video */
+  video: string | null;
+}
+
+/** A video. See https://www.communitydragon.org/docs/games/2xko-fighters#moves */
+export interface TwoXkoFighterVideo {
+  /** The buttons it shows */
+  input: string | null;
+  /** What the makers call it, such as `jS2` */
+  label: string;
+  /** The `id` of the move, when we know it */
+  move: string | null;
+  /** Path of a video */
+  video: string;
+}
+
+/** What this fighter can pick up in the survival mode: `id`, `name` and `description`. Since `1.2.3` */
+export interface TwoXkoFighterAugment {
+  /** The same in every language. The files name each other by it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** Translated */
+  description: string;
+}
+
+/** Skins with their colours. See https://www.communitydragon.org/docs/games/2xko-fighters */
+export interface TwoXkoSkinsFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Skins with their colours */
+  skins: TwoXkoSkin[];
+}
+
+/** Skins. See https://www.communitydragon.org/docs/games/2xko-fighters#skins */
+export interface TwoXkoSkin {
+  /** The same in every language. The files name each other by it */
+  id: string;
+  /** The game's own number for it. It never changes */
+  itemId: string;
+  /** Translated */
+  name: string;
+  /** Translated */
+  description: string;
+  /** The id of the fighter */
+  fighter: string;
+  /** `common`, `uncommon`, `rare`, `epic`, `legendary`, `mythic` or `ultimate` */
+  rarity: "common" | "uncommon" | "rare" | "epic" | "legendary" | "mythic" | "ultimate" | null;
+  /** The one a fighter comes with */
+  isBase: boolean;
+  /** Path of a picture */
+  picture: string | null;
+  /** The same skin in other colours */
+  colours: TwoXkoSkinColour[];
+}
+
+/** A colour. See https://www.communitydragon.org/docs/games/2xko-fighters#skins */
+export interface TwoXkoSkinColour {
+  /** The same in every language. The files name each other by it */
+  id: string;
+  /** The game's own number for it. It never changes */
+  itemId: string;
+  /** Translated */
+  name: string;
+  /** The skin as it is */
+  isDefault: boolean;
+  /** As for the skin */
+  rarity: "common" | "uncommon" | "rare" | "epic" | "legendary" | "mythic" | "ultimate" | null;
+  /** Only the first colour and a few others have one */
+  picture: string | null;
+}
+
+/** Taunts. See https://www.communitydragon.org/docs/games/2xko-fighters */
+export interface TwoXkoTauntsFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Taunts */
+  taunts: TwoXkoTaunt[];
+}
+
+/** Collectibles. See https://www.communitydragon.org/docs/games/2xko-fighters#collectibles */
+export interface TwoXkoTaunt {
+  /** The same in every language. The files name each other by it */
+  id: string;
+  /** The game's own number for it. It never changes */
+  itemId: string;
+  /** Translated */
+  name: string;
+  /** Often empty, or only a word on where it comes from */
+  description: string;
+  /** The id of the fighter it is about */
+  fighter: string | null;
+  /** As for skins. `null` for many */
+  rarity: "common" | "uncommon" | "rare" | "epic" | "legendary" | "mythic" | "ultimate" | null;
+  /** Path of a picture */
+  picture: string | null;
+}
+
+/** Stickers. See https://www.communitydragon.org/docs/games/2xko-fighters */
+export interface TwoXkoStickersFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Stickers */
+  stickers: TwoXkoSticker[];
+}
+
+/** Collectibles. See https://www.communitydragon.org/docs/games/2xko-fighters#collectibles */
+export interface TwoXkoSticker {
+  /** The same in every language. The files name each other by it */
+  id: string;
+  /** The game's own number for it. It never changes */
+  itemId: string;
+  /** Translated */
+  name: string;
+  /** Often empty, or only a word on where it comes from */
+  description: string;
+  /** The id of the fighter it is about */
+  fighter: string | null;
+  /** As for skins. `null` for many */
+  rarity: "common" | "uncommon" | "rare" | "epic" | "legendary" | "mythic" | "ultimate" | null;
+  /** `sheet` has all pictures of a moving sticker in one, and is `null` for the others */
+  picture: string;
+  /** `sheet` has all pictures of a moving sticker in one, and is `null` for the others */
+  sheet: string | null;
+}
+
+/** Player cards and the titles on them. See https://www.communitydragon.org/docs/games/2xko-fighters */
+export interface TwoXkoCardsFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Player cards and the titles on them */
+  cards: TwoXkoCard[];
+}
+
+/** Collectibles. See https://www.communitydragon.org/docs/games/2xko-fighters#collectibles */
+export interface TwoXkoCard {
+  /** The same in every language. The files name each other by it */
+  id: string;
+  /** The game's own number for it. It never changes */
+  itemId: string;
+  /** Translated */
+  name: string;
+  /** Often empty, or only a word on where it comes from */
+  description: string;
+  /** The id of the fighter it is about */
+  fighter: string | null;
+  /** As for skins. `null` for many */
+  rarity: "common" | "uncommon" | "rare" | "epic" | "legendary" | "mythic" | "ultimate" | null;
+  /** A moving card has a `background` and a `foreground`, and its `picture` is `null` */
+  icon: string | null;
+  /** A moving card has a `background` and a `foreground`, and its `picture` is `null` */
+  picture: string | null;
+  /** A moving card has a `background` and a `foreground`, and its `picture` is `null` */
+  background: string | null;
+  /** A moving card has a `background` and a `foreground`, and its `picture` is `null` */
+  foreground: string | null;
+}
+
+/** Player cards and the titles on them. See https://www.communitydragon.org/docs/games/2xko-fighters */
+export interface TwoXkoTitlesFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Player cards and the titles on them */
+  titles: TwoXkoTitle[];
+}
+
+/** Collectibles. See https://www.communitydragon.org/docs/games/2xko-fighters#collectibles */
+export interface TwoXkoTitle {
+  /** The same in every language. The files name each other by it */
+  id: string;
+  /** The game's own number for it. It never changes */
+  itemId: string;
+  /** Translated */
+  name: string;
+  /** Often empty, or only a word on where it comes from */
+  description: string;
+  /** The id of the fighter it is about */
+  fighter: string | null;
+  /** As for skins. `null` for many */
+  rarity: "common" | "uncommon" | "rare" | "epic" | "legendary" | "mythic" | "ultimate" | null;
+}
+
+/** Clothes and emotes of the player's avatar. See https://www.communitydragon.org/docs/games/2xko-fighters */
+export interface TwoXkoAvatarFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Clothes and emotes of the player's avatar */
+  avatar: TwoXkoClothes[];
+}
+
+/** Collectibles. See https://www.communitydragon.org/docs/games/2xko-fighters#collectibles */
+export interface TwoXkoClothes {
+  /** The same in every language. The files name each other by it */
+  id: string;
+  /** The game's own number for it. It never changes */
+  itemId: string;
+  /** Translated */
+  name: string;
+  /** Often empty, or only a word on where it comes from */
+  description: string;
+  /** The id of the fighter it is about */
+  fighter: string | null;
+  /** As for skins. `null` for many */
+  rarity: "common" | "uncommon" | "rare" | "epic" | "legendary" | "mythic" | "ultimate" | null;
+  /** `part` is where it goes: `hat`, `hair`, `head`, `bodyUpper`, `bodyLower`, `hands`, `feet`… */
+  part: string;
+  /** `part` is where it goes: `hat`, `hair`, `head`, `bodyUpper`, `bodyLower`, `hands`, `feet`… */
+  picture: string | null;
+}
+
+/** Clothes and emotes of the player's avatar. See https://www.communitydragon.org/docs/games/2xko-fighters */
+export interface TwoXkoEmotesFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Clothes and emotes of the player's avatar */
+  emotes: TwoXkoEmote[];
+}
+
+/** Collectibles. See https://www.communitydragon.org/docs/games/2xko-fighters#collectibles */
+export interface TwoXkoEmote {
+  /** The same in every language. The files name each other by it */
+  id: string;
+  /** The game's own number for it. It never changes */
+  itemId: string;
+  /** Translated */
+  name: string;
+  /** Often empty, or only a word on where it comes from */
+  description: string;
+  /** The id of the fighter it is about */
+  fighter: string | null;
+  /** As for skins. `null` for many */
+  rarity: "common" | "uncommon" | "rare" | "epic" | "legendary" | "mythic" | "ultimate" | null;
+  /** `isGroup` is `true` for the ones two players do together */
+  isGroup: boolean;
+  /** `isGroup` is `true` for the ones two players do together */
+  picture: string;
+}
+
+/** Finishers with a video. See https://www.communitydragon.org/docs/games/2xko-fighters */
+export interface TwoXkoFinishersFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Finishers with a video */
+  finishers: TwoXkoFinisher[];
+}
+
+/** Collectibles. See https://www.communitydragon.org/docs/games/2xko-fighters#collectibles */
+export interface TwoXkoFinisher {
+  /** The same in every language. The files name each other by it */
+  id: string;
+  /** The game's own number for it. It never changes */
+  itemId: string;
+  /** Translated */
+  name: string;
+  /** Often empty, or only a word on where it comes from */
+  description: string;
+  /** The id of the fighter it is about */
+  fighter: string | null;
+  /** As for skins. `null` for many */
+  rarity: "common" | "uncommon" | "rare" | "epic" | "legendary" | "mythic" | "ultimate" | null;
+  /** Path of a picture */
+  picture: string | null;
+  /** Path of a video */
+  video: string;
+}
+
+/** Stages. See https://www.communitydragon.org/docs/games/2xko-fighters */
+export interface TwoXkoStagesFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Stages */
+  stages: TwoXkoStage[];
+}
+
+/** Collectibles. See https://www.communitydragon.org/docs/games/2xko-fighters#collectibles */
+export interface TwoXkoStage {
+  /** The same in every language. The files name each other by it */
+  id: string;
+  /** The game's own number for it. It never changes */
+  itemId: string;
+  /** Translated */
+  name: string;
+  /** Often empty, or only a word on where it comes from */
+  description: string;
+  /** The id of the fighter it is about */
+  fighter: string | null;
+  /** As for skins. `null` for many */
+  rarity: "common" | "uncommon" | "rare" | "epic" | "legendary" | "mythic" | "ultimate" | null;
+  /** Path of a picture */
+  icon: string;
+  /** Path of a picture */
+  picture: string;
+}
+
+/** Fuses, the ways two fighters work as a team. See https://www.communitydragon.org/docs/games/2xko-fighters */
+export interface TwoXkoFusesFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Fuses, the ways two fighters work as a team */
+  fuses: TwoXkoFuse[];
+}
+
+/** Fuses. See https://www.communitydragon.org/docs/games/2xko-fighters#fuses */
+export interface TwoXkoFuse {
+  /** The same in every language. The files name each other by it */
+  id: string;
+  /** The game's own number for it. It never changes */
+  itemId: string;
+  /** Translated */
+  name: string;
+  /** Translated */
+  description: string;
+  /** `false` for one that is still in the files but can no longer be picked */
+  isPlayable: boolean;
+  /** Path of a picture */
+  icon: string | null;
+}
+
+/** Only the names of everything, for a search box. See https://www.communitydragon.org/docs/games/2xko-fighters */
+export interface TwoXkoNamesFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Only the names of everything, for a search box */
+  names: TwoXkoName[];
+}
+
+/** Names. See https://www.communitydragon.org/docs/games/2xko-fighters#names */
+export interface TwoXkoName {
+  /** `fighter`, `move`, `skin`, `taunt`, `sticker`, `card`, `title`, `clothes`, `emote`, `finisher`, `stage` or `fuse` */
+  kind: "fighter" | "move" | "skin" | "taunt" | "sticker" | "card" | "title" | "clothes" | "emote" | "finisher" | "stage" | "fuse";
+  /** Its `id` in the other files. For a move with the fighter in front: `ahri/foxfire_blast` */
+  key: string;
+  /** Translated */
+  name: string;
+  /** The English name, when it is a different one */
+  english?: string;
+  /** The nickname of a fighter, or the fighter something belongs to */
+  about?: string;
+  /** The rarity */
+  tier?: "common" | "uncommon" | "rare" | "epic" | "legendary" | "mythic" | "ultimate";
+  /** Path of a picture */
+  icon?: string;
+}
+
+/** Every card, also those you cannot collect. See https://www.communitydragon.org/docs/games/runeterra-cards */
+export interface RuneterraCardsFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Every card, also those you cannot collect */
+  cards: RuneterraCard[];
+}
+
+/** Cards. See https://www.communitydragon.org/docs/games/runeterra-cards#cards */
+export interface RuneterraCard {
+  /** The code of the card */
+  id: string;
+  /** Translated */
+  name: string;
+  /** `unit`, `spell`, `ability`, `landmark`, `equipment` or `trap`. `null` for two that are no real cards */
+  type: "unit" | "spell" | "ability" | "landmark" | "equipment" | "trap" | null;
+  /** `common`, `rare`, `epic` or `champion`. `null` for many you cannot collect */
+  rarity: "common" | "rare" | "epic" | "champion" | null;
+  /** A champion, on any of its levels */
+  isChampion: boolean;
+  /** `false` for cards that others create, such as the second level of a champion */
+  isCollectible: boolean;
+  /** As on the card */
+  cost: number;
+  /** As on the card */
+  attack: number;
+  /** As on the card */
+  health: number;
+  /** `burst`, `focus`, `fast` or `slow` for a spell */
+  speed: "burst" | "focus" | "fast" | "slow" | null;
+  /** Ids of its regions */
+  regions: string[];
+  /** The id of its set */
+  set: string | null;
+  /** `Standard`, `Eternal`… */
+  formats: string[];
+  /** Ids of its keywords */
+  keywords: string[];
+  /** `Elite`, `Yordle`… */
+  subtypes: string[];
+  /** The text with its numbers and names, and `\n` for a new line */
+  description: string;
+  /** The same with tags: `<card of="01PZ040T2">`, `<keyword of="Barrier">` and `<term of="Strike">` name the `id` of the card or keyword, `<number of="Damage">` is around a number */
+  markup: string;
+  /** Names of numbers only a running match knows. They are still in the text, as `@Name@`. Only five texts have one, so this list is nearly always empty */
+  live: string[];
+  /** The text that says how a champion levels up, with the same three fields */
+  levelUp: RuneterraText | null;
+  /** The quote or story on the card */
+  flavor: string;
+  /** Numbers of the text, by the name the game has for them */
+  values: Record<string, number>;
+  /** Ids of the cards it creates, summons or turns into */
+  associatedCards: string[];
+  /** Other versions of the same card */
+  alternateCards: string[];
+  /** The card this one is a version of */
+  baseCard: string | null;
+  /** The champion's own spell */
+  championSpell: string | null;
+  /** The path of its picture */
+  picture: string | null;
+}
+
+/** The text that says how a champion levels up, with the same three fields */
+export interface RuneterraText {
+  /** The text with its numbers and names, and `\n` for a new line */
+  description: string;
+  /** The same with tags: `<card of="01PZ040T2">`, `<keyword of="Barrier">` and `<term of="Strike">` name the `id` of the card or keyword, `<number of="Damage">` is around a number */
+  markup: string;
+  /** Names of numbers only a running match knows. They are still in the text, as `@Name@`. Only five texts have one, so this list is nearly always empty */
+  live: string[];
+}
+
+/** Keywords and other words the game explains. See https://www.communitydragon.org/docs/games/runeterra-cards */
+export interface RuneterraKeywordsFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Keywords and other words the game explains */
+  keywords: RuneterraKeyword[];
+}
+
+/** Keywords. See https://www.communitydragon.org/docs/games/runeterra-cards#keywords */
+export interface RuneterraKeyword {
+  /** The game's own name: `QuickStrike` for "Quick Attack" */
+  id: string;
+  /** Translated */
+  name: string;
+  /** `keyword` for what a card can have, `term` for other words with an explanation */
+  kind: "keyword" | "term";
+  /** The text with its numbers and names, and `\n` for a new line */
+  description: string;
+  /** The same with tags: `<card of="01PZ040T2">`, `<keyword of="Barrier">` and `<term of="Strike">` name the `id` of the card or keyword, `<number of="Damage">` is around a number */
+  markup: string;
+  /** Names of numbers only a running match knows. They are still in the text, as `@Name@`. Only five texts have one, so this list is nearly always empty */
+  live: string[];
+  /** Path of a picture */
+  icon: string | null;
+}
+
+/** Regions and sets with their icons. See https://www.communitydragon.org/docs/games/runeterra-cards */
+export interface RuneterraRegionsFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Ids of the regions */
+  regions: RuneterraRegion[];
+}
+
+/** A region. See https://www.communitydragon.org/docs/games/runeterra-cards#regions-sets-and-words */
+export interface RuneterraRegion {
+  /** The same in every language. The files name each other by it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** `PZ` */
+  abbreviation: string;
+  /** `#e57021` */
+  color: string | null;
+  /** Players see it in the lists of the game */
+  isListed: boolean;
+  /** In colour */
+  icon: string | null;
+  /** Without colour */
+  greyIcon: string | null;
+}
+
+/** Regions and sets with their icons. See https://www.communitydragon.org/docs/games/runeterra-cards */
+export interface RuneterraSetsFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Regions and sets with their icons */
+  sets: RuneterraSet[];
+}
+
+/** A set. See https://www.communitydragon.org/docs/games/runeterra-cards#regions-sets-and-words */
+export interface RuneterraSet {
+  /** The same in every language. The files name each other by it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** `03`, the first two characters in the codes of its cards */
+  code: string;
+  /** Players see it in the lists of the game */
+  isListed: boolean;
+  /** Path of a picture */
+  icon: string | null;
+}
+
+/** What types, rarities, subtypes, formats, play styles and difficulties are called. See https://www.communitydragon.org/docs/games/runeterra-cards */
+export interface RuneterraWordsFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** What types, rarities, subtypes, formats, play styles and difficulties are called */
+  words: RuneterraWord[];
+}
+
+/** A word. See https://www.communitydragon.org/docs/games/runeterra-cards#regions-sets-and-words */
+export interface RuneterraWord {
+  /** `types`, `rarities`, `subtypes`, `formats`, `playStyles` or `difficulties` */
+  kind: "types" | "rarities" | "subtypes" | "formats" | "playStyles" | "difficulties";
+  /** The word as it is in the other files, such as `Yordle` */
+  id: string;
+  /** Translated */
+  name: string;
+}
+
+/** Only the names of everything, for a search box. See https://www.communitydragon.org/docs/games/runeterra-cards */
+export interface RuneterraNamesFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Only the names of everything, for a search box */
+  names: RuneterraName[];
+}
+
+/** Names. See https://www.communitydragon.org/docs/games/runeterra-cards#names */
+export interface RuneterraName {
+  /** `champion`, `card`, `relic`, `power`, `item`, `rune`, `keyword` or `adventure` */
+  kind: "champion" | "card" | "relic" | "power" | "item" | "rune" | "keyword" | "adventure";
+  /** Its `id` in the other files */
+  key: string;
+  /** Translated */
+  name: string;
+  /** The English name, when it is a different one */
+  english?: string;
+  /** The title of a champion, the regions of a card, the champions of a relic or power, or the boss of an adventure */
+  about?: string;
+  /** The rarity: `common`, `rare`, `epic`, `champion`, `legendary` or `special` */
+  tier?: "common" | "rare" | "epic" | "champion" | "legendary" | "special";
+  /** Path of a picture */
+  icon?: string;
+}
+
+/** Champions with their star powers, constellation, levels and starting deck. See https://www.communitydragon.org/docs/games/runeterra-cards */
+export interface RuneterraChampionsFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Champions with their star powers, constellation, levels and starting deck */
+  champions: RuneterraChampion[];
+}
+
+/** Champions. See https://www.communitydragon.org/docs/games/runeterra-cards#champions */
+export interface RuneterraChampion {
+  /** The same in every language. The files name each other by it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** "The Tiny Master Of Evil". Translated */
+  title: string;
+  /** Who the champion is */
+  lore: string;
+  /** The id of the champion's card */
+  card: string;
+  /** Ids of the regions */
+  regions: string[];
+  /** 1 to 3 */
+  difficulty: number | null;
+  /** `aggressive`, `combo`, `balanced`, `defensive` or `unique` */
+  playStyle: "aggressive" | "combo" | "balanced" | "defensive" | "unique" | null;
+  /** The starting deck: `card` and `count` */
+  deck: RuneterraDeckCard[];
+  /** The numbered stars */
+  starPowers: RuneterraStarPower[];
+  /** All stars with the way between them and their price */
+  constellation: RuneterraConstellationNode[];
+  /** What each level gives */
+  levels: RuneterraChampionLevel[];
+  /** The picture of the card */
+  picture: string;
+  /** The picture behind the constellation */
+  background: string | null;
+}
+
+/** The starting deck: `card` and `count` */
+export interface RuneterraDeckCard {
+  /** The starting deck: `card` and `count` */
+  card: string;
+  /** The starting deck: `card` and `count` */
+  count: number;
+}
+
+/** A star. See https://www.communitydragon.org/docs/games/runeterra-cards#champions */
+export interface RuneterraStarPower {
+  /** 1 for the first */
+  star: number;
+  /** Translated */
+  name: string;
+  /** The text with its numbers and names, and `\n` for a new line */
+  description: string;
+  /** The same with tags: `<card of="01PZ040T2">`, `<keyword of="Barrier">` and `<term of="Strike">` name the `id` of the card or keyword, `<number of="Damage">` is around a number */
+  markup: string;
+  /** Names of numbers only a running match knows. They are still in the text, as `@Name@`. Only five texts have one, so this list is nearly always empty */
+  live: string[];
+  /** Ids of the powers it gives */
+  powers: string[];
+  /** Items it puts on cards: `card` and `item`. `card` is `null` when it is not for a certain card */
+  items: RuneterraItemOnCard[];
+}
+
+/** Items it puts on cards: `card` and `item`. `card` is `null` when it is not for a certain card */
+export interface RuneterraItemOnCard {
+  /** Items it puts on cards: `card` and `item`. `card` is `null` when it is not for a certain card */
+  card: string | null;
+  /** Items it puts on cards: `card` and `item`. `card` is `null` when it is not for a certain card */
+  item: string;
+}
+
+/** Champions. See https://www.communitydragon.org/docs/games/runeterra-cards#champions */
+export interface RuneterraConstellationNode {
+  /** Its number in this list */
+  node: number;
+  /** Its number in `starPowers`, `null` for the small ones between */
+  star: number | null;
+  /** The nodes it opens */
+  leadsTo: number[];
+  /** Where the game draws it, as x, y and z; the map lies in x and z */
+  position: number[];
+  /** `currency`, `region` and `amount`. All of them have to be paid */
+  price: RuneterraConstellationNodePrice[];
+  /** Translated */
+  name: string;
+  /** The text with its numbers and names, and `\n` for a new line */
+  description: string;
+  /** The same with tags: `<card of="01PZ040T2">`, `<keyword of="Barrier">` and `<term of="Strike">` name the `id` of the card or keyword, `<number of="Damage">` is around a number */
+  markup: string;
+  /** Names of numbers only a running match knows. They are still in the text, as `@Name@`. Only five texts have one, so this list is nearly always empty */
+  live: string[];
+  /** Ids of the powers it gives */
+  powers: string[];
+  /** Items it puts on cards: `card` and `item`. `card` is `null` when it is not for a certain card */
+  items: RuneterraItemOnCard[];
+}
+
+/** `currency`, `region` and `amount`. All of them have to be paid */
+export interface RuneterraConstellationNodePrice {
+  /** `currency`, `region` and `amount`. All of them have to be paid */
+  currency: string;
+  /** `currency`, `region` and `amount`. All of them have to be paid */
+  region: string | null;
+  /** `currency`, `region` and `amount`. All of them have to be paid */
+  amount: number;
+}
+
+/** A level. See https://www.communitydragon.org/docs/games/runeterra-cards#champions */
+export interface RuneterraChampionLevel {
+  /** Counted from 1 */
+  level: number;
+  /** How much it takes from the first level to this one */
+  experience: number | null;
+  /** Translated */
+  name: string;
+  /** The text with its numbers and names, and `\n` for a new line */
+  description: string;
+  /** The same with tags: `<card of="01PZ040T2">`, `<keyword of="Barrier">` and `<term of="Strike">` name the `id` of the card or keyword, `<number of="Damage">` is around a number */
+  markup: string;
+  /** Names of numbers only a running match knows. They are still in the text, as `@Name@`. Only five texts have one, so this list is nearly always empty */
+  live: string[];
+  /** Ids of the powers it gives */
+  powers: string[];
+  /** Items it puts on cards: `card` and `item`. `card` is `null` when it is not for a certain card */
+  items: RuneterraItemOnCard[];
+}
+
+/** Relics. See https://www.communitydragon.org/docs/games/runeterra-cards */
+export interface RuneterraRelicsFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Relics */
+  relics: RuneterraRelic[];
+}
+
+/** A relic. See https://www.communitydragon.org/docs/games/runeterra-cards#relics-and-items */
+export interface RuneterraRelic {
+  /** The same in every language. The files name each other by it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** `common`, `rare` or `epic` */
+  rarity: "common" | "rare" | "epic";
+  /** Players see it in the lists of the game */
+  isListed: boolean;
+  /** The text with its numbers and names, and `\n` for a new line */
+  description: string;
+  /** The same with tags: `<card of="01PZ040T2">`, `<keyword of="Barrier">` and `<term of="Strike">` name the `id` of the card or keyword, `<number of="Damage">` is around a number */
+  markup: string;
+  /** Names of numbers only a running match knows. They are still in the text, as `@Name@`. Only five texts have one, so this list is nearly always empty */
+  live: string[];
+  /** What it adds to the card. `-1` makes it cheaper */
+  cost: number;
+  /** What it adds to the card. `-1` makes it cheaper */
+  attack: number;
+  /** What it adds to the card. `-1` makes it cheaper */
+  health: number;
+  /** Keywords it gives */
+  keywords: string[];
+  /** The types of cards it is for, empty when it does not say */
+  cardTypes: string[];
+  /** Ids of the cards it creates, summons or turns into */
+  associatedCards: string[];
+  /** Path of a picture */
+  icon: string | null;
+  /** The champion it was made for */
+  champions: string[];
+}
+
+/** Powers of champions, of adventures and of foes. See https://www.communitydragon.org/docs/games/runeterra-cards */
+export interface RuneterraPowersFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Ids of the powers it gives */
+  powers: RuneterraPower[];
+}
+
+/** Powers. See https://www.communitydragon.org/docs/games/runeterra-cards#powers */
+export interface RuneterraPower {
+  /** The same in every language. The files name each other by it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** `champion`, `adventure`, `foe` or `relic`, by the folder the game keeps it in */
+  kind: "champion" | "adventure" | "foe" | "relic" | null;
+  /** `common`, `rare`, `epic`, `legendary` or `special` */
+  rarity: "common" | "rare" | "epic" | "legendary" | "special";
+  /** Players see it in the lists of the game */
+  isListed: boolean;
+  /** The text with its numbers and names, and `\n` for a new line */
+  description: string;
+  /** The same with tags: `<card of="01PZ040T2">`, `<keyword of="Barrier">` and `<term of="Strike">` name the `id` of the card or keyword, `<number of="Damage">` is around a number */
+  markup: string;
+  /** Names of numbers only a running match knows. They are still in the text, as `@Name@`. Only five texts have one, so this list is nearly always empty */
+  live: string[];
+  /** For some powers of foes: the text for when you have it ("You summon…" and not "The Foe summons…") */
+  asYours: RuneterraText | null;
+  /** Ids of the cards it creates, summons or turns into */
+  associatedCards: string[];
+  /** Champions that have it as a star power */
+  champions: string[];
+  /** Path of a picture */
+  icon: string | null;
+}
+
+/** Items that cards get. See https://www.communitydragon.org/docs/games/runeterra-cards */
+export interface RuneterraItemsFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Items it puts on cards: `card` and `item`. `card` is `null` when it is not for a certain card */
+  items: RuneterraItem[];
+}
+
+/** An item. See https://www.communitydragon.org/docs/games/runeterra-cards#relics-and-items */
+export interface RuneterraItem {
+  /** The same in every language. The files name each other by it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** `common`, `rare`, `epic` or `special` */
+  rarity: "common" | "rare" | "epic" | "special";
+  /** Players see it in the lists of the game */
+  isListed: boolean;
+  /** The text with its numbers and names, and `\n` for a new line */
+  description: string;
+  /** The same with tags: `<card of="01PZ040T2">`, `<keyword of="Barrier">` and `<term of="Strike">` name the `id` of the card or keyword, `<number of="Damage">` is around a number */
+  markup: string;
+  /** Names of numbers only a running match knows. They are still in the text, as `@Name@`. Only five texts have one, so this list is nearly always empty */
+  live: string[];
+  /** What it adds to the card. `-1` makes it cheaper */
+  cost: number;
+  /** What it adds to the card. `-1` makes it cheaper */
+  attack: number;
+  /** What it adds to the card. `-1` makes it cheaper */
+  health: number;
+  /** Keywords it gives */
+  keywords: string[];
+  /** The types of cards it is for, empty when it does not say */
+  cardTypes: string[];
+  /** Ids of the cards it creates, summons or turns into */
+  associatedCards: string[];
+  /** Path of a picture */
+  icon: string | null;
+  /** `true` for the improvements a champion keeps after an adventure */
+  isPermanent: boolean;
+}
+
+/** Runes, since `6.08.45`. See https://www.communitydragon.org/docs/games/runeterra-cards */
+export interface RuneterraRunesFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Runes, since `6.08.45` */
+  runes: RuneterraRune[];
+}
+
+/** Runes. See https://www.communitydragon.org/docs/games/runeterra-cards#runes */
+export interface RuneterraRune {
+  /** The same in every language. The files name each other by it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** Path of a picture */
+  icon: string;
+  /** Ids of the regions */
+  regions: string[];
+  /** The text with its numbers and names, and `\n` for a new line */
+  description: string;
+  /** The same with tags: `<card of="01PZ040T2">`, `<keyword of="Barrier">` and `<term of="Strike">` name the `id` of the card or keyword, `<number of="Damage">` is around a number */
+  markup: string;
+  /** Names of numbers only a running match knows. They are still in the text, as `@Name@`. Only five texts have one, so this list is nearly always empty */
+  live: string[];
+  /** Ids of the powers it gives */
+  powers: string[];
+  /** Items it puts on cards: `card` and `item`. `card` is `null` when it is not for a certain card */
+  items: RuneterraItemOnCard[];
+}
+
+/** Adventures and monthly challenges with their difficulty and boss. See https://www.communitydragon.org/docs/games/runeterra-cards */
+export interface RuneterraAdventuresFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Adventures and monthly challenges with their difficulty and boss */
+  adventures: RuneterraAdventure[];
+}
+
+/** Adventures. See https://www.communitydragon.org/docs/games/runeterra-cards#adventures */
+export interface RuneterraAdventure {
+  /** The same in every language. The files name each other by it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** The text with its numbers and names, and `\n` for a new line */
+  description: string;
+  /** `adventure`, `monthly` for the monthly challenges, or `arcane` for the event of 2021 */
+  kind: "adventure" | "monthly" | "arcane";
+  /** The difficulty: `3.5` is three and a half stars */
+  stars: number | null;
+  /** Where it is on the map */
+  region: string | null;
+  /** The id of the boss's card */
+  boss: string | null;
+  /** Powers that hold for the whole adventure */
+  powers: string[];
+  /** The only champions that may go there, empty for all */
+  champions: string[];
+  /** Path of a picture */
+  picture: string | null;
+}
+
+/** Fights, shops, healers and other stops. See https://www.communitydragon.org/docs/games/runeterra-cards */
+export interface RuneterraEncountersFile {
+  /** The version of the game that the file is from */
+  version: string;
+  /** Fights, shops, healers and other stops */
+  encounters: RuneterraEncounter[];
+}
+
+/** Encounters. See https://www.communitydragon.org/docs/games/runeterra-cards#encounters */
+export interface RuneterraEncounter {
+  /** The same in every language. The files name each other by it */
+  id: string;
+  /** Translated */
+  name: string;
+  /** The text with its numbers and names, and `\n` for a new line */
+  description: string;
+  /** `enemy`, `strongEnemy`, `miniboss`, `boss`, `healer`, `shop`, `treasure`, `special`, `reward`, `supportChampion` or `home` */
+  type: "enemy" | "strongEnemy" | "miniboss" | "boss" | "healer" | "shop" | "treasure" | "special" | "reward" | "supportChampion" | "home" | null;
+  /** `common`, `rare`, `epic`, `legendary` or `special` */
+  rarity: "common" | "rare" | "epic" | "legendary" | "special";
+  /** The card that stands for it */
+  card: string;
+  /** What you can do: `name` and `description` */
+  choices: RuneterraEncounterChoice[];
+  /** The enemy's side */
+  battles: RuneterraEncounterBattle[];
+  /** Ids of the adventures it has a story in */
+  adventures: string[];
+}
+
+/** What you can do: `name` and `description` */
+export interface RuneterraEncounterChoice {
+  /** Translated */
+  name: string;
+  /** The text with its numbers and names, and `\n` for a new line */
+  description: string;
+}
+
+/** A battle. See https://www.communitydragon.org/docs/games/runeterra-cards#encounters */
+export interface RuneterraEncounterBattle {
+  /** The higher the adventure, the higher the level it takes */
+  level: number;
+  /** What the enemy starts with */
+  health: number | null;
+  /** What the enemy starts with */
+  mana: number | null;
+  /** Ids of the enemy's powers */
+  powers: string[];
+  /** Items on the enemy's cards: `card` and `item` */
+  items: RuneterraItemOnCard[];
+}
+
+/** Fields. See https://www.communitydragon.org/docs/league/history#fields */
+export interface LeagueChampionHistory {
+  /** The oldest patch there is anything of in this language */
+  first: string;
+  /** One for each patch that changed something, the newest first */
+  versions: LeagueChampionHistoryVersion[];
+}
+
+/** One for each patch that changed something, the newest first */
+export interface LeagueChampionHistoryVersion {
+  /** The first patch with these numbers and texts. They stay until the next entry above */
+  patch: string;
+  /** What it was. `null` when the patch did not have it, for example an item that was taken out */
+  data: LeagueChampionHistoryData | null;
+}
+
+/** What it was. `null` when the patch did not have it, for example an item that was taken out */
+export interface LeagueChampionHistoryData {
+  /** The champion's own name. Translated */
+  name: string;
+  /** Base stats */
+  stats: LeagueChampionStats;
+  /** Always five: passive, Q, W, E, R */
+  abilities: LeagueAbilityHistory[];
+}
+
+/** Always five: passive, Q, W, E, R */
+export interface LeagueAbilityHistory {
+  /** `P`, `Q`, `W`, `E` or `R` */
+  slot: "P" | "Q" | "W" | "E" | "R";
+  /** Name of the spell in the bin file */
+  spell: string;
+  /** Translated */
+  name: string;
+  /** The text with its numbers. Translated */
+  description: string;
+  /** The extra lines the game shows while you hold Shift */
+  details?: string;
+  /** How many ranks it has: 1 for passives */
+  ranks: number;
+  /** Per rank. Left out when there is none */
+  cooldown?: number[];
+  /** Per rank. Left out when there is none */
+  cost?: number[];
+  /** Per rank. Left out when there is none */
+  range?: number[];
+  /** "55/65/75/85/95 Mana" */
+  costText?: string;
+  /** How many can be stored, per rank */
+  charges?: number[];
+  /** Seconds until the next one is stored, per rank */
+  recharge?: number[];
+  /** The same key in another form: Nidalee as a cougar, Hwei's nine spells */
+  shapes?: LeagueAbilityHistory[];
+}
+
+/** An item. See https://www.communitydragon.org/docs/league/history */
+export interface LeagueItemHistory {
+  /** The oldest patch there is anything of in this language */
+  first: string;
+  /** One for each patch that changed something, the newest first */
+  versions: LeagueItemHistoryVersion[];
+}
+
+/** One for each patch that changed something, the newest first */
+export interface LeagueItemHistoryVersion {
+  /** The first patch with these numbers and texts. They stay until the next entry above */
+  patch: string;
+  /** What it was. `null` when the patch did not have it, for example an item that was taken out */
+  data: LeagueItemHistoryData | null;
+}
+
+/** An item. See https://www.communitydragon.org/docs/league/history#what-data-has */
+export interface LeagueItemHistoryData {
+  /** Translated */
+  name: string;
+  /** Cost of the last step */
+  price: number;
+  /** Cost of everything */
+  priceTotal: number;
+  /** Can be bought in at least one mode */
+  inStore: boolean;
+  /** What the item gives */
+  stats: LeagueItemStats;
+  /** The text with its numbers. Empty for items that only give stats */
+  description: string;
+  /** The names of the items it was made of, because an old recipe can have items that are gone */
+  parts?: string[];
+}
+
+/** A rune. See https://www.communitydragon.org/docs/league/history */
+export interface LeagueRuneHistory {
+  /** The oldest patch there is anything of in this language */
+  first: string;
+  /** One for each patch that changed something, the newest first */
+  versions: LeagueRuneHistoryVersion[];
+}
+
+/** One for each patch that changed something, the newest first */
+export interface LeagueRuneHistoryVersion {
+  /** The first patch with these numbers and texts. They stay until the next entry above */
+  patch: string;
+  /** What it was. `null` when the patch did not have it, for example an item that was taken out */
+  data: LeagueRuneHistoryData | null;
+}
+
+/** What it was. `null` when the patch did not have it, for example an item that was taken out */
+export interface LeagueRuneHistoryData {
+  /** Translated */
+  name: string;
+  /** The text with its numbers. Empty for items that only give stats */
+  description: string;
+}
+
+/** An augment. See https://www.communitydragon.org/docs/league/history */
+export interface LeagueAugmentHistory {
+  /** The oldest patch there is anything of in this language */
+  first: string;
+  /** One for each patch that changed something, the newest first */
+  versions: LeagueAugmentHistoryVersion[];
+}
+
+/** A version. See https://www.communitydragon.org/docs/league/history#fields */
+export interface LeagueAugmentHistoryVersion {
+  /** The first patch with these numbers and texts. They stay until the next entry above */
+  patch: string;
+  /** What it was. `null` when the patch did not have it, for example an item that was taken out */
+  data: LeagueAugmentHistoryData | null;
+}
+
+/** What it was. `null` when the patch did not have it, for example an item that was taken out */
+export interface LeagueAugmentHistoryData {
+  /** Translated */
+  name: string;
+  /** `silver`, `gold`, `prismatic` or `eventchoice` */
+  rarity: "silver" | "gold" | "prismatic" | "eventchoice";
+  /** The text with its numbers. Empty for items that only give stats */
+  description: string;
+}
+
+/** Which patches touched a file. See https://www.communitydragon.org/docs/league/changes#which-patches-touched-a-file */
+export interface LeagueFileChanges {
+  /** The path you asked for */
+  path: string;
+  /** The oldest patch that was looked at */
+  since: string;
+  /** The patches that touched the file, newest first. Empty when none did, also for a path that never existed */
+  patches: LeagueFileChange[];
+}
+
+/** Which patches touched a file. See https://www.communitydragon.org/docs/league/changes#which-patches-touched-a-file */
+export interface LeagueFileChange {
+  /** The patch, or `pbe` */
+  patch: string;
+  /** `added`, `changed`, `moved` or `removed` */
+  fate: "added" | "changed" | "moved" | "removed";
+  /** For a moved file, the path it had before. The older patches in the list are about that path */
+  from?: string;
+  /** For a path that a file left, where the file went */
+  to?: string;
+}
+
+/** The shop, levels and rounds. See https://www.communitydragon.org/docs/games/tft-numbers#the-shop-levels-and-rounds */
+export interface TftRules {
+  /** The number of the set */
+  set: number;
+  /** What everybody starts with */
+  player: TftRulesPlayer;
+  /** Experience and odds of each level */
+  levels: TftRulesLevel[];
+  /** How many champions there are of each cost */
+  costs: TftRulesCost[];
+  /** Gold for each round */
+  income: TftRulesIncome;
+  /** The rounds of each stage */
+  stages: TftRulesStage[];
+}
+
+/** The shop, levels and rounds. See https://www.communitydragon.org/docs/games/tft-numbers#the-shop-levels-and-rounds */
+export interface TftRulesPlayer {
+  /** What every player starts with */
+  health: number;
+  /** `levels` can have more than this, because the game has odds for them */
+  maxLevel: number;
+  /** Gold for a new shop */
+  rerollPrice: number;
+  /** Gold for a click on the button that gives experience */
+  experiencePrice: number;
+  /** The experience of one click */
+  experienceBought: number;
+  /** The experience every round gives for free */
+  experiencePerRound: number;
+}
+
+/** A level. See https://www.communitydragon.org/docs/games/tft-numbers#the-shop-levels-and-rounds */
+export interface TftRulesLevel {
+  /** Counted from 1 */
+  level: number;
+  /** What it takes to get to the next level. `null` from `maxLevel` on */
+  experience: number | null;
+  /** The chance of each cost in a slot of the shop, from 1 gold up. `0.43` is 43% */
+  odds: number[];
+}
+
+/** A cost. See https://www.communitydragon.org/docs/games/tft-numbers#the-shop-levels-and-rounds */
+export interface TftRulesCost {
+  /** In gold */
+  cost: number;
+  /** How many of each champion of this cost all players share */
+  copies: number;
+  /** What a champion sells for with one, two and three stars */
+  sellsFor: number[];
+}
+
+/** The shop, levels and rounds. See https://www.communitydragon.org/docs/games/tft-numbers#the-shop-levels-and-rounds */
+export interface TftRulesIncome {
+  /** Gold for each round, from 1-1 on */
+  rounds: number[];
+  /** Gold on top of it for a streak of 1, 2, 3… */
+  wins: number[];
+  /** Gold on top of it for a streak of 1, 2, 3… */
+  losses: number[];
+}
+
+/** A stage. See https://www.communitydragon.org/docs/games/tft-numbers#the-shop-levels-and-rounds */
+export interface TftRulesStage {
+  /** Counted from 1 */
+  stage: number;
+  /** What each round is: `players`, `monsters`, `carousel`, `augment` (choosing one) or `encounter` */
+  rounds: ("players" | "monsters" | "carousel" | "augment" | "encounter")[];
+  /** What a lost round costs, on top of the damage for the enemy's champions */
+  damage: number;
+}
+
+/** Teamfight Tactics. See https://www.communitydragon.org/docs/league/changes#teamfight-tactics */
+export interface TftChangesChampion {
+  /** The champion's name in the files, with its set: `aphelios19` */
+  key: string;
+  /** `en` and `zh` */
+  name: ChangesText;
+  /** Path of its portrait below the folder of `patch` */
+  picture: string;
+  /** The newest patch that has this champion */
+  patch: string;
+  /** The set it is in */
+  set: number;
+  /** What it costs in gold */
+  cost: number;
+}
+
+/** `en` and `zh` */
+export interface ChangesText {
+  /** `en` and `zh` */
+  en: string;
+  /** `en` and `zh` */
+  zh?: string;
+}
+
+/** Know when a new version is ready. See https://www.communitydragon.org/docs/getting-started/patches#know-when-a-new-version-is-ready */
+export interface Versions {
+  /** An entry for each game: `lol`, `tft`, `val`, `2xko` and `lor` */
+  games: VersionsGames;
+}
+
+/** An entry for each game: `lol`, `tft`, `val`, `2xko` and `lor` */
+export interface VersionsGames {
+  /** An entry for each game: `lol`, `tft`, `val`, `2xko` and `lor` */
+  lol: GameVersions;
+  /** An entry for each game: `lol`, `tft`, `val`, `2xko` and `lor` */
+  tft: GameVersions;
+  /** An entry for each game: `lol`, `tft`, `val`, `2xko` and `lor` */
+  val: GameVersions;
+  /** An entry for each game: `lol`, `tft`, `val`, `2xko` and `lor` */
+  "2xko": GameVersions;
+  /** An entry for each game: `lol`, `tft`, `val`, `2xko` and `lor` */
+  lor: GameVersions;
+}
+
+/** A game. See https://www.communitydragon.org/docs/getting-started/patches#know-when-a-new-version-is-ready */
+export interface GameVersions {
+  /** The name of the game */
+  name: string;
+  /** The live game */
+  latest: GameVersion;
+  /** The test server, with the same fields. `null` for games without one */
+  pbe: GameVersion | null;
+  /** All versions with a folder, newest first: `version` (such as `16.24`) and `date` (the day it came out, `null` when we do not know it) */
+  versions: GameVersionDate[];
+}
+
+/** Know when a new version is ready. See https://www.communitydragon.org/docs/getting-started/patches#know-when-a-new-version-is-ready */
+export interface GameVersion {
+  /** The version. For the live game it is also the name of its folder */
+  version: string;
+  /** Changes with every build, also when Riot fixes something within a patch. Only compare whether it is the same */
+  build: string;
+  /** The folder of the files */
+  url: string;
+  /** When all files of this build were here, in UTC */
+  ready: string;
+  /** When the files in `cdragon/` were made from this build. `null` until then, usually for less than an hour, and for games that have none */
+  finished: string | null;
+}
+
+/** All versions with a folder, newest first: `version` (such as `16.24`) and `date` (the day it came out, `null` when we do not know it) */
+export interface GameVersionDate {
+  /** such as `16.24` */
+  version: string;
+  /** the day it came out, `null` when we do not know it */
+  date: string | null;
+}
+
+/** All texts of League, about 33 MB. See https://www.communitydragon.org/docs/league/tooltips */
+export interface Texts {
+  /** The version of the game's own text format */
+  version: number;
+  /** Every text by its key */
+  entries: Record<string, string>;
+}
+
+/** New texts in a patch. See https://www.communitydragon.org/docs/league/tooltips#new-texts-in-a-patch */
+export interface TextChanges {
+  /** The two patches that are compared */
+  from: string;
+  /** The two patches that are compared */
+  to: string;
+  /** New texts by their key */
+  added: Record<string, string>;
+  /** For each key the text before and after: `from` and `to` */
+  changed: Record<string, TextChangesChanged>;
+  /** Texts that are gone */
+  removed: Record<string, string>;
+}
+
+/** For each key the text before and after: `from` and `to` */
+export interface TextChangesChanged {
+  /** For each key the text before and after: `from` and `to` */
+  from: string;
+  /** For each key the text before and after: `from` and `to` */
+  to: string;
+}
+
+/** A patch. See https://www.communitydragon.org/docs/league/changes#what-is-in-a-file */
+export interface Changes {
+  /** The version of the format of this file */
+  format: number;
+  /** The patch, or `pbe` */
+  patch: string;
+  /** The patch it is compared with */
+  previous: string;
+  /** How many files are `added`, `changed`, `moved` or `removed`. Only League has it */
+  files?: ChangesFileCounts;
+  /** New things, a group for each kind */
+  new: ChangesNewGroup[];
+  /** Changed numbers and texts, a group for each kind */
+  numbers: ChangesNumbersGroup[];
+}
+
+/** How many files are `added`, `changed`, `moved` or `removed`. Only League has it */
+export interface ChangesFileCounts {
+  /** How many files are `added`, `changed`, `moved` or `removed`. Only League has it */
+  added: number;
+  /** How many files are `added`, `changed`, `moved` or `removed`. Only League has it */
+  changed: number;
+  /** How many files are `added`, `changed`, `moved` or `removed`. Only League has it */
+  moved: number;
+  /** How many files are `added`, `changed`, `moved` or `removed`. Only League has it */
+  removed: number;
+}
+
+/** A group. See https://www.communitydragon.org/docs/league/changes#new-things */
+export interface ChangesNewGroup {
+  /** `champions`, `skins`, `chromas`, `items`, `runes`, `icons`, `emotes`, `wards`, `companions` (Little Legends)… */
+  kind: string;
+  /** The new things */
+  list: ChangesNewThing[];
+  /** How many were taken out */
+  gone?: number;
+  /** What was taken out, with the same fields as in `list`. League and TFT only count them */
+  removed?: ChangesNewThing[];
+}
+
+/** A new thing. See https://www.communitydragon.org/docs/league/changes#new-things */
+export interface ChangesNewThing {
+  /** The id in the client's files. See skins, items and other cosmetics */
+  id: number;
+  /** `en` and `zh` */
+  name: ChangesName;
+  /** Path below the folder of the patch on raw */
+  picture?: string;
+  /** Whose skin it is */
+  champion?: string;
+  /** Such as `epic` */
+  rarity?: string;
+  /** For chromas, how many new ones the skin has. For cards, how many look the same */
+  count?: number;
+  /** The name of its file in `history/` */
+  key?: string;
+  /** What a new champion costs in gold */
+  cost?: number;
+  /** What it belongs to, in `en` and `zh`: the weapon of a skin, the fighter of a taunt, the region of a card */
+  about?: ChangesText;
+  /** The version that has the picture, when this one does not */
+  pictureOf?: string;
+}
+
+/** `en` and `zh` */
+export interface ChangesName {
+  /** `en` and `zh` */
+  en?: string;
+  /** `en` and `zh` */
+  zh?: string;
+}
+
+/** A group. See https://www.communitydragon.org/docs/league/changes#the-numbers-of-a-patch */
+export interface ChangesNumbersGroup {
+  /** `champions`, `items`, `runes`… */
+  kind: string;
+  /** One for each champion, item and so on */
+  entries: ChangesEntry[];
+}
+
+/** An entry. See https://www.communitydragon.org/docs/league/changes#the-numbers-of-a-patch */
+export interface ChangesEntry {
+  /** The id used everywhere else. `units` have none */
+  id?: number;
+  /** `en` and `zh`. `zh` is left out when it is the same, and both when the game's files have no name for it */
+  name: ChangesName;
+  /** Path below the folder of the patch on raw */
+  picture?: string;
+  /** The name of a champion or a unit in the files, such as `MonkeyKing`. In small letters it is the name of the file in `history/`. The others have their `id` there */
+  key?: string;
+  /** What it belongs to, in `en` and `zh`: the weapon of a skin, the fighter of a taunt, the region of a card */
+  about?: ChangesText;
+  /** The version that has the picture, when this one does not */
+  pictureOf?: string;
+  /** Other ids of the same item with the same changes. Many items have one for each mode */
+  ids?: number[];
+  /** A champion's abilities and base stats. Everything else has one part */
+  parts: ChangesPart[];
+}
+
+/** A part. See https://www.communitydragon.org/docs/league/changes#the-numbers-of-a-patch */
+export interface ChangesPart {
+  /** `base` for the base stats, `attack`, `P` for the passive, `Q`, `W`, `E` or `R` */
+  slot?: string;
+  /** Name of the ability */
+  name?: ChangesText;
+  /** Its icon */
+  picture?: string;
+  /** What is different */
+  changes: Change[];
+  /** The `id` of the ability, move or star in the finished files */
+  key?: string;
+  /** `added` or `removed` when the part itself is new or gone, such as a move that a fighter got */
+  fate?: "added" | "removed";
+}
+
+/** A change. See https://www.communitydragon.org/docs/league/changes#the-numbers-of-a-patch */
+export interface Change {
+  /** The number or text that is different */
+  what: string;
+  /** The value before and after. `null` when it is new or gone */
+  from: number[] | ChangesListedThing[] | ChangesText | null;
+  /** The value before and after. `null` when it is new or gone */
+  to: number[] | ChangesListedThing[] | ChangesText | null;
+  /** The stat a number is multiplied with */
+  by?: string;
+  /** The game mode, when the number counts only there */
+  mode?: string;
+  /** `true` when the game shows a share as a percentage: `0.15` is 15% */
+  percent?: boolean;
+  /** What several numbers are for: `star` for one, two and three stars, or `units` for how many champions of a trait there are */
+  per?: "star" | "units";
+  /** These numbers of champions, such as `[2, 4, 6]` */
+  units?: number[];
+}
+
+/** The value before and after. `null` when it is new or gone */
+export interface ChangesListedThing {
+  /** The id in the client's files. See skins, items and other cosmetics */
+  id: number;
+  /** `en` and `zh` */
+  name: ChangesText;
+  /** Path below the folder of the patch on raw */
+  picture?: string;
+  /** For chromas, how many new ones the skin has. For cards, how many look the same */
+  count?: number;
+  /** The name of its file in `history/` */
+  key?: string;
+}
+
+/** What is in a file. See https://www.communitydragon.org/docs/league/changes#what-is-in-a-file */
+export interface ChangesIndexEntry {
+  /** The patch, or `pbe` */
+  patch: string;
+  /** How many things of each kind it changed */
+  changed?: Record<string, number>;
+  /** How many new things of each kind it has */
+  new?: Record<string, number>;
+  /** How many files are `added`, `changed`, `moved` or `removed` */
+  files?: ChangesFileCounts;
+}
+
+/** A history. See https://www.communitydragon.org/docs/league/changes#what-is-in-a-file */
+export interface ChangesHistoryEntry {
+  /** The patch, or `pbe` */
+  patch: string;
+  /** What it changed, as in the file of the patch */
+  parts: ChangesPart[];
+}
+
+export type TftChangesChampions = TftChangesChampion[];
+
+/** All patches, newest first, with how much each one changed. `pbe` comes before them */
+export type ChangesIndex = ChangesIndexEntry[];
+
+/** Every patch that changed one thing, here Ahri, newest first */
+export type ChangesHistory = ChangesHistoryEntry[];

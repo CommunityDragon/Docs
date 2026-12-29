@@ -1,0 +1,66 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/tft/changes-champions.schema.json",
+ "title": "TftChangesChampions",
+ "type": "array",
+ "items": {
+  "$ref": "#/$defs/TftChangesChampion"
+ },
+ "$defs": {
+  "TftChangesChampion": {
+   "description": "Teamfight Tactics. See https://www.communitydragon.org/docs/league/changes#teamfight-tactics",
+   "type": "object",
+   "properties": {
+    "key": {
+     "description": "The champion's name in the files, with its set: `aphelios19`",
+     "type": "string"
+    },
+    "name": {
+     "description": "`en` and `zh`",
+     "$ref": "#/$defs/ChangesText"
+    },
+    "picture": {
+     "description": "Path of its portrait below the folder of `patch`",
+     "type": "string"
+    },
+    "patch": {
+     "description": "The newest patch that has this champion",
+     "type": "string"
+    },
+    "set": {
+     "description": "The set it is in",
+     "type": "integer"
+    },
+    "cost": {
+     "description": "What it costs in gold",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "key",
+    "name",
+    "picture",
+    "patch",
+    "set",
+    "cost"
+   ]
+  },
+  "ChangesText": {
+   "description": "`en` and `zh`",
+   "type": "object",
+   "properties": {
+    "en": {
+     "description": "`en` and `zh`",
+     "type": "string"
+    },
+    "zh": {
+     "description": "`en` and `zh`",
+     "type": "string"
+    }
+   },
+   "required": [
+    "en"
+   ]
+  }
+ }
+}

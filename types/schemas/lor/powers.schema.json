@@ -1,0 +1,156 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lor/powers.schema.json",
+ "title": "RuneterraPowersFile",
+ "description": "Powers of champions, of adventures and of foes. See https://www.communitydragon.org/docs/games/runeterra-cards",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game that the file is from",
+   "type": "string"
+  },
+  "powers": {
+   "description": "Ids of the powers it gives",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/RuneterraPower"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "powers"
+ ],
+ "$defs": {
+  "RuneterraPower": {
+   "description": "Powers. See https://www.communitydragon.org/docs/games/runeterra-cards#powers",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "kind": {
+     "description": "`champion`, `adventure`, `foe` or `relic`, by the folder the game keeps it in",
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "champion",
+      "adventure",
+      "foe",
+      "relic",
+      null
+     ]
+    },
+    "rarity": {
+     "description": "`common`, `rare`, `epic`, `legendary` or `special`",
+     "type": "string",
+     "enum": [
+      "common",
+      "rare",
+      "epic",
+      "legendary",
+      "special"
+     ]
+    },
+    "isListed": {
+     "description": "Players see it in the lists of the game",
+     "type": "boolean"
+    },
+    "description": {
+     "description": "The text with its numbers and names, and `\\n` for a new line",
+     "type": "string"
+    },
+    "markup": {
+     "description": "The same with tags: `<card of=\"01PZ040T2\">`, `<keyword of=\"Barrier\">` and `<term of=\"Strike\">` name the `id` of the card or keyword, `<number of=\"Damage\">` is around a number",
+     "type": "string"
+    },
+    "live": {
+     "description": "Names of numbers only a running match knows. They are still in the text, as `@Name@`. Only five texts have one, so this list is nearly always empty",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "asYours": {
+     "description": "For some powers of foes: the text for when you have it (\"You summon…\" and not \"The Foe summons…\")",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/RuneterraText"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "associatedCards": {
+     "description": "Ids of the cards it creates, summons or turns into",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "champions": {
+     "description": "Champions that have it as a star power",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "icon": {
+     "description": "Path of a picture",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "kind",
+    "rarity",
+    "isListed",
+    "description",
+    "markup",
+    "live",
+    "asYours",
+    "associatedCards",
+    "champions",
+    "icon"
+   ]
+  },
+  "RuneterraText": {
+   "description": "The text that says how a champion levels up, with the same three fields",
+   "type": "object",
+   "properties": {
+    "description": {
+     "description": "The text with its numbers and names, and `\\n` for a new line",
+     "type": "string"
+    },
+    "markup": {
+     "description": "The same with tags: `<card of=\"01PZ040T2\">`, `<keyword of=\"Barrier\">` and `<term of=\"Strike\">` name the `id` of the card or keyword, `<number of=\"Damage\">` is around a number",
+     "type": "string"
+    },
+    "live": {
+     "description": "Names of numbers only a running match knows. They are still in the text, as `@Name@`. Only five texts have one, so this list is nearly always empty",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "description",
+    "markup",
+    "live"
+   ]
+  }
+ }
+}

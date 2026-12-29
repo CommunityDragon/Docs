@@ -1,0 +1,192 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/tft/items.schema.json",
+ "title": "TftItemsFile",
+ "description": "Components, finished items, emblems, radiant items, artifacts and the rest. See https://www.communitydragon.org/docs/games/tft-numbers",
+ "type": "object",
+ "properties": {
+  "set": {
+   "description": "The number of the set",
+   "type": "integer"
+  },
+  "items": {
+   "description": "Components, finished items, emblems, radiant items, artifacts and the rest",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TftItem"
+   }
+  }
+ },
+ "required": [
+  "set",
+  "items"
+ ],
+ "$defs": {
+  "TftItem": {
+   "description": "Items. See https://www.communitydragon.org/docs/games/tft-numbers#items",
+   "type": "object",
+   "properties": {
+    "key": {
+     "description": "A short name, the same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "id": {
+     "description": "What the Riot API and the big data file call it",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "icon": {
+     "description": "Path of the picture",
+     "type": "string"
+    },
+    "kind": {
+     "description": "`component`, `craftable` (made of two components), `emblem`, `radiant`, `artifact`, `support`, `consumable` or `special`",
+     "type": "string",
+     "enum": [
+      "component",
+      "craftable",
+      "emblem",
+      "radiant",
+      "artifact",
+      "support",
+      "consumable",
+      "special"
+     ]
+    },
+    "stats": {
+     "description": "What it gives",
+     "$ref": "#/$defs/TftItemStats"
+    },
+    "from": {
+     "description": "Keys of the two components",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "to": {
+     "description": "Keys of what it is a part of",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "isUnique": {
+     "description": "A champion can hold only one",
+     "type": "boolean"
+    },
+    "trait": {
+     "description": "The key of the trait an emblem gives",
+     "type": "string"
+    },
+    "radiant": {
+     "description": "The key of its radiant version",
+     "type": "string"
+    },
+    "normal": {
+     "description": "The key of the plain version of a radiant item",
+     "type": "string"
+    },
+    "description": {
+     "description": "The text with its numbers. `90/135/200` are the numbers of one, two and three stars",
+     "type": "string"
+    },
+    "markup": {
+     "description": "The same with the game's own tags, for colours, and a tag around every number",
+     "type": "string"
+    },
+    "values": {
+     "description": "Every number by the name the game has for it: a list with one number, or one for each star",
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "live": {
+     "description": "Placeholders only a running match can fill, such as damage that grows with the stage. They are still in the text, as `@Name@`",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "key",
+    "id",
+    "name",
+    "icon",
+    "kind",
+    "stats",
+    "from",
+    "to",
+    "isUnique",
+    "description",
+    "markup",
+    "values"
+   ]
+  },
+  "TftItemStats": {
+   "description": "Items. See https://www.communitydragon.org/docs/games/tft-numbers#items",
+   "type": "object",
+   "properties": {
+    "critDamage": {
+     "type": "number"
+    },
+    "health": {
+     "description": "As the game shows it",
+     "type": "integer"
+    },
+    "armor": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "magicResist": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "mana": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "manaRegen": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "attackDamage": {
+     "description": "A share, as all others: `0.6` is 60%",
+     "type": "number"
+    },
+    "abilityPower": {
+     "description": "A share, as all others: `0.6` is 60%",
+     "type": "number"
+    },
+    "attackSpeed": {
+     "description": "A share, as all others: `0.6` is 60%",
+     "type": "number"
+    },
+    "critChance": {
+     "description": "A share, as all others: `0.6` is 60%",
+     "type": "number"
+    },
+    "omnivamp": {
+     "description": "A share, as all others: `0.6` is 60%",
+     "type": "number"
+    },
+    "durability": {
+     "description": "A share, as all others: `0.6` is 60%",
+     "type": "number"
+    },
+    "damageAmp": {
+     "description": "A share, as all others: `0.6` is 60%",
+     "type": "number"
+    }
+   }
+  }
+ }
+}

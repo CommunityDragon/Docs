@@ -1,0 +1,218 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lol/history-item.schema.json",
+ "title": "LeagueItemHistory",
+ "description": "An item. See https://www.communitydragon.org/docs/league/history",
+ "type": "object",
+ "properties": {
+  "first": {
+   "description": "The oldest patch there is anything of in this language",
+   "type": "string"
+  },
+  "versions": {
+   "description": "One for each patch that changed something, the newest first",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LeagueItemHistoryVersion"
+   }
+  }
+ },
+ "required": [
+  "first",
+  "versions"
+ ],
+ "$defs": {
+  "LeagueItemHistoryVersion": {
+   "description": "One for each patch that changed something, the newest first",
+   "type": "object",
+   "properties": {
+    "patch": {
+     "description": "The first patch with these numbers and texts. They stay until the next entry above",
+     "type": "string"
+    },
+    "data": {
+     "description": "What it was. `null` when the patch did not have it, for example an item that was taken out",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/LeagueItemHistoryData"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "patch",
+    "data"
+   ]
+  },
+  "LeagueItemHistoryData": {
+   "description": "An item. See https://www.communitydragon.org/docs/league/history#what-data-has",
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "price": {
+     "description": "Cost of the last step",
+     "type": "integer"
+    },
+    "priceTotal": {
+     "description": "Cost of everything",
+     "type": "integer"
+    },
+    "inStore": {
+     "description": "Can be bought in at least one mode",
+     "type": "boolean"
+    },
+    "stats": {
+     "description": "What the item gives",
+     "$ref": "#/$defs/LeagueItemStats"
+    },
+    "description": {
+     "description": "The text with its numbers. Empty for items that only give stats",
+     "type": "string"
+    },
+    "parts": {
+     "description": "The names of the items it was made of, because an old recipe can have items that are gone",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "name",
+    "price",
+    "priceTotal",
+    "inStore",
+    "stats",
+    "description"
+   ]
+  },
+  "LeagueItemStats": {
+   "description": "Items. See https://www.communitydragon.org/docs/league/item-numbers#items",
+   "type": "object",
+   "properties": {
+    "health": {
+     "description": "As the game shows it",
+     "type": "integer"
+    },
+    "mana": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "attackDamage": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "abilityPower": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "armor": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "magicResist": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "abilityHaste": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "lethality": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "magicPenetration": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "armorPenetration": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "moveSpeed": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "attackRange": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "attackSpeed": {
+     "description": "`0.3` is 30%",
+     "type": "number"
+    },
+    "critChance": {
+     "description": "`0.3` is 30%",
+     "type": "number"
+    },
+    "critDamage": {
+     "description": "`0.3` is 30%",
+     "type": "number"
+    },
+    "lifeSteal": {
+     "description": "`0.3` is 30%",
+     "type": "number"
+    },
+    "omnivamp": {
+     "description": "`0.3` is 30%",
+     "type": "number"
+    },
+    "tenacity": {
+     "description": "`0.3` is 30%",
+     "type": "number"
+    },
+    "slowResist": {
+     "description": "`0.3` is 30%",
+     "type": "number"
+    },
+    "healAndShieldPower": {
+     "description": "`0.3` is 30%",
+     "type": "number"
+    },
+    "moveSpeedPercent": {
+     "description": "`0.3` is 30%. The flat stat has the name without `Percent`",
+     "type": "number"
+    },
+    "armorPenetrationPercent": {
+     "description": "`0.3` is 30%. The flat stat has the name without `Percent`",
+     "type": "number"
+    },
+    "magicPenetrationPercent": {
+     "description": "`0.3` is 30%. The flat stat has the name without `Percent`",
+     "type": "number"
+    },
+    "totalAttackSpeedPercent": {
+     "description": "`0.15` makes attack speed from all sources 15% higher",
+     "type": "number"
+    },
+    "baseHealthRegenPercent": {
+     "description": "`1` is \"100% Base Health Regen\"",
+     "type": "number"
+    },
+    "baseManaRegenPercent": {
+     "description": "`1` is \"100% Base Health Regen\"",
+     "type": "number"
+    },
+    "healthRegen": {
+     "description": "Per second",
+     "type": "number"
+    },
+    "manaRegen": {
+     "description": "Per second",
+     "type": "number"
+    },
+    "cooldown": {
+     "description": "Only a few internal entries have it",
+     "type": "number"
+    }
+   }
+  }
+ }
+}

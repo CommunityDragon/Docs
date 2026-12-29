@@ -1,0 +1,107 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lor/adventures.schema.json",
+ "title": "RuneterraAdventuresFile",
+ "description": "Adventures and monthly challenges with their difficulty and boss. See https://www.communitydragon.org/docs/games/runeterra-cards",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game that the file is from",
+   "type": "string"
+  },
+  "adventures": {
+   "description": "Adventures and monthly challenges with their difficulty and boss",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/RuneterraAdventure"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "adventures"
+ ],
+ "$defs": {
+  "RuneterraAdventure": {
+   "description": "Adventures. See https://www.communitydragon.org/docs/games/runeterra-cards#adventures",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "description": {
+     "description": "The text with its numbers and names, and `\\n` for a new line",
+     "type": "string"
+    },
+    "kind": {
+     "description": "`adventure`, `monthly` for the monthly challenges, or `arcane` for the event of 2021",
+     "type": "string",
+     "enum": [
+      "adventure",
+      "monthly",
+      "arcane"
+     ]
+    },
+    "stars": {
+     "description": "The difficulty: `3.5` is three and a half stars",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "region": {
+     "description": "Where it is on the map",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "boss": {
+     "description": "The id of the boss's card",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "powers": {
+     "description": "Powers that hold for the whole adventure",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "champions": {
+     "description": "The only champions that may go there, empty for all",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "picture": {
+     "description": "Path of a picture",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "description",
+    "kind",
+    "stars",
+    "region",
+    "boss",
+    "powers",
+    "champions",
+    "picture"
+   ]
+  }
+ }
+}

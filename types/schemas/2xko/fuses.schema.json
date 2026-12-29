@@ -1,0 +1,67 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/2xko/fuses.schema.json",
+ "title": "TwoXkoFusesFile",
+ "description": "Fuses, the ways two fighters work as a team. See https://www.communitydragon.org/docs/games/2xko-fighters",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game that the file is from",
+   "type": "string"
+  },
+  "fuses": {
+   "description": "Fuses, the ways two fighters work as a team",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TwoXkoFuse"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "fuses"
+ ],
+ "$defs": {
+  "TwoXkoFuse": {
+   "description": "Fuses. See https://www.communitydragon.org/docs/games/2xko-fighters#fuses",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "itemId": {
+     "description": "The game's own number for it. It never changes",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "description": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "isPlayable": {
+     "description": "`false` for one that is still in the files but can no longer be picked",
+     "type": "boolean"
+    },
+    "icon": {
+     "description": "Path of a picture",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "itemId",
+    "name",
+    "description",
+    "isPlayable",
+    "icon"
+   ]
+  }
+ }
+}

@@ -1,0 +1,397 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lor/champions.schema.json",
+ "title": "RuneterraChampionsFile",
+ "description": "Champions with their star powers, constellation, levels and starting deck. See https://www.communitydragon.org/docs/games/runeterra-cards",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game that the file is from",
+   "type": "string"
+  },
+  "champions": {
+   "description": "Champions with their star powers, constellation, levels and starting deck",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/RuneterraChampion"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "champions"
+ ],
+ "$defs": {
+  "RuneterraChampion": {
+   "description": "Champions. See https://www.communitydragon.org/docs/games/runeterra-cards#champions",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "title": {
+     "description": "\"The Tiny Master Of Evil\". Translated",
+     "type": "string"
+    },
+    "lore": {
+     "description": "Who the champion is",
+     "type": "string"
+    },
+    "card": {
+     "description": "The id of the champion's card",
+     "type": "string"
+    },
+    "regions": {
+     "description": "Ids of the regions",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "difficulty": {
+     "description": "1 to 3",
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "playStyle": {
+     "description": "`aggressive`, `combo`, `balanced`, `defensive` or `unique`",
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "aggressive",
+      "combo",
+      "balanced",
+      "defensive",
+      "unique",
+      null
+     ]
+    },
+    "deck": {
+     "description": "The starting deck: `card` and `count`",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RuneterraDeckCard"
+     }
+    },
+    "starPowers": {
+     "description": "The numbered stars",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RuneterraStarPower"
+     }
+    },
+    "constellation": {
+     "description": "All stars with the way between them and their price",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RuneterraConstellationNode"
+     }
+    },
+    "levels": {
+     "description": "What each level gives",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RuneterraChampionLevel"
+     }
+    },
+    "picture": {
+     "description": "The picture of the card",
+     "type": "string"
+    },
+    "background": {
+     "description": "The picture behind the constellation",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "title",
+    "lore",
+    "card",
+    "regions",
+    "difficulty",
+    "playStyle",
+    "deck",
+    "starPowers",
+    "constellation",
+    "levels",
+    "picture",
+    "background"
+   ]
+  },
+  "RuneterraDeckCard": {
+   "description": "The starting deck: `card` and `count`",
+   "type": "object",
+   "properties": {
+    "card": {
+     "description": "The starting deck: `card` and `count`",
+     "type": "string"
+    },
+    "count": {
+     "description": "The starting deck: `card` and `count`",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "card",
+    "count"
+   ]
+  },
+  "RuneterraStarPower": {
+   "description": "A star. See https://www.communitydragon.org/docs/games/runeterra-cards#champions",
+   "type": "object",
+   "properties": {
+    "star": {
+     "description": "1 for the first",
+     "type": "integer"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "description": {
+     "description": "The text with its numbers and names, and `\\n` for a new line",
+     "type": "string"
+    },
+    "markup": {
+     "description": "The same with tags: `<card of=\"01PZ040T2\">`, `<keyword of=\"Barrier\">` and `<term of=\"Strike\">` name the `id` of the card or keyword, `<number of=\"Damage\">` is around a number",
+     "type": "string"
+    },
+    "live": {
+     "description": "Names of numbers only a running match knows. They are still in the text, as `@Name@`. Only five texts have one, so this list is nearly always empty",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "powers": {
+     "description": "Ids of the powers it gives",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "items": {
+     "description": "Items it puts on cards: `card` and `item`. `card` is `null` when it is not for a certain card",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RuneterraItemOnCard"
+     }
+    }
+   },
+   "required": [
+    "star",
+    "name",
+    "description",
+    "markup",
+    "live",
+    "powers",
+    "items"
+   ]
+  },
+  "RuneterraItemOnCard": {
+   "description": "Items it puts on cards: `card` and `item`. `card` is `null` when it is not for a certain card",
+   "type": "object",
+   "properties": {
+    "card": {
+     "description": "Items it puts on cards: `card` and `item`. `card` is `null` when it is not for a certain card",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "item": {
+     "description": "Items it puts on cards: `card` and `item`. `card` is `null` when it is not for a certain card",
+     "type": "string"
+    }
+   },
+   "required": [
+    "card",
+    "item"
+   ]
+  },
+  "RuneterraConstellationNode": {
+   "description": "Champions. See https://www.communitydragon.org/docs/games/runeterra-cards#champions",
+   "type": "object",
+   "properties": {
+    "node": {
+     "description": "Its number in this list",
+     "type": "integer"
+    },
+    "star": {
+     "description": "Its number in `starPowers`, `null` for the small ones between",
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "leadsTo": {
+     "description": "The nodes it opens",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "position": {
+     "description": "Where the game draws it, as x, y and z; the map lies in x and z",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "price": {
+     "description": "`currency`, `region` and `amount`. All of them have to be paid",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RuneterraConstellationNodePrice"
+     }
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "description": {
+     "description": "The text with its numbers and names, and `\\n` for a new line",
+     "type": "string"
+    },
+    "markup": {
+     "description": "The same with tags: `<card of=\"01PZ040T2\">`, `<keyword of=\"Barrier\">` and `<term of=\"Strike\">` name the `id` of the card or keyword, `<number of=\"Damage\">` is around a number",
+     "type": "string"
+    },
+    "live": {
+     "description": "Names of numbers only a running match knows. They are still in the text, as `@Name@`. Only five texts have one, so this list is nearly always empty",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "powers": {
+     "description": "Ids of the powers it gives",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "items": {
+     "description": "Items it puts on cards: `card` and `item`. `card` is `null` when it is not for a certain card",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RuneterraItemOnCard"
+     }
+    }
+   },
+   "required": [
+    "node",
+    "star",
+    "leadsTo",
+    "position",
+    "price",
+    "name",
+    "description",
+    "markup",
+    "live",
+    "powers",
+    "items"
+   ]
+  },
+  "RuneterraConstellationNodePrice": {
+   "description": "`currency`, `region` and `amount`. All of them have to be paid",
+   "type": "object",
+   "properties": {
+    "currency": {
+     "description": "`currency`, `region` and `amount`. All of them have to be paid",
+     "type": "string"
+    },
+    "region": {
+     "description": "`currency`, `region` and `amount`. All of them have to be paid",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "amount": {
+     "description": "`currency`, `region` and `amount`. All of them have to be paid",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "currency",
+    "region",
+    "amount"
+   ]
+  },
+  "RuneterraChampionLevel": {
+   "description": "A level. See https://www.communitydragon.org/docs/games/runeterra-cards#champions",
+   "type": "object",
+   "properties": {
+    "level": {
+     "description": "Counted from 1",
+     "type": "integer"
+    },
+    "experience": {
+     "description": "How much it takes from the first level to this one",
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "description": {
+     "description": "The text with its numbers and names, and `\\n` for a new line",
+     "type": "string"
+    },
+    "markup": {
+     "description": "The same with tags: `<card of=\"01PZ040T2\">`, `<keyword of=\"Barrier\">` and `<term of=\"Strike\">` name the `id` of the card or keyword, `<number of=\"Damage\">` is around a number",
+     "type": "string"
+    },
+    "live": {
+     "description": "Names of numbers only a running match knows. They are still in the text, as `@Name@`. Only five texts have one, so this list is nearly always empty",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "powers": {
+     "description": "Ids of the powers it gives",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "items": {
+     "description": "Items it puts on cards: `card` and `item`. `card` is `null` when it is not for a certain card",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RuneterraItemOnCard"
+     }
+    }
+   },
+   "required": [
+    "level",
+    "experience",
+    "name",
+    "description",
+    "markup",
+    "live",
+    "powers",
+    "items"
+   ]
+  }
+ }
+}

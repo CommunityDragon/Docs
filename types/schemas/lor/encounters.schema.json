@@ -1,0 +1,196 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lor/encounters.schema.json",
+ "title": "RuneterraEncountersFile",
+ "description": "Fights, shops, healers and other stops. See https://www.communitydragon.org/docs/games/runeterra-cards",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game that the file is from",
+   "type": "string"
+  },
+  "encounters": {
+   "description": "Fights, shops, healers and other stops",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/RuneterraEncounter"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "encounters"
+ ],
+ "$defs": {
+  "RuneterraEncounter": {
+   "description": "Encounters. See https://www.communitydragon.org/docs/games/runeterra-cards#encounters",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "description": {
+     "description": "The text with its numbers and names, and `\\n` for a new line",
+     "type": "string"
+    },
+    "type": {
+     "description": "`enemy`, `strongEnemy`, `miniboss`, `boss`, `healer`, `shop`, `treasure`, `special`, `reward`, `supportChampion` or `home`",
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "enemy",
+      "strongEnemy",
+      "miniboss",
+      "boss",
+      "healer",
+      "shop",
+      "treasure",
+      "special",
+      "reward",
+      "supportChampion",
+      "home",
+      null
+     ]
+    },
+    "rarity": {
+     "description": "`common`, `rare`, `epic`, `legendary` or `special`",
+     "type": "string",
+     "enum": [
+      "common",
+      "rare",
+      "epic",
+      "legendary",
+      "special"
+     ]
+    },
+    "card": {
+     "description": "The card that stands for it",
+     "type": "string"
+    },
+    "choices": {
+     "description": "What you can do: `name` and `description`",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RuneterraEncounterChoice"
+     }
+    },
+    "battles": {
+     "description": "The enemy's side",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RuneterraEncounterBattle"
+     }
+    },
+    "adventures": {
+     "description": "Ids of the adventures it has a story in",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "description",
+    "type",
+    "rarity",
+    "card",
+    "choices",
+    "battles",
+    "adventures"
+   ]
+  },
+  "RuneterraEncounterChoice": {
+   "description": "What you can do: `name` and `description`",
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "description": {
+     "description": "The text with its numbers and names, and `\\n` for a new line",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "description"
+   ]
+  },
+  "RuneterraEncounterBattle": {
+   "description": "A battle. See https://www.communitydragon.org/docs/games/runeterra-cards#encounters",
+   "type": "object",
+   "properties": {
+    "level": {
+     "description": "The higher the adventure, the higher the level it takes",
+     "type": "integer"
+    },
+    "health": {
+     "description": "What the enemy starts with",
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "mana": {
+     "description": "What the enemy starts with",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "powers": {
+     "description": "Ids of the enemy's powers",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "items": {
+     "description": "Items on the enemy's cards: `card` and `item`",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RuneterraItemOnCard"
+     }
+    }
+   },
+   "required": [
+    "level",
+    "health",
+    "mana",
+    "powers",
+    "items"
+   ]
+  },
+  "RuneterraItemOnCard": {
+   "description": "Items it puts on cards: `card` and `item`. `card` is `null` when it is not for a certain card",
+   "type": "object",
+   "properties": {
+    "card": {
+     "description": "Items it puts on cards: `card` and `item`. `card` is `null` when it is not for a certain card",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "item": {
+     "description": "Items it puts on cards: `card` and `item`. `card` is `null` when it is not for a certain card",
+     "type": "string"
+    }
+   },
+   "required": [
+    "card",
+    "item"
+   ]
+  }
+ }
+}

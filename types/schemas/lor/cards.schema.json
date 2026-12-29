@@ -1,0 +1,265 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lor/cards.schema.json",
+ "title": "RuneterraCardsFile",
+ "description": "Every card, also those you cannot collect. See https://www.communitydragon.org/docs/games/runeterra-cards",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game that the file is from",
+   "type": "string"
+  },
+  "cards": {
+   "description": "Every card, also those you cannot collect",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/RuneterraCard"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "cards"
+ ],
+ "$defs": {
+  "RuneterraCard": {
+   "description": "Cards. See https://www.communitydragon.org/docs/games/runeterra-cards#cards",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The code of the card",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "type": {
+     "description": "`unit`, `spell`, `ability`, `landmark`, `equipment` or `trap`. `null` for two that are no real cards",
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "unit",
+      "spell",
+      "ability",
+      "landmark",
+      "equipment",
+      "trap",
+      null
+     ]
+    },
+    "rarity": {
+     "description": "`common`, `rare`, `epic` or `champion`. `null` for many you cannot collect",
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "common",
+      "rare",
+      "epic",
+      "champion",
+      null
+     ]
+    },
+    "isChampion": {
+     "description": "A champion, on any of its levels",
+     "type": "boolean"
+    },
+    "isCollectible": {
+     "description": "`false` for cards that others create, such as the second level of a champion",
+     "type": "boolean"
+    },
+    "cost": {
+     "description": "As on the card",
+     "type": "integer"
+    },
+    "attack": {
+     "description": "As on the card",
+     "type": "integer"
+    },
+    "health": {
+     "description": "As on the card",
+     "type": "integer"
+    },
+    "speed": {
+     "description": "`burst`, `focus`, `fast` or `slow` for a spell",
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "burst",
+      "focus",
+      "fast",
+      "slow",
+      null
+     ]
+    },
+    "regions": {
+     "description": "Ids of its regions",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "set": {
+     "description": "The id of its set",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "formats": {
+     "description": "`Standard`, `Eternal`…",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "keywords": {
+     "description": "Ids of its keywords",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "subtypes": {
+     "description": "`Elite`, `Yordle`…",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "description": {
+     "description": "The text with its numbers and names, and `\\n` for a new line",
+     "type": "string"
+    },
+    "markup": {
+     "description": "The same with tags: `<card of=\"01PZ040T2\">`, `<keyword of=\"Barrier\">` and `<term of=\"Strike\">` name the `id` of the card or keyword, `<number of=\"Damage\">` is around a number",
+     "type": "string"
+    },
+    "live": {
+     "description": "Names of numbers only a running match knows. They are still in the text, as `@Name@`. Only five texts have one, so this list is nearly always empty",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "levelUp": {
+     "description": "The text that says how a champion levels up, with the same three fields",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/RuneterraText"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "flavor": {
+     "description": "The quote or story on the card",
+     "type": "string"
+    },
+    "values": {
+     "description": "Numbers of the text, by the name the game has for them",
+     "type": "object",
+     "additionalProperties": {
+      "type": "number"
+     }
+    },
+    "associatedCards": {
+     "description": "Ids of the cards it creates, summons or turns into",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "alternateCards": {
+     "description": "Other versions of the same card",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "baseCard": {
+     "description": "The card this one is a version of",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "championSpell": {
+     "description": "The champion's own spell",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "picture": {
+     "description": "The path of its picture",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "type",
+    "rarity",
+    "isChampion",
+    "isCollectible",
+    "cost",
+    "attack",
+    "health",
+    "speed",
+    "regions",
+    "set",
+    "formats",
+    "keywords",
+    "subtypes",
+    "description",
+    "markup",
+    "live",
+    "levelUp",
+    "flavor",
+    "values",
+    "associatedCards",
+    "alternateCards",
+    "baseCard",
+    "championSpell",
+    "picture"
+   ]
+  },
+  "RuneterraText": {
+   "description": "The text that says how a champion levels up, with the same three fields",
+   "type": "object",
+   "properties": {
+    "description": {
+     "description": "The text with its numbers and names, and `\\n` for a new line",
+     "type": "string"
+    },
+    "markup": {
+     "description": "The same with tags: `<card of=\"01PZ040T2\">`, `<keyword of=\"Barrier\">` and `<term of=\"Strike\">` name the `id` of the card or keyword, `<number of=\"Damage\">` is around a number",
+     "type": "string"
+    },
+    "live": {
+     "description": "Names of numbers only a running match knows. They are still in the text, as `@Name@`. Only five texts have one, so this list is nearly always empty",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "description",
+    "markup",
+    "live"
+   ]
+  }
+ }
+}

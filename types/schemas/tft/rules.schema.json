@@ -1,0 +1,210 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/tft/rules.schema.json",
+ "title": "TftRules",
+ "description": "The shop, levels and rounds. See https://www.communitydragon.org/docs/games/tft-numbers#the-shop-levels-and-rounds",
+ "type": "object",
+ "properties": {
+  "set": {
+   "description": "The number of the set",
+   "type": "integer"
+  },
+  "player": {
+   "description": "What everybody starts with",
+   "$ref": "#/$defs/TftRulesPlayer"
+  },
+  "levels": {
+   "description": "Experience and odds of each level",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TftRulesLevel"
+   }
+  },
+  "costs": {
+   "description": "How many champions there are of each cost",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TftRulesCost"
+   }
+  },
+  "income": {
+   "description": "Gold for each round",
+   "$ref": "#/$defs/TftRulesIncome"
+  },
+  "stages": {
+   "description": "The rounds of each stage",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TftRulesStage"
+   }
+  }
+ },
+ "required": [
+  "set",
+  "player",
+  "levels",
+  "costs",
+  "income",
+  "stages"
+ ],
+ "$defs": {
+  "TftRulesPlayer": {
+   "description": "The shop, levels and rounds. See https://www.communitydragon.org/docs/games/tft-numbers#the-shop-levels-and-rounds",
+   "type": "object",
+   "properties": {
+    "health": {
+     "description": "What every player starts with",
+     "type": "integer"
+    },
+    "maxLevel": {
+     "description": "`levels` can have more than this, because the game has odds for them",
+     "type": "integer"
+    },
+    "rerollPrice": {
+     "description": "Gold for a new shop",
+     "type": "integer"
+    },
+    "experiencePrice": {
+     "description": "Gold for a click on the button that gives experience",
+     "type": "integer"
+    },
+    "experienceBought": {
+     "description": "The experience of one click",
+     "type": "integer"
+    },
+    "experiencePerRound": {
+     "description": "The experience every round gives for free",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "health",
+    "maxLevel",
+    "rerollPrice",
+    "experiencePrice",
+    "experienceBought",
+    "experiencePerRound"
+   ]
+  },
+  "TftRulesLevel": {
+   "description": "A level. See https://www.communitydragon.org/docs/games/tft-numbers#the-shop-levels-and-rounds",
+   "type": "object",
+   "properties": {
+    "level": {
+     "description": "Counted from 1",
+     "type": "integer"
+    },
+    "experience": {
+     "description": "What it takes to get to the next level. `null` from `maxLevel` on",
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "odds": {
+     "description": "The chance of each cost in a slot of the shop, from 1 gold up. `0.43` is 43%",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    }
+   },
+   "required": [
+    "level",
+    "experience",
+    "odds"
+   ]
+  },
+  "TftRulesCost": {
+   "description": "A cost. See https://www.communitydragon.org/docs/games/tft-numbers#the-shop-levels-and-rounds",
+   "type": "object",
+   "properties": {
+    "cost": {
+     "description": "In gold",
+     "type": "integer"
+    },
+    "copies": {
+     "description": "How many of each champion of this cost all players share",
+     "type": "integer"
+    },
+    "sellsFor": {
+     "description": "What a champion sells for with one, two and three stars",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    }
+   },
+   "required": [
+    "cost",
+    "copies",
+    "sellsFor"
+   ]
+  },
+  "TftRulesIncome": {
+   "description": "The shop, levels and rounds. See https://www.communitydragon.org/docs/games/tft-numbers#the-shop-levels-and-rounds",
+   "type": "object",
+   "properties": {
+    "rounds": {
+     "description": "Gold for each round, from 1-1 on",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "wins": {
+     "description": "Gold on top of it for a streak of 1, 2, 3…",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "losses": {
+     "description": "Gold on top of it for a streak of 1, 2, 3…",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    }
+   },
+   "required": [
+    "rounds",
+    "wins",
+    "losses"
+   ]
+  },
+  "TftRulesStage": {
+   "description": "A stage. See https://www.communitydragon.org/docs/games/tft-numbers#the-shop-levels-and-rounds",
+   "type": "object",
+   "properties": {
+    "stage": {
+     "description": "Counted from 1",
+     "type": "integer"
+    },
+    "rounds": {
+     "description": "What each round is: `players`, `monsters`, `carousel`, `augment` (choosing one) or `encounter`",
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "players",
+       "monsters",
+       "carousel",
+       "augment",
+       "encounter"
+      ]
+     }
+    },
+    "damage": {
+     "description": "What a lost round costs, on top of the damage for the enemy's champions",
+     "type": "number"
+    }
+   },
+   "required": [
+    "stage",
+    "rounds",
+    "damage"
+   ]
+  }
+ }
+}

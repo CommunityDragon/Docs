@@ -1,0 +1,112 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lor/runes.schema.json",
+ "title": "RuneterraRunesFile",
+ "description": "Runes, since `6.08.45`. See https://www.communitydragon.org/docs/games/runeterra-cards",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game that the file is from",
+   "type": "string"
+  },
+  "runes": {
+   "description": "Runes, since `6.08.45`",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/RuneterraRune"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "runes"
+ ],
+ "$defs": {
+  "RuneterraRune": {
+   "description": "Runes. See https://www.communitydragon.org/docs/games/runeterra-cards#runes",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "icon": {
+     "description": "Path of a picture",
+     "type": "string"
+    },
+    "regions": {
+     "description": "Ids of the regions",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "description": {
+     "description": "The text with its numbers and names, and `\\n` for a new line",
+     "type": "string"
+    },
+    "markup": {
+     "description": "The same with tags: `<card of=\"01PZ040T2\">`, `<keyword of=\"Barrier\">` and `<term of=\"Strike\">` name the `id` of the card or keyword, `<number of=\"Damage\">` is around a number",
+     "type": "string"
+    },
+    "live": {
+     "description": "Names of numbers only a running match knows. They are still in the text, as `@Name@`. Only five texts have one, so this list is nearly always empty",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "powers": {
+     "description": "Ids of the powers it gives",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "items": {
+     "description": "Items it puts on cards: `card` and `item`. `card` is `null` when it is not for a certain card",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RuneterraItemOnCard"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "icon",
+    "regions",
+    "description",
+    "markup",
+    "live",
+    "powers",
+    "items"
+   ]
+  },
+  "RuneterraItemOnCard": {
+   "description": "Items it puts on cards: `card` and `item`. `card` is `null` when it is not for a certain card",
+   "type": "object",
+   "properties": {
+    "card": {
+     "description": "Items it puts on cards: `card` and `item`. `card` is `null` when it is not for a certain card",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "item": {
+     "description": "Items it puts on cards: `card` and `item`. `card` is `null` when it is not for a certain card",
+     "type": "string"
+    }
+   },
+   "required": [
+    "card",
+    "item"
+   ]
+  }
+ }
+}

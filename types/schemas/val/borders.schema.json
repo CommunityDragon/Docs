@@ -1,0 +1,62 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/val/borders.schema.json",
+ "title": "ValorantBordersFile",
+ "description": "Player cards, titles and level borders. See https://www.communitydragon.org/docs/games/valorant-agents",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game that the file is from",
+   "type": "string"
+  },
+  "borders": {
+   "description": "Player cards, titles and level borders",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/ValorantBorder"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "borders"
+ ],
+ "$defs": {
+  "ValorantBorder": {
+   "description": "Collectibles. See https://www.communitydragon.org/docs/games/valorant-agents#collectibles",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The game's own name for it, in small letters and the same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "asset": {
+     "description": "The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them",
+     "type": "string"
+    },
+    "level": {
+     "description": "The account level from which a player has it. They have no name before `7.06`",
+     "type": "integer"
+    },
+    "picture": {
+     "description": "The account level from which a player has it. They have no name before `7.06`",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "asset",
+    "level",
+    "picture"
+   ]
+  }
+ }
+}

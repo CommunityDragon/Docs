@@ -1,0 +1,363 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lol/items.schema.json",
+ "title": "LeagueItemsFile",
+ "description": "Every item of every mode. See https://www.communitydragon.org/docs/league/item-numbers",
+ "type": "object",
+ "properties": {
+  "items": {
+   "description": "Every item of every mode",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LeagueItem"
+   }
+  }
+ },
+ "required": [
+  "items"
+ ],
+ "$defs": {
+  "LeagueItem": {
+   "description": "Items. See https://www.communitydragon.org/docs/league/item-numbers#items",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The same as in `v1/items.json` and in match data",
+     "type": "integer"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "icon": {
+     "description": "Path of the picture in the patch folder",
+     "type": "string"
+    },
+    "summary": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "price": {
+     "description": "Cost of the last step",
+     "type": "integer"
+    },
+    "priceTotal": {
+     "description": "Cost of everything",
+     "type": "integer"
+    },
+    "from": {
+     "description": "Ids of the parts",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "to": {
+     "description": "Ids of what it builds into",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "categories": {
+     "description": "`Health`, `SpellDamage`, `Boots`…",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "inStore": {
+     "description": "Can be bought in at least one mode",
+     "type": "boolean"
+    },
+    "playedIn": {
+     "description": "The modes that have the item: `CLASSIC` (Summoner's Rift), `SWIFTPLAY`, `ARAM`, `CHERRY` (Arena), `KIWI` (ARAM: Mayhem), `JADE` (Classic Rift) and others. Empty for items that are in the files and in no mode",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "stats": {
+     "description": "What the item gives",
+     "$ref": "#/$defs/LeagueItemStats"
+    },
+    "description": {
+     "description": "The text with its numbers. Empty for items that only give stats",
+     "type": "string"
+    },
+    "details": {
+     "description": "The extra lines the game shows while you hold Shift. Only items have them",
+     "type": "string"
+    },
+    "markup": {
+     "description": "`description` with the game's own tags, for colours, and a tag around every number",
+     "type": "string"
+    },
+    "live": {
+     "description": "Placeholders only the running game can fill. They are still in the text, as `@f1@`",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "values": {
+     "description": "The numbers behind the text, as for an ability",
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "formulas": {
+     "description": "The numbers behind the text, as for an ability",
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/LeagueFormula"
+     }
+    },
+    "modes": {
+     "description": "What is different in a mode: the `values` and `formulas` that change there, and a `description` and `markup` when the text changes",
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/LeagueItemMode"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "icon",
+    "price",
+    "priceTotal",
+    "from",
+    "to",
+    "categories",
+    "inStore",
+    "playedIn",
+    "stats",
+    "description"
+   ]
+  },
+  "LeagueItemStats": {
+   "description": "Items. See https://www.communitydragon.org/docs/league/item-numbers#items",
+   "type": "object",
+   "properties": {
+    "health": {
+     "description": "As the game shows it",
+     "type": "integer"
+    },
+    "mana": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "attackDamage": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "abilityPower": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "armor": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "magicResist": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "abilityHaste": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "lethality": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "magicPenetration": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "armorPenetration": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "moveSpeed": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "attackRange": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "attackSpeed": {
+     "description": "`0.3` is 30%",
+     "type": "number"
+    },
+    "critChance": {
+     "description": "`0.3` is 30%",
+     "type": "number"
+    },
+    "critDamage": {
+     "description": "`0.3` is 30%",
+     "type": "number"
+    },
+    "lifeSteal": {
+     "description": "`0.3` is 30%",
+     "type": "number"
+    },
+    "omnivamp": {
+     "description": "`0.3` is 30%",
+     "type": "number"
+    },
+    "tenacity": {
+     "description": "`0.3` is 30%",
+     "type": "number"
+    },
+    "slowResist": {
+     "description": "`0.3` is 30%",
+     "type": "number"
+    },
+    "healAndShieldPower": {
+     "description": "`0.3` is 30%",
+     "type": "number"
+    },
+    "moveSpeedPercent": {
+     "description": "`0.3` is 30%. The flat stat has the name without `Percent`",
+     "type": "number"
+    },
+    "armorPenetrationPercent": {
+     "description": "`0.3` is 30%. The flat stat has the name without `Percent`",
+     "type": "number"
+    },
+    "magicPenetrationPercent": {
+     "description": "`0.3` is 30%. The flat stat has the name without `Percent`",
+     "type": "number"
+    },
+    "totalAttackSpeedPercent": {
+     "description": "`0.15` makes attack speed from all sources 15% higher",
+     "type": "number"
+    },
+    "baseHealthRegenPercent": {
+     "description": "`1` is \"100% Base Health Regen\"",
+     "type": "number"
+    },
+    "baseManaRegenPercent": {
+     "description": "`1` is \"100% Base Health Regen\"",
+     "type": "number"
+    },
+    "healthRegen": {
+     "description": "Per second",
+     "type": "number"
+    },
+    "manaRegen": {
+     "description": "Per second",
+     "type": "number"
+    },
+    "cooldown": {
+     "description": "Only a few internal entries have it",
+     "type": "number"
+    }
+   }
+  },
+  "LeagueFormula": {
+   "description": "A formula. See https://www.communitydragon.org/docs/league/ability-numbers#formulas",
+   "type": "object",
+   "properties": {
+    "text": {
+     "description": "The result as it stands in the text. Translated",
+     "type": "string"
+    },
+    "parts": {
+     "description": "What is added up. Empty when the result is always 0",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueFormulaPart"
+     }
+    },
+    "percent": {
+     "description": "`true` when the game shows the result as a percentage: 0.25 is 25%",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "text",
+    "parts"
+   ]
+  },
+  "LeagueFormulaPart": {
+   "description": "A part. See https://www.communitydragon.org/docs/league/ability-numbers#formulas",
+   "type": "object",
+   "properties": {
+    "values": {
+     "description": "The number per rank",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "levels": {
+     "description": "In place of `values` when the number grows with the champion's level: 18 numbers, for level 1 to 18",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "ranksAndLevels": {
+     "description": "In place of `values` when it does both: a list of 18 numbers for every rank",
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "by": {
+     "description": "What the number is multiplied with. Without it, it counts as it is",
+     "type": "string"
+    },
+    "text": {
+     "description": "The part as it stands between brackets in the text. Only parts with a `by` have it. Translated",
+     "type": "string"
+    }
+   }
+  },
+  "LeagueItemMode": {
+   "description": "What is different in a mode: the `values` and `formulas` that change there, and a `description` and `markup` when the text changes",
+   "type": "object",
+   "properties": {
+    "description": {
+     "description": "The text with its numbers. Empty for items that only give stats",
+     "type": "string"
+    },
+    "markup": {
+     "description": "`description` with the game's own tags, for colours, and a tag around every number",
+     "type": "string"
+    },
+    "values": {
+     "description": "The numbers behind the text, as for an ability",
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "formulas": {
+     "description": "The numbers behind the text, as for an ability",
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/LeagueFormula"
+     }
+    }
+   },
+   "required": [
+    "values"
+   ]
+  }
+ }
+}

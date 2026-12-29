@@ -1,0 +1,207 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/all/changes-history.schema.json",
+ "title": "ChangesHistory",
+ "type": "array",
+ "items": {
+  "$ref": "#/$defs/ChangesHistoryEntry"
+ },
+ "$defs": {
+  "ChangesHistoryEntry": {
+   "description": "A history. See https://www.communitydragon.org/docs/league/changes#what-is-in-a-file",
+   "type": "object",
+   "properties": {
+    "patch": {
+     "description": "The patch, or `pbe`",
+     "type": "string"
+    },
+    "parts": {
+     "description": "What it changed, as in the file of the patch",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ChangesPart"
+     }
+    }
+   },
+   "required": [
+    "patch",
+    "parts"
+   ]
+  },
+  "ChangesPart": {
+   "description": "A part. See https://www.communitydragon.org/docs/league/changes#the-numbers-of-a-patch",
+   "type": "object",
+   "properties": {
+    "slot": {
+     "description": "`base` for the base stats, `attack`, `P` for the passive, `Q`, `W`, `E` or `R`",
+     "type": "string"
+    },
+    "name": {
+     "description": "Name of the ability",
+     "$ref": "#/$defs/ChangesText"
+    },
+    "picture": {
+     "description": "Its icon",
+     "type": "string"
+    },
+    "changes": {
+     "description": "What is different",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Change"
+     }
+    },
+    "key": {
+     "description": "The `id` of the ability, move or star in the finished files",
+     "type": "string"
+    },
+    "fate": {
+     "description": "`added` or `removed` when the part itself is new or gone, such as a move that a fighter got",
+     "type": "string",
+     "enum": [
+      "added",
+      "removed"
+     ]
+    }
+   },
+   "required": [
+    "changes"
+   ]
+  },
+  "ChangesText": {
+   "description": "`en` and `zh`",
+   "type": "object",
+   "properties": {
+    "en": {
+     "description": "`en` and `zh`",
+     "type": "string"
+    },
+    "zh": {
+     "description": "`en` and `zh`",
+     "type": "string"
+    }
+   },
+   "required": [
+    "en"
+   ]
+  },
+  "Change": {
+   "description": "A change. See https://www.communitydragon.org/docs/league/changes#the-numbers-of-a-patch",
+   "type": "object",
+   "properties": {
+    "what": {
+     "description": "The number or text that is different",
+     "type": "string"
+    },
+    "from": {
+     "description": "The value before and after. `null` when it is new or gone",
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/ChangesListedThing"
+       }
+      },
+      {
+       "$ref": "#/$defs/ChangesText"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "to": {
+     "description": "The value before and after. `null` when it is new or gone",
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/ChangesListedThing"
+       }
+      },
+      {
+       "$ref": "#/$defs/ChangesText"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "by": {
+     "description": "The stat a number is multiplied with",
+     "type": "string"
+    },
+    "mode": {
+     "description": "The game mode, when the number counts only there",
+     "type": "string"
+    },
+    "percent": {
+     "description": "`true` when the game shows a share as a percentage: `0.15` is 15%",
+     "type": "boolean"
+    },
+    "per": {
+     "description": "What several numbers are for: `star` for one, two and three stars, or `units` for how many champions of a trait there are",
+     "type": "string",
+     "enum": [
+      "star",
+      "units"
+     ]
+    },
+    "units": {
+     "description": "These numbers of champions, such as `[2, 4, 6]`",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    }
+   },
+   "required": [
+    "what",
+    "from",
+    "to"
+   ]
+  },
+  "ChangesListedThing": {
+   "description": "The value before and after. `null` when it is new or gone",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The id in the client's files. See skins, items and other cosmetics",
+     "type": "integer"
+    },
+    "name": {
+     "description": "`en` and `zh`",
+     "$ref": "#/$defs/ChangesText"
+    },
+    "picture": {
+     "description": "Path below the folder of the patch on raw",
+     "type": "string"
+    },
+    "count": {
+     "description": "For chromas, how many new ones the skin has. For cards, how many look the same",
+     "type": "integer"
+    },
+    "key": {
+     "description": "The name of its file in `history/`",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "name"
+   ]
+  }
+ }
+}

@@ -1,0 +1,566 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lol/champions.schema.json",
+ "title": "LeagueChampionsFile",
+ "description": "All champions in one file, about 2 MB. See https://www.communitydragon.org/docs/league/ability-numbers",
+ "type": "object",
+ "properties": {
+  "champions": {
+   "description": "All champions in one file, about 2 MB",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LeagueChampion"
+   }
+  }
+ },
+ "required": [
+  "champions"
+ ],
+ "$defs": {
+  "LeagueChampion": {
+   "description": "A champion. See https://www.communitydragon.org/docs/league/ability-numbers#a-champion",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "Champion id, the same as in the client's files",
+     "type": "integer"
+    },
+    "alias": {
+     "description": "Internal name. Wukong is `MonkeyKing`",
+     "type": "string"
+    },
+    "name": {
+     "description": "The champion's own name. Translated",
+     "type": "string"
+    },
+    "title": {
+     "description": "\"the Nine-Tailed Fox\". Translated",
+     "type": "string"
+    },
+    "roles": {
+     "description": "The same as in the client's files",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "icon": {
+     "description": "Path of the square portrait in the patch folder",
+     "type": "string"
+    },
+    "resource": {
+     "description": "What the champion casts with: \"Mana\", \"Energy\", \"Fury\". Left out when abilities are free",
+     "type": "string"
+    },
+    "stats": {
+     "description": "Base stats",
+     "$ref": "#/$defs/LeagueChampionStats"
+    },
+    "abilities": {
+     "description": "Always five: passive, Q, W, E, R",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueAbility"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "alias",
+    "name",
+    "title",
+    "roles",
+    "icon",
+    "stats",
+    "abilities"
+   ]
+  },
+  "LeagueChampionStats": {
+   "description": "Base stats. See https://www.communitydragon.org/docs/league/ability-numbers#base-stats",
+   "type": "object",
+   "properties": {
+    "health": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "attackDamage": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "armor": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "magicResist": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "moveSpeed": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "attackRange": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "mana": {
+     "description": "The length of the bar, whatever the resource is",
+     "type": "number"
+    },
+    "healthRegen": {
+     "description": "Per second. The game shows it per 5 seconds",
+     "type": "number"
+    },
+    "manaRegen": {
+     "description": "Per second. The game shows it per 5 seconds",
+     "type": "number"
+    },
+    "attackSpeed": {
+     "description": "Attacks per second",
+     "type": "number"
+    },
+    "attackSpeedRatio": {
+     "description": "Bonus attack speed is multiplied with it",
+     "type": "number"
+    },
+    "critDamage": {
+     "description": "`2` is twice the damage",
+     "type": "number"
+    },
+    "healthPerLevel": {
+     "description": "What each level adds. Left out when the stat never grows",
+     "type": "number"
+    },
+    "manaPerLevel": {
+     "description": "What each level adds. Left out when the stat never grows",
+     "type": "number"
+    },
+    "healthRegenPerLevel": {
+     "description": "What each level adds. Left out when the stat never grows",
+     "type": "number"
+    },
+    "manaRegenPerLevel": {
+     "description": "What each level adds. Left out when the stat never grows",
+     "type": "number"
+    },
+    "attackDamagePerLevel": {
+     "description": "What each level adds. Left out when the stat never grows",
+     "type": "number"
+    },
+    "armorPerLevel": {
+     "description": "What each level adds. Left out when the stat never grows",
+     "type": "number"
+    },
+    "magicResistPerLevel": {
+     "description": "What each level adds. Left out when the stat never grows",
+     "type": "number"
+    },
+    "attackSpeedPerLevel": {
+     "description": "What each level adds, in percent",
+     "type": "number"
+    }
+   },
+   "required": [
+    "health",
+    "attackDamage",
+    "armor",
+    "magicResist",
+    "moveSpeed",
+    "attackRange",
+    "healthRegen",
+    "attackSpeed",
+    "attackSpeedRatio",
+    "healthPerLevel"
+   ]
+  },
+  "LeagueAbility": {
+   "description": "An ability. See https://www.communitydragon.org/docs/league/ability-numbers#an-ability",
+   "type": "object",
+   "properties": {
+    "slot": {
+     "description": "`P`, `Q`, `W`, `E` or `R`",
+     "type": "string",
+     "enum": [
+      "P",
+      "Q",
+      "W",
+      "E",
+      "R"
+     ]
+    },
+    "spell": {
+     "description": "Name of the spell in the bin file",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "description": {
+     "description": "The text with its numbers. Translated",
+     "type": "string"
+    },
+    "summary": {
+     "description": "One or two sentences without numbers. Translated",
+     "type": "string"
+    },
+    "details": {
+     "description": "The extra lines the game shows while you hold Shift",
+     "type": "string"
+    },
+    "markup": {
+     "description": "`description` with the game's own tags, such as `<magicDamage>`, for colours, and a tag around every number",
+     "type": "string"
+    },
+    "icon": {
+     "description": "Path of the picture in the patch folder",
+     "type": "string"
+    },
+    "ranks": {
+     "description": "How many ranks it has: 1 for passives",
+     "type": "integer"
+    },
+    "cooldown": {
+     "description": "Per rank. Left out when there is none",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "cost": {
+     "description": "Per rank. Left out when there is none",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "range": {
+     "description": "Per rank. Left out when there is none",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "costText": {
+     "description": "\"55/65/75/85/95 Mana\"",
+     "type": "string"
+    },
+    "charges": {
+     "description": "How many can be stored, per rank",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "recharge": {
+     "description": "Seconds until the next one is stored, per rank",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "levelUp": {
+     "description": "What the game lists when you can learn the next rank: `name` (\"Damage\") and `text` (\"35/60/85/110/135\")",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueAbilityLevelUp"
+     }
+    },
+    "values": {
+     "description": "All named numbers of the ability, per rank",
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "formulas": {
+     "description": "The calculations behind the texts",
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/LeagueFormula"
+     }
+    },
+    "modes": {
+     "description": "What is different in a mode: `ARAM`, `CHERRY` (Arena), `KIWI` (ARAM: Mayhem), `SWIFTPLAY`, `URF`. Each has only the `values` and `formulas` that change there, and a `description` and `markup` when the text changes",
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/LeagueAbilityMode"
+     }
+    },
+    "shapes": {
+     "description": "The same key in another form: Nidalee as a cougar, Hwei's nine spells",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueAbilityShape"
+     }
+    },
+    "live": {
+     "description": "Placeholders only the running game can fill, such as how many stacks you have. They are still in the text, as `@f1@`",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "slot",
+    "spell",
+    "name",
+    "description",
+    "icon",
+    "ranks"
+   ]
+  },
+  "LeagueAbilityLevelUp": {
+   "description": "What the game lists when you can learn the next rank: `name` (\"Damage\") and `text` (\"35/60/85/110/135\")",
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "\"Damage\"",
+     "type": "string"
+    },
+    "text": {
+     "description": "\"35/60/85/110/135\"",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "text"
+   ]
+  },
+  "LeagueFormula": {
+   "description": "A formula. See https://www.communitydragon.org/docs/league/ability-numbers#formulas",
+   "type": "object",
+   "properties": {
+    "text": {
+     "description": "The result as it stands in the text. Translated",
+     "type": "string"
+    },
+    "parts": {
+     "description": "What is added up. Empty when the result is always 0",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueFormulaPart"
+     }
+    },
+    "percent": {
+     "description": "`true` when the game shows the result as a percentage: 0.25 is 25%",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "text",
+    "parts"
+   ]
+  },
+  "LeagueFormulaPart": {
+   "description": "A part. See https://www.communitydragon.org/docs/league/ability-numbers#formulas",
+   "type": "object",
+   "properties": {
+    "values": {
+     "description": "The number per rank",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "levels": {
+     "description": "In place of `values` when the number grows with the champion's level: 18 numbers, for level 1 to 18",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "ranksAndLevels": {
+     "description": "In place of `values` when it does both: a list of 18 numbers for every rank",
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "by": {
+     "description": "What the number is multiplied with. Without it, it counts as it is",
+     "type": "string"
+    },
+    "text": {
+     "description": "The part as it stands between brackets in the text. Only parts with a `by` have it. Translated",
+     "type": "string"
+    }
+   }
+  },
+  "LeagueAbilityMode": {
+   "description": "What is different in a mode: `ARAM`, `CHERRY` (Arena), `KIWI` (ARAM: Mayhem), `SWIFTPLAY`, `URF`. Each has only the `values` and `formulas` that change there, and a `description` and `markup` when the text changes",
+   "type": "object",
+   "properties": {
+    "description": {
+     "description": "The text with its numbers. Translated",
+     "type": "string"
+    },
+    "markup": {
+     "description": "`description` with the game's own tags, such as `<magicDamage>`, for colours, and a tag around every number",
+     "type": "string"
+    },
+    "values": {
+     "description": "All named numbers of the ability, per rank",
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "formulas": {
+     "description": "The calculations behind the texts",
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/LeagueFormula"
+     }
+    }
+   },
+   "required": [
+    "values"
+   ]
+  },
+  "LeagueAbilityShape": {
+   "description": "The same key in another form: Nidalee as a cougar, Hwei's nine spells",
+   "type": "object",
+   "properties": {
+    "slot": {
+     "description": "`P`, `Q`, `W`, `E` or `R`",
+     "type": "string",
+     "enum": [
+      "P",
+      "Q",
+      "W",
+      "E",
+      "R"
+     ]
+    },
+    "spell": {
+     "description": "Name of the spell in the bin file",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "description": {
+     "description": "The text with its numbers. Translated",
+     "type": "string"
+    },
+    "summary": {
+     "description": "One or two sentences without numbers. Translated",
+     "type": "string"
+    },
+    "details": {
+     "description": "The extra lines the game shows while you hold Shift",
+     "type": "string"
+    },
+    "markup": {
+     "description": "`description` with the game's own tags, such as `<magicDamage>`, for colours, and a tag around every number",
+     "type": "string"
+    },
+    "icon": {
+     "description": "Path of the picture in the patch folder",
+     "type": "string"
+    },
+    "ranks": {
+     "description": "How many ranks it has: 1 for passives",
+     "type": "integer"
+    },
+    "cooldown": {
+     "description": "Per rank. Left out when there is none",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "cost": {
+     "description": "Per rank. Left out when there is none",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "range": {
+     "description": "Per rank. Left out when there is none",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "costText": {
+     "description": "\"55/65/75/85/95 Mana\"",
+     "type": "string"
+    },
+    "charges": {
+     "description": "How many can be stored, per rank",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "recharge": {
+     "description": "Seconds until the next one is stored, per rank",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "levelUp": {
+     "description": "What the game lists when you can learn the next rank: `name` (\"Damage\") and `text` (\"35/60/85/110/135\")",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueAbilityLevelUp"
+     }
+    },
+    "values": {
+     "description": "All named numbers of the ability, per rank",
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "formulas": {
+     "description": "The calculations behind the texts",
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/LeagueFormula"
+     }
+    },
+    "modes": {
+     "description": "What is different in a mode: `ARAM`, `CHERRY` (Arena), `KIWI` (ARAM: Mayhem), `SWIFTPLAY`, `URF`. Each has only the `values` and `formulas` that change there, and a `description` and `markup` when the text changes",
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/LeagueAbilityMode"
+     }
+    },
+    "live": {
+     "description": "Placeholders only the running game can fill, such as how many stacks you have. They are still in the text, as `@f1@`",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "slot",
+    "spell",
+    "name",
+    "description",
+    "ranks"
+   ]
+  }
+ }
+}

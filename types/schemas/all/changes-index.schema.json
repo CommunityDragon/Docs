@@ -1,0 +1,70 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/all/changes-index.schema.json",
+ "title": "ChangesIndex",
+ "type": "array",
+ "items": {
+  "$ref": "#/$defs/ChangesIndexEntry"
+ },
+ "$defs": {
+  "ChangesIndexEntry": {
+   "description": "What is in a file. See https://www.communitydragon.org/docs/league/changes#what-is-in-a-file",
+   "type": "object",
+   "properties": {
+    "patch": {
+     "description": "The patch, or `pbe`",
+     "type": "string"
+    },
+    "changed": {
+     "description": "How many things of each kind it changed",
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer"
+     }
+    },
+    "new": {
+     "description": "How many new things of each kind it has",
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer"
+     }
+    },
+    "files": {
+     "description": "How many files are `added`, `changed`, `moved` or `removed`",
+     "$ref": "#/$defs/ChangesFileCounts"
+    }
+   },
+   "required": [
+    "patch"
+   ]
+  },
+  "ChangesFileCounts": {
+   "description": "How many files are `added`, `changed`, `moved` or `removed`. Only League has it",
+   "type": "object",
+   "properties": {
+    "added": {
+     "description": "How many files are `added`, `changed`, `moved` or `removed`. Only League has it",
+     "type": "integer"
+    },
+    "changed": {
+     "description": "How many files are `added`, `changed`, `moved` or `removed`. Only League has it",
+     "type": "integer"
+    },
+    "moved": {
+     "description": "How many files are `added`, `changed`, `moved` or `removed`. Only League has it",
+     "type": "integer"
+    },
+    "removed": {
+     "description": "How many files are `added`, `changed`, `moved` or `removed`. Only League has it",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "added",
+    "changed",
+    "moved",
+    "removed"
+   ]
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/val/cards.schema.json",
+ "title": "ValorantCardsFile",
+ "description": "Player cards, titles and level borders. See https://www.communitydragon.org/docs/games/valorant-agents",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game that the file is from",
+   "type": "string"
+  },
+  "cards": {
+   "description": "Player cards, titles and level borders",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/ValorantCard"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "cards"
+ ],
+ "$defs": {
+  "ValorantCard": {
+   "description": "Collectibles. See https://www.communitydragon.org/docs/games/valorant-agents#collectibles",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The game's own name for it, in small letters and the same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "asset": {
+     "description": "The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them",
+     "type": "string"
+    },
+    "large": {
+     "description": "Tall, wide and square. A few moving cards have no `large`",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "wide": {
+     "description": "Tall, wide and square. A few moving cards have no `large`",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "small": {
+     "description": "Tall, wide and square. A few moving cards have no `large`",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "asset",
+    "large",
+    "wide",
+    "small"
+   ]
+  }
+ }
+}

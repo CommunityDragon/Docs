@@ -1,0 +1,265 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lol/history-champion.schema.json",
+ "title": "LeagueChampionHistory",
+ "description": "Fields. See https://www.communitydragon.org/docs/league/history#fields",
+ "type": "object",
+ "properties": {
+  "first": {
+   "description": "The oldest patch there is anything of in this language",
+   "type": "string"
+  },
+  "versions": {
+   "description": "One for each patch that changed something, the newest first",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LeagueChampionHistoryVersion"
+   }
+  }
+ },
+ "required": [
+  "first",
+  "versions"
+ ],
+ "$defs": {
+  "LeagueChampionHistoryVersion": {
+   "description": "One for each patch that changed something, the newest first",
+   "type": "object",
+   "properties": {
+    "patch": {
+     "description": "The first patch with these numbers and texts. They stay until the next entry above",
+     "type": "string"
+    },
+    "data": {
+     "description": "What it was. `null` when the patch did not have it, for example an item that was taken out",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/LeagueChampionHistoryData"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "patch",
+    "data"
+   ]
+  },
+  "LeagueChampionHistoryData": {
+   "description": "What it was. `null` when the patch did not have it, for example an item that was taken out",
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "The champion's own name. Translated",
+     "type": "string"
+    },
+    "stats": {
+     "description": "Base stats",
+     "$ref": "#/$defs/LeagueChampionStats"
+    },
+    "abilities": {
+     "description": "Always five: passive, Q, W, E, R",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueAbilityHistory"
+     }
+    }
+   },
+   "required": [
+    "name",
+    "stats",
+    "abilities"
+   ]
+  },
+  "LeagueChampionStats": {
+   "description": "Base stats. See https://www.communitydragon.org/docs/league/ability-numbers#base-stats",
+   "type": "object",
+   "properties": {
+    "health": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "attackDamage": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "armor": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "magicResist": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "moveSpeed": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "attackRange": {
+     "description": "As the game shows it",
+     "type": "number"
+    },
+    "mana": {
+     "description": "The length of the bar, whatever the resource is",
+     "type": "number"
+    },
+    "healthRegen": {
+     "description": "Per second. The game shows it per 5 seconds",
+     "type": "number"
+    },
+    "manaRegen": {
+     "description": "Per second. The game shows it per 5 seconds",
+     "type": "number"
+    },
+    "attackSpeed": {
+     "description": "Attacks per second",
+     "type": "number"
+    },
+    "attackSpeedRatio": {
+     "description": "Bonus attack speed is multiplied with it",
+     "type": "number"
+    },
+    "critDamage": {
+     "description": "`2` is twice the damage",
+     "type": "number"
+    },
+    "healthPerLevel": {
+     "description": "What each level adds. Left out when the stat never grows",
+     "type": "number"
+    },
+    "manaPerLevel": {
+     "description": "What each level adds. Left out when the stat never grows",
+     "type": "number"
+    },
+    "healthRegenPerLevel": {
+     "description": "What each level adds. Left out when the stat never grows",
+     "type": "number"
+    },
+    "manaRegenPerLevel": {
+     "description": "What each level adds. Left out when the stat never grows",
+     "type": "number"
+    },
+    "attackDamagePerLevel": {
+     "description": "What each level adds. Left out when the stat never grows",
+     "type": "number"
+    },
+    "armorPerLevel": {
+     "description": "What each level adds. Left out when the stat never grows",
+     "type": "number"
+    },
+    "magicResistPerLevel": {
+     "description": "What each level adds. Left out when the stat never grows",
+     "type": "number"
+    },
+    "attackSpeedPerLevel": {
+     "description": "What each level adds, in percent",
+     "type": "number"
+    }
+   },
+   "required": [
+    "health",
+    "attackDamage",
+    "armor",
+    "magicResist",
+    "moveSpeed",
+    "attackRange",
+    "healthRegen",
+    "attackSpeed",
+    "attackSpeedRatio",
+    "healthPerLevel"
+   ]
+  },
+  "LeagueAbilityHistory": {
+   "description": "Always five: passive, Q, W, E, R",
+   "type": "object",
+   "properties": {
+    "slot": {
+     "description": "`P`, `Q`, `W`, `E` or `R`",
+     "type": "string",
+     "enum": [
+      "P",
+      "Q",
+      "W",
+      "E",
+      "R"
+     ]
+    },
+    "spell": {
+     "description": "Name of the spell in the bin file",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "description": {
+     "description": "The text with its numbers. Translated",
+     "type": "string"
+    },
+    "details": {
+     "description": "The extra lines the game shows while you hold Shift",
+     "type": "string"
+    },
+    "ranks": {
+     "description": "How many ranks it has: 1 for passives",
+     "type": "integer"
+    },
+    "cooldown": {
+     "description": "Per rank. Left out when there is none",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "cost": {
+     "description": "Per rank. Left out when there is none",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "range": {
+     "description": "Per rank. Left out when there is none",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "costText": {
+     "description": "\"55/65/75/85/95 Mana\"",
+     "type": "string"
+    },
+    "charges": {
+     "description": "How many can be stored, per rank",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "recharge": {
+     "description": "Seconds until the next one is stored, per rank",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "shapes": {
+     "description": "The same key in another form: Nidalee as a cougar, Hwei's nine spells",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueAbilityHistory"
+     }
+    }
+   },
+   "required": [
+    "slot",
+    "spell",
+    "name",
+    "description",
+    "ranks"
+   ]
+  }
+ }
+}

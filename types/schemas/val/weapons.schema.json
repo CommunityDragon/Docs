@@ -1,0 +1,102 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/val/weapons.schema.json",
+ "title": "ValorantWeaponsFile",
+ "description": "Weapons. See https://www.communitydragon.org/docs/games/valorant-agents",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game that the file is from",
+   "type": "string"
+  },
+  "weapons": {
+   "description": "Weapons",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/ValorantWeapon"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "weapons"
+ ],
+ "$defs": {
+  "ValorantWeapon": {
+   "description": "Weapons. See https://www.communitydragon.org/docs/games/valorant-agents#weapons",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The game's own name for it, in small letters and the same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "asset": {
+     "description": "The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them",
+     "type": "string"
+    },
+    "class": {
+     "description": "`id` (`sidearm`, `smg`, `shotgun`, `rifle`, `sniper`, `heavy` or `melee`) and `name`",
+     "$ref": "#/$defs/ValorantWeaponClass"
+    },
+    "skin": {
+     "description": "The id of the skin it comes with",
+     "type": "string"
+    },
+    "picture": {
+     "description": "The weapon in colour",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "icon": {
+     "description": "A small white picture",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "asset",
+    "class",
+    "skin",
+    "picture",
+    "icon"
+   ]
+  },
+  "ValorantWeaponClass": {
+   "description": "`id` (`sidearm`, `smg`, `shotgun`, `rifle`, `sniper`, `heavy` or `melee`) and `name`",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "`sidearm`, `smg`, `shotgun`, `rifle`, `sniper`, `heavy` or `melee`",
+     "type": "string",
+     "enum": [
+      "sidearm",
+      "smg",
+      "shotgun",
+      "rifle",
+      "sniper",
+      "heavy",
+      "melee"
+     ]
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "name"
+   ]
+  }
+ }
+}

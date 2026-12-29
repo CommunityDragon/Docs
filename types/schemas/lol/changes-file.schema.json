@@ -1,0 +1,63 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lol/changes-file.schema.json",
+ "title": "LeagueFileChanges",
+ "description": "Which patches touched a file. See https://www.communitydragon.org/docs/league/changes#which-patches-touched-a-file",
+ "type": "object",
+ "properties": {
+  "path": {
+   "description": "The path you asked for",
+   "type": "string"
+  },
+  "since": {
+   "description": "The oldest patch that was looked at",
+   "type": "string"
+  },
+  "patches": {
+   "description": "The patches that touched the file, newest first. Empty when none did, also for a path that never existed",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LeagueFileChange"
+   }
+  }
+ },
+ "required": [
+  "path",
+  "since",
+  "patches"
+ ],
+ "$defs": {
+  "LeagueFileChange": {
+   "description": "Which patches touched a file. See https://www.communitydragon.org/docs/league/changes#which-patches-touched-a-file",
+   "type": "object",
+   "properties": {
+    "patch": {
+     "description": "The patch, or `pbe`",
+     "type": "string"
+    },
+    "fate": {
+     "description": "`added`, `changed`, `moved` or `removed`",
+     "type": "string",
+     "enum": [
+      "added",
+      "changed",
+      "moved",
+      "removed"
+     ]
+    },
+    "from": {
+     "description": "For a moved file, the path it had before. The older patches in the list are about that path",
+     "type": "string"
+    },
+    "to": {
+     "description": "For a path that a file left, where the file went",
+     "type": "string"
+    }
+   },
+   "required": [
+    "patch",
+    "fate"
+   ]
+  }
+ }
+}

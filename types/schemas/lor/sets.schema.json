@@ -1,0 +1,62 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lor/sets.schema.json",
+ "title": "RuneterraSetsFile",
+ "description": "Regions and sets with their icons. See https://www.communitydragon.org/docs/games/runeterra-cards",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game that the file is from",
+   "type": "string"
+  },
+  "sets": {
+   "description": "Regions and sets with their icons",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/RuneterraSet"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "sets"
+ ],
+ "$defs": {
+  "RuneterraSet": {
+   "description": "A set. See https://www.communitydragon.org/docs/games/runeterra-cards#regions-sets-and-words",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "code": {
+     "description": "`03`, the first two characters in the codes of its cards",
+     "type": "string"
+    },
+    "isListed": {
+     "description": "Players see it in the lists of the game",
+     "type": "boolean"
+    },
+    "icon": {
+     "description": "Path of a picture",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "code",
+    "isListed",
+    "icon"
+   ]
+  }
+ }
+}

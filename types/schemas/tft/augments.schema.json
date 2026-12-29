@@ -1,0 +1,100 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/tft/augments.schema.json",
+ "title": "TftAugmentsFile",
+ "description": "Augments with their tier. See https://www.communitydragon.org/docs/games/tft-numbers",
+ "type": "object",
+ "properties": {
+  "set": {
+   "description": "The number of the set",
+   "type": "integer"
+  },
+  "augments": {
+   "description": "Augments with their tier",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TftAugment"
+   }
+  }
+ },
+ "required": [
+  "set",
+  "augments"
+ ],
+ "$defs": {
+  "TftAugment": {
+   "description": "Augments. See https://www.communitydragon.org/docs/games/tft-numbers#augments",
+   "type": "object",
+   "properties": {
+    "key": {
+     "description": "A short name, the same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "id": {
+     "description": "What the Riot API and the big data file call it",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "icon": {
+     "description": "Path of the picture",
+     "type": "string"
+    },
+    "tier": {
+     "description": "`silver`, `gold` or `prismatic`",
+     "type": "string",
+     "enum": [
+      "silver",
+      "gold",
+      "prismatic"
+     ]
+    },
+    "traits": {
+     "description": "Keys of the traits it is for",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "description": {
+     "description": "The text with its numbers. `90/135/200` are the numbers of one, two and three stars",
+     "type": "string"
+    },
+    "markup": {
+     "description": "The same with the game's own tags, for colours, and a tag around every number",
+     "type": "string"
+    },
+    "values": {
+     "description": "Every number by the name the game has for it: a list with one number, or one for each star",
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "live": {
+     "description": "Placeholders only a running match can fill, such as damage that grows with the stage. They are still in the text, as `@Name@`",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "key",
+    "id",
+    "name",
+    "icon",
+    "tier",
+    "traits",
+    "description",
+    "markup",
+    "values"
+   ]
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/val/maps.schema.json",
+ "title": "ValorantMapsFile",
+ "description": "Maps and game modes. See https://www.communitydragon.org/docs/games/valorant-agents",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game that the file is from",
+   "type": "string"
+  },
+  "maps": {
+   "description": "Maps and game modes",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/ValorantMap"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "maps"
+ ],
+ "$defs": {
+  "ValorantMap": {
+   "description": "A map. See https://www.communitydragon.org/docs/games/valorant-agents#maps-and-modes",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The game's own name for it, in small letters and the same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "asset": {
+     "description": "The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them",
+     "type": "string"
+    },
+    "coordinates": {
+     "description": "As on the loading screen. Empty for the small maps",
+     "type": "string"
+    },
+    "picture": {
+     "description": "The loading screen",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "background": {
+     "description": "The picture behind the lobby",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "preview": {
+     "description": "A narrow picture for lists",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "minimap": {
+     "description": "The map from above",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "asset",
+    "coordinates",
+    "picture",
+    "background",
+    "preview",
+    "minimap"
+   ]
+  }
+ }
+}

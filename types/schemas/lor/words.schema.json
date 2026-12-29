@@ -1,0 +1,57 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lor/words.schema.json",
+ "title": "RuneterraWordsFile",
+ "description": "What types, rarities, subtypes, formats, play styles and difficulties are called. See https://www.communitydragon.org/docs/games/runeterra-cards",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game that the file is from",
+   "type": "string"
+  },
+  "words": {
+   "description": "What types, rarities, subtypes, formats, play styles and difficulties are called",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/RuneterraWord"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "words"
+ ],
+ "$defs": {
+  "RuneterraWord": {
+   "description": "A word. See https://www.communitydragon.org/docs/games/runeterra-cards#regions-sets-and-words",
+   "type": "object",
+   "properties": {
+    "kind": {
+     "description": "`types`, `rarities`, `subtypes`, `formats`, `playStyles` or `difficulties`",
+     "type": "string",
+     "enum": [
+      "types",
+      "rarities",
+      "subtypes",
+      "formats",
+      "playStyles",
+      "difficulties"
+     ]
+    },
+    "id": {
+     "description": "The word as it is in the other files, such as `Yordle`",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind",
+    "id",
+    "name"
+   ]
+  }
+ }
+}

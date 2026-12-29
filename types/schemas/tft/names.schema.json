@@ -1,0 +1,78 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/tft/names.schema.json",
+ "title": "TftNamesFile",
+ "description": "Only the names of all of them, for a search box. See https://www.communitydragon.org/docs/games/tft-numbers",
+ "type": "object",
+ "properties": {
+  "set": {
+   "description": "The number of the set",
+   "type": "integer"
+  },
+  "names": {
+   "description": "Only the names of all of them, for a search box",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TftName"
+   }
+  }
+ },
+ "required": [
+  "set",
+  "names"
+ ],
+ "$defs": {
+  "TftName": {
+   "description": "Names. See https://www.communitydragon.org/docs/games/tft-numbers#names",
+   "type": "object",
+   "properties": {
+    "kind": {
+     "description": "`champion`, `ability`, `trait`, `item` or `augment`",
+     "type": "string",
+     "enum": [
+      "champion",
+      "ability",
+      "trait",
+      "item",
+      "augment"
+     ]
+    },
+    "key": {
+     "description": "Its key in the other files. An ability has the key of its champion",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "english": {
+     "description": "The English name, when it is a different one",
+     "type": "string"
+    },
+    "about": {
+     "description": "The traits of a champion, or the champion of an ability",
+     "type": "string"
+    },
+    "tier": {
+     "description": "Only for augments",
+     "type": "string",
+     "enum": [
+      "silver",
+      "gold",
+      "prismatic"
+     ]
+    },
+    "icon": {
+     "description": "Path of the picture",
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind",
+    "key",
+    "name",
+    "icon"
+   ]
+  }
+ }
+}

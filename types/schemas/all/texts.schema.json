@@ -1,0 +1,24 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/all/texts.schema.json",
+ "title": "Texts",
+ "description": "All texts of League, about 33 MB. See https://www.communitydragon.org/docs/league/tooltips",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game's own text format",
+   "type": "integer"
+  },
+  "entries": {
+   "description": "Every text by its key",
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "entries"
+ ]
+}

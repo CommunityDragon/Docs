@@ -1,0 +1,213 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/tft/champions.schema.json",
+ "title": "TftChampionsFile",
+ "description": "Champions with the stats and the ability for one, two and three stars. See https://www.communitydragon.org/docs/games/tft-numbers",
+ "type": "object",
+ "properties": {
+  "set": {
+   "description": "The number of the set",
+   "type": "integer"
+  },
+  "champions": {
+   "description": "Champions with the stats and the ability for one, two and three stars",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TftChampion"
+   }
+  }
+ },
+ "required": [
+  "set",
+  "champions"
+ ],
+ "$defs": {
+  "TftChampion": {
+   "description": "Champions. See https://www.communitydragon.org/docs/games/tft-numbers#champions",
+   "type": "object",
+   "properties": {
+    "key": {
+     "description": "A short name, the same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "id": {
+     "description": "What the Riot API and the big data file call it",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "cost": {
+     "description": "In gold",
+     "type": "integer"
+    },
+    "copies": {
+     "description": "How many of it all players share. It can be `null`: set 18 has champions with a second form that the shop never offers, such as Elise's spider",
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "role": {
+     "description": "`APCaster`, `ADTank`…",
+     "type": "string"
+    },
+    "traits": {
+     "description": "Keys of its traits",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "icon": {
+     "description": "Paths of the pictures",
+     "type": "string"
+    },
+    "portrait": {
+     "description": "Paths of the pictures",
+     "type": "string"
+    },
+    "splash": {
+     "description": "Paths of the pictures",
+     "type": "string"
+    },
+    "stats": {
+     "description": "Its base stats",
+     "$ref": "#/$defs/TftChampionStats"
+    },
+    "ability": {
+     "description": "Its ability: `name`, `icon` and the text",
+     "$ref": "#/$defs/TftChampionAbility"
+    }
+   },
+   "required": [
+    "key",
+    "id",
+    "name",
+    "cost",
+    "copies",
+    "role",
+    "traits",
+    "icon",
+    "portrait",
+    "splash",
+    "stats",
+    "ability"
+   ]
+  },
+  "TftChampionStats": {
+   "description": "Champions. See https://www.communitydragon.org/docs/games/tft-numbers#champions",
+   "type": "object",
+   "properties": {
+    "health": {
+     "description": "For one, two and three stars. `null` for the few whose health is not in the files, such as Tibbers",
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "type": "number"
+     }
+    },
+    "attackDamage": {
+     "description": "For one, two and three stars",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "attackSpeed": {
+     "description": "Attacks per second",
+     "type": "number"
+    },
+    "armor": {
+     "description": "The same for any number of stars",
+     "type": "number"
+    },
+    "magicResist": {
+     "description": "The same for any number of stars",
+     "type": "number"
+    },
+    "mana": {
+     "description": "What a cast needs",
+     "type": "number"
+    },
+    "startingMana": {
+     "description": "What it starts a round with",
+     "type": "number"
+    },
+    "range": {
+     "description": "In hexes",
+     "type": "number"
+    },
+    "critChance": {
+     "description": "`0.25` is 25%",
+     "type": "number"
+    },
+    "critDamage": {
+     "description": "`1.4` is 140%",
+     "type": "number"
+    }
+   },
+   "required": [
+    "health",
+    "attackDamage",
+    "attackSpeed",
+    "armor",
+    "magicResist",
+    "mana",
+    "startingMana",
+    "range",
+    "critChance",
+    "critDamage"
+   ]
+  },
+  "TftChampionAbility": {
+   "description": "Its ability: `name`, `icon` and the text",
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "icon": {
+     "description": "Path of the picture",
+     "type": "string"
+    },
+    "description": {
+     "description": "The text with its numbers. `90/135/200` are the numbers of one, two and three stars",
+     "type": "string"
+    },
+    "markup": {
+     "description": "The same with the game's own tags, for colours, and a tag around every number",
+     "type": "string"
+    },
+    "values": {
+     "description": "Every number by the name the game has for it: a list with one number, or one for each star",
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "live": {
+     "description": "Placeholders only a running match can fill, such as damage that grows with the stage. They are still in the text, as `@Name@`",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "name",
+    "icon",
+    "description",
+    "markup",
+    "values"
+   ]
+  }
+ }
+}

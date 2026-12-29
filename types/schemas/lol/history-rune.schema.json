@@ -1,0 +1,69 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lol/history-rune.schema.json",
+ "title": "LeagueRuneHistory",
+ "description": "A rune. See https://www.communitydragon.org/docs/league/history",
+ "type": "object",
+ "properties": {
+  "first": {
+   "description": "The oldest patch there is anything of in this language",
+   "type": "string"
+  },
+  "versions": {
+   "description": "One for each patch that changed something, the newest first",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LeagueRuneHistoryVersion"
+   }
+  }
+ },
+ "required": [
+  "first",
+  "versions"
+ ],
+ "$defs": {
+  "LeagueRuneHistoryVersion": {
+   "description": "One for each patch that changed something, the newest first",
+   "type": "object",
+   "properties": {
+    "patch": {
+     "description": "The first patch with these numbers and texts. They stay until the next entry above",
+     "type": "string"
+    },
+    "data": {
+     "description": "What it was. `null` when the patch did not have it, for example an item that was taken out",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/LeagueRuneHistoryData"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "patch",
+    "data"
+   ]
+  },
+  "LeagueRuneHistoryData": {
+   "description": "What it was. `null` when the patch did not have it, for example an item that was taken out",
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "description": {
+     "description": "The text with its numbers. Empty for items that only give stats",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "description"
+   ]
+  }
+ }
+}

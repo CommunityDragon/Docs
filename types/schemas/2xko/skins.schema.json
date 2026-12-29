@@ -1,0 +1,152 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/2xko/skins.schema.json",
+ "title": "TwoXkoSkinsFile",
+ "description": "Skins with their colours. See https://www.communitydragon.org/docs/games/2xko-fighters",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game that the file is from",
+   "type": "string"
+  },
+  "skins": {
+   "description": "Skins with their colours",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TwoXkoSkin"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "skins"
+ ],
+ "$defs": {
+  "TwoXkoSkin": {
+   "description": "Skins. See https://www.communitydragon.org/docs/games/2xko-fighters#skins",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "itemId": {
+     "description": "The game's own number for it. It never changes",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "description": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "fighter": {
+     "description": "The id of the fighter",
+     "type": "string"
+    },
+    "rarity": {
+     "description": "`common`, `uncommon`, `rare`, `epic`, `legendary`, `mythic` or `ultimate`",
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "common",
+      "uncommon",
+      "rare",
+      "epic",
+      "legendary",
+      "mythic",
+      "ultimate",
+      null
+     ]
+    },
+    "isBase": {
+     "description": "The one a fighter comes with",
+     "type": "boolean"
+    },
+    "picture": {
+     "description": "Path of a picture",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "colours": {
+     "description": "The same skin in other colours",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TwoXkoSkinColour"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "itemId",
+    "name",
+    "description",
+    "fighter",
+    "rarity",
+    "isBase",
+    "picture",
+    "colours"
+   ]
+  },
+  "TwoXkoSkinColour": {
+   "description": "A colour. See https://www.communitydragon.org/docs/games/2xko-fighters#skins",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "itemId": {
+     "description": "The game's own number for it. It never changes",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "isDefault": {
+     "description": "The skin as it is",
+     "type": "boolean"
+    },
+    "rarity": {
+     "description": "As for the skin",
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "common",
+      "uncommon",
+      "rare",
+      "epic",
+      "legendary",
+      "mythic",
+      "ultimate",
+      null
+     ]
+    },
+    "picture": {
+     "description": "Only the first colour and a few others have one",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "itemId",
+    "name",
+    "isDefault",
+    "rarity",
+    "picture"
+   ]
+  }
+ }
+}

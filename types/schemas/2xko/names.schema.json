@@ -1,0 +1,88 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/2xko/names.schema.json",
+ "title": "TwoXkoNamesFile",
+ "description": "Only the names of everything, for a search box. See https://www.communitydragon.org/docs/games/2xko-fighters",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game that the file is from",
+   "type": "string"
+  },
+  "names": {
+   "description": "Only the names of everything, for a search box",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TwoXkoName"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "names"
+ ],
+ "$defs": {
+  "TwoXkoName": {
+   "description": "Names. See https://www.communitydragon.org/docs/games/2xko-fighters#names",
+   "type": "object",
+   "properties": {
+    "kind": {
+     "description": "`fighter`, `move`, `skin`, `taunt`, `sticker`, `card`, `title`, `clothes`, `emote`, `finisher`, `stage` or `fuse`",
+     "type": "string",
+     "enum": [
+      "fighter",
+      "move",
+      "skin",
+      "taunt",
+      "sticker",
+      "card",
+      "title",
+      "clothes",
+      "emote",
+      "finisher",
+      "stage",
+      "fuse"
+     ]
+    },
+    "key": {
+     "description": "Its `id` in the other files. For a move with the fighter in front: `ahri/foxfire_blast`",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "english": {
+     "description": "The English name, when it is a different one",
+     "type": "string"
+    },
+    "about": {
+     "description": "The nickname of a fighter, or the fighter something belongs to",
+     "type": "string"
+    },
+    "tier": {
+     "description": "The rarity",
+     "type": "string",
+     "enum": [
+      "common",
+      "uncommon",
+      "rare",
+      "epic",
+      "legendary",
+      "mythic",
+      "ultimate"
+     ]
+    },
+    "icon": {
+     "description": "Path of a picture",
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind",
+    "key",
+    "name"
+   ]
+  }
+ }
+}

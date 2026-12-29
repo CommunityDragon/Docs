@@ -1,0 +1,83 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lor/names.schema.json",
+ "title": "RuneterraNamesFile",
+ "description": "Only the names of everything, for a search box. See https://www.communitydragon.org/docs/games/runeterra-cards",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game that the file is from",
+   "type": "string"
+  },
+  "names": {
+   "description": "Only the names of everything, for a search box",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/RuneterraName"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "names"
+ ],
+ "$defs": {
+  "RuneterraName": {
+   "description": "Names. See https://www.communitydragon.org/docs/games/runeterra-cards#names",
+   "type": "object",
+   "properties": {
+    "kind": {
+     "description": "`champion`, `card`, `relic`, `power`, `item`, `rune`, `keyword` or `adventure`",
+     "type": "string",
+     "enum": [
+      "champion",
+      "card",
+      "relic",
+      "power",
+      "item",
+      "rune",
+      "keyword",
+      "adventure"
+     ]
+    },
+    "key": {
+     "description": "Its `id` in the other files",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "english": {
+     "description": "The English name, when it is a different one",
+     "type": "string"
+    },
+    "about": {
+     "description": "The title of a champion, the regions of a card, the champions of a relic or power, or the boss of an adventure",
+     "type": "string"
+    },
+    "tier": {
+     "description": "The rarity: `common`, `rare`, `epic`, `champion`, `legendary` or `special`",
+     "type": "string",
+     "enum": [
+      "common",
+      "rare",
+      "epic",
+      "champion",
+      "legendary",
+      "special"
+     ]
+    },
+    "icon": {
+     "description": "Path of a picture",
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind",
+    "key",
+    "name"
+   ]
+  }
+ }
+}

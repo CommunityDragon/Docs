@@ -1,0 +1,80 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lol/history-augment.schema.json",
+ "title": "LeagueAugmentHistory",
+ "description": "An augment. See https://www.communitydragon.org/docs/league/history",
+ "type": "object",
+ "properties": {
+  "first": {
+   "description": "The oldest patch there is anything of in this language",
+   "type": "string"
+  },
+  "versions": {
+   "description": "One for each patch that changed something, the newest first",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LeagueAugmentHistoryVersion"
+   }
+  }
+ },
+ "required": [
+  "first",
+  "versions"
+ ],
+ "$defs": {
+  "LeagueAugmentHistoryVersion": {
+   "description": "A version. See https://www.communitydragon.org/docs/league/history#fields",
+   "type": "object",
+   "properties": {
+    "patch": {
+     "description": "The first patch with these numbers and texts. They stay until the next entry above",
+     "type": "string"
+    },
+    "data": {
+     "description": "What it was. `null` when the patch did not have it, for example an item that was taken out",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/LeagueAugmentHistoryData"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "patch",
+    "data"
+   ]
+  },
+  "LeagueAugmentHistoryData": {
+   "description": "What it was. `null` when the patch did not have it, for example an item that was taken out",
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "rarity": {
+     "description": "`silver`, `gold`, `prismatic` or `eventchoice`",
+     "type": "string",
+     "enum": [
+      "silver",
+      "gold",
+      "prismatic",
+      "eventchoice"
+     ]
+    },
+    "description": {
+     "description": "The text with its numbers. Empty for items that only give stats",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "rarity",
+    "description"
+   ]
+  }
+ }
+}

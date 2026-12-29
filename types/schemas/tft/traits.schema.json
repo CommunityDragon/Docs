@@ -1,0 +1,148 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/tft/traits.schema.json",
+ "title": "TftTraitsFile",
+ "description": "Traits with what each level does. See https://www.communitydragon.org/docs/games/tft-numbers",
+ "type": "object",
+ "properties": {
+  "set": {
+   "description": "The number of the set",
+   "type": "integer"
+  },
+  "traits": {
+   "description": "Traits with what each level does",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TftTrait"
+   }
+  }
+ },
+ "required": [
+  "set",
+  "traits"
+ ],
+ "$defs": {
+  "TftTrait": {
+   "description": "Traits. See https://www.communitydragon.org/docs/games/tft-numbers#traits",
+   "type": "object",
+   "properties": {
+    "key": {
+     "description": "A short name, the same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "id": {
+     "description": "What the Riot API and the big data file call it",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "icon": {
+     "description": "Path of the picture. It is white on a transparent background",
+     "type": "string"
+    },
+    "isUnique": {
+     "description": "It belongs to a single champion",
+     "type": "boolean"
+    },
+    "description": {
+     "description": "The whole text",
+     "type": "string"
+    },
+    "intro": {
+     "description": "The text without what each level does",
+     "type": "string"
+    },
+    "levels": {
+     "description": "What it does with more and more champions",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TftTraitLevel"
+     }
+    },
+    "champions": {
+     "description": "Keys of the champions that have it",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "key",
+    "id",
+    "name",
+    "icon",
+    "isUnique",
+    "description",
+    "intro",
+    "levels",
+    "champions"
+   ]
+  },
+  "TftTraitLevel": {
+   "description": "A level. See https://www.communitydragon.org/docs/games/tft-numbers#traits",
+   "type": "object",
+   "properties": {
+    "units": {
+     "description": "How many it takes",
+     "type": "integer"
+    },
+    "upTo": {
+     "description": "The last number before the next level, `null` for the highest",
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "counts": {
+     "description": "`champions`, or `stars` for a trait that counts the stars of its champions",
+     "type": "string",
+     "enum": [
+      "champions",
+      "stars"
+     ]
+    },
+    "style": {
+     "description": "`bronze`, `silver`, `gold`, `prismatic` or `unique`",
+     "type": "string",
+     "enum": [
+      "bronze",
+      "silver",
+      "gold",
+      "prismatic",
+      "unique"
+     ]
+    },
+    "description": {
+     "description": "What this level does",
+     "type": "string"
+    },
+    "markup": {
+     "description": "What this level does",
+     "type": "string"
+    },
+    "values": {
+     "description": "Its numbers",
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    }
+   },
+   "required": [
+    "units",
+    "upTo",
+    "counts",
+    "style",
+    "description",
+    "markup",
+    "values"
+   ]
+  }
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/all/text-changes.schema.json",
+ "title": "TextChanges",
+ "description": "New texts in a patch. See https://www.communitydragon.org/docs/league/tooltips#new-texts-in-a-patch",
+ "type": "object",
+ "properties": {
+  "from": {
+   "description": "The two patches that are compared",
+   "type": "string"
+  },
+  "to": {
+   "description": "The two patches that are compared",
+   "type": "string"
+  },
+  "added": {
+   "description": "New texts by their key",
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
+  },
+  "changed": {
+   "description": "For each key the text before and after: `from` and `to`",
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/TextChangesChanged"
+   }
+  },
+  "removed": {
+   "description": "Texts that are gone",
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
+  }
+ },
+ "required": [
+  "from",
+  "to",
+  "added",
+  "changed",
+  "removed"
+ ],
+ "$defs": {
+  "TextChangesChanged": {
+   "description": "For each key the text before and after: `from` and `to`",
+   "type": "object",
+   "properties": {
+    "from": {
+     "description": "For each key the text before and after: `from` and `to`",
+     "type": "string"
+    },
+    "to": {
+     "description": "For each key the text before and after: `from` and `to`",
+     "type": "string"
+    }
+   },
+   "required": [
+    "from",
+    "to"
+   ]
+  }
+ }
+}

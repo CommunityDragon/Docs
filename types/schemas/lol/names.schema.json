@@ -1,0 +1,75 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lol/names.schema.json",
+ "title": "LeagueNamesFile",
+ "description": "Find things by name. See https://www.communitydragon.org/docs/league/README",
+ "type": "object",
+ "properties": {
+  "names": {
+   "description": "Find things by name",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LeagueName"
+   }
+  }
+ },
+ "required": [
+  "names"
+ ],
+ "$defs": {
+  "LeagueName": {
+   "description": "Fields. See https://www.communitydragon.org/docs/league/names#fields",
+   "type": "object",
+   "properties": {
+    "kind": {
+     "description": "`champion`, `ability`, `item`, `rune` or `augment`",
+     "type": "string",
+     "enum": [
+      "champion",
+      "ability",
+      "item",
+      "rune",
+      "augment"
+     ]
+    },
+    "key": {
+     "description": "What it is called in the other files: `ahri`, or the id of an item, rune or augment. An ability has the key of its champion",
+     "type": "string"
+    },
+    "slot": {
+     "description": "Only for abilities: `P` for the passive, `Q`, `W`, `E` or `R`",
+     "type": "string",
+     "enum": [
+      "P",
+      "Q",
+      "W",
+      "E",
+      "R"
+     ]
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "english": {
+     "description": "The English name, when it is a different one",
+     "type": "string"
+    },
+    "about": {
+     "description": "A champion's title, the champion of an ability, or the tree of a rune",
+     "type": "string"
+    },
+    "icon": {
+     "description": "Path of the picture in the patch folder",
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind",
+    "key",
+    "name",
+    "icon"
+   ]
+  }
+ }
+}

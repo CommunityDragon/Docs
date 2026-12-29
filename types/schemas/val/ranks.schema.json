@@ -1,0 +1,73 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/val/ranks.schema.json",
+ "title": "ValorantRanksFile",
+ "description": "Ranks, from Unranked to Radiant. See https://www.communitydragon.org/docs/games/valorant-agents",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game that the file is from",
+   "type": "string"
+  },
+  "ranks": {
+   "description": "Ranks, from Unranked to Radiant",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/ValorantRank"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "ranks"
+ ],
+ "$defs": {
+  "ValorantRank": {
+   "description": "Ranks. See https://www.communitydragon.org/docs/games/valorant-agents#ranks",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "`gold_2`",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated. The game writes it in capitals",
+     "type": "string"
+    },
+    "number": {
+     "description": "The number the game counts with, from 0 for Unranked to 27 for Radiant. 1 and 2 are not used",
+     "type": "integer"
+    },
+    "picture": {
+     "description": "Path of a picture",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "up": {
+     "description": "A triangle of an act rank that points up or down. Unranked has none",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "down": {
+     "description": "A triangle of an act rank that points up or down. Unranked has none",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "number",
+    "picture",
+    "up",
+    "down"
+   ]
+  }
+ }
+}
