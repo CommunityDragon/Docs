@@ -61,6 +61,7 @@ order: 2
 - [`versions.json` 和订阅源](getting-started/patches.md#怎样知道新版本已经准备好)会告诉你新版本和我们整理的文件什么时候准备好。
 - [各种编程语言的类型](types.md)：我们整理的文件的全部字段，有现成的 TypeScript 类型，也有可以生成 C#、Python、Go 等语言代码的 schema。
 - [密钥和登录](accounts.md)：用密钥统计自己的请求次数，或者让用户用 CommunityDragon 账号登录你的网站。使用文件本身仍然不需要密钥和账号。
+- 其他游戏的[文件夹列表](getting-started/hosts.md#用-json-获取文件夹内容)现在也包含整理好的文件和 3D 模型：[`/json/tft/latest/cdragon/models/`](https://static.communitydragon.org/json/tft/latest/cdragon/models/)。
 
 ## 2026 年 12 月 28 日
 
