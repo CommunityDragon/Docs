@@ -264,6 +264,8 @@ Put a file's path below the patch folder behind `https://explore.communitydragon
 | [`history/champions/aphelios19.json`](https://explore.communitydragon.org/changes/tft/history/champions/aphelios19.json) | Every patch that changed Aphelios in set 19 |
 | [`champions.json`](https://explore.communitydragon.org/changes/tft/champions.json) | The champions of every set in these files, the newest set first |
 
+The patches before `18.7` are those of League, from the time TFT was a part of its client: [`12.5.json`](https://explore.communitydragon.org/changes/tft/12.5.json) compares TFT in 12.5 and 12.4. They go from `10.20` to `16.16`, see [earlier sets](../games/tft-numbers.md#earlier-sets). The first patch of a new set only lists what is new and counts what is gone, because two sets have hardly a number in common.
+
 There is no list of files for TFT. These things are different from League:
 
 - The kinds are `champions`, `traits`, `items` and `augments`. Each entry has a `key` and no `id`, and `history/` has its file under that key.

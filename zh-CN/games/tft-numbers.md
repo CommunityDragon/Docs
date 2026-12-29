@@ -12,7 +12,7 @@ order: 1.5
 变为蜘蛛形态，获得280/330/400 (法术加成)生命值。
 ```
 
-`19.1` 起的每个版本以及 `18.7` 的 `cdragon/` 里都有这些文件。explore 上的[云顶之弈英雄与羁绊](https://explore.communitydragon.cn/tft/latest/?view=tftset)可以直接查看这些内容。
+`19.1` 起的每个版本以及 `18.7` 的 `cdragon/` 里都有这些文件。[第 4 至 17 赛季](#以前的赛季)也有，但地址不同。explore 上的[云顶之弈英雄与羁绊](https://explore.communitydragon.cn/tft/latest/?view=tftset)可以直接查看这些内容。
 
 只需要一张图片或一个条目时，可以用名称组成[短链接](../cdn.md#云顶之弈)：[`cdn.communitydragon.org/tft/latest/champion/ahri/square`](https://cdn.communitydragon.org/tft/latest/champion/ahri/square)。
 
@@ -256,6 +256,50 @@ rules.stages[2 - 1].rounds[3]; // "carousel"，即 2-4 回合
 <img style="filter: url(#gold)" alt="值得等待"
   src="https://static.communitydragon.org/tft/latest/tft/plugins/gamefeatures/augment_shared/content/worththewait/t_augmenticon_worththewait.png">
 ```
+
+## 以前的赛季
+
+第 17 赛季以前，云顶之弈在英雄联盟客户端里进行。从 `10.19` 到 `16.16`，每个英雄联盟版本在 raw 上都有当时赛季的同样文件：
+
+```text
+https://raw.communitydragon.org/12.4/cdragon/tft/champions/zh_cn.json
+```
+
+`traits`、`items`、`augments`（第 6 赛季起）、`names` 和 `rules.json` 也有。语言包括现在的 20 种，以及英雄联盟当时支持的其他语言。
+
+| 赛季 | 名称 | 版本 | 最后一个版本 |
+| --- | --- | --- | --- |
+| 17 | 星神 | 16.8 – 16.16 | [页面](https://explore.communitydragon.cn/lol/16.16/?view=tftset), [文件](https://raw.communitydragon.org/16.16/cdragon/tft/champions/zh_cn.json) |
+| 16 | 英雄联盟传奇 | 15.24 – 16.7 | [页面](https://explore.communitydragon.cn/lol/16.7/?view=tftset), [文件](https://raw.communitydragon.org/16.7/cdragon/tft/champions/zh_cn.json) |
+| 15 | 天下无双格斗大赛 | 15.15 – 15.23 | [页面](https://explore.communitydragon.cn/lol/15.23/?view=tftset), [文件](https://raw.communitydragon.org/15.23/cdragon/tft/champions/zh_cn.json) |
+| 14 | 赛博之城 | 15.7 – 15.14 | [页面](https://explore.communitydragon.cn/lol/15.14/?view=tftset), [文件](https://raw.communitydragon.org/15.14/cdragon/tft/champions/zh_cn.json) |
+| 13 | 双城之战2 | 14.23 – 15.6 | [页面](https://explore.communitydragon.cn/lol/15.6/?view=tftset), [文件](https://raw.communitydragon.org/15.6/cdragon/tft/champions/zh_cn.json) |
+| 12 | 魔法大乱斗 | 14.15 – 14.22 | [页面](https://explore.communitydragon.cn/lol/14.22/?view=tftset), [文件](https://raw.communitydragon.org/14.22/cdragon/tft/champions/zh_cn.json) |
+| 11 | 画中灵 | 14.6 – 14.14 | [页面](https://explore.communitydragon.cn/lol/14.14/?view=tftset), [文件](https://raw.communitydragon.org/14.14/cdragon/tft/champions/zh_cn.json) |
+| 10 | 强音争霸 | 13.23 – 14.5 | [页面](https://explore.communitydragon.cn/lol/14.5/?view=tftset), [文件](https://raw.communitydragon.org/14.5/cdragon/tft/champions/zh_cn.json) |
+| 9.5 | 志逐天际 | 13.18 – 13.22 | [页面](https://explore.communitydragon.cn/lol/13.22/?view=tftset), [文件](https://raw.communitydragon.org/13.22/cdragon/tft/champions/zh_cn.json) |
+| 9 | 符文大陆传说 | 13.12 – 13.17 | [页面](https://explore.communitydragon.cn/lol/13.17/?view=tftset), [文件](https://raw.communitydragon.org/13.17/cdragon/tft/champions/zh_cn.json) |
+| 8.5 | 铲铲市危机！！ | 13.6 – 13.11 | [页面](https://explore.communitydragon.cn/lol/13.11/?view=tftset), [文件](https://raw.communitydragon.org/13.11/cdragon/tft/champions/zh_cn.json) |
+| 8 | 怪兽来袭！ | 12.23 – 13.5 | [页面](https://explore.communitydragon.cn/lol/13.5/?view=tftset), [文件](https://raw.communitydragon.org/13.5/cdragon/tft/champions/zh_cn.json) |
+| 7.5 | 隐秘海域 | 12.17 – 12.22 | [页面](https://explore.communitydragon.cn/lol/12.22/?view=tftset), [文件](https://raw.communitydragon.org/12.22/cdragon/tft/champions/zh_cn.json) |
+| 7 | 巨龙之境 | 12.11 – 12.16 | [页面](https://explore.communitydragon.cn/lol/12.16/?view=tftset), [文件](https://raw.communitydragon.org/12.16/cdragon/tft/champions/zh_cn.json) |
+| 6.5 | 霓虹之夜 | 12.4 – 12.10 | [页面](https://explore.communitydragon.cn/lol/12.10/?view=tftset), [文件](https://raw.communitydragon.org/12.10/cdragon/tft/champions/zh_cn.json) |
+| 6 | 双城之战 | 11.22 – 12.3 | [页面](https://explore.communitydragon.cn/lol/12.3/?view=tftset), [文件](https://raw.communitydragon.org/12.3/cdragon/tft/champions/zh_cn.json) |
+| 5.5 | 英雄之黎明 | 11.15 – 11.21 | [页面](https://explore.communitydragon.cn/lol/11.21/?view=tftset), [文件](https://raw.communitydragon.org/11.21/cdragon/tft/champions/zh_cn.json) |
+| 5 | 光明与黑暗 | 11.9 – 11.14 | [页面](https://explore.communitydragon.cn/lol/11.14/?view=tftset), [文件](https://raw.communitydragon.org/11.14/cdragon/tft/champions/zh_cn.json) |
+| 4.5 | 瑞兽闹新春 | 11.2 – 11.8 | [页面](https://explore.communitydragon.cn/lol/11.8/?view=tftset), [文件](https://raw.communitydragon.org/11.8/cdragon/tft/champions/zh_cn.json) |
+| 4 | 命运之轮 | 10.19 – 11.1 | [页面](https://explore.communitydragon.cn/lol/11.1/?view=tftset), [文件](https://raw.communitydragon.org/11.1/cdragon/tft/champions/zh_cn.json) |
+
+没有 `12.24` 和 `13.2` 的文件，也没有第 1 至 3 赛季和 `18.1` 至 `18.6` 的文件。图片在 `https://raw.communitydragon.org/12.4/game/` 加 `icon`。
+
+拳头当时的文件内容较少，所以有些地方不同：
+
+- `rules.json` 没有 `player`、`experience`、`sellsFor` 和 `damage`，`income` 里没有 `rounds`。从 `10.22` 开始才有这个文件。
+- `copies` 从 `11.4` 开始才有。第 15 和 16 赛季请看每名弈子自己的数值，因为同一费用的弈子张数不完全相同。
+- 没有 `price` 和 `plannerCode`。
+- 装备可能有 `attackDamageFlat`：`10` 表示增加 10 点攻击力，而 `attackDamage` 是百分比。第 5 赛季有 `kind` 为 `shadow` 的装备（暗影装备）。
+- 拳头在两个版本之间做的改动，会出现在下一个版本里。
+- 没有第 12 赛季的魔咒、第 15 赛季的强化能力，也没有双人模式和狂暴模式的不同之处。
 
 ## 已经在读取 raw 的程序
 

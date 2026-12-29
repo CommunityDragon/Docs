@@ -12,7 +12,7 @@ The big [TFT data file](tft.md#the-data-file) has every set and leaves filling t
 Transform into Spider Form, gaining 280/330/400 (AP) Health.
 ```
 
-They are in `cdragon/` of every version from `19.1` on, and of `18.7`. [TFT champions and traits](https://explore.communitydragon.org/tft/latest/?view=tftset) on explore shows what is in them.
+They are in `cdragon/` of every version from `19.1` on, and of `18.7`. [Sets 4 to 17](#earlier-sets) have them too, at another address. [TFT champions and traits](https://explore.communitydragon.org/tft/latest/?view=tftset) on explore shows what is in them.
 
 For one picture or entry by its name there are [short links](../cdn.md#teamfight-tactics): [`cdn.communitydragon.org/tft/latest/champion/ahri/square`](https://cdn.communitydragon.org/tft/latest/champion/ahri/square).
 
@@ -125,7 +125,7 @@ Each file is an object with the number of the `set` and the list. These fields m
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `key`, `id`, `name`, `icon` | string | |
-| `kind` | string | `component`, `craftable` (made of two components), `emblem`, `radiant`, `artifact`, `support`, `consumable` or `special` |
+| `kind` | string | `component`, `craftable` (made of two components), `emblem`, `radiant`, `artifact`, `support`, `consumable` or `special`. [Set 5](#earlier-sets) also has `shadow` |
 | `stats` | object | What it gives, see the next table |
 | `from` | string[] | Keys of the two components |
 | `to` | string[] | Keys of what it is a part of |
@@ -256,6 +256,50 @@ The sign of an augment is **red with a blue glow on black**, because the game co
 <img style="filter: url(#gold)" alt="Worth the Wait"
   src="https://static.communitydragon.org/tft/latest/tft/plugins/gamefeatures/augment_shared/content/worththewait/t_augmenticon_worththewait.png">
 ```
+
+## Earlier sets
+
+Until set 17, TFT was played in the League client. Every League patch from `10.19` to `16.16` has the same files for the set of that time, on raw:
+
+```text
+https://raw.communitydragon.org/12.4/cdragon/tft/champions/en_us.json
+```
+
+Also `traits`, `items`, `augments` (from set 6 on), `names` and `rules.json`. They have the 20 languages of today and those League had at that time.
+
+| Set | Name | Patches | Newest one |
+| --- | --- | --- | --- |
+| 17 | Space Gods | 16.8 – 16.16 | [page](https://explore.communitydragon.org/lol/16.16/?view=tftset), [file](https://raw.communitydragon.org/16.16/cdragon/tft/champions/en_us.json) |
+| 16 | Lore & Legends | 15.24 – 16.7 | [page](https://explore.communitydragon.org/lol/16.7/?view=tftset), [file](https://raw.communitydragon.org/16.7/cdragon/tft/champions/en_us.json) |
+| 15 | K.O. Coliseum | 15.15 – 15.23 | [page](https://explore.communitydragon.org/lol/15.23/?view=tftset), [file](https://raw.communitydragon.org/15.23/cdragon/tft/champions/en_us.json) |
+| 14 | Cyber City | 15.7 – 15.14 | [page](https://explore.communitydragon.org/lol/15.14/?view=tftset), [file](https://raw.communitydragon.org/15.14/cdragon/tft/champions/en_us.json) |
+| 13 | Into the Arcane | 14.23 – 15.6 | [page](https://explore.communitydragon.org/lol/15.6/?view=tftset), [file](https://raw.communitydragon.org/15.6/cdragon/tft/champions/en_us.json) |
+| 12 | Magic n' Mayhem | 14.15 – 14.22 | [page](https://explore.communitydragon.org/lol/14.22/?view=tftset), [file](https://raw.communitydragon.org/14.22/cdragon/tft/champions/en_us.json) |
+| 11 | Inkborn Fables | 14.6 – 14.14 | [page](https://explore.communitydragon.org/lol/14.14/?view=tftset), [file](https://raw.communitydragon.org/14.14/cdragon/tft/champions/en_us.json) |
+| 10 | Remix Rumble | 13.23 – 14.5 | [page](https://explore.communitydragon.org/lol/14.5/?view=tftset), [file](https://raw.communitydragon.org/14.5/cdragon/tft/champions/en_us.json) |
+| 9.5 | Horizonbound | 13.18 – 13.22 | [page](https://explore.communitydragon.org/lol/13.22/?view=tftset), [file](https://raw.communitydragon.org/13.22/cdragon/tft/champions/en_us.json) |
+| 9 | Runeterra Reforged | 13.12 – 13.17 | [page](https://explore.communitydragon.org/lol/13.17/?view=tftset), [file](https://raw.communitydragon.org/13.17/cdragon/tft/champions/en_us.json) |
+| 8.5 | Glitched Out!! | 13.6 – 13.11 | [page](https://explore.communitydragon.org/lol/13.11/?view=tftset), [file](https://raw.communitydragon.org/13.11/cdragon/tft/champions/en_us.json) |
+| 8 | Monsters Attack! | 12.23 – 13.5 | [page](https://explore.communitydragon.org/lol/13.5/?view=tftset), [file](https://raw.communitydragon.org/13.5/cdragon/tft/champions/en_us.json) |
+| 7.5 | Uncharted Realms | 12.17 – 12.22 | [page](https://explore.communitydragon.org/lol/12.22/?view=tftset), [file](https://raw.communitydragon.org/12.22/cdragon/tft/champions/en_us.json) |
+| 7 | Dragonlands | 12.11 – 12.16 | [page](https://explore.communitydragon.org/lol/12.16/?view=tftset), [file](https://raw.communitydragon.org/12.16/cdragon/tft/champions/en_us.json) |
+| 6.5 | Neon Nights | 12.4 – 12.10 | [page](https://explore.communitydragon.org/lol/12.10/?view=tftset), [file](https://raw.communitydragon.org/12.10/cdragon/tft/champions/en_us.json) |
+| 6 | Gizmos & Gadgets | 11.22 – 12.3 | [page](https://explore.communitydragon.org/lol/12.3/?view=tftset), [file](https://raw.communitydragon.org/12.3/cdragon/tft/champions/en_us.json) |
+| 5.5 | Dawn of Heroes | 11.15 – 11.21 | [page](https://explore.communitydragon.org/lol/11.21/?view=tftset), [file](https://raw.communitydragon.org/11.21/cdragon/tft/champions/en_us.json) |
+| 5 | Reckoning | 11.9 – 11.14 | [page](https://explore.communitydragon.org/lol/11.14/?view=tftset), [file](https://raw.communitydragon.org/11.14/cdragon/tft/champions/en_us.json) |
+| 4.5 | Festival of Beasts | 11.2 – 11.8 | [page](https://explore.communitydragon.org/lol/11.8/?view=tftset), [file](https://raw.communitydragon.org/11.8/cdragon/tft/champions/en_us.json) |
+| 4 | Fates | 10.19 – 11.1 | [page](https://explore.communitydragon.org/lol/11.1/?view=tftset), [file](https://raw.communitydragon.org/11.1/cdragon/tft/champions/en_us.json) |
+
+There are no files of `12.24` and `13.2`, nor of sets 1 to 3 and `18.1` to `18.6`. Pictures are at `https://raw.communitydragon.org/12.4/game/` and the `icon`.
+
+Riot's files of that time say less, so some things are different:
+
+- `rules.json` has no `player`, no `experience`, `sellsFor` or `damage`, and no `rounds` in `income`. It starts with `10.22`.
+- `copies` starts with `11.4`. For sets 15 and 16 look at each champion: not all of one cost had as many.
+- There is no `price` and no `plannerCode`.
+- An item can have `attackDamageFlat`: `10` is 10 more attack damage, where `attackDamage` is a share. Set 5 has items of the `kind` `shadow`.
+- A change Riot made between two patches is in the next patch.
+- The charms of set 12, the power-ups of set 15, and what is different in Double Up and Hyper Roll are left out.
 
 ## Programs that read raw
 

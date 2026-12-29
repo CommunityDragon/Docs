@@ -266,6 +266,8 @@ for line in urllib.request.urlopen(request).read().decode().splitlines():
 | [`history/champions/aphelios19.json`](https://explore.communitydragon.org/changes/tft/history/champions/aphelios19.json) | 所有改动过第 19 赛季厄斐琉斯的版本 |
 | [`champions.json`](https://explore.communitydragon.org/changes/tft/champions.json) | 这些文件里每个赛季的英雄，最新的赛季在前 |
 
+`18.7` 以前用的是英雄联盟的版本号，因为当时云顶之弈在英雄联盟客户端里进行：[`12.5.json`](https://explore.communitydragon.org/changes/tft/12.5.json) 比较的是 12.5 和 12.4 的云顶之弈。范围从 `10.20` 到 `16.16`，见[以前的赛季](../games/tft-numbers.md#以前的赛季)。新赛季的第一个版本只列出新增内容，并给出移除的数量，因为两个赛季几乎没有可以比较的数值。
+
 云顶之弈没有文件列表。与英雄联盟不同的地方：
 
 - 种类有 `champions`（英雄）、`traits`（羁绊）、`items`（装备）和 `augments`（强化符文）。每一项有 `key`，没有 `id`；`history/` 里的文件名就是这个 `key`。
