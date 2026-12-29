@@ -27,6 +27,7 @@ That is the list of League champions of the newest patch. [Getting started](gett
 | Read League champions, skins, items or runes | [League data files](league/README.md) |
 | Put names and icons next to Riot API match data | [Riot API fields](league/riot-api.md) |
 | See what a League or TFT patch changed | [What changed in a patch](league/changes.md) |
+| See which files and fields are new | [What is new](whats-new.md) |
 | Move from Data Dragon | [Coming from Data Dragon](league/data-dragon.md) |
 | Use TFT, VALORANT, 2XKO or Legends of Runeterra files | [Other games](games/README.md) |
 | Read exact numbers of abilities, items, runes or augments | [Abilities](league/ability-numbers.md), [items, runes and augments](league/item-numbers.md) with their numbers, [the same for TFT](games/tft-numbers.md) |

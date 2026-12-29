@@ -1,0 +1,58 @@
+---
+title: What is new
+description: New files, new fields and changed addresses at CommunityDragon, the newest first.
+order: 2
+---
+
+# What is new
+
+This page is about our own files and addresses. For what a patch changed in the game, see [What changed in a patch](league/changes.md). To know when a new version is ready, use [versions.json and the feeds](getting-started/patches.md#know-when-a-new-version-is-ready).
+
+## 29 December 2026
+
+**VALORANT**
+
+- [Agents with their abilities, weapons, skins with levels and colours, maps, ranks and everything players collect](games/valorant-agents.md), finished with names and pictures in 18 languages, for every version since `1.07`.
+
+**2XKO and Legends of Runeterra**
+
+- 2XKO: [fighters with their moves and videos, skins and collectibles](games/2xko-fighters.md), for every version since `0.5.1`.
+- Runeterra: [cards, keywords, regions and The Path of Champions](games/runeterra-cards.md) with the numbers in their texts.
+
+**Teamfight Tactics**
+
+- [Champions, traits, items and augments](games/tft-numbers.md) with all numbers filled in.
+- [`cdragon/rules.json`](https://static.communitydragon.org/tft/latest/cdragon/rules.json): the odds of the shop, levels, income and rounds. The champions have a new field `copies`: how many of each there are in a game.
+
+**League of Legends**
+
+- [Abilities with their real numbers](league/ability-numbers.md), and the same for [items, runes and augments](league/item-numbers.md), for every patch since `11.1`.
+- [One file with all names](league/names.md), for search boxes and bots.
+- [The history of a champion, item, rune or augment](league/history.md) through all these patches.
+- [All texts by name](league/tooltips.md#text-tables), and [the new texts of a patch](league/tooltips.md#new-texts-in-a-patch).
+- [What changed in a patch](league/changes.md), for TFT too.
+
+**For all games**
+
+- [`versions.json` and feeds](getting-started/patches.md#know-when-a-new-version-is-ready) say when a version is ready, and when our own files of it are.
+- [Keys and logins](accounts.md): count your requests with a key, or let people log in to your site with their CommunityDragon account. You still need neither to use the files.
+
+## 28 December 2026
+
+**League of Legends**
+
+- [Models, skeletons, animations and effects](league/effects.md), and [maps in 3D](league/maps.md).
+- Many files that Riot moved or renamed still answer at their old address, such as older item icons and the pictures of chromas.
+- [`cdragon/files.all.txt`](https://raw.communitydragon.org/latest/cdragon/files.all.txt) lists every file of a patch from `16.24` on, also those that `files.exported.txt` leaves out.
+
+**Teamfight Tactics**
+
+- [The data file](games/tft.md#the-data-file) has the sets of TFT's own client too. The address stays the same.
+- The version folders have the name of the patch: `19.2` and not `19.2.0`. The old names lead to the new ones.
+
+**For all games**
+
+- Voice lines, music and effects [can be listened to and downloaded](sounds.md).
+- Textures come exactly as they are in the game. Before, Cloudflare compressed them and lost the colours under transparent parts.
+- [cdn.communitydragon.org](cdn.md) runs on a new program. The addresses are the same as before.
+- Everything is also on `communitydragon.cn`, in Chinese. See [Which host for what](getting-started/hosts.md).

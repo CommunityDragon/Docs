@@ -1,0 +1,58 @@
+---
+title: 更新日志
+description: CommunityDragon 新增的文件和字段，以及地址的变化，最新的在最前面。
+order: 2
+---
+
+# 更新日志
+
+这一页记录的是我们自己的文件和地址。想知道某个版本在游戏里改了什么，请看[版本改动](league/changes.md)；想知道新版本什么时候可以使用，请用 [versions.json 和订阅源](getting-started/patches.md#怎样知道新版本已经准备好)。
+
+## 2026 年 12 月 29 日
+
+**无畏契约**
+
+- [特工和技能、武器、带等级和炫彩的皮肤、地图、段位和全部收藏品](games/valorant-agents.md)，名称和图片都已整理好，共 18 种语言，从 `1.07` 起的每个版本都有。
+
+**2XKO 和符文大地传说**
+
+- 2XKO：[角色的招式和视频、皮肤与收藏品](games/2xko-fighters.md)，从 `0.5.1` 起的每个版本都有。
+- 符文大地传说：[卡牌、关键词、地区和英雄之路](games/runeterra-cards.md)，文本里的数值已经填好。
+
+**云顶之弈**
+
+- [弈子、羁绊、装备和强化符文](games/tft-numbers.md)，数值全部填好。
+- [`cdragon/rules.json`](https://static.communitydragon.org/tft/latest/cdragon/rules.json)：商店概率、等级、收入和回合。弈子新增字段 `copies`，表示一局里每名弈子有多少张。
+
+**英雄联盟**
+
+- [带真实数值的技能](league/ability-numbers.md)，[装备、符文和强化符文](league/item-numbers.md)也有，从 `11.1` 起的每个版本都有。
+- [一个文件包含全部名称](league/names.md)，适合搜索框和机器人。
+- 英雄、装备、符文或强化符文在这些版本里的[全部改动历史](league/history.md)。
+- [按名称整理的全部文本](league/tooltips.md#文本表)，以及[一个版本的新文本](league/tooltips.md#版本里的新文本)。
+- [一个版本改了什么](league/changes.md)，云顶之弈也有。
+
+**所有游戏**
+
+- [`versions.json` 和订阅源](getting-started/patches.md#怎样知道新版本已经准备好)会告诉你新版本和我们整理的文件什么时候准备好。
+- [密钥和登录](accounts.md)：用密钥统计自己的请求次数，或者让用户用 CommunityDragon 账号登录你的网站。使用文件本身仍然不需要密钥和账号。
+
+## 2026 年 12 月 28 日
+
+**英雄联盟**
+
+- [模型、骨骼、动画和特效](league/effects.md)，以及 [3D 地图](league/maps.md)。
+- 很多被拳头移动或改名的文件，用旧地址仍然可以打开，例如旧的装备图标和炫彩图片。
+- [`cdragon/files.all.txt`](https://raw.communitydragon.org/latest/cdragon/files.all.txt) 列出一个版本的全部文件（从 `16.24` 起），包括 `files.exported.txt` 里没有的。
+
+**云顶之弈**
+
+- [数据文件](games/tft.md#数据文件)也包含云顶之弈独立客户端的赛季，地址不变。
+- 版本文件夹使用版本号命名：是 `19.2`，不是 `19.2.0`。旧名称会跳转到新名称。
+
+**所有游戏**
+
+- 语音、音乐和音效[可以在线试听和下载](sounds.md)。
+- 贴图和游戏里的文件完全一样。以前 Cloudflare 会压缩它们，透明部分下面的颜色会丢失。
+- [cdn.communitydragon.org](cdn.md) 换了新的程序，地址和以前一样。
+- 所有内容也可以在 `communitydragon.cn` 使用，界面是中文。见[各个域名的用途](getting-started/hosts.md)。
