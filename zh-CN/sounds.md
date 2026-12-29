@@ -114,8 +114,8 @@ const recording = new Blob([await answer.arrayBuffer()], { type: `audio/${type}`
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
 | `id` | string | 游戏内部的名称 |
-| `skin` | string | [皮肤](games/2xko-fighters.md#皮肤)的 `id`。只有部分皮肤有自己的语音 |
-| `moment` | string, null | 触发时机：`intro`（开场）、`taunt`（嘲讽）、`tag`（换人）、`assist`（援护）、`normal`（普通攻击）、`special`（必杀技）、`super`（超必杀技）、`ultimate`（终极技能）、`throw`（投技）、`defense`（防御）、`hit`（受击）、`movement`（移动）、`emote`（表情）或 `effort`（发力声） |
+| `skin` | string, optional | [皮肤](games/2xko-fighters.md#皮肤)的 `id`。只有部分皮肤有自己的语音 |
+| `moment` | string, null, optional | 触发时机：`intro`（开场）、`taunt`（嘲讽）、`tag`（换人）、`assist`（援护）、`normal`（普通攻击）、`special`（必杀技）、`super`（超必杀技）、`ultimate`（终极技能）、`throw`（投技）、`defense`（防御）、`hit`（受击）、`movement`（移动）、`emote`（表情）或 `effort`（发力声） |
 | `mood` | string, optional | 嘲讽的语气：`respect`、`salty`、`insult`、`identity`、`win` 或 `lose` |
 | `input` | string, optional | 必杀技、超必杀技或终极技能的[按键](games/2xko-fighters.md#按键) |
 | `with`、`withSkin` | string, optional | 对某个角色说的台词：对方是谁，以及对方的皮肤 |
@@ -126,7 +126,7 @@ const recording = new Blob([await answer.arrayBuffer()], { type: `audio/${type}`
 
 同一个文件里的 `effects`（音效）和 `music`（音乐）只有 `id`、`file` 和 `recordings`，语言的位置写的是 `all`。`announcer` 和 `others` 里的语音没有 `skin` 和 `moment`。
 
-<!-- check https://static.communitydragon.org/2xko/latest/cdragon/sounds/ahri.json voice[].recordings.en_us[] -->
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/sounds/ahri.json voice[].recordings{}[] -->
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |

@@ -67,6 +67,8 @@ OTHERS = {
     "lol/changes-file": "LeagueFileChanges",
     "tft/rules": "TftRules",
     "tft/models": "TftModels",
+    "2xko/sounds": "TwoXkoSounds",
+    "2xko/sounds-index": "TwoXkoSoundsIndex",
     "tft/changes-champions": "TftChangesChampion",
     "all/versions": "Versions",
     "all/texts": "Texts",
@@ -95,6 +97,11 @@ NAMES = {
     "RuneterraChampion.constellation": "RuneterraConstellationNode",
     "RuneterraChampion.deck": "RuneterraDeckCard",
     "TwoXkoFile.avatar": "TwoXkoClothes",
+    "TwoXkoSounds.voice": "TwoXkoVoiceLine",
+    "TwoXkoSounds.effects": "TwoXkoSound",
+    "TwoXkoSounds.music": "TwoXkoSound",
+    "TwoXkoVoiceLine.recordings": "TwoXkoRecording",
+    "TwoXkoSound.recordings": "TwoXkoRecording",
     "Versions.games": "VersionsGames",
     "Changes.files": "ChangesFileCounts",
     "ChangesIndexEntry.files": "ChangesFileCounts",
@@ -126,7 +133,7 @@ for _game in KINDS:
 NAMES["GameVersions.latest"] = NAMES["GameVersions.pbe"] = "GameVersion"
 
 # Objects whose keys are names, ids or languages.
-MAPS = {"values", "formulas", "modes", "Texts.entries", "ChangesWords.names", "ChangesWords.texts", "TextChanges.added", "TextChanges.changed",
+MAPS = {"values", "formulas", "modes", "recordings", "Texts.entries", "ChangesWords.names", "ChangesWords.texts", "TextChanges.added", "TextChanges.changed",
         "TextChanges.removed", "ChangesIndexEntry.changed", "ChangesIndexEntry.new"}
 
 # Types without a table of their own that have the fields of another one.
@@ -139,6 +146,7 @@ LIKE = {
     "RuneterraItem": "RuneterraRelic", "RuneterraText": "RuneterraCard",
     "ChangesText": "ChangesName", "ChangesListedThing": "ChangesNewThing",
     "ChangesEntry": "ChangesNewThing",
+    "TwoXkoSound": "TwoXkoVoiceLine",
 }
 for _kind in ("Taunt", "Sticker", "Card", "Clothes", "Emote", "Finisher", "Stage"):
     LIKE["TwoXko" + _kind] = "TwoXkoTitle"
@@ -194,6 +202,8 @@ def kind_of(url):
             (rf"{STATIC}tft/[^/]+/cdragon/rules\.json", "tft/rules"),
             (rf"{STATIC}tft/[^/]+/cdragon/models/models\.json", "tft/models"),
             (rf"{STATIC}(\w+)/[^/]+/cdragon/(\w+)/{language}\.json", r"\1/\2"),
+            (rf"{STATIC}2xko/[^/]+/cdragon/sounds/index\.json", "2xko/sounds-index"),
+            (rf"{STATIC}2xko/[^/]+/cdragon/sounds/\w+\.json", "2xko/sounds"),
             (rf"{CHANGES}lol/files/.+", "lol/changes-file"),
             (rf"{CHANGES}tft/champions\.json", "tft/changes-champions"),
             (rf"{CHANGES}\w+/index\.json", "all/changes-index"),
@@ -305,6 +315,10 @@ def addresses(live, count):
         urls += [f"{RAW}{version}/cdragon/tft/{kind}/{language}.json"
                  for kind in KINDS["tft"].split() for language in LANGUAGES["tft"]]
     urls += [f"{STATIC}tft/{version}/cdragon/models/models.json" for version in ("latest", "pbe")]
+    # What there is to hear differs more between the lists than between versions. 1.0.1 has none.
+    for version in ("latest", "0.5.1"):
+        urls += [f"{STATIC}2xko/{version}/cdragon/sounds/{name}.json"
+                 for name in ("index", "ahri", "blitzcrank", "announcer", "music", "others")]
     urls.append(CHANGES + "tft/champions.json")
     for path in ("game/data/characters/ahri/ahri.bin",
                  "game/assets/characters/brand/skins/base/particles/"

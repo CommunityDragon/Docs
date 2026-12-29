@@ -114,8 +114,8 @@ const recording = new Blob([await answer.arrayBuffer()], { type: `audio/${type}`
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `id` | string | The game's name for it |
-| `skin` | string | The `id` of a [skin](games/2xko-fighters.md#skins). Only some skins have a voice of their own |
-| `moment` | string, null | `intro`, `taunt`, `tag`, `assist`, `normal`, `special`, `super`, `ultimate`, `throw`, `defense`, `hit`, `movement`, `emote` or `effort` |
+| `skin` | string, optional | The `id` of a [skin](games/2xko-fighters.md#skins). Only some skins have a voice of their own |
+| `moment` | string, null, optional | `intro`, `taunt`, `tag`, `assist`, `normal`, `special`, `super`, `ultimate`, `throw`, `defense`, `hit`, `movement`, `emote` or `effort` |
 | `mood` | string, optional | Of a taunt: `respect`, `salty`, `insult`, `identity`, `win` or `lose` |
 | `input` | string, optional | The [buttons](games/2xko-fighters.md#buttons) of a special, super or ultimate attack |
 | `with`, `withSkin` | string, optional | The other fighter, when the line is for one, and the skin the other wears |
@@ -126,7 +126,7 @@ const recording = new Blob([await answer.arrayBuffer()], { type: `audio/${type}`
 
 `effects` and `music` in the same files have only `id`, `file` and `recordings`, with `all` in place of a language. The voice lines in `announcer` and `others` have no `skin` or `moment`.
 
-<!-- check https://static.communitydragon.org/2xko/latest/cdragon/sounds/ahri.json voice[].recordings.en_us[] -->
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/sounds/ahri.json voice[].recordings{}[] -->
 
 | Field | Type | Meaning |
 | --- | --- | --- |

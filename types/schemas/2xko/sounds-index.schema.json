@@ -1,0 +1,53 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/2xko/sounds-index.schema.json",
+ "title": "TwoXkoSoundsIndex",
+ "type": "object",
+ "properties": {
+  "version": {
+   "type": "string"
+  },
+  "languages": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "lists": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TwoXkoSoundsIndexList"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "languages",
+  "lists"
+ ],
+ "$defs": {
+  "TwoXkoSoundsIndexList": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "fighter": {
+     "type": "string"
+    },
+    "voice": {
+     "type": "number"
+    },
+    "effects": {
+     "type": "number"
+    },
+    "music": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  }
+ }
+}

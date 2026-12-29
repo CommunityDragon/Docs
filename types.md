@@ -139,6 +139,7 @@ These files have another form:
 | [History of a champion, item, rune or augment](league/history.md) | `lol/history-champion`, `history-item`, `history-rune`, `history-augment` | `LeagueChampionHistory`, `LeagueItemHistory`, `LeagueRuneHistory`, `LeagueAugmentHistory` |
 | [TFT's `rules.json`](games/tft-numbers.md#the-shop-levels-and-rounds) | `tft/rules` | `TftRules` |
 | [The list of TFT's 3D models](games/tft-models.md) | `tft/models` | `TftModels` |
+| [2XKO's sounds](sounds.md#2xko) of a fighter, and their `index.json` | `2xko/sounds`, `2xko/sounds-index` | `TwoXkoSounds`, `TwoXkoSoundsIndex` |
 | [What changed in a patch](league/changes.md), for all games | `all/changes` | `Changes` |
 | Its `index.json` | `all/changes-index` | `ChangesIndex` |
 | Its files in `history/` | `all/changes-history` | `ChangesHistory` |

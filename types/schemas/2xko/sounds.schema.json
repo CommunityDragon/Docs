@@ -1,0 +1,194 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/2xko/sounds.schema.json",
+ "title": "TwoXkoSounds",
+ "type": "object",
+ "properties": {
+  "version": {
+   "type": "string"
+  },
+  "id": {
+   "type": "string"
+  },
+  "fighter": {
+   "type": "string"
+  },
+  "voice": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TwoXkoVoiceLine"
+   }
+  },
+  "effects": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TwoXkoSound"
+   }
+  },
+  "music": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TwoXkoSound"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "id"
+ ],
+ "$defs": {
+  "TwoXkoVoiceLine": {
+   "description": "2XKO. See https://www.communitydragon.org/docs/sounds#2xko",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The game's name for it",
+     "type": "string"
+    },
+    "skin": {
+     "description": "The `id` of a skin. Only some skins have a voice of their own",
+     "type": "string"
+    },
+    "moment": {
+     "description": "`intro`, `taunt`, `tag`, `assist`, `normal`, `special`, `super`, `ultimate`, `throw`, `defense`, `hit`, `movement`, `emote` or `effort`",
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "intro",
+      "taunt",
+      "tag",
+      "assist",
+      "normal",
+      "special",
+      "super",
+      "ultimate",
+      "throw",
+      "defense",
+      "hit",
+      "movement",
+      "emote",
+      "effort",
+      null
+     ]
+    },
+    "mood": {
+     "description": "Of a taunt: `respect`, `salty`, `insult`, `identity`, `win` or `lose`",
+     "type": "string",
+     "enum": [
+      "respect",
+      "salty",
+      "insult",
+      "identity",
+      "win",
+      "lose"
+     ]
+    },
+    "input": {
+     "description": "The buttons of a special, super or ultimate attack",
+     "type": "string"
+    },
+    "with": {
+     "description": "The other fighter, when the line is for one, and the skin the other wears",
+     "type": "string"
+    },
+    "withSkin": {
+     "description": "The other fighter, when the line is for one, and the skin the other wears",
+     "type": "string"
+    },
+    "speaks": {
+     "description": "`first` or `second`: who opens the conversation",
+     "type": "string",
+     "enum": [
+      "first",
+      "second"
+     ]
+    },
+    "reply": {
+     "description": "The `id` of the other half of the conversation, in the list of the other fighter",
+     "type": "string"
+    },
+    "file": {
+     "description": "The zip, from the address of the version on",
+     "type": "string"
+    },
+    "recordings": {
+     "description": "Language to recordings. Eight languages have voices",
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/TwoXkoRecording"
+      }
+     }
+    }
+   },
+   "required": [
+    "id",
+    "file",
+    "recordings"
+   ]
+  },
+  "TwoXkoRecording": {
+   "description": "2XKO. See https://www.communitydragon.org/docs/sounds#2xko",
+   "type": "object",
+   "properties": {
+    "start": {
+     "description": "Where the recording is in the zip, in bytes",
+     "type": "number"
+    },
+    "size": {
+     "description": "Where the recording is in the zip, in bytes",
+     "type": "number"
+    },
+    "seconds": {
+     "description": "How long it is",
+     "type": "number"
+    },
+    "type": {
+     "description": "`ogg`, or `wav` for music",
+     "type": "string",
+     "enum": [
+      "ogg",
+      "wav"
+     ]
+    }
+   },
+   "required": [
+    "start",
+    "size",
+    "seconds",
+    "type"
+   ]
+  },
+  "TwoXkoSound": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The game's name for it",
+     "type": "string"
+    },
+    "file": {
+     "description": "The zip, from the address of the version on",
+     "type": "string"
+    },
+    "recordings": {
+     "description": "Language to recordings. Eight languages have voices",
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/TwoXkoRecording"
+      }
+     }
+    }
+   },
+   "required": [
+    "id",
+    "file",
+    "recordings"
+   ]
+  }
+ }
+}

@@ -2470,6 +2470,76 @@ export interface TftModelsModelAnimation {
   role?: "idle" | "run" | "attack" | "death";
 }
 
+export interface TwoXkoSounds {
+  version: string;
+  id: string;
+  fighter?: string;
+  voice?: TwoXkoVoiceLine[];
+  effects?: TwoXkoSound[];
+  music?: TwoXkoSound[];
+}
+
+/** 2XKO. See https://www.communitydragon.org/docs/sounds#2xko */
+export interface TwoXkoVoiceLine {
+  /** The game's name for it */
+  id: string;
+  /** The `id` of a skin. Only some skins have a voice of their own */
+  skin?: string;
+  /** `intro`, `taunt`, `tag`, `assist`, `normal`, `special`, `super`, `ultimate`, `throw`, `defense`, `hit`, `movement`, `emote` or `effort` */
+  moment?: "intro" | "taunt" | "tag" | "assist" | "normal" | "special" | "super" | "ultimate" | "throw" | "defense" | "hit" | "movement" | "emote" | "effort" | null;
+  /** Of a taunt: `respect`, `salty`, `insult`, `identity`, `win` or `lose` */
+  mood?: "respect" | "salty" | "insult" | "identity" | "win" | "lose";
+  /** The buttons of a special, super or ultimate attack */
+  input?: string;
+  /** The other fighter, when the line is for one, and the skin the other wears */
+  with?: string;
+  /** The other fighter, when the line is for one, and the skin the other wears */
+  withSkin?: string;
+  /** `first` or `second`: who opens the conversation */
+  speaks?: "first" | "second";
+  /** The `id` of the other half of the conversation, in the list of the other fighter */
+  reply?: string;
+  /** The zip, from the address of the version on */
+  file: string;
+  /** Language to recordings. Eight languages have voices */
+  recordings: Record<string, TwoXkoRecording[]>;
+}
+
+/** 2XKO. See https://www.communitydragon.org/docs/sounds#2xko */
+export interface TwoXkoRecording {
+  /** Where the recording is in the zip, in bytes */
+  start: number;
+  /** Where the recording is in the zip, in bytes */
+  size: number;
+  /** How long it is */
+  seconds: number;
+  /** `ogg`, or `wav` for music */
+  type: "ogg" | "wav";
+}
+
+export interface TwoXkoSound {
+  /** The game's name for it */
+  id: string;
+  /** The zip, from the address of the version on */
+  file: string;
+  /** Language to recordings. Eight languages have voices */
+  recordings: Record<string, TwoXkoRecording[]>;
+}
+
+export interface TwoXkoSoundsIndex {
+  version: string;
+  languages: string[];
+  lists: TwoXkoSoundsIndexList[];
+}
+
+export interface TwoXkoSoundsIndexList {
+  id: string;
+  fighter?: string;
+  voice?: number;
+  effects?: number;
+  music?: number;
+}
+
 /** Teamfight Tactics. See https://www.communitydragon.org/docs/league/changes#teamfight-tactics */
 export interface TftChangesChampion {
   /** The champion's name in the files, with its set: `aphelios19` */
