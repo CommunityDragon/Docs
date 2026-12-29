@@ -62,6 +62,10 @@
       "type": "string"
      }
     },
+    "formerId": {
+     "description": "The id it had in League's client",
+     "type": "string"
+    },
     "description": {
      "description": "The text with its numbers. `90/135/200` are the numbers of one, two and three stars",
      "type": "string"

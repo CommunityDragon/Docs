@@ -620,6 +620,8 @@ export interface TftItem {
   to: string[];
   /** A champion can hold only one */
   isUnique: boolean;
+  /** The id it had in League's client: `TFT_Item_BlueBuff` for `DA_BlueBuff` */
+  formerId?: string;
   /** The key of the trait an emblem gives */
   trait?: string;
   /** The key of its radiant version */
@@ -689,6 +691,8 @@ export interface TftAugment {
   tier: "silver" | "gold" | "prismatic" | null;
   /** Keys of the traits it is for */
   traits: string[];
+  /** The id it had in League's client */
+  formerId?: string;
   /** The text with its numbers. `90/135/200` are the numbers of one, two and three stars */
   description: string;
   /** The same with the game's own tags, for colours, and a tag around every number */

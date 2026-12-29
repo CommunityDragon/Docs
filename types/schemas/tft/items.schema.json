@@ -79,6 +79,10 @@
      "description": "A champion can hold only one",
      "type": "boolean"
     },
+    "formerId": {
+     "description": "The id it had in League's client: `TFT_Item_BlueBuff` for `DA_BlueBuff`",
+     "type": "string"
+    },
     "trait": {
      "description": "The key of the trait an emblem gives",
      "type": "string"
