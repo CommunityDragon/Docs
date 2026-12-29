@@ -122,11 +122,34 @@ The title of a set, such as "Enchanted Wilds", is in [`v1/tftsets.json`](https:/
 | `incompatibleTraits` | string[] | Traits whose units cannot hold it |
 | `tags` | string[] | Internal labels, some of them hashed |
 | `unique` | boolean | A unit can hold only one |
+| `formerApiName` | string, optional | Its `apiName` from when TFT was a part of League's client, see [below](#sets-18-and-19-are-different) |
 | `tier` | string, optional | How rare an augment is: `Silver`, `Gold` or `Prismatic` |
 | `statLine` | string, optional | What an item gives, with the same placeholders as `desc` |
 | `id`, `from` | null | Always empty. Use `apiName` and `composition` |
 
 Some names of variables look like `{1543aa48}`. Those are [hashes](../hashes.md) of names nobody has found yet. The numbers next to them are right.
+
+### Sets 18 and 19 are different
+
+These two come from TFT's own client, which gave everything a new id and writes some things in another way. A program that was made for earlier sets has to know:
+
+| | Up to set 17 | Sets 18 and 19 |
+| --- | --- | --- |
+| Id of an item or augment | `TFT_Item_BlueBuff` | `DA_BlueBuff`, with the old id in `formerApiName` |
+| Tier of an augment | Only in the name of its icon | `tier` |
+| What an item gives | In `effects`, under internal names | Also as a text, in `statLine` |
+| `tags` | Mostly hashed | Words, such as `Item.Equippable.Item.Craftable` |
+| `effects` of a trait | One for each number of units | The highest number can be there twice. The second one is prismatic and asks for something more than units |
+
+`formerApiName` helps with everything that was saved before, such as guides and boards. We find it by the name, so only what still has the name of an earlier item or augment has one. What was made for a single set, such as its emblems, has none. The old id has an entry of its own in `items` too, with the numbers it had in its last set.
+
+```js
+const today = new Map(
+  tft.items.filter((item) => item.formerApiName).map((item) => [item.formerApiName, item]),
+);
+
+today.get("TFT_Item_BlueBuff").apiName; // DA_BlueBuff
+```
 
 ### Pictures
 

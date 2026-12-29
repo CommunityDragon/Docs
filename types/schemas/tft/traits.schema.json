@@ -110,7 +110,7 @@
      }
     },
     "units": {
-     "description": "How many it takes",
+     "description": "How many it takes. The highest number can be there twice: the prismatic level asks for something more, which its text or the game says",
      "type": "integer"
     },
     "upTo": {

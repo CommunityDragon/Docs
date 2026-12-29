@@ -39,6 +39,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 - [The same for sets 4 to 17](games/tft-numbers.md#earlier-sets): every patch from `10.19` to `16.16` as it was, and [what each of them changed](league/changes.md#teamfight-tactics). On explore: [Neon Nights in 12.4](https://explore.communitydragon.org/lol/12.4/?view=tftset).
 - [The numbers of the team planner](games/tft.md#team-planner-codes) for set 19, in a file of the same form as Riot's, and as `plannerCode` in the finished champions.
 - Champions have a [`price` and `sellsFor`](games/tft-numbers.md#champions): four of set 19 have a cost of 5 but take 7 gold. Collab has [`lineUps`](games/tft-numbers.md#traits), all the groups of champions a match can give it to. Beach Pop has its levels now, in the big data file too.
+- Items and augments say [the id they had in League's client](games/tft.md#sets-18-and-19-are-different): `formerApiName` in the big data file, `formerId` in the finished ones. Guides and boards from earlier sets keep working with it. The same section lists everything that is written differently since set 18.
 - [`cdragon/rules.json`](https://static.communitydragon.org/tft/latest/cdragon/rules.json): the odds of the shop, levels, income and rounds. The champions have a new field `copies`: how many of each there are in a game. The [shop page](https://explore.communitydragon.org/tft/latest/?view=tftset&show=shop) on explore works out how likely you are to find a champion.
 
 **League of Legends**

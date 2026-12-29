@@ -122,11 +122,34 @@ const units = set.champions.filter((unit) => unit.traits.length > 0 && unit.cost
 | `incompatibleTraits` | string[] | 有这些羁绊的弈子不能携带 |
 | `tags` | string[] | 内部标签，有一部分是哈希值 |
 | `unique` | boolean | 每个弈子只能携带一件 |
+| `formerApiName` | string, optional | 云顶之弈还在英雄联盟客户端里时的 `apiName`，见[下文](#第-18-和-19-赛季的不同之处) |
 | `tier` | string, optional | 强化符文的稀有度：`Silver`、`Gold` 或 `Prismatic` |
 | `statLine` | string, optional | 装备提供的属性，占位符和 `desc` 里的一样 |
 | `id`, `from` | null | 总是空。请使用 `apiName` 和 `composition` |
 
 有些变量名是 `{1543aa48}` 这样的形式，这是还没有人还原出来的名称的[哈希值](../hashes.md)。旁边的数值是正确的。
+
+### 第 18 和 19 赛季的不同之处
+
+这两个赛季来自云顶之弈的独立客户端：所有东西都换了新的 id，有些内容的写法也不一样。为以前的赛季编写的程序需要注意：
+
+| | 第 17 赛季及以前 | 第 18 和 19 赛季 |
+| --- | --- | --- |
+| 装备和强化符文的 id | `TFT_Item_BlueBuff` | `DA_BlueBuff`，旧 id 在 `formerApiName` 里 |
+| 强化符文的稀有度 | 只能从图标文件名看出 | `tier` |
+| 装备提供的属性 | 在 `effects` 里，用内部名称 | `statLine` 里也有文字 |
+| `tags` | 大多是哈希值 | 单词，例如 `Item.Equippable.Item.Craftable` |
+| 羁绊的 `effects` | 每个人数一条 | 最高的人数可能出现两次：第二条是棱彩等级，除了人数还有别的条件 |
+
+`formerApiName` 适合用来处理以前保存的内容，例如攻略和阵容。它是按名称对应的，所以只有名称和以前的装备或强化符文相同时才有。只为某一个赛季制作的东西（例如该赛季的纹章）没有这个字段。旧 id 在 `items` 里也有自己的一条，数值是它最后一个赛季的。
+
+```js
+const today = new Map(
+  tft.items.filter((item) => item.formerApiName).map((item) => [item.formerApiName, item]),
+);
+
+today.get("TFT_Item_BlueBuff").apiName; // DA_BlueBuff
+```
 
 ### 图片
 

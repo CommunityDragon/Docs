@@ -576,7 +576,7 @@ export interface TftTrait {
 export interface TftTraitLevel {
   /** Placeholders only a running match can fill, such as damage that grows with the stage. They are still in the text, as `@Name@` */
   live?: string[];
-  /** How many it takes */
+  /** How many it takes. The highest number can be there twice: the prismatic level asks for something more, which its text or the game says */
   units: number;
   /** The last number before the next level, `null` for the highest */
   upTo: number | null;

@@ -111,7 +111,7 @@ base + elise.portrait;     // 头像
 
 | 每一档的字段 | 类型 | 含义 |
 | --- | --- | --- |
-| `units` | number | 需要的数量 |
+| `units` | number | 需要的数量。最高的数量可能出现两次：棱彩等级还有别的条件，说明文字或游戏里会写明 |
 | `upTo` | number, null | 到下一档之前的最大数量，最高一档为 `null` |
 | `counts` | string | `champions`；如果羁绊计算的是弈子的星级总和，则为 `stars` |
 | `style` | string | `bronze`、`silver`、`gold`、`prismatic` 或 `unique` |
@@ -130,6 +130,7 @@ base + elise.portrait;     // 头像
 | `from` | string[] | 两件散件的 `key` |
 | `to` | string[] | 能合成的装备的 `key` |
 | `isUnique` | boolean | 一名弈子只能携带一件 |
+| `formerId` | string, optional | [在英雄联盟客户端里](tft.md#第-18-和-19-赛季的不同之处)的 id：`DA_BlueBuff` 是 `TFT_Item_BlueBuff` |
 | `trait` | string, optional | 纹章提供的羁绊的 `key` |
 | `radiant` | string, optional | 光明版本的 `key` |
 | `normal` | string, optional | 光明装备对应的普通版本的 `key` |
@@ -153,6 +154,7 @@ base + elise.portrait;     // 头像
 | `key`, `id`, `name`, `icon` | string | |
 | `tier` | string, null | `silver`、`gold` 或 `prismatic` |
 | `traits` | string[] | 相关羁绊的 `key` |
+| `formerId` | string, optional | [在英雄联盟客户端里](tft.md#第-18-和-19-赛季的不同之处)的 id |
 | `description`, `markup` | string | [说明](#说明) |
 | `values` | object | |
 | `live` | string[], optional | |

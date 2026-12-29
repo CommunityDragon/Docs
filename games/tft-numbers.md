@@ -111,7 +111,7 @@ Each file is an object with the number of the `set` and the list. These fields m
 
 | Field of a level | Type | Meaning |
 | --- | --- | --- |
-| `units` | number | How many it takes |
+| `units` | number | How many it takes. The highest number can be there twice: the prismatic level asks for something more, which its text or the game says |
 | `upTo` | number, null | The last number before the next level, `null` for the highest |
 | `counts` | string | `champions`, or `stars` for a trait that counts the stars of its champions |
 | `style` | string | `bronze`, `silver`, `gold`, `prismatic` or `unique` |
@@ -130,6 +130,7 @@ Each file is an object with the number of the `set` and the list. These fields m
 | `from` | string[] | Keys of the two components |
 | `to` | string[] | Keys of what it is a part of |
 | `isUnique` | boolean | A champion can hold only one |
+| `formerId` | string, optional | The id it had [in League's client](tft.md#sets-18-and-19-are-different): `TFT_Item_BlueBuff` for `DA_BlueBuff` |
 | `trait` | string, optional | The key of the trait an emblem gives |
 | `radiant` | string, optional | The key of its radiant version |
 | `normal` | string, optional | The key of the plain version of a radiant item |
@@ -153,6 +154,7 @@ Each file is an object with the number of the `set` and the list. These fields m
 | `key`, `id`, `name`, `icon` | string | |
 | `tier` | string, null | `silver`, `gold` or `prismatic` |
 | `traits` | string[] | Keys of the traits it is for |
+| `formerId` | string, optional | The id it had [in League's client](tft.md#sets-18-and-19-are-different) |
 | `description`, `markup` | string | Its [text](#texts) |
 | `values` | object | |
 | `live` | string[], optional | |
