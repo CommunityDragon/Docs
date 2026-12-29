@@ -30,6 +30,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 **2XKO and Legends of Runeterra**
 
 - 2XKO: [fighters with their moves and videos, skins and collectibles](games/2xko-fighters.md), for every version since `0.5.1`.
+- 2XKO: [every voice line, effect and piece of music](sounds.md#2xko), with its moment, its skin and the line that answers it. The lists also say where each recording is, so you can play one without the whole zip.
 - Runeterra: [cards, keywords, regions and The Path of Champions](games/runeterra-cards.md) with the numbers in their texts.
 
 **Teamfight Tactics**

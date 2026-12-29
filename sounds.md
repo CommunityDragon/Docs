@@ -94,24 +94,47 @@ In `media/`, every sound is there twice: as `.wem`, the original, and as `.ogg`,
 
 ## 2XKO
 
-[`lion/content/wwiseaudio/events/`](https://explore.communitydragon.org/2xko/latest/lion/content/wwiseaudio/events/) has folders for `vo` (voices), `music` and `sfx` (effects). Each event is a `.zip`, and its name says what it is, such as `play_ahri_base_vo_intro_01.zip`. Inside are `.ogg` files, or `.wav` for music, and small `.bnk` files that you can ignore.
+[`cdragon/sounds/`](https://explore.communitydragon.org/2xko/latest/cdragon/sounds/) lists everything you can hear, with the moment, the skin and the place of every recording. [`index.json`](https://static.communitydragon.org/2xko/latest/cdragon/sounds/index.json) names the lists: one for each fighter, such as [`ahri.json`](https://static.communitydragon.org/2xko/latest/cdragon/sounds/ahri.json), and `announcer`, `music`, `menus`, `stages`, `finishers`, `avatars` and `others`.
 
-A voice line has `.ogg` files for eight languages, without a label. The order is: German, English, Spanish (Spain), Spanish (Latin America), French, Japanese, Korean, Portuguese (Brazil). An event with several versions of a line has all German ones first, then all English ones, and so on. So the second eighth is English:
+The recordings are in the zips of the game, one zip for each event. You do not need the whole zip: ask for the part with the recording.
 
-```python
-import io, urllib.request, zipfile
+```js
+const base = "https://static.communitydragon.org/2xko/latest/";
+const ahri = await (await fetch(`${base}cdragon/sounds/ahri.json`)).json();
+const line = ahri.voice.find(({ moment, with: partner }) => moment === "intro" && partner === "yasuo");
 
-url = ("https://static.communitydragon.org/2xko/latest/lion/content/wwiseaudio/events/vo/characters/ahri/"
-       "vo_ahri_base/ahri_base_cinematics/intros/base/play_ahri_base_vo_intro_01.zip")
-request = urllib.request.Request(url, headers={"User-Agent": "my-2xko-tool"})
-archive = zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(request).read()))
-
-sounds = sorted(name for name in archive.namelist() if name.endswith(".ogg"))
-versions = len(sounds) // 8
-for number, name in enumerate(sounds[versions:2 * versions], 1):
-    with open(f"ahri-intro-en-{number}.ogg", "wb") as file:
-        file.write(archive.read(name))
+const { start, size, type } = line.recordings.en_us[0];
+const answer = await fetch(base + line.file, { headers: { Range: `bytes=${start}-${start + size - 1}` } });
+const recording = new Blob([await answer.arrayBuffer()], { type: `audio/${type}` });
+// in a browser: new Audio(URL.createObjectURL(recording)).play()
 ```
+
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/sounds/ahri.json voice[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | string | The game's name for it |
+| `skin` | string | The `id` of a [skin](games/2xko-fighters.md#skins). Only some skins have a voice of their own |
+| `moment` | string, null | `intro`, `taunt`, `tag`, `assist`, `normal`, `special`, `super`, `ultimate`, `throw`, `defense`, `hit`, `movement`, `emote` or `effort` |
+| `mood` | string, optional | Of a taunt: `respect`, `salty`, `insult`, `identity`, `win` or `lose` |
+| `input` | string, optional | The [buttons](games/2xko-fighters.md#buttons) of a special, super or ultimate attack |
+| `with`, `withSkin` | string, optional | The other fighter, when the line is for one, and the skin the other wears |
+| `speaks` | string, optional | `first` or `second`: who opens the conversation |
+| `reply` | string, optional | The `id` of the other half of the conversation, in the list of the other fighter |
+| `file` | string | The zip, from the address of the version on |
+| `recordings` | object | Language to recordings. Eight languages have voices |
+
+`effects` and `music` in the same files have only `id`, `file` and `recordings`, with `all` in place of a language. The voice lines in `announcer` and `others` have no `skin` or `moment`.
+
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/sounds/ahri.json voice[].recordings.en_us[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `start`, `size` | number | Where the recording is in the zip, in bytes |
+| `seconds` | number | How long it is |
+| `type` | string | `ogg`, or `wav` for music |
+
+When an event has several recordings, the game picks one. Version `1.0.1` has no lists.
 
 ## Legends of Runeterra
 

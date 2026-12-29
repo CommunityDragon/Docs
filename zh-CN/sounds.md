@@ -94,24 +94,47 @@ vgmstream-cli -o ahri.wav a_ahriskin04_move2dfirst01.binka
 
 ## 2XKO
 
-[`lion/content/wwiseaudio/events/`](https://explore.communitydragon.cn/2xko/latest/lion/content/wwiseaudio/events/) 里有 `vo`（语音）、`music`（音乐）和 `sfx`（音效）三个文件夹。每个事件是一个 `.zip`，从名字就能看出内容，例如 `play_ahri_base_vo_intro_01.zip`。里面是 `.ogg` 文件（音乐是 `.wav`），还有一些可以忽略的小 `.bnk` 文件。
+[`cdragon/sounds/`](https://explore.communitydragon.cn/2xko/latest/cdragon/sounds/) 列出了游戏里的全部声音，包括触发时机、皮肤和每段录音的位置。[`index.json`](https://static.communitydragon.org/2xko/latest/cdragon/sounds/index.json) 是目录：每个角色一个文件，例如 [`ahri.json`](https://static.communitydragon.org/2xko/latest/cdragon/sounds/ahri.json)，另外还有 `announcer`、`music`、`menus`、`stages`、`finishers`、`avatars` 和 `others`。
 
-一句语音包含八种语言的 `.ogg` 文件，没有标注语言。顺序是：德语、英语、西班牙语（西班牙）、西班牙语（拉丁美洲）、法语、日语、韩语、葡萄牙语（巴西）。如果一个事件有多个版本的台词，会先排完所有德语，再排所有英语，依此类推。所以第二个八分之一就是英语：
+录音在游戏的 zip 文件里，每个事件一个 zip。不需要下载整个 zip，只请求录音所在的那一段就可以：
 
-```python
-import io, urllib.request, zipfile
+```js
+const base = "https://static.communitydragon.org/2xko/latest/";
+const ahri = await (await fetch(`${base}cdragon/sounds/ahri.json`)).json();
+const line = ahri.voice.find(({ moment, with: partner }) => moment === "intro" && partner === "yasuo");
 
-url = ("https://static.communitydragon.org/2xko/latest/lion/content/wwiseaudio/events/vo/characters/ahri/"
-       "vo_ahri_base/ahri_base_cinematics/intros/base/play_ahri_base_vo_intro_01.zip")
-request = urllib.request.Request(url, headers={"User-Agent": "my-2xko-tool"})
-archive = zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(request).read()))
-
-sounds = sorted(name for name in archive.namelist() if name.endswith(".ogg"))
-versions = len(sounds) // 8
-for number, name in enumerate(sounds[versions:2 * versions], 1):
-    with open(f"ahri-intro-en-{number}.ogg", "wb") as file:
-        file.write(archive.read(name))
+const { start, size, type } = line.recordings.en_us[0];
+const answer = await fetch(base + line.file, { headers: { Range: `bytes=${start}-${start + size - 1}` } });
+const recording = new Blob([await answer.arrayBuffer()], { type: `audio/${type}` });
+// 在浏览器里播放：new Audio(URL.createObjectURL(recording)).play()
 ```
+
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/sounds/ahri.json voice[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id` | string | 游戏内部的名称 |
+| `skin` | string | [皮肤](games/2xko-fighters.md#皮肤)的 `id`。只有部分皮肤有自己的语音 |
+| `moment` | string, null | 触发时机：`intro`（开场）、`taunt`（嘲讽）、`tag`（换人）、`assist`（援护）、`normal`（普通攻击）、`special`（必杀技）、`super`（超必杀技）、`ultimate`（终极技能）、`throw`（投技）、`defense`（防御）、`hit`（受击）、`movement`（移动）、`emote`（表情）或 `effort`（发力声） |
+| `mood` | string, optional | 嘲讽的语气：`respect`、`salty`、`insult`、`identity`、`win` 或 `lose` |
+| `input` | string, optional | 必杀技、超必杀技或终极技能的[按键](games/2xko-fighters.md#按键) |
+| `with`、`withSkin` | string, optional | 对某个角色说的台词：对方是谁，以及对方的皮肤 |
+| `speaks` | string, optional | `first` 或 `second`：谁先开口 |
+| `reply` | string, optional | 对话另一半的 `id`，在对方角色的文件里 |
+| `file` | string | zip 的路径，从版本地址开始 |
+| `recordings` | object | 每种语言的录音。语音共有八种语言，没有中文 |
+
+同一个文件里的 `effects`（音效）和 `music`（音乐）只有 `id`、`file` 和 `recordings`，语言的位置写的是 `all`。`announcer` 和 `others` 里的语音没有 `skin` 和 `moment`。
+
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/sounds/ahri.json voice[].recordings.en_us[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `start`、`size` | number | 录音在 zip 里的位置和大小，单位是字节 |
+| `seconds` | number | 时长（秒） |
+| `type` | string | `ogg`，音乐是 `wav` |
+
+一个事件有多段录音时，游戏会选择其中一段播放。`1.0.1` 没有这些文件。
 
 ## 符文大地传说
 
