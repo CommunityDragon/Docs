@@ -30,11 +30,12 @@ This page is about our own files and addresses. For what a patch changed in the 
 - [One file with all names](league/names.md), for search boxes and bots.
 - [The history of a champion, item, rune or augment](league/history.md) through all these patches.
 - [All texts by name](league/tooltips.md#text-tables), and [the new texts of a patch](league/tooltips.md#new-texts-in-a-patch).
-- [What changed in a patch](league/changes.md), for TFT too.
+- [What changed in a patch](league/changes.md).
 - Icons of items, summoner spells and runes also answer by their number, such as [`v1/summoner-spells/4.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/summoner-spells/4.png) for Flash.
 
 **For all games**
 
+- [What changed in a version](league/changes.md#valorant-2xko-and-legends-of-runeterra) is there for TFT, VALORANT, 2XKO and Runeterra too, back to their first versions.
 - [`versions.json` and feeds](getting-started/patches.md#know-when-a-new-version-is-ready) say when a version is ready, and when our own files of it are.
 - [Keys and logins](accounts.md): count your requests with a key, or let people log in to your site with their CommunityDragon account. You still need neither to use the files.
 

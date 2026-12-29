@@ -1,6 +1,6 @@
 ---
 title: 版本改动
-description: 用 JSON 读取英雄联盟每个版本改动了哪些英雄、装备和符文，新增了什么，以及哪些文件不同。
+description: 用 JSON 读取英雄联盟、云顶之弈、无畏契约、2XKO 和符文大地传说的每个版本改了什么、新增了什么，以及英雄联盟有哪些文件不同。
 order: 15
 ---
 
@@ -21,6 +21,8 @@ order: 15
 这些内容来自游戏文件，而不是拳头的版本公告。所以这里也有没有公布过的改动；反过来，如果某个机制变了，但数值和描述都没有变，这里就看不到。新版本的文件夹在 raw 上准备好之后，大约一小时内就会出现在这里。
 
 每条新增或不同的文本都在[另一个文件](tooltips.md#版本里的新文本)里，各种语言都有。
+
+这一页的前半部分讲的是英雄联盟。[云顶之弈](#云顶之弈)和[其他游戏](#无畏契约2xko-和符文大地传说)也有相同结构的文件。
 
 ## 一个版本的数值
 
@@ -170,6 +172,35 @@ for line in urllib.request.urlopen(request).read().decode().splitlines():
 | `patch` | string | 有这个英雄的最新版本 |
 | `set` | number | 所属赛季 |
 | `cost` | number | 费用（金币） |
+
+## 无畏契约、2XKO 和符文大地传说
+
+这三个游戏也有同样的文件，各自放在自己的名称下面。对应的页面是[无畏契约](https://explore.communitydragon.cn/val/latest/?view=changes)、[2XKO](https://explore.communitydragon.cn/2xko/latest/?view=changes) 和[符文大地传说](https://explore.communitydragon.cn/lor/latest/?view=changes)。
+
+| 文件 | 内容 |
+| --- | --- |
+| [`val/index.json`](https://explore.communitydragon.org/changes/val/index.json)、[`2xko/index.json`](https://explore.communitydragon.org/changes/2xko/index.json)、[`lor/index.json`](https://explore.communitydragon.org/changes/lor/index.json) | 所有版本，最新的在前 |
+| [`val/13.09.00.5804228.json`](https://explore.communitydragon.org/changes/val/13.09.00.5804228.json)、[`2xko/1.3.3.json`](https://explore.communitydragon.org/changes/2xko/1.3.3.json)、[`lor/7.11.16.json`](https://explore.communitydragon.org/changes/lor/7.11.16.json) | 一个版本，与 `previous` 里的版本对比 |
+| [`val/history/agents/rift.json`](https://explore.communitydragon.org/changes/val/history/agents/rift.json) | 所有改动过星礈的版本。文件名就是 `key` |
+
+这里没有 `pbe.json`，也没有文件列表。`kind` 大多就是我们整理的文件的名称（[无畏契约](../games/valorant-agents.md)、[2XKO](../games/2xko-fighters.md)、[符文大地传说](../games/runeterra-cards.md)），`key` 就是那些文件里的 `id`。符文大地传说另外还有两种：`created` 是由其他卡牌生成的卡牌，`foes` 是敌人的能力。
+
+<!-- check https://explore.communitydragon.org/changes/2xko/1.1.3.json new[].list[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id` | number | 只是列表里的序号，请使用 `key` |
+| `key` | string | 整理好的文件里的 `id` |
+| `name` | object | `en` 和 `zh`。2XKO 的 `zh` 是繁体中文，因为游戏只有繁体中文 |
+| `picture` | string, optional | 在 `https://static.communitydragon.org/` 上版本文件夹下的路径，例如 `lor/7.11.16/` |
+| `about` | object, optional | 它属于什么，有 `en` 和 `zh`：皮肤对应的武器、嘲讽动作对应的角色、卡牌所属的地区 |
+| `count` | number, optional | 外观相同的有几个，例如同一张卡牌的副本 |
+
+- 这个版本没有图片时会有 `pictureOf`，它写明哪个版本有这张图片。
+- `gone` 是被移除的数量，`removed` 列出这些内容，字段相同。
+- 带有 `fate` 的部分本身是新增（`added`）或移除（`removed`）的，例如角色新获得的招式。
+- `what` 大多是 `text` 或 `name`。符文大地传说的卡牌还有 `mana`（法力值）、`attack`（攻击力）、`health`（生命值）、`keywords`（关键词）、`tribes`（种族）、`rarity`（稀有度）和 `levelUp`（升级条件）。
+- 无畏契约的伤害和价格不在我们拥有的文件里，所以只改了这些数值的改动不会出现在这里。
 
 ## 文件内部有什么不同
 

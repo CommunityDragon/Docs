@@ -26,7 +26,7 @@ curl https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/
 | 不读 JSON，直接显示英雄头像 | [cdn 短链接](cdn.md) |
 | 读取英雄、皮肤、装备或符文数据 | [英雄联盟数据文件](league/README.md) |
 | 给 Riot API 的对局数据配上名称和图标 | [Riot API 字段对照](league/riot-api.md) |
-| 查看英雄联盟或云顶之弈某个版本改了什么 | [版本改动](league/changes.md) |
+| 查看任意一个游戏的某个版本改了什么 | [版本改动](league/changes.md) |
 | 看看新增了哪些文件和字段 | [更新日志](whats-new.md) |
 | 从 Data Dragon 迁移过来 | [从 Data Dragon 迁移](league/data-dragon.md) |
 | 使用云顶之弈、无畏契约、2XKO 或符文大地传说的文件 | [其他游戏](games/README.md) |

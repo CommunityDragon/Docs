@@ -1,6 +1,6 @@
 ---
 title: What changed in a patch
-description: Read which champions, items and runes a League patch changed, what is new, and which files are different, as JSON.
+description: Read what a patch of League, TFT, VALORANT, 2XKO or Runeterra changed, what is new in it, and which files of League are different, as JSON.
 order: 15
 ---
 
@@ -21,6 +21,8 @@ The addresses start with `https://explore.communitydragon.org/changes/lol/`:
 They are made from the files of the game, not from Riot's patch notes. So they also have changes nobody announced, and they miss changes in how something works that no number or text shows. A new patch is there within about an hour after its folder on raw is ready.
 
 Every new or different text, with all languages, is in [another file](tooltips.md#new-texts-in-a-patch).
+
+The first part of this page is about League. [TFT](#teamfight-tactics) and [the other games](#valorant-2xko-and-legends-of-runeterra) have files of the same shape.
 
 ## The numbers of a patch
 
@@ -170,6 +172,35 @@ There is no list of files for TFT. These things are different from League:
 | `patch` | string | The newest patch that has this champion |
 | `set` | number | The set it is in |
 | `cost` | number | What it costs in gold |
+
+## VALORANT, 2XKO and Legends of Runeterra
+
+These three have the same files under their own names. The pages are [VALORANT](https://explore.communitydragon.org/val/latest/?view=changes), [2XKO](https://explore.communitydragon.org/2xko/latest/?view=changes) and [Runeterra](https://explore.communitydragon.org/lor/latest/?view=changes).
+
+| File | Holds |
+| --- | --- |
+| [`val/index.json`](https://explore.communitydragon.org/changes/val/index.json), [`2xko/index.json`](https://explore.communitydragon.org/changes/2xko/index.json), [`lor/index.json`](https://explore.communitydragon.org/changes/lor/index.json) | All versions, newest first |
+| [`val/13.09.00.5804228.json`](https://explore.communitydragon.org/changes/val/13.09.00.5804228.json), [`2xko/1.3.3.json`](https://explore.communitydragon.org/changes/2xko/1.3.3.json), [`lor/7.11.16.json`](https://explore.communitydragon.org/changes/lor/7.11.16.json) | One version, compared with the one in `previous` |
+| [`val/history/agents/rift.json`](https://explore.communitydragon.org/changes/val/history/agents/rift.json) | Every version that changed Astra. The name of the file is the `key` |
+
+There is no `pbe.json` and no list of files. The words in `kind` are mostly the names of the finished files of [VALORANT](../games/valorant-agents.md), [2XKO](../games/2xko-fighters.md) and [Runeterra](../games/runeterra-cards.md), and `key` is the `id` in them. Runeterra has two more: `created` for cards that other cards create, and `foes` for the powers of opponents.
+
+<!-- check https://explore.communitydragon.org/changes/2xko/1.1.3.json new[].list[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | number | Only its place in the list. Use the `key` |
+| `key` | string | The `id` in the finished files |
+| `name` | object | `en` and `zh`. For 2XKO `zh` is Traditional Chinese, the only one the game has |
+| `picture` | string, optional | Path below the folder of the version on `https://static.communitydragon.org/`, such as `lor/7.11.16/` |
+| `about` | object, optional | What it belongs to, in `en` and `zh`: the weapon of a skin, the fighter of a taunt, the region of a card |
+| `count` | number, optional | How many look the same, such as copies of a card |
+
+- `pictureOf` is there when this version does not have the picture. It names the version that does.
+- `gone` counts what was taken out, and `removed` lists it with the same fields.
+- A part with `fate` is itself `added` or `removed`, such as a move that a fighter got.
+- `what` is `text` or `name` most of the time. Runeterra's cards also have `mana`, `attack`, `health`, `keywords`, `tribes`, `rarity` and `levelUp`.
+- VALORANT's damage and prices are not in the files we have, so a change of only those is not here.
 
 ## What is different inside a file
 

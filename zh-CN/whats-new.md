@@ -30,11 +30,12 @@ order: 2
 - [一个文件包含全部名称](league/names.md)，适合搜索框和机器人。
 - 英雄、装备、符文或强化符文在这些版本里的[全部改动历史](league/history.md)。
 - [按名称整理的全部文本](league/tooltips.md#文本表)，以及[一个版本的新文本](league/tooltips.md#版本里的新文本)。
-- [一个版本改了什么](league/changes.md)，云顶之弈也有。
+- [版本改动](league/changes.md)。
 - 装备、召唤师技能和符文的图标也可以直接用编号打开，例如闪现是 [`v1/summoner-spells/4.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/summoner-spells/4.png)。
 
 **所有游戏**
 
+- 云顶之弈、无畏契约、2XKO 和符文大地传说也有[版本改动](league/changes.md#无畏契约2xko-和符文大地传说)了，从各自最早的版本开始。
 - [`versions.json` 和订阅源](getting-started/patches.md#怎样知道新版本已经准备好)会告诉你新版本和我们整理的文件什么时候准备好。
 - [密钥和登录](accounts.md)：用密钥统计自己的请求次数，或者让用户用 CommunityDragon 账号登录你的网站。使用文件本身仍然不需要密钥和账号。
 
