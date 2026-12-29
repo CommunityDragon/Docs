@@ -149,6 +149,7 @@ at(ahri.abilities[1].cooldown, 3); // 7
 - `target's health` 是被击中目标的生命值。
 - `crit chance`、`crit damage`、`attack speed` 和 `life steal` 以 1 表示 100%。`crit damage` 就是英雄的 `critDamage`，大多数是 2。
 - `stacks` 是技能自身效果的层数。
+- `?` 表示我们暂时还读不懂的部分，只会在游戏刚加入一种新算法的那天出现。文本里相应的位置也是 `?`。
 - `ad*crit chance` 表示两者相乘。
 
 ## 描述里的数值

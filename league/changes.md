@@ -120,7 +120,7 @@ for (const champion of champions?.entries ?? []) {
 | `what` | The number or text that is different, see below |
 | `from`, `to` | The value before and after. `null` when it is new or gone |
 | `by` | The stat a number is multiplied with |
-| `mode` | The game mode, when the number counts only there |
+| `mode` | The game mode, when the number counts only there: `ARAM`, `CHERRY` (Arena), `KIWI` (ARAM: Mayhem), `URF`, `RUBY` (Doom Bots)… |
 | `percent` | `true` when the game shows a share as a percentage: `0.15` is 15% |
 
 The most common words in `what`:
@@ -332,6 +332,15 @@ What is changed has some of these fields too, `about` and `pictureOf` with the s
 | `fate` | `added` or `removed` when the part itself is new or gone, such as a move that a fighter got |
 
 - `what` is `text` or `name` most of the time. Runeterra's cards also have `mana`, `attack`, `health`, `keywords`, `tribes`, `rarity` and `levelUp`.
+- The [other languages](#names-and-sentences-in-other-languages) have the same files here, such as [`words/1.3.3/fr_fr.json`](https://explore.communitydragon.org/changes/2xko/words/1.3.3/fr_fr.json) and [`words-of/de_de/agents/clay`](https://explore.communitydragon.org/changes/val/words-of/de_de/agents/clay). A part without a `slot` has its `key` in the key, and these keys are longer:
+
+| Key | Belongs to |
+| --- | --- |
+| `skins/melee_hypebeast3/about` | The `about` of a thing |
+| `skins/melee_sovworld/name` | A change of words that is not called `text`: its `what` is behind the key |
+| `fighters/vi/augment#2` | The second part in the same place, here another new augment |
+
+- A text that changed only in English is not in the other languages.
 - VALORANT's damage and prices are not in the files we have, so a change of only those is not here.
 
 ## What is different inside a file

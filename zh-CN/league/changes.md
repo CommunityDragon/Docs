@@ -122,7 +122,7 @@ for (const champion of champions?.entries ?? []) {
 | `what` | 哪个数值或哪段文字变了，见下文 |
 | `from`、`to` | 改动前后的值。新增或被删除时，其中一个是 `null` |
 | `by` | 数值与哪个属性相乘 |
-| `mode` | 只在某个模式里有效时，写明是哪个模式 |
+| `mode` | 只在某个模式里有效时，写明是哪个模式：`ARAM`（极地大乱斗）、`CHERRY`（斗魂竞技场）、`KIWI`（海克斯大乱斗）、`URF`（无限火力）、`RUBY`（末日人工智能）等 |
 | `percent` | 游戏里以百分比显示时为 `true`：`0.15` 就是 15% |
 
 `what` 里最常见的名称：
@@ -334,6 +334,15 @@ for line in urllib.request.urlopen(request).read().decode().splitlines():
 | `fate` | 这个部分本身是新增（`added`）或移除（`removed`）的，例如角色新获得的招式 |
 
 - `what` 大多是 `text` 或 `name`。符文大地传说的卡牌还有 `mana`（法力值）、`attack`（攻击力）、`health`（生命值）、`keywords`（关键词）、`tribes`（种族）、`rarity`（稀有度）和 `levelUp`（升级条件）。
+- [其他语言](#其他语言的名称和句子)也有同样的文件，例如 [`words/1.3.3/fr_fr.json`](https://explore.communitydragon.org/changes/2xko/words/1.3.3/fr_fr.json) 和 [`words-of/de_de/agents/clay`](https://explore.communitydragon.org/changes/val/words-of/de_de/agents/clay)。没有 `slot` 的部分用它的 `key`，另外还有几种更长的键：
+
+| 键 | 对应的内容 |
+| --- | --- |
+| `skins/melee_hypebeast3/about` | 某个内容的 `about` |
+| `skins/melee_sovworld/name` | 不叫 `text` 的文字改动，键的末尾是它的 `what` |
+| `fighters/vi/augment#2` | 同一位置的第二个部分，这里是另一个新增的强化 |
+
+- 只在英文里改过的文字，其他语言里不会出现。
 - 无畏契约的伤害和价格不在我们拥有的文件里，所以只改了这些数值的改动不会出现在这里。
 
 ## 文件内部有什么不同

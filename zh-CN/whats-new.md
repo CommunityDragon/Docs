@@ -27,6 +27,7 @@ order: 2
 
 **云顶之弈**
 
+- [弈子、野怪、小小英雄和竞技场的 3D 模型](games/tft-models.md)，`.glb` 格式，带动画。
 - [弈子、羁绊、装备和强化符文](games/tft-numbers.md)，数值全部填好。
 - [`cdragon/rules.json`](https://static.communitydragon.org/tft/latest/cdragon/rules.json)：商店概率、等级、收入和回合。弈子新增字段 `copies`，表示一局里每名弈子有多少张。explore 上的[商店页面](https://explore.communitydragon.cn/tft/latest/?view=tftset&show=shop)可以算出找到某名弈子的概率。
 
@@ -44,6 +45,7 @@ order: 2
 **所有游戏**
 
 - 云顶之弈、无畏契约、2XKO 和符文大地传说也有[版本改动](league/changes.md#无畏契约2xko-和符文大地传说)了，从各自最早的版本开始。
+- 这几个游戏里有变化的句子也有[游戏支持的所有语言](league/changes.md#其他语言的名称和句子)：无畏契约 18 种，2XKO 12 种，符文大地传说 16 种。
 - [单个内容的全部改动](league/changes.md)也有了自己的页面，例如[破败王者之刃](https://explore.communitydragon.cn/lol/latest/?view=changes&of=items/3153)和[星礈](https://explore.communitydragon.cn/val/latest/?view=changes&of=agents/rift)。装备、符文、英雄、斗士、卡牌以及“版本改动”里的其他内容都可以这样查看。
 - [cdn 短链接](cdn.md#其他游戏的链接)支持云顶之弈、无畏契约、2XKO 和符文大地传说，可以用名称或 id，例如 [`/val/latest/agent/gekko/portrait`](https://cdn.communitydragon.org/val/latest/agent/gekko/portrait)。[云顶之弈的旧链接](cdn.md#云顶之弈的旧链接)也能找到当前赛季的内容了。
 - [`versions.json` 和订阅源](getting-started/patches.md#怎样知道新版本已经准备好)会告诉你新版本和我们整理的文件什么时候准备好。

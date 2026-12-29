@@ -66,6 +66,7 @@ OTHERS = {
     "lol/history-augment": "LeagueAugmentHistory",
     "lol/changes-file": "LeagueFileChanges",
     "tft/rules": "TftRules",
+    "tft/models": "TftModels",
     "tft/changes-champions": "TftChangesChampion",
     "all/versions": "Versions",
     "all/texts": "Texts",
@@ -189,6 +190,7 @@ def kind_of(url):
             (rf"{RAW}[^/]+/cdragon/(\w+)/{language}\.json", r"lol/\1"),
             (rf"{STATIC}versions\.json", "all/versions"),
             (rf"{STATIC}tft/[^/]+/cdragon/rules\.json", "tft/rules"),
+            (rf"{STATIC}tft/[^/]+/cdragon/models/models\.json", "tft/models"),
             (rf"{STATIC}(\w+)/[^/]+/cdragon/(\w+)/{language}\.json", r"\1/\2"),
             (rf"{CHANGES}lol/files/.+", "lol/changes-file"),
             (rf"{CHANGES}tft/champions\.json", "tft/changes-champions"),
@@ -293,6 +295,7 @@ def addresses(live, count):
     for version in ["pbe"] + [v["version"] for v in games["tft"]["versions"]
                               if number(v["version"]) >= [18, 7]]:
         urls.append(f"{STATIC}tft/{version}/cdragon/rules.json")
+    urls += [f"{STATIC}tft/{version}/cdragon/models/models.json" for version in ("latest", "pbe")]
     urls.append(CHANGES + "tft/champions.json")
     for path in ("game/data/characters/ahri/ahri.bin",
                  "game/assets/characters/brand/skins/base/particles/"

@@ -1,0 +1,170 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/tft/models.schema.json",
+ "title": "TftModels",
+ "type": "object",
+ "properties": {
+  "game": {
+   "type": "string"
+  },
+  "pin": {
+   "type": "string"
+  },
+  "version": {
+   "type": "string"
+  },
+  "models": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TftModelsModel"
+   }
+  }
+ },
+ "required": [
+  "game",
+  "pin",
+  "version",
+  "models"
+ ],
+ "$defs": {
+  "TftModelsModel": {
+   "description": "The list. See https://www.communitydragon.org/docs/games/tft-models#the-list",
+   "type": "object",
+   "properties": {
+    "key": {
+     "description": "Its short name, `elise19`",
+     "type": "string"
+    },
+    "kind": {
+     "description": "`champion`, `character` (what a champion puts on the board), `minion` (monsters), `tactician` (little legends) or `arena`",
+     "type": "string",
+     "enum": [
+      "champion",
+      "character",
+      "minion",
+      "tactician",
+      "arena"
+     ]
+    },
+    "file": {
+     "description": "The `.glb`, next to the list",
+     "type": "string"
+    },
+    "bytes": {
+     "description": "The size of the file",
+     "type": "number"
+    },
+    "package": {
+     "description": "The game's own name for it. For a champion, the last part is the `id` in its file: `/Set_19/Champions/Elise/DA_Elise19`",
+     "type": "string"
+    },
+    "mesh": {
+     "description": "The game's file with the shape",
+     "type": "string"
+    },
+    "vertices": {
+     "description": "How detailed it is",
+     "type": "number"
+    },
+    "triangles": {
+     "description": "How detailed it is",
+     "type": "number"
+    },
+    "bones": {
+     "description": "How detailed it is",
+     "type": "number"
+    },
+    "parts": {
+     "description": "Its parts",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TftModelsModelPart"
+     }
+    },
+    "pictures": {
+     "description": "The game's pictures in it",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "animations": {
+     "description": "Its animations",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TftModelsModelAnimation"
+     }
+    },
+    "problems": {
+     "description": "What should have been in it but could not be read",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "key",
+    "kind",
+    "package"
+   ]
+  },
+  "TftModelsModelPart": {
+   "description": "The list. See https://www.communitydragon.org/docs/games/tft-models#the-list",
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "The game's name for the part, also in the file",
+     "type": "string"
+    },
+    "mesh": {
+     "description": "In an arena, the game's file with this part",
+     "type": "string"
+    },
+    "material": {
+     "description": "What it looks like",
+     "type": "string"
+    },
+    "picture": {
+     "description": "What it looks like",
+     "type": "string"
+    },
+    "leftOut": {
+     "description": "Why it is not in the file. Glows, shadows and moving surfaces are programs in the game and have no picture",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "TftModelsModelAnimation": {
+   "description": "The list. See https://www.communitydragon.org/docs/games/tft-models#the-list",
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "Its name, also in the file",
+     "type": "string"
+    },
+    "seconds": {
+     "description": "How long it is",
+     "type": "number"
+    },
+    "role": {
+     "description": "`idle`, `run`, `attack` or `death`, when the game says so",
+     "type": "string",
+     "enum": [
+      "idle",
+      "run",
+      "attack",
+      "death"
+     ]
+    }
+   },
+   "required": [
+    "name",
+    "seconds"
+   ]
+  }
+ }
+}

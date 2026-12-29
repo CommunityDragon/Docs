@@ -2385,6 +2385,67 @@ export interface TftRulesStage {
   damage: number;
 }
 
+export interface TftModels {
+  game: string;
+  pin: string;
+  version: string;
+  models: TftModelsModel[];
+}
+
+/** The list. See https://www.communitydragon.org/docs/games/tft-models#the-list */
+export interface TftModelsModel {
+  /** Its short name, `elise19` */
+  key: string;
+  /** `champion`, `character` (what a champion puts on the board), `minion` (monsters), `tactician` (little legends) or `arena` */
+  kind: "champion" | "character" | "minion" | "tactician" | "arena";
+  /** The `.glb`, next to the list */
+  file?: string;
+  /** The size of the file */
+  bytes?: number;
+  /** The game's own name for it. For a champion, the last part is the `id` in its file: `/Set_19/Champions/Elise/DA_Elise19` */
+  package: string;
+  /** The game's file with the shape */
+  mesh?: string;
+  /** How detailed it is */
+  vertices?: number;
+  /** How detailed it is */
+  triangles?: number;
+  /** How detailed it is */
+  bones?: number;
+  /** Its parts */
+  parts?: TftModelsModelPart[];
+  /** The game's pictures in it */
+  pictures?: string[];
+  /** Its animations */
+  animations?: TftModelsModelAnimation[];
+  /** What should have been in it but could not be read */
+  problems?: string[];
+}
+
+/** The list. See https://www.communitydragon.org/docs/games/tft-models#the-list */
+export interface TftModelsModelPart {
+  /** The game's name for the part, also in the file */
+  name: string;
+  /** In an arena, the game's file with this part */
+  mesh?: string;
+  /** What it looks like */
+  material?: string;
+  /** What it looks like */
+  picture?: string;
+  /** Why it is not in the file. Glows, shadows and moving surfaces are programs in the game and have no picture */
+  leftOut?: string;
+}
+
+/** The list. See https://www.communitydragon.org/docs/games/tft-models#the-list */
+export interface TftModelsModelAnimation {
+  /** Its name, also in the file */
+  name: string;
+  /** How long it is */
+  seconds: number;
+  /** `idle`, `run`, `attack` or `death`, when the game says so */
+  role?: "idle" | "run" | "attack" | "death";
+}
+
 /** Teamfight Tactics. See https://www.communitydragon.org/docs/league/changes#teamfight-tactics */
 export interface TftChangesChampion {
   /** The champion's name in the files, with its set: `aphelios19` */
@@ -2623,7 +2684,7 @@ export interface Change {
   to: number[] | ChangesListedThing[] | ChangesText | null;
   /** The stat a number is multiplied with */
   by?: string;
-  /** The game mode, when the number counts only there */
+  /** The game mode, when the number counts only there: `ARAM`, `CHERRY` (Arena), `KIWI` (ARAM: Mayhem), `URF`, `RUBY` (Doom Bots)… */
   mode?: string;
   /** `true` when the game shows a share as a percentage: `0.15` is 15% */
   percent?: boolean;

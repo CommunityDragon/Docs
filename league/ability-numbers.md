@@ -148,6 +148,7 @@ A part is a number, times the stat in `by`. Ahri's Q at rank 5 with 200 ability 
 - `target's health` is the health of the one who is hit.
 - `crit chance`, `crit damage`, `attack speed` and `life steal` count 100% as 1. `crit damage` is the champion's `critDamage`, so 2 for most.
 - `stacks` is how many stacks of the ability's own effect there are.
+- `?` stands for something we cannot read yet, on the day the game gets a new kind of calculation. The text shows a `?` there too.
 - `ad*crit chance` is both, multiplied.
 
 ## Numbers inside a text
