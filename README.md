@@ -20,6 +20,7 @@ That is the list of League champions of the newest patch. [Getting started](gett
 | --- | --- |
 | Know which address to use | [Which host for what](getting-started/hosts.md) |
 | Stay on one patch, or follow the newest | [Patches, latest and pbe](getting-started/patches.md) |
+| Know when a new version of a game is ready | [versions.json and feeds](getting-started/patches.md#know-when-a-new-version-is-ready) |
 | Turn a path from a JSON file into a working link | [Asset paths](getting-started/asset-paths.md) |
 | Show names in another language | [Languages](getting-started/locales.md) |
 | Show a champion icon without reading any JSON first | [Short links on cdn](cdn.md) |

@@ -20,6 +20,7 @@ curl https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/
 | --- | --- |
 | 知道该用哪个域名 | [各个域名的用途](getting-started/hosts.md) |
 | 固定使用某个版本，或者一直跟随最新版本 | [版本、latest 和 pbe](getting-started/patches.md) |
+| 知道某个游戏的新版本什么时候准备好 | [versions.json 和订阅](getting-started/patches.md#怎样知道新版本已经准备好) |
 | 把 JSON 里的路径变成能打开的链接 | [资源路径](getting-started/asset-paths.md) |
 | 显示中文或其他语言的名称 | [语言](getting-started/locales.md) |
 | 不读 JSON，直接显示英雄头像 | [cdn 短链接](cdn.md) |

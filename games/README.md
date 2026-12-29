@@ -31,18 +31,19 @@ https://static.communitydragon.org/2xko/latest/lion/content/localization/game/en
 
 Every version has its own folder, named by the version number of that game. `latest` is the newest one.
 
-| Game | First | Newest on 28 December 2026 | Folders |
+| Game | First | Newest on 29 December 2026 | Folders |
 | --- | --- | --- | --- |
 | Teamfight Tactics | `18.1` | `19.2` | Numbers, `latest` and `pbe` |
-| VALORANT | `01.07.00.0470745` | `13.10.00.5893614` | Numbers and `latest` |
+| VALORANT | `01.07.00.0470745` | `13.11.00.6022148` | Numbers and `latest` |
 | 2XKO | `0.5.1` | `1.3.3` | Numbers and `latest` |
 | Legends of Runeterra | `0.7.0.33` | `7.11.16` | Numbers and `latest` |
 
-These numbers have nothing to do with League patches. To list the folders, read the [`/json/` listing](../getting-started/hosts.md#folder-listings-as-json):
+These numbers have nothing to do with League patches. [`versions.json`](../getting-started/patches.md#know-when-a-new-version-is-ready) has the newest one and a list of all:
 
 ```js
-const list = await (await fetch("https://static.communitydragon.org/json/val/")).json();
-const versions = list.filter((entry) => entry.type === "directory").map((entry) => entry.name);
+const { games } = await (await fetch("https://static.communitydragon.org/versions.json")).json();
+games.val.latest.version; // "13.11.00.6022148"
+games.val.versions.map((entry) => entry.version);
 ```
 
 ## Every version has a file list

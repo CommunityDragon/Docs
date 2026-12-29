@@ -31,18 +31,19 @@ https://static.communitydragon.org/2xko/latest/lion/content/localization/game/en
 
 每个版本都有自己的文件夹，用该游戏的版本号命名。`latest` 是最新的版本。
 
-| 游戏 | 最早 | 2026 年 12 月 28 日的最新版本 | 文件夹 |
+| 游戏 | 最早 | 2026 年 12 月 29 日的最新版本 | 文件夹 |
 | --- | --- | --- | --- |
 | 云顶之弈 | `18.1` | `19.2` | 版本号、`latest` 和 `pbe` |
-| 无畏契约 | `01.07.00.0470745` | `13.10.00.5893614` | 版本号和 `latest` |
+| 无畏契约 | `01.07.00.0470745` | `13.11.00.6022148` | 版本号和 `latest` |
 | 2XKO | `0.5.1` | `1.3.3` | 版本号和 `latest` |
 | 符文大地传说 | `0.7.0.33` | `7.11.16` | 版本号和 `latest` |
 
-这些版本号和英雄联盟的版本没有关系。要列出所有文件夹，请读取 [`/json/` 列表](../getting-started/hosts.md#用-json-获取文件夹内容)：
+这些版本号和英雄联盟的版本没有关系。[`versions.json`](../getting-started/patches.md#怎样知道新版本已经准备好) 里有最新版本和所有版本的列表：
 
 ```js
-const list = await (await fetch("https://static.communitydragon.org/json/val/")).json();
-const versions = list.filter((entry) => entry.type === "directory").map((entry) => entry.name);
+const { games } = await (await fetch("https://static.communitydragon.org/versions.json")).json();
+games.val.latest.version; // "13.11.00.6022148"
+games.val.versions.map((entry) => entry.version);
 ```
 
 ## 每个版本都有文件清单

@@ -20,24 +20,43 @@ order: 2
 - **`latest`**：总是需要当前版本，并且能接受内容变化时使用，比如选英雄的界面、机器人指令。
 - **`pbe`**：只用来展示可能会上线的内容。里面的东西随时可能改动或消失。
 
-比较好的折中办法：先查一次 `latest` 是哪个版本，然后全部从那个数字文件夹里读取。这样所有文件都来自同一个版本，而且想保存多久都行。
+比较好的折中办法：先查一次最新版本是哪个，然后全部从那个数字文件夹里读取。这样所有文件都来自同一个版本，而且想保存多久都行。[`versions.json`](https://static.communitydragon.org/versions.json) 里有所有游戏的最新版本：
 
 ```js
-const RAW = "https://raw.communitydragon.org/";
+const FILE = "https://static.communitydragon.org/versions.json";
 
-async function currentPatch() {
-  const { version } = await (await fetch(RAW + "latest/content-metadata.json")).json();
-  return version.split(".").slice(0, 2).join("."); // "16.24.8469498+…" 变成 "16.24"
-}
-
-const patch = await currentPatch();
-const url = `${RAW}${patch}/plugins/rcp-be-lol-game-data/global/zh_cn/v1/items.json`;
+const { games } = await (await fetch(FILE)).json();
+const { version, url } = games.lol.latest; // "16.24", "https://raw.communitydragon.org/16.24/"
+const items = `${url}plugins/rcp-be-lol-game-data/global/zh_cn/v1/items.json`;
 ```
 
-每隔一小时左右检查一次，数字变了就重新读取文件。
+每隔几分钟或一小时检查一次都可以，数字变了就重新读取文件。
 
 > [!WARNING]
 > 不要自己推算下一个文件夹的名字。`16.24` 之后是 `17.1`，不是 `16.25`；而且文件准备好之后文件夹才会出现，在那之前访问会得到 404。
+
+## 怎样知道新版本已经准备好
+
+[`https://static.communitydragon.org/versions.json`](https://static.communitydragon.org/versions.json) 里有 `lol`、`tft`、`val`、`2xko` 和 `lor` 五项。每一项里，`latest` 是正式服，`pbe` 是测试服；没有测试服的游戏是 `null`：
+
+<!-- check https://static.communitydragon.org/versions.json games{}.latest -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `version` | string | 版本号。正式服的版本号也就是文件夹的名字 |
+| `build` | string | 每次构建都会变，拳头在同一个版本里修复问题时也会变。只用来比较是否相同 |
+| `url` | string | 文件所在的文件夹 |
+| `ready` | string | 这次构建的全部文件准备好的时间（UTC） |
+| `finished` | string, null | [`cdragon/`](../league/README.md) 里的文件根据这次构建生成好的时间。在那之前是 `null`，通常不到一小时；没有这类文件的游戏一直是 `null` |
+
+`versions` 按从新到旧列出所有有文件夹的版本，以及每个版本发布的日期。
+
+如果想收到通知，可以用任何 RSS 阅读器、机器人或自动化工具订阅。每个新版本和测试服的每次新构建都会有一条：
+
+- [`versions.atom`](https://static.communitydragon.org/versions.atom)：所有游戏
+- [`versions/lol.atom`](https://static.communitydragon.org/versions/lol.atom)：只看一个游戏，也可以换成 `tft`、`val`、`2xko` 或 `lor`
+
+这些文件最多晚两分钟。
 
 ## 同一个版本的不同写法
 

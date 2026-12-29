@@ -20,24 +20,43 @@ League goes back to [`7.1`](https://raw.communitydragon.org/7.1/). Two folders a
 - **`latest`** when you always want the current game and can live with changes: a champion picker, a bot command.
 - **`pbe`** only to show what may come. Things there can change or disappear.
 
-A good middle way: read once which patch `latest` is, then load everything from that numbered folder. All your files then belong together, and you can keep them for as long as you like.
+A good middle way: read once which patch is the newest, then load everything from that numbered folder. All your files then belong together, and you can keep them for as long as you like. [`versions.json`](https://static.communitydragon.org/versions.json) says it for all games:
 
 ```js
-const RAW = "https://raw.communitydragon.org/";
+const FILE = "https://static.communitydragon.org/versions.json";
 
-async function currentPatch() {
-  const { version } = await (await fetch(RAW + "latest/content-metadata.json")).json();
-  return version.split(".").slice(0, 2).join("."); // "16.24.8469498+…" becomes "16.24"
-}
-
-const patch = await currentPatch();
-const url = `${RAW}${patch}/plugins/rcp-be-lol-game-data/global/default/v1/items.json`;
+const { games } = await (await fetch(FILE)).json();
+const { version, url } = games.lol.latest; // "16.24", "https://raw.communitydragon.org/16.24/"
+const items = `${url}plugins/rcp-be-lol-game-data/global/default/v1/items.json`;
 ```
 
-Check again every hour or so. When the number changes, load the new files.
+Check again every few minutes or every hour, as you like. When the number changes, load the new files.
 
 > [!WARNING]
 > Do not work out the next folder yourself. After `16.24` comes `17.1` and not `16.25`, and a folder exists only once its files are ready. Until then it gives a 404.
+
+## Know when a new version is ready
+
+[`https://static.communitydragon.org/versions.json`](https://static.communitydragon.org/versions.json) has an entry for `lol`, `tft`, `val`, `2xko` and `lor`. In each of them, `latest` is the live game and `pbe` the test server, or `null` for games without one:
+
+<!-- check https://static.communitydragon.org/versions.json games{}.latest -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `version` | string | The version. For the live game it is also the name of its folder |
+| `build` | string | Changes with every build, also when Riot fixes something within a patch. Only compare whether it is the same |
+| `url` | string | The folder of the files |
+| `ready` | string | When all files of this build were here, in UTC |
+| `finished` | string, null | When the files in [`cdragon/`](../league/README.md) were made from this build. `null` until then, usually for less than an hour, and for games that have none |
+
+`versions` lists all versions with a folder, newest first, with the day each came out.
+
+If you would rather be told, follow a feed with any feed reader, Discord bot or automation tool. It gets an entry for each new version and each new build of the test server:
+
+- [`versions.atom`](https://static.communitydragon.org/versions.atom) for all games
+- [`versions/lol.atom`](https://static.communitydragon.org/versions/lol.atom), and the same with `tft`, `val`, `2xko` or `lor`
+
+The files are at most two minutes behind.
 
 ## The names of a patch
 
@@ -68,7 +87,7 @@ To list all folders, read [`/json/`](https://raw.communitydragon.org/json/) and 
 2. CommunityDragon downloads it, unpacks it and converts the files.
 3. The new folder appears, and `latest` moves to it.
 
-This takes a while, so on patch day `latest` can still be the old patch when the game is already updated. Two small files say when the last run was:
+This takes a while, so on patch day `latest` can still be the old patch when the game is already updated. Two small files say when we last looked for a new version of League:
 
 - [`status.live.txt`](https://raw.communitydragon.org/status.live.txt) for live patches
 - [`status.pbe.txt`](https://raw.communitydragon.org/status.pbe.txt) for `pbe`
