@@ -2523,7 +2523,7 @@ export interface ChangesFileCounts {
 
 /** A group. See https://www.communitydragon.org/docs/league/changes#new-things */
 export interface ChangesNewGroup {
-  /** `champions`, `skins`, `chromas`, `items`, `runes`, `icons`, `emotes`, `wards`, `companions` (Little Legends)… */
+  /** `champions`, `skins`, `chromas`, `items`, `runes`, `augments`, `icons`, `emotes`, `wards`, `companions` (Little Legends)… */
   kind: string;
   /** The new things */
   list: ChangesNewThing[];
@@ -2547,6 +2547,8 @@ export interface ChangesNewThing {
   rarity?: string;
   /** For chromas, how many new ones the skin has. For cards, how many look the same */
   count?: number;
+  /** The modes an augment is in */
+  modes?: string[];
   /** The name of its file in `history/` */
   key?: string;
   /** What a new champion costs in gold */
@@ -2581,6 +2583,8 @@ export interface ChangesEntry {
   name: ChangesName;
   /** Path below the folder of the patch on raw */
   picture?: string;
+  /** The modes an augment is in: `CHERRY` is Arena and `KIWI` is ARAM: Mayhem */
+  modes?: string[];
   /** The name of a champion or a unit in the files, such as `MonkeyKing`. In small letters it is the name of the file in `history/`. The others have their `id` there */
   key?: string;
   /** What it belongs to, in `en` and `zh`: the weapon of a skin, the fighter of a taunt, the region of a card */
@@ -2661,6 +2665,22 @@ export interface ChangesHistoryEntry {
   patch: string;
   /** What it changed, as in the file of the patch */
   parts: ChangesPart[];
+}
+
+/** Names and sentences in other languages. See https://www.communitydragon.org/docs/league/changes#names-and-sentences-in-other-languages */
+export interface ChangesWords {
+  /** Names by key. A name that is the same as in English is left out */
+  names: Record<string, string>;
+  /** The `text` changes by key. Missing when no sentence changed */
+  texts?: Record<string, ChangesWordsText>;
+}
+
+/** A text. See https://www.communitydragon.org/docs/league/changes#names-and-sentences-in-other-languages */
+export interface ChangesWordsText {
+  /** The sentences before. Missing when they are new */
+  from?: string;
+  /** The sentences after. Missing when they are gone */
+  to?: string;
 }
 
 export type TftChangesChampions = TftChangesChampion[];

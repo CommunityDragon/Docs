@@ -77,7 +77,7 @@
    "type": "object",
    "properties": {
     "kind": {
-     "description": "`champions`, `skins`, `chromas`, `items`, `runes`, `icons`, `emotes`, `wards`, `companions` (Little Legends)…",
+     "description": "`champions`, `skins`, `chromas`, `items`, `runes`, `augments`, `icons`, `emotes`, `wards`, `companions` (Little Legends)…",
      "type": "string"
     },
     "list": {
@@ -131,6 +131,13 @@
     "count": {
      "description": "For chromas, how many new ones the skin has. For cards, how many look the same",
      "type": "integer"
+    },
+    "modes": {
+     "description": "The modes an augment is in",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
     },
     "key": {
      "description": "The name of its file in `history/`",
@@ -221,6 +228,13 @@
     "picture": {
      "description": "Path below the folder of the patch on raw",
      "type": "string"
+    },
+    "modes": {
+     "description": "The modes an augment is in: `CHERRY` is Arena and `KIWI` is ARAM: Mayhem",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
     },
     "key": {
      "description": "The name of a champion or a unit in the files, such as `MonkeyKing`. In small letters it is the name of the file in `history/`. The others have their `id` there",

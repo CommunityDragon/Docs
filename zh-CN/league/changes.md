@@ -94,7 +94,7 @@ for (const champion of champions?.entries ?? []) {
 | `kind` | string | `champions`、`items`、`runes` 等 |
 | `entries` | object[] | 每个英雄、每件装备等各一项，见下一个表格 |
 
-<!-- check https://explore.communitydragon.org/changes/lol/16.11.json numbers[].entries[] -->
+<!-- check https://explore.communitydragon.org/changes/lol/16.21.json numbers[].entries[] -->
 
 | 每一项的字段 | 类型 | 含义 |
 | --- | --- | --- |
@@ -115,7 +115,7 @@ for (const champion of champions?.entries ?? []) {
 | `picture` | string, optional | 技能的图标 |
 | `changes` | object[] | 不同之处，见下一个表格 |
 
-<!-- check https://explore.communitydragon.org/changes/lol/16.11.json numbers[].entries[].parts[].changes[] -->
+<!-- check https://explore.communitydragon.org/changes/lol/16.21.json numbers[].entries[].parts[].changes[] -->
 
 | 每个改动的字段 | 含义 |
 | --- | --- |
@@ -178,7 +178,14 @@ for (const champion of champions?.entries ?? []) {
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
 | `names` | object | 按键名存放的名称。和英文相同的名称不会列出 |
-| `texts` | object | 每个 `text` 改动的前后两边，也按键名存放，分别是 `from` 和 `to`。句子是新增或删除的，就只有其中一边；没有句子改动时没有 `texts` |
+| `texts` | object, optional | 按键名存放的 `text` 改动。没有句子改动时没有这个字段 |
+
+<!-- check https://explore.communitydragon.org/changes/lol/words/16.24/de_de.json texts{} -->
+
+| 每条文本的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `from` | string, optional | 改动前的句子。句子是新增的就没有 |
+| `to` | string, optional | 改动后的句子。句子被删除就没有 |
 
 键名由 `kind` 加上 `history/` 里的文件名组成。技能在后面再加 `slot`，新增内容用 `id`：
 

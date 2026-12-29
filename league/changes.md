@@ -92,7 +92,7 @@ for (const champion of champions?.entries ?? []) {
 | `kind` | string | `champions`, `items`, `runes`… |
 | `entries` | object[] | One for each champion, item and so on, see the next table |
 
-<!-- check https://explore.communitydragon.org/changes/lol/16.11.json numbers[].entries[] -->
+<!-- check https://explore.communitydragon.org/changes/lol/16.21.json numbers[].entries[] -->
 
 | Field of an entry | Type | Meaning |
 | --- | --- | --- |
@@ -113,7 +113,7 @@ for (const champion of champions?.entries ?? []) {
 | `picture` | string, optional | Its icon |
 | `changes` | object[] | What is different, see the next table |
 
-<!-- check https://explore.communitydragon.org/changes/lol/16.11.json numbers[].entries[].parts[].changes[] -->
+<!-- check https://explore.communitydragon.org/changes/lol/16.21.json numbers[].entries[].parts[].changes[] -->
 
 | Field of a change | Meaning |
 | --- | --- |
@@ -176,7 +176,14 @@ The files above have English and Chinese. The other languages are in files next 
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `names` | object | Names by key. A name that is the same as in English is left out |
-| `texts` | object | Both sides of each `text` change by key, as `from` and `to`. One of them is missing when the sentence is new or gone, and `texts` is missing when no sentence changed |
+| `texts` | object, optional | The `text` changes by key. Missing when no sentence changed |
+
+<!-- check https://explore.communitydragon.org/changes/lol/words/16.24/de_de.json texts{} -->
+
+| Field of a text | Type | Meaning |
+| --- | --- | --- |
+| `from` | string, optional | The sentences before. Missing when they are new |
+| `to` | string, optional | The sentences after. Missing when they are gone |
 
 A key is the `kind` and the name of the thing's file in `history/`. An ability has its `slot` behind that, and new things have their `id`:
 

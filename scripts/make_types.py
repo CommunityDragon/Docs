@@ -73,6 +73,7 @@ OTHERS = {
     "all/changes": "Changes",
     "all/changes-index": "ChangesIndexEntry",
     "all/changes-history": "ChangesHistoryEntry",
+    "all/changes-words": "ChangesWords",
 }
 # Files that are a list of these.
 LISTS = {"tft/changes-champions": "TftChangesChampions", "all/changes-index": "ChangesIndex",
@@ -124,7 +125,7 @@ for _game in KINDS:
 NAMES["GameVersions.latest"] = NAMES["GameVersions.pbe"] = "GameVersion"
 
 # Objects whose keys are names, ids or languages.
-MAPS = {"values", "formulas", "modes", "Texts.entries", "TextChanges.added", "TextChanges.changed",
+MAPS = {"values", "formulas", "modes", "Texts.entries", "ChangesWords.names", "ChangesWords.texts", "TextChanges.added", "TextChanges.changed",
         "TextChanges.removed", "ChangesIndexEntry.changed", "ChangesIndexEntry.new"}
 
 # Types without a table of their own that have the fields of another one.
@@ -149,7 +150,7 @@ for _kind in ("Champion", "Item", "Rune"):
 SAME_WORDS = {"TwoXkoName.tier": "TwoXkoSkin.rarity"}
 
 # Lists of words that can grow with any patch, although the page names all there are today.
-OPEN = {"playedIn"}
+OPEN = {"playedIn", "modes"}
 
 # Numbers that count or name something. The others can get a fraction with any patch,
 # even when they have none today.
@@ -193,6 +194,7 @@ def kind_of(url):
             (rf"{CHANGES}tft/champions\.json", "tft/changes-champions"),
             (rf"{CHANGES}\w+/index\.json", "all/changes-index"),
             (rf"{CHANGES}\w+/history/\w+/.+\.json", "all/changes-history"),
+            (rf"{CHANGES}\w+/words/[^/]+/{language}\.json", "all/changes-words"),
             (rf"{CHANGES}\w+/[\w.]+\.json", "all/changes")):
         found = re.fullmatch(pattern, url)
         if found:
@@ -281,6 +283,12 @@ def addresses(live, count):
         for kind, keys in histories.items():
             urls += [f"{CHANGES}{game}/history/{kind}/{urllib.parse.quote(key)}.json"
                      for key in spread(keys, 4)]
+
+        # The other languages of the changes: not every game and not every patch has them.
+        for one in spread(index, 2 * count):
+            languages = live.json(f"{CHANGES}{game}/words/{one['patch']}/languages.json")
+            urls += [f"{CHANGES}{game}/words/{one['patch']}/{language}.json"
+                     for language in spread(languages or [], 2)]
 
     for version in ["pbe"] + [v["version"] for v in games["tft"]["versions"]
                               if number(v["version"]) >= [18, 7]]:

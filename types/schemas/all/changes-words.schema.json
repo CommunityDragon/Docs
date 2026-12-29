@@ -1,0 +1,42 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/all/changes-words.schema.json",
+ "title": "ChangesWords",
+ "description": "Names and sentences in other languages. See https://www.communitydragon.org/docs/league/changes#names-and-sentences-in-other-languages",
+ "type": "object",
+ "properties": {
+  "names": {
+   "description": "Names by key. A name that is the same as in English is left out",
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
+  },
+  "texts": {
+   "description": "The `text` changes by key. Missing when no sentence changed",
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/ChangesWordsText"
+   }
+  }
+ },
+ "required": [
+  "names"
+ ],
+ "$defs": {
+  "ChangesWordsText": {
+   "description": "A text. See https://www.communitydragon.org/docs/league/changes#names-and-sentences-in-other-languages",
+   "type": "object",
+   "properties": {
+    "from": {
+     "description": "The sentences before. Missing when they are new",
+     "type": "string"
+    },
+    "to": {
+     "description": "The sentences after. Missing when they are gone",
+     "type": "string"
+    }
+   }
+  }
+ }
+}

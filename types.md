@@ -141,6 +141,7 @@ These files have another form:
 | [What changed in a patch](league/changes.md), for all games | `all/changes` | `Changes` |
 | Its `index.json` | `all/changes-index` | `ChangesIndex` |
 | Its files in `history/` | `all/changes-history` | `ChangesHistory` |
+| Its files in `words/` | `all/changes-words` | `ChangesWords` |
 | [The patches that touched a file](league/changes.md#which-patches-touched-a-file) | `lol/changes-file` | `LeagueFileChanges` |
 | [TFT's champions of every set](league/changes.md#teamfight-tactics) | `tft/changes-champions` | `TftChangesChampions` |
 | [All texts of a game](league/tooltips.md#text-tables) | `all/texts` | `Texts` |

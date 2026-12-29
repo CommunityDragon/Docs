@@ -141,6 +141,7 @@ func main() {
 | [版本改动](league/changes.md)，所有游戏通用 | `all/changes` | `Changes` |
 | 版本改动的 `index.json` | `all/changes-index` | `ChangesIndex` |
 | 版本改动的 `history/` 里的文件 | `all/changes-history` | `ChangesHistory` |
+| 版本改动的 `words/` 里的文件 | `all/changes-words` | `ChangesWords` |
 | [动过一个文件的版本](league/changes.md#哪些版本动过一个文件) | `lol/changes-file` | `LeagueFileChanges` |
 | [云顶之弈每个赛季的英雄](league/changes.md#云顶之弈) | `tft/changes-champions` | `TftChangesChampions` |
 | [游戏的全部文本](league/tooltips.md#文本表) | `all/texts` | `Texts` |
