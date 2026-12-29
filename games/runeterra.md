@@ -6,6 +6,9 @@ order: 4
 
 # Legends of Runeterra
 
+> [!TIP]
+> For cards, relics, powers and champions there are small, finished files: [Runeterra cards and The Path of Champions](runeterra-cards.md). This page is about the game's own files.
+
 Browse the files at [explore.communitydragon.org/lor](https://explore.communitydragon.org/lor/latest/) and load them from `static.communitydragon.org/lor/latest/`:
 
 | Folder | Holds |
@@ -85,13 +88,13 @@ print(cards["01DE001"])
 | Player icons | [`assets/assetlibrary/playericons/`](https://explore.communitydragon.org/lor/latest/assets/assetlibrary/playericons/), such as [`icon_demacia.png`](https://static.communitydragon.org/lor/latest/assets/assetlibrary/playericons/regionalroadicons/icon_demacia.png) |
 | Card backs | [`assets/assetlibrary/cardbacks/`](https://explore.communitydragon.org/lor/latest/assets/assetlibrary/cardbacks/) |
 
-There is no rule that leads from a card code to its art. Newer files have the code in their name, such as [`angry_chicken_06ru028.png`](https://static.communitydragon.org/lor/latest/assets/assetlibrary/illustrations/assigned/angry_chicken_06ru028.png). Older ones only have a working title, so you have to search by the English name.
+The `picture` in the [finished card files](runeterra-cards.md#cards) is the path of each card's art. The game itself has no rule that leads from a card code to it. Newer files have the code in their name, such as [`angry_chicken_06ru028.png`](https://static.communitydragon.org/lor/latest/assets/assetlibrary/illustrations/assigned/angry_chicken_06ru028.png). Older ones only have a working title.
 
 When two objects in the game have the same path, one of the files gets a number: `icon_demacia #89735.png`. In a link, write the space as `%20` and `#` as `%23`.
 
 ## Riot's own card data
 
-Riot published card lists and art for developers under the name Data Dragon at `dd.b.pvp.net`. In December 2026 that address refuses requests.
+Riot publishes card lists and art for developers under the name Data Dragon, such as [set 1 in English](https://dd.b.pvp.net/latest/set1/en_us/data/set1-en_us.json). `dd.b.pvp.net` itself has no page: only the full address of a file answers.
 
 ## Sounds
 

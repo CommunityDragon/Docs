@@ -6,6 +6,9 @@ order: 4
 
 # 符文大地传说
 
+> [!TIP]
+> 卡牌、圣物、能力和英雄有整理好的小文件：[符文大地传说卡牌与英雄之路](runeterra-cards.md)。这一页介绍的是游戏自己的文件。
+
 在 [explore.communitydragon.cn/lor](https://explore.communitydragon.cn/lor/latest/) 浏览文件，在程序里从 `static.communitydragon.org/lor/latest/` 读取：
 
 | 文件夹 | 内容 |
@@ -85,13 +88,13 @@ print(cards["01DE001"])
 | 玩家图标 | [`assets/assetlibrary/playericons/`](https://explore.communitydragon.cn/lor/latest/assets/assetlibrary/playericons/)，例如 [`icon_demacia.png`](https://static.communitydragon.org/lor/latest/assets/assetlibrary/playericons/regionalroadicons/icon_demacia.png) |
 | 卡背 | [`assets/assetlibrary/cardbacks/`](https://explore.communitydragon.cn/lor/latest/assets/assetlibrary/cardbacks/) |
 
-卡牌代码和卡图之间没有固定的对应规则。较新的文件名里带有代码，例如 [`angry_chicken_06ru028.png`](https://static.communitydragon.org/lor/latest/assets/assetlibrary/illustrations/assigned/angry_chicken_06ru028.png)。较旧的文件只有制作时的暂定名称，需要用英文名搜索。
+[整理好的卡牌文件](runeterra-cards.md#卡牌)里的 `picture` 就是卡图的路径。游戏本身没有从卡牌代码到卡图的固定规则。较新的文件名里带有代码，例如 [`angry_chicken_06ru028.png`](https://static.communitydragon.org/lor/latest/assets/assetlibrary/illustrations/assigned/angry_chicken_06ru028.png)。较旧的文件只有制作时的暂定名称。
 
 如果游戏里两个对象的路径相同，其中一个文件名会带编号：`icon_demacia #89735.png`。写成链接时，空格写作 `%20`，`#` 写作 `%23`。
 
 ## 拳头自己的卡牌数据
 
-拳头曾经以 Data Dragon 的名义，在 `dd.b.pvp.net` 为开发者提供卡牌列表和卡图。2026 年 12 月，这个地址拒绝访问。
+拳头以 Data Dragon 的名义为开发者提供卡牌列表和卡图，例如[英文的第一个系列](https://dd.b.pvp.net/latest/set1/en_us/data/set1-en_us.json)。`dd.b.pvp.net` 本身没有页面，只有完整的文件地址才能访问。
 
 ## 声音
 
