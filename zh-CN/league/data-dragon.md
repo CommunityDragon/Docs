@@ -8,6 +8,24 @@ order: 14
 
 [Data Dragon](https://developer.riotgames.com/docs/lol#data-dragon) 是拳头官方提供的静态文件，CommunityDragon 提供的是游戏本身的文件。两边的 id 相同，可以一起使用。
 
+## 只换域名
+
+`cdn.communitydragon.org` 支持 Data Dragon 的地址，键、类型和 id 都相同：
+
+| Data Dragon | 这里 |
+| --- | --- |
+| `https://ddragon.leagueoflegends.com/cdn/16.24.1/data/zh_CN/champion.json` | [`https://cdn.communitydragon.org/cdn/16.24.1/data/zh_CN/champion.json`](https://cdn.communitydragon.org/cdn/16.24.1/data/zh_CN/champion.json) |
+
+`versions.json`、`languages.json`、`realms`、数据文件和图片都可以这样用，版本号也可以写 `latest` 或 `pbe`。11.1 之前的版本、雪碧图和其他地址会跳转到拳头的服务器。
+
+比 Data Dragon 更好的地方：
+
+- 文本里直接有数值：`35/60/85/110/135 (+50% AP)`，而不是 `{{ totaldamage }}`。`?` 表示只有在对局中才能知道的数值。
+- `attackdamageperlevel` 是真实的值，`datavalues` 里有每个技能各等级的数值。
+- 被动技能有带数值的 `tooltip`。
+
+对于 `pbe` 和拳头还没有发布的版本，使用技巧和搜索关键词来自 Data Dragon 的最新版本。
+
 ## 该用哪一个
 
 | 需要什么 | 用哪个 |
@@ -16,7 +34,7 @@ order: 14
 | 属性碎片、队列名称、强化符文、炫彩颜色、皮肤系列、图标名称 | CommunityDragon |
 | 准确的技能数值和加成、云顶之弈的属性和效果 | CommunityDragon |
 | `pbe` 的文件，或者其他游戏的文件 | CommunityDragon |
-| 装备在哪张地图出售、出售价格、使用技巧和对抗技巧 | Data Dragon |
+| 装备在哪张地图出售、出售价格、使用技巧和对抗技巧 | Data Dragon，或者 cdn 上的相同地址 |
 | 雪碧图、每个版本的完整压缩包、各地区的当前版本 | Data Dragon |
 
 ## 版本号
@@ -59,7 +77,7 @@ Data Dragon 的文件是以名称或 id 为键的对象，这里的文件大多�
 | 英雄 `title` | 列表里的 `description`，单个英雄文件里的 `title` |
 | 英雄 `lore` | `shortBio` |
 | 英雄 `tags`（`Mage`） | `roles`（`mage`） |
-| 英雄 `stats` | 英雄的 [bin 文件](../binfile.md)。Data Dragon 16.24.1 里所有英雄的 `attackdamageperlevel` 都是 0，bin 文件里才是真实的值 |
+| 英雄 `stats` | 英雄的 [bin 文件](../binfile.md)。Data Dragon 16.24.1 里所有英雄的 `attackdamageperlevel` 都是 0，bin 文件和 cdn 上的相同地址里才是真实的值 |
 | 技能 `tooltip`，写作 `{{ bonusdamagett }}` | `dynamicDescription`，写作 `@BonusDamageTT@` |
 | 装备 `gold.base`、`gold.total` | `price`、`priceTotal` |
 | 装备 `into`、`tags` | `to`、`categories` |

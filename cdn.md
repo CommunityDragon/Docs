@@ -165,6 +165,10 @@ Ranks are there since `12.1`.
 
 The older links without `emblem`, such as `honor/3`, still work.
 
+## Data Dragon's addresses
+
+A program that reads Data Dragon only has to change the host: [`/cdn/latest/data/en_US/championFull.json`](https://cdn.communitydragon.org/cdn/latest/data/en_US/championFull.json) and [`/cdn/16.24.1/img/champion/Ahri.png`](https://cdn.communitydragon.org/cdn/16.24.1/img/champion/Ahri.png) work here too. [Coming from Data Dragon](league/data-dragon.md#change-only-the-host) says what is different.
+
 ## Links of the other games
 
 The links of League start with the patch. Those of the other games start with the game, and then go on in the same way:

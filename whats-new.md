@@ -10,6 +10,10 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 ## 29 December 2026
 
+**Data Dragon**
+
+- [Riot's Data Dragon with the right numbers](league/data-dragon.md#change-only-the-host): change the host of an address to `cdn.communitydragon.org` and you get the same file, with numbers in the texts and real attack damage per level. Also for `pbe`.
+
 **Short links**
 
 - [Every id and word in Riot's match data](cdn.md#match-data) has a short link on cdn: dragons, camps and buildings, positions, augments, maps, modes, queues and Little Legends. So do [ranks, mastery and challenges](cdn.md#ranks-mastery-and-challenges), chromas and emotes. [This table](league/riot-api.md#short-links-for-every-field) says which link belongs to which field.

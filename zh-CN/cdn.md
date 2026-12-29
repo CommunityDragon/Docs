@@ -165,6 +165,10 @@ https://cdn.communitydragon.org/{patch}/{link}
 
 不带 `emblem` 的旧链接（例如 `honor/3`）仍然可用。
 
+## Data Dragon 的地址
+
+使用 Data Dragon 的程序只需要换域名：[`/cdn/latest/data/zh_CN/championFull.json`](https://cdn.communitydragon.org/cdn/latest/data/zh_CN/championFull.json) 和 [`/cdn/16.24.1/img/champion/Ahri.png`](https://cdn.communitydragon.org/cdn/16.24.1/img/champion/Ahri.png) 在这里同样可用。区别见[从 Data Dragon 迁移](league/data-dragon.md#只换域名)。
+
 ## 其他游戏的链接
 
 英雄联盟的链接以版本开头。其他游戏的链接先写游戏，后面的写法相同：

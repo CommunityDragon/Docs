@@ -8,6 +8,24 @@ order: 14
 
 [Data Dragon](https://developer.riotgames.com/docs/lol#data-dragon) is Riot's official set of static files. CommunityDragon has the files of the game itself. The ids are the same, so you can use both together.
 
+## Change only the host
+
+`cdn.communitydragon.org` answers the addresses of Data Dragon, with the same keys, types and ids:
+
+| Data Dragon | Here |
+| --- | --- |
+| `https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/champion.json` | [`https://cdn.communitydragon.org/cdn/16.24.1/data/en_US/champion.json`](https://cdn.communitydragon.org/cdn/16.24.1/data/en_US/champion.json) |
+
+It works for `versions.json`, `languages.json`, `realms`, the data files and the pictures. The version can also be `latest` or `pbe`. Versions before 11.1, sprite sheets and everything else are redirects to Riot.
+
+What is better than at Riot:
+
+- Texts have their numbers: `35/60/85/110/135 (+50% AP)` instead of `{{ totaldamage }}`. A `?` is a number that is only known in a match.
+- `attackdamageperlevel` is the real value, and `datavalues` has the numbers of every ability per rank.
+- Passives have a `tooltip` with numbers.
+
+For `pbe` and a patch that Riot has not published yet, tips and search words are those of Riot's last version.
+
 ## Which one to use
 
 | You need | Use |
@@ -16,7 +34,7 @@ order: 14
 | Stat shards, queue names, augments, chroma colours, skin lines, icon titles | CommunityDragon |
 | Exact ability numbers and ratios, TFT stats and effects | CommunityDragon |
 | Files for `pbe`, or for the other games | CommunityDragon |
-| Which map sells an item, sell prices, ally and enemy tips | Data Dragon |
+| Which map sells an item, sell prices, ally and enemy tips | Data Dragon, or its address on cdn |
 | Sprite sheets, one archive per patch, version per region | Data Dragon |
 
 ## Versions
@@ -59,7 +77,7 @@ Data Dragon files are objects with the name or id as key. CommunityDragon files 
 | Champion `title` | `description` in the summary, `title` in the champion's file |
 | Champion `lore` | `shortBio` |
 | Champion `tags` (`Mage`) | `roles` (`mage`) |
-| Champion `stats` | The champion's [bin file](../binfile.md). `attackdamageperlevel` is 0 for every champion in Data Dragon 16.24.1; the bin file has the real value |
+| Champion `stats` | The champion's [bin file](../binfile.md). `attackdamageperlevel` is 0 for every champion in Data Dragon 16.24.1; the bin file and Data Dragon's address on cdn have the real value |
 | Spell `tooltip` with `{{ bonusdamagett }}` | `dynamicDescription` with `@BonusDamageTT@` |
 | Item `gold.base`, `gold.total` | `price`, `priceTotal` |
 | Item `into`, `tags` | `to`, `categories` |
