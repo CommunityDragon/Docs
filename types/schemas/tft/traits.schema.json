@@ -77,6 +77,13 @@
        "type": "string"
       }
      }
+    },
+    "live": {
+     "description": "Placeholders only a running match can fill, such as damage that grows with the stage. They are still in the text, as `@Name@`",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
     }
    },
    "required": [
@@ -95,6 +102,13 @@
    "description": "A level. See https://www.communitydragon.org/docs/games/tft-numbers#traits",
    "type": "object",
    "properties": {
+    "live": {
+     "description": "Placeholders only a running match can fill, such as damage that grows with the stage. They are still in the text, as `@Name@`",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
     "units": {
      "description": "How many it takes",
      "type": "integer"

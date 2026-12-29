@@ -43,7 +43,7 @@
      "type": "string"
     },
     "kind": {
-     "description": "`component`, `craftable` (made of two components), `emblem`, `radiant`, `artifact`, `support`, `consumable` or `special`",
+     "description": "`component`, `craftable` (made of two components), `emblem`, `radiant`, `artifact`, `support`, `consumable` or `special`. Set 5 also has `shadow`",
      "type": "string",
      "enum": [
       "component",
@@ -53,7 +53,8 @@
       "artifact",
       "support",
       "consumable",
-      "special"
+      "special",
+      "shadow"
      ]
     },
     "stats": {
@@ -136,6 +137,12 @@
    "type": "object",
    "properties": {
     "critDamage": {
+     "type": "number"
+    },
+    "attackDamageFlat": {
+     "type": "number"
+    },
+    "dodgeChance": {
      "type": "number"
     },
     "health": {

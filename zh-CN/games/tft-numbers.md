@@ -72,7 +72,7 @@ base + elise.portrait;     // 头像
 | `sellsFor` | number[], optional | 一星、二星、三星的出售价格 |
 | `copies` | number, null | 所有玩家共用的卡池里有多少张。也可能是 `null`：第 18 赛季有些弈子有第二形态，不会出现在商店里，例如伊莉丝的蜘蛛形态 |
 | `plannerCode` | number, optional | 在[阵容规划器代码](tft.md#阵容规划器代码)里的编号 |
-| `role` | string | `APCaster`、`ADTank` 等 |
+| `role` | string, null | `APCaster`、`ADTank` 等 |
 | `traits` | string[] | 羁绊的 `key` |
 | `icon`, `portrait`, `splash` | string | [图片](#图片)的路径 |
 | `stats` | object | 基础属性，见下表 |
@@ -151,7 +151,7 @@ base + elise.portrait;     // 头像
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
 | `key`, `id`, `name`, `icon` | string | |
-| `tier` | string | `silver`、`gold` 或 `prismatic` |
+| `tier` | string, null | `silver`、`gold` 或 `prismatic` |
 | `traits` | string[] | 相关羁绊的 `key` |
 | `description`, `markup` | string | [说明](#说明) |
 | `values` | object | |
@@ -175,7 +175,7 @@ rules.stages[2 - 1].rounds[3]; // "carousel"，即 2-4 回合
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
 | `set` | number | |
-| `player` | object | 每名玩家的初始数值，见下表 |
+| `player` | object, optional | 每名玩家的初始数值，见下表 |
 | `levels` | object[] | 每个等级的经验和概率，见下文 |
 | `costs` | object[] | 每个费用的弈子有多少张，见下文 |
 | `income` | object | 每回合的金币，见下文 |
@@ -197,7 +197,7 @@ rules.stages[2 - 1].rounds[3]; // "carousel"，即 2-4 回合
 | 每个等级的字段 | 类型 | 含义 |
 | --- | --- | --- |
 | `level` | number | 从 1 开始 |
-| `experience` | number, null | 升到下一级需要的经验。从 `maxLevel` 起为 `null` |
+| `experience` | number, null, optional | 升到下一级需要的经验。从 `maxLevel` 起为 `null` |
 | `odds` | number[] | 商店的一个格子出现每个费用的概率，从 1 费开始。`0.43` 是 43% |
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json costs[] -->
@@ -206,7 +206,7 @@ rules.stages[2 - 1].rounds[3]; // "carousel"，即 2-4 回合
 | --- | --- | --- |
 | `cost` | number | 弈子的 `cost` |
 | `copies` | number | 这个费用的每名弈子，所有玩家共用多少张 |
-| `sellsFor` | number[] | 一星、二星、三星的出售价格。`price` 不同的弈子有[自己的数值](#弈子) |
+| `sellsFor` | number[], optional | 一星、二星、三星的出售价格。`price` 不同的弈子有[自己的数值](#弈子) |
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json stages[] -->
 
@@ -214,13 +214,13 @@ rules.stages[2 - 1].rounds[3]; // "carousel"，即 2-4 回合
 | --- | --- | --- |
 | `stage` | number | 从 1 开始 |
 | `rounds` | string[] | 每个回合是什么：`players`（玩家对战）、`monsters`（野怪）、`carousel`（选秀）、`augment`（选择强化符文）或 `encounter`（奇遇） |
-| `damage` | number | 战败时的基础伤害，对方存活弈子造成的伤害另算 |
+| `damage` | number, optional | 战败时的基础伤害，对方存活弈子造成的伤害另算 |
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json income -->
 
 | `income` 的字段 | 类型 | 含义 |
 | --- | --- | --- |
-| `rounds` | number[] | 从 1-1 开始每回合的金币 |
+| `rounds` | number[], optional | 从 1-1 开始每回合的金币 |
 | `wins`, `losses` | number[] | 连胜或连败 1、2、3…… 次时额外获得的金币 |
 
 这三个列表的最后一个数值适用于之后的所有情况。文件里没有利息，因为游戏的数据表里没有。
@@ -297,6 +297,7 @@ https://raw.communitydragon.org/12.4/cdragon/tft/champions/zh_cn.json
 - `rules.json` 没有 `player`、`experience`、`sellsFor` 和 `damage`，`income` 里没有 `rounds`。从 `10.22` 开始才有这个文件。
 - `copies` 从 `11.4` 开始才有。第 15 和 16 赛季请看每名弈子自己的数值，因为同一费用的弈子张数不完全相同。
 - 没有 `price` 和 `plannerCode`。
+- 有少数数值在拳头的文件里根本没有，此时为 `null`：特殊弈子的 `role`、`stats` 中的某一项、强化符文的 `tier`。
 - 装备可能有 `attackDamageFlat`：`10` 表示增加 10 点攻击力，而 `attackDamage` 是百分比。第 5 赛季有 `kind` 为 `shadow` 的装备（暗影装备）。
 - 拳头在两个版本之间做的改动，会出现在下一个版本里。
 - 没有第 12 赛季的魔咒、第 15 赛季的强化能力，也没有双人模式和狂暴模式的不同之处。

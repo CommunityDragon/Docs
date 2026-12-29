@@ -72,7 +72,7 @@ Each file is an object with the number of the `set` and the list. These fields m
 | `sellsFor` | number[], optional | What it sells for with one, two and three stars |
 | `copies` | number, null | How many of it all players share. It can be `null`: set 18 has champions with a second form that the shop never offers, such as Elise's spider |
 | `plannerCode` | number, optional | Its number in the [codes of the team planner](tft.md#team-planner-codes) |
-| `role` | string | `APCaster`, `ADTank`… |
+| `role` | string, null | `APCaster`, `ADTank`… |
 | `traits` | string[] | Keys of its traits |
 | `icon`, `portrait`, `splash` | string | Paths of the [pictures](#pictures) |
 | `stats` | object | Its base stats, see the next table |
@@ -151,7 +151,7 @@ Each file is an object with the number of the `set` and the list. These fields m
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `key`, `id`, `name`, `icon` | string | |
-| `tier` | string | `silver`, `gold` or `prismatic` |
+| `tier` | string, null | `silver`, `gold` or `prismatic` |
 | `traits` | string[] | Keys of the traits it is for |
 | `description`, `markup` | string | Its [text](#texts) |
 | `values` | object | |
@@ -175,7 +175,7 @@ rules.stages[2 - 1].rounds[3]; // "carousel", which is round 2-4
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `set` | number | |
-| `player` | object | What everybody starts with, see the next table |
+| `player` | object, optional | What everybody starts with, see the next table |
 | `levels` | object[] | Experience and odds of each level, see below |
 | `costs` | object[] | How many champions there are of each cost, see below |
 | `income` | object | Gold for each round, see below |
@@ -197,7 +197,7 @@ rules.stages[2 - 1].rounds[3]; // "carousel", which is round 2-4
 | Field of a level | Type | Meaning |
 | --- | --- | --- |
 | `level` | number | Counted from 1 |
-| `experience` | number, null | What it takes to get to the next level. `null` from `maxLevel` on |
+| `experience` | number, null, optional | What it takes to get to the next level. `null` from `maxLevel` on |
 | `odds` | number[] | The chance of each cost in a slot of the shop, from 1 gold up. `0.43` is 43% |
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json costs[] -->
@@ -206,7 +206,7 @@ rules.stages[2 - 1].rounds[3]; // "carousel", which is round 2-4
 | --- | --- | --- |
 | `cost` | number | The `cost` of a champion |
 | `copies` | number | How many of each champion of this cost all players share |
-| `sellsFor` | number[] | What a champion sells for with one, two and three stars. One with another `price` has [its own](#champions) |
+| `sellsFor` | number[], optional | What a champion sells for with one, two and three stars. One with another `price` has [its own](#champions) |
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json stages[] -->
 
@@ -214,13 +214,13 @@ rules.stages[2 - 1].rounds[3]; // "carousel", which is round 2-4
 | --- | --- | --- |
 | `stage` | number | Counted from 1 |
 | `rounds` | string[] | What each round is: `players`, `monsters`, `carousel`, `augment` (choosing one) or `encounter` |
-| `damage` | number | What a lost round costs, on top of the damage for the enemy's champions |
+| `damage` | number, optional | What a lost round costs, on top of the damage for the enemy's champions |
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json income -->
 
 | Field of `income` | Type | Meaning |
 | --- | --- | --- |
-| `rounds` | number[] | Gold for each round, from 1-1 on |
+| `rounds` | number[], optional | Gold for each round, from 1-1 on |
 | `wins`, `losses` | number[] | Gold on top of it for a streak of 1, 2, 3… |
 
 The last number of these three lists counts for everything after it. Interest is not in the file: the game's tables do not have it.
@@ -297,6 +297,7 @@ Riot's files of that time say less, so some things are different:
 - `rules.json` has no `player`, no `experience`, `sellsFor` or `damage`, and no `rounds` in `income`. It starts with `10.22`.
 - `copies` starts with `11.4`. For sets 15 and 16 look at each champion: not all of one cost had as many.
 - There is no `price` and no `plannerCode`.
+- A few values are not in Riot's files at all and are `null`: the `role` of a special champion, one of its `stats`, the `tier` of an augment.
 - An item can have `attackDamageFlat`: `10` is 10 more attack damage, where `attackDamage` is a share. Set 5 has items of the `kind` `shadow`.
 - A change Riot made between two patches is in the next patch.
 - The charms of set 12, the power-ups of set 15, and what is different in Double Up and Hyper Roll are left out.

@@ -186,6 +186,8 @@ def kind_of(url):
             (rf"{RAW}[^/]+/cdragon/texts/changes/\w+/{language}\.json", "all/text-changes"),
             (rf"{RAW}[^/]+/cdragon/texts/\w+/{language}\.json", "all/texts"),
             (rf"{RAW}latest/cdragon/history/(\w+?)s/{language}/\w+\.json", r"lol/history-\1"),
+            (rf"{RAW}[^/]+/cdragon/tft/rules\.json", "tft/rules"),
+            (rf"{RAW}[^/]+/cdragon/tft/(\w+)/{language}\.json", r"tft/\1"),
             (rf"{RAW}[^/]+/cdragon/champions/{language}/\w+\.json", "lol/champion"),
             (rf"{RAW}[^/]+/cdragon/(\w+)/{language}\.json", r"lol/\1"),
             (rf"{STATIC}versions\.json", "all/versions"),
@@ -295,6 +297,13 @@ def addresses(live, count):
     for version in ["pbe"] + [v["version"] for v in games["tft"]["versions"]
                               if number(v["version"]) >= [18, 7]]:
         urls.append(f"{STATIC}tft/{version}/cdragon/rules.json")
+    # The sets before 18 are among the files of League's patches.
+    with_sets = [v["version"] for v in games["lol"]["versions"]
+                 if [10, 19] <= number(v["version"]) <= [16, 16]]
+    for version in spread(with_sets, 2 * count):
+        urls.append(f"{RAW}{version}/cdragon/tft/rules.json")
+        urls += [f"{RAW}{version}/cdragon/tft/{kind}/{language}.json"
+                 for kind in KINDS["tft"].split() for language in LANGUAGES["tft"]]
     urls += [f"{STATIC}tft/{version}/cdragon/models/models.json" for version in ("latest", "pbe")]
     urls.append(CHANGES + "tft/champions.json")
     for path in ("game/data/characters/ahri/ahri.bin",
@@ -969,7 +978,7 @@ def test(live):
     plant("champions[7].cost", lambda one: one.update(cost="3"))
     plant("champions[7].name", lambda one: one.pop("name"))
     plant("champions[7].colour", lambda one: one.update(colour="red"))
-    plant("champions[7].role", lambda one: one.update(role=None))
+    plant("champions[7].icon", lambda one: one.update(icon=None))
     plant("champions[7].traits[0]", lambda one: one["traits"].insert(0, 5))
     plant("champions[7].stats.health[1]", lambda one: one["stats"].update(health=[1, None, 3]))
     plant("champions[7].ability.values.New", lambda one: one["ability"]["values"].update(New=1))

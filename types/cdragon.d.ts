@@ -483,13 +483,13 @@ export interface TftChampion {
   /** Its number in the codes of the team planner */
   plannerCode?: number;
   /** `APCaster`, `ADTank`… */
-  role: string;
+  role: string | null;
   /** Keys of its traits */
   traits: string[];
   /** Paths of the pictures */
   icon: string;
   /** Paths of the pictures */
-  portrait: string;
+  portrait: string | null;
   /** Paths of the pictures */
   splash: string;
   /** Its base stats */
@@ -503,11 +503,11 @@ export interface TftChampionStats {
   /** For one, two and three stars. `null` for the few whose health is not in the files, such as Tibbers */
   health: number[] | null;
   /** For one, two and three stars */
-  attackDamage: number[];
+  attackDamage: (number | null)[];
   /** Attacks per second */
   attackSpeed: number;
   /** The same for any number of stars */
-  armor: number;
+  armor: number | null;
   /** The same for any number of stars */
   magicResist: number;
   /** What a cast needs */
@@ -525,7 +525,7 @@ export interface TftChampionStats {
 /** Its ability: `name`, `icon` and the text */
 export interface TftChampionAbility {
   /** Translated */
-  name: string;
+  name: string | null;
   /** Path of the picture */
   icon: string;
   /** The text with its numbers. `90/135/200` are the numbers of one, two and three stars */
@@ -568,10 +568,14 @@ export interface TftTrait {
   champions: string[];
   /** For a trait that other champions get in each match, such as Collab in set 19: all the groups of champions the game picks one from. Those in `champions` always have it */
   lineUps?: string[][];
+  /** Placeholders only a running match can fill, such as damage that grows with the stage. They are still in the text, as `@Name@` */
+  live?: string[];
 }
 
 /** A level. See https://www.communitydragon.org/docs/games/tft-numbers#traits */
 export interface TftTraitLevel {
+  /** Placeholders only a running match can fill, such as damage that grows with the stage. They are still in the text, as `@Name@` */
+  live?: string[];
   /** How many it takes */
   units: number;
   /** The last number before the next level, `null` for the highest */
@@ -606,8 +610,8 @@ export interface TftItem {
   name: string;
   /** Path of the picture */
   icon: string;
-  /** `component`, `craftable` (made of two components), `emblem`, `radiant`, `artifact`, `support`, `consumable` or `special` */
-  kind: "component" | "craftable" | "emblem" | "radiant" | "artifact" | "support" | "consumable" | "special";
+  /** `component`, `craftable` (made of two components), `emblem`, `radiant`, `artifact`, `support`, `consumable` or `special`. Set 5 also has `shadow` */
+  kind: "component" | "craftable" | "emblem" | "radiant" | "artifact" | "support" | "consumable" | "special" | "shadow";
   /** What it gives */
   stats: TftItemStats;
   /** Keys of the two components */
@@ -635,6 +639,8 @@ export interface TftItem {
 /** Items. See https://www.communitydragon.org/docs/games/tft-numbers#items */
 export interface TftItemStats {
   critDamage?: number;
+  attackDamageFlat?: number;
+  dodgeChance?: number;
   /** As the game shows it */
   health?: number;
   /** As the game shows it */
@@ -680,7 +686,7 @@ export interface TftAugment {
   /** Path of the picture */
   icon: string;
   /** `silver`, `gold` or `prismatic` */
-  tier: "silver" | "gold" | "prismatic";
+  tier: "silver" | "gold" | "prismatic" | null;
   /** Keys of the traits it is for */
   traits: string[];
   /** The text with its numbers. `90/135/200` are the numbers of one, two and three stars */
@@ -2326,7 +2332,7 @@ export interface TftRules {
   /** The number of the set */
   set: number;
   /** What everybody starts with */
-  player: TftRulesPlayer;
+  player?: TftRulesPlayer;
   /** Experience and odds of each level */
   levels: TftRulesLevel[];
   /** How many champions there are of each cost */
@@ -2358,7 +2364,7 @@ export interface TftRulesLevel {
   /** Counted from 1 */
   level: number;
   /** What it takes to get to the next level. `null` from `maxLevel` on */
-  experience: number | null;
+  experience?: number | null;
   /** The chance of each cost in a slot of the shop, from 1 gold up. `0.43` is 43% */
   odds: number[];
 }
@@ -2370,13 +2376,13 @@ export interface TftRulesCost {
   /** How many of each champion of this cost all players share */
   copies: number;
   /** What a champion sells for with one, two and three stars. One with another `price` has its own */
-  sellsFor: number[];
+  sellsFor?: number[];
 }
 
 /** The shop, levels and rounds. See https://www.communitydragon.org/docs/games/tft-numbers#the-shop-levels-and-rounds */
 export interface TftRulesIncome {
   /** Gold for each round, from 1-1 on */
-  rounds: number[];
+  rounds?: number[];
   /** Gold on top of it for a streak of 1, 2, 3… */
   wins: number[];
   /** Gold on top of it for a streak of 1, 2, 3… */
@@ -2390,7 +2396,7 @@ export interface TftRulesStage {
   /** What each round is: `players`, `monsters`, `carousel`, `augment` (choosing one) or `encounter` */
   rounds: ("players" | "monsters" | "carousel" | "augment" | "encounter")[];
   /** What a lost round costs, on top of the damage for the enemy's champions */
-  damage: number;
+  damage?: number;
 }
 
 export interface TftModels {

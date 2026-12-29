@@ -44,11 +44,15 @@
     },
     "tier": {
      "description": "`silver`, `gold` or `prismatic`",
-     "type": "string",
+     "type": [
+      "string",
+      "null"
+     ],
      "enum": [
       "silver",
       "gold",
-      "prismatic"
+      "prismatic",
+      null
      ]
     },
     "traits": {

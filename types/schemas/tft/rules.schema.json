@@ -41,7 +41,6 @@
  },
  "required": [
   "set",
-  "player",
   "levels",
   "costs",
   "income",
@@ -111,7 +110,6 @@
    },
    "required": [
     "level",
-    "experience",
     "odds"
    ]
   },
@@ -137,8 +135,7 @@
    },
    "required": [
     "cost",
-    "copies",
-    "sellsFor"
+    "copies"
    ]
   },
   "TftRulesIncome": {
@@ -168,7 +165,6 @@
     }
    },
    "required": [
-    "rounds",
     "wins",
     "losses"
    ]
@@ -202,8 +198,7 @@
    },
    "required": [
     "stage",
-    "rounds",
-    "damage"
+    "rounds"
    ]
   }
  }

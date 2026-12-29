@@ -66,7 +66,10 @@
     },
     "role": {
      "description": "`APCaster`, `ADTank`…",
-     "type": "string"
+     "type": [
+      "string",
+      "null"
+     ]
     },
     "traits": {
      "description": "Keys of its traits",
@@ -81,7 +84,10 @@
     },
     "portrait": {
      "description": "Paths of the pictures",
-     "type": "string"
+     "type": [
+      "string",
+      "null"
+     ]
     },
     "splash": {
      "description": "Paths of the pictures",
@@ -129,7 +135,10 @@
      "description": "For one, two and three stars",
      "type": "array",
      "items": {
-      "type": "number"
+      "type": [
+       "number",
+       "null"
+      ]
      }
     },
     "attackSpeed": {
@@ -138,7 +147,10 @@
     },
     "armor": {
      "description": "The same for any number of stars",
-     "type": "number"
+     "type": [
+      "number",
+      "null"
+     ]
     },
     "magicResist": {
      "description": "The same for any number of stars",
@@ -184,7 +196,10 @@
    "properties": {
     "name": {
      "description": "Translated",
-     "type": "string"
+     "type": [
+      "string",
+      "null"
+     ]
     },
     "icon": {
      "description": "Path of the picture",
