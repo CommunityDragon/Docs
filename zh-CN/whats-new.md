@@ -32,6 +32,7 @@ order: 2
 **云顶之弈**
 
 - [弈子、野怪、小小英雄和竞技场的 3D 模型](games/tft-models.md)，`.glb` 格式，带动画。
+- explore 上可以[直接查看这些模型](https://explore.communitydragon.cn/tft/latest/?view=models)：转动模型、播放动画、保存文件。
 - [弈子、羁绊、装备和强化符文](games/tft-numbers.md)，数值全部填好。
 - 第 19 赛季的[阵容规划器编号](games/tft.md#阵容规划器代码)，文件格式和拳头的相同；弈子文件里的字段是 `plannerCode`。
 - 弈子新增字段 [`price` 和 `sellsFor`](games/tft-numbers.md#弈子)：第 19 赛季有四名 5 费弈子需要 7 金币。合奏新增字段 [`lineUps`](games/tft-numbers.md#羁绊)，列出每局可能获得该羁绊的所有弈子组合。海之歌现在有各档效果了，大的数据文件里也有。

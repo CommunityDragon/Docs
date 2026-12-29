@@ -84,4 +84,6 @@ mixer.clipAction(animations.find(({ name }) => name === idle.name)).play();
 // 在循环里调用：mixer.update(距上一帧的秒数)
 ```
 
-英雄联盟的英雄可以在 [explore](https://explore.communitydragon.cn/lol/latest/game/assets/characters/ahri/?view=model) 上查看 3D 模型，并保存为 `.glb`。
+想先看看效果，可以打开 explore 上的[云顶之弈 3D 模型](https://explore.communitydragon.cn/tft/latest/?view=models)：按图片和名称找到弈子、野怪、小小英雄或竞技场，转动模型，播放动画，隐藏部件，并保存 `.glb`。英雄联盟的英雄也可以在 [explore](https://explore.communitydragon.cn/lol/latest/game/assets/characters/ahri/?view=model) 上查看 3D 模型，并保存为 `.glb`。
+
+在地址里加上 `&model=` 和列表里的 `key`，就能直接打开某个模型：[`?view=models&model=elise19_spider`](https://explore.communitydragon.cn/tft/latest/?view=models&model=elise19_spider)。

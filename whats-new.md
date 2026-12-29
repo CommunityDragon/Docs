@@ -32,6 +32,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 **Teamfight Tactics**
 
 - [Champions, monsters, little legends and arenas in 3D](games/tft-models.md), as `.glb` files with their animations.
+- [All of them to look at](https://explore.communitydragon.org/tft/latest/?view=models) on explore: turn a model, play its animations and save the file.
 - [Champions, traits, items and augments](games/tft-numbers.md) with all numbers filled in.
 - [The numbers of the team planner](games/tft.md#team-planner-codes) for set 19, in a file of the same form as Riot's, and as `plannerCode` in the finished champions.
 - Champions have a [`price` and `sellsFor`](games/tft-numbers.md#champions): four of set 19 have a cost of 5 but take 7 gold. Collab has [`lineUps`](games/tft-numbers.md#traits), all the groups of champions a match can give it to. Beach Pop has its levels now, in the big data file too.

@@ -84,4 +84,6 @@ mixer.clipAction(animations.find(({ name }) => name === idle.name)).play();
 // in your loop: mixer.update(secondsSinceLastFrame)
 ```
 
-For League, [explore](https://explore.communitydragon.org/lol/latest/game/assets/characters/ahri/?view=model) shows every champion in 3D and saves it as `.glb`.
+To look at them first, open [TFT's 3D models](https://explore.communitydragon.org/tft/latest/?view=models) on explore: find a champion, monster, little legend or arena by picture and name, turn it, play its animations, hide parts of it, and save its `.glb`. For League, [explore](https://explore.communitydragon.org/lol/latest/game/assets/characters/ahri/?view=model) shows every champion in 3D and saves it as `.glb`.
+
+An address with `&model=` and a `key` of the list opens one model: [`?view=models&model=elise19_spider`](https://explore.communitydragon.org/tft/latest/?view=models&model=elise19_spider).
