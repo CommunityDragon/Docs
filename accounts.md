@@ -32,7 +32,7 @@ A key in the code of a web page can be read by everybody who opens the page. Kee
 
 ## Let people log in with CommunityDragon
 
-People use the account they already have, or make one with an e-mail address, Discord or KOOK. Your site never sees a password. It is plain OpenID Connect, so any library for that works.
+People use the account they already have, or make one with Discord. Your site never sees a password. It is plain OpenID Connect, so any library for that works.
 
 1. Make an app under [Apps](https://developer.communitydragon.org/apps) and fill in the address people come back to after they log in. It has to be exactly the address your code uses.
 2. You get a client id. An app with a server also gets a secret, which stays on that server.
@@ -68,7 +68,7 @@ You only get what you ask for in the scope, and only after the person agrees.
 | --- | --- | --- |
 | `openid` | `sub` | The account number. It never changes, so save this one |
 | `profile` | `name` | The name they chose. They can change it |
-| `email` | `email`, `email_verified` | Their address. Somebody who signed up with Discord or KOOK may have none |
+| `email` | `email`, `email_verified` | Their address. Somebody who signed up with Discord may have none |
 | `offline_access` | `refresh_token` | Keeps them logged in without asking again |
 
 People see the apps they use on their account page, and can remove one there. The next time they log in, they are asked again.

@@ -32,7 +32,7 @@ const response = await fetch("https://raw.communitydragon.org/latest/content-met
 
 ## 让用户用 CommunityDragon 登录
 
-用户可以用已有的账号登录，也可以用邮箱、Discord 或 KOOK 注册一个。你的网站不会接触到密码。登录采用标准的 OpenID Connect，支持它的库都能用。
+用户可以用已有的账号登录，也可以用 KOOK 注册一个。你的网站不会接触到密码。登录采用标准的 OpenID Connect，支持它的库都能用。
 
 1. 在[应用](https://developer.communitydragon.org/apps)页面创建一个应用，填写用户登录后返回的地址。它必须和代码里用的地址完全一致。
 2. 你会得到一个 client id。有服务器的应用还会得到一个 secret，请只保存在服务器上。
@@ -68,7 +68,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 | --- | --- | --- |
 | `openid` | `sub` | 账号编号，永远不变，请保存这一个 |
 | `profile` | `name` | 用户自己起的名字，可以修改 |
-| `email` | `email`、`email_verified` | 邮箱地址。用 Discord 或 KOOK 注册的用户可能没有 |
+| `email` | `email`、`email_verified` | 邮箱地址。用 KOOK 注册的用户可能没有 |
 | `offline_access` | `refresh_token` | 不用再次询问就能保持登录 |
 
 用户可以在自己的账号页面看到用过的应用，也可以在那里移除。移除后再次登录时，会重新询问是否同意。
