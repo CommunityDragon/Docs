@@ -1,6 +1,6 @@
 ---
 title: 云顶之弈 3D 模型
-description: 云顶之弈的弈子、野怪、小小英雄和竞技场，做成带动画的 .glb 文件。
+description: 云顶之弈的弈子、野怪、小小英雄和棋盘，做成带动画的 .glb 文件。
 order: 1.6
 ---
 
@@ -29,9 +29,9 @@ order: 1.6
 | --- | --- | --- |
 | `key` | string | 简短的名称，如 `elise19` |
 | `name` | string, optional | 游戏里的英文名称，如 "Dark Star Lumie" |
-| `itemId` | number, optional | 小小英雄和竞技场在游戏里的编号。Riot 对局数据里的 `companion.item_ID` 就是这个编号 |
+| `itemId` | number, optional | 小小英雄和棋盘在游戏里的编号。Riot 对局数据里的 `companion.item_ID` 就是这个编号 |
 | `champion` | string, optional | 弈子在[弈子文件](tft-numbers.md#弈子)里的 `key` |
-| `kind` | string | `champion`（弈子）、`character`（弈子放到棋盘上的东西）、`minion`（野怪）、`tactician`（小小英雄）或 `arena`（竞技场） |
+| `kind` | string | `champion`（弈子）、`character`（弈子召唤到场上的东西）、`minion`（野怪）、`tactician`（小小英雄）或 `arena`（棋盘） |
 | `file` | string, optional | `.glb` 文件，和列表在同一个文件夹 |
 | `bytes` | number, optional | 文件大小 |
 | `package` | string | 游戏自己的名称。对弈子来说，最后一段就是[弈子文件](tft-numbers.md#弈子)里的 `id`：`/Set_19/Champions/Elise/DA_Elise19` |
@@ -51,7 +51,7 @@ order: 1.6
 | 部件 | 类型 | 含义 |
 | --- | --- | --- |
 | `name` | string | 部件在游戏里的名称，`.glb` 文件里也用这个名称 |
-| `mesh` | string, optional | 竞技场里，这个部件所在的游戏文件 |
+| `mesh` | string, optional | 棋盘里，这个部件所在的游戏文件 |
 | `material`, `picture` | string, optional | 材质和贴图 |
 | `leftOut` | string, optional | 没有放进文件的原因。发光、阴影和流动的表面在游戏里是程序，没有贴图 |
 
@@ -67,8 +67,8 @@ order: 1.6
 
 - 单位是米，Y 轴朝上，模型面向 +Z。
 - 载入后动画不会自动播放，模型保持制作时的姿势。
-- 竞技场分为 `still` 和 `moving` 两组，后者是游戏里会动的摆件。棋盘是一局刚开始时的样子。
-- 特效和竞技场的光照不在文件里。
+- 棋盘的文件分为 `still` 和 `moving` 两组，后者是游戏里会动的摆件。看到的是一局刚开始时的样子。
+- 特效和棋盘的光照不在文件里。
 
 用 [three.js](https://threejs.org) 载入：
 
@@ -89,6 +89,8 @@ mixer.clipAction(animations.find(({ name }) => name === idle.name)).play();
 // 在循环里调用：mixer.update(距上一帧的秒数)
 ```
 
-想先看看效果，可以打开 explore 上的[云顶之弈 3D 模型](https://explore.communitydragon.cn/tft/latest/?view=models)：按图片和名称找到弈子、野怪、小小英雄或竞技场，转动模型，播放动画，隐藏部件，并保存 `.glb`。英雄联盟的英雄也可以在 [explore](https://explore.communitydragon.cn/lol/latest/game/assets/characters/ahri/?view=model) 上查看 3D 模型，并保存为 `.glb`。
+想先看看效果，可以打开 explore 上的[云顶之弈 3D 模型](https://explore.communitydragon.cn/tft/latest/?view=models)：按图片和名称找到弈子、野怪、小小英雄或棋盘，转动模型，播放动画，隐藏部件，并保存 `.glb`。英雄联盟的英雄也可以在 [explore](https://explore.communitydragon.cn/lol/latest/game/assets/characters/ahri/?view=model) 上查看 3D 模型，并保存为 `.glb`。
+
+只需要一个模型时，不用先读列表：cdn 有[短链接](../cdn.md#云顶之弈)，例如 [`/tft/latest/champion/ahri/model`](https://cdn.communitydragon.org/tft/latest/champion/ahri/model)。
 
 在地址里加上 `&model=` 和列表里的 `key`，就能直接打开某个模型：[`?view=models&model=elise19_spider`](https://explore.communitydragon.cn/tft/latest/?view=models&model=elise19_spider)。

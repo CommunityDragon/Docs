@@ -17,6 +17,8 @@ This page is about our own files and addresses. For what a patch changed in the 
 **Short links**
 
 - [Every id and word in Riot's match data](cdn.md#match-data) has a short link on cdn: dragons, camps and buildings, positions, augments, maps, modes, queues and Little Legends. So do [ranks, mastery and challenges](cdn.md#ranks-mastery-and-challenges), chromas and emotes. [This table](league/riot-api.md#short-links-for-every-field) says which link belongs to which field.
+- [Which short links lead to a file](cdn.md#for-programs): ask cdn with its path, or select a picture, sound or video on explore.
+- [3D models of Teamfight Tactics](cdn.md#teamfight-tactics) by name: [`/tft/latest/champion/ahri/model`](https://cdn.communitydragon.org/tft/latest/champion/ahri/model).
 - `gameVersion` of a match, such as `14.9.580.2108`, works as the patch of a short link. On the day of a patch, before its folder is ready, you get `latest`.
 
 **VALORANT**
@@ -47,7 +49,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 - [What changed in a patch](league/changes.md). A `text` now has the sentences of a description that changed, with their numbers, for every patch since `11.1`. Augments of ARAM: Mayhem are in it too, and the new augments of each patch. Monsters, minions and turrets have their names in every language: `Blue Sentinel`, where there was only `sru_blue`.
 - The names and sentences of these changes in [20 more languages](league/changes.md#names-and-sentences-in-other-languages), and in 17 for Teamfight Tactics.
 - Changed ability ratios of the patches before `11.1` are in these files now.
-- [A path from a JSON file is a link](getting-started/asset-paths.md) now when you put `https://raw.communitydragon.org/latest/` in front of it. No lower case, no other ending, nothing to cut off.
+- [A path from a JSON file is a link](getting-started/asset-paths.md) now when you put `https://raw.communitydragon.org/latest/` in front of it. No lower case, no other ending, nothing to cut off. The search on explore finds the file of a pasted path or link too.
 - Icons of items, summoner spells and runes also answer by their number, such as [`v1/summoner-spells/4.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/summoner-spells/4.png) for Flash.
 
 **For all games**

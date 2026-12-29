@@ -206,6 +206,7 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 | [`champion/{champion}/splash-art`](https://cdn.communitydragon.org/tft/latest/champion/ahri/splash-art) | 原画，PNG |
 | [`champion/{champion}/ability-icon`](https://cdn.communitydragon.org/tft/latest/champion/ahri/ability-icon) | 技能图标，PNG |
 | [`champion/{champion}/data`](https://cdn.communitydragon.org/tft/latest/champion/ahri/data?lang=zh_cn) | 弈子和它的全部数值 |
+| [`champion/{champion}/model`](https://cdn.communitydragon.org/tft/latest/champion/ahri/model) | 弈子的 [3D 模型](games/tft-models.md)，带动画，GLB |
 | [`champions`](https://cdn.communitydragon.org/tft/latest/champions?lang=zh_cn) | 当前赛季的全部弈子 |
 | [`trait/{trait}`](https://cdn.communitydragon.org/tft/latest/trait/pentakill) | 羁绊图标，PNG |
 | [`trait/{trait}/data`](https://cdn.communitydragon.org/tft/latest/trait/pentakill/data?lang=zh_cn) | 羁绊 |
@@ -216,6 +217,8 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 | [`augment/{augment}`](https://cdn.communitydragon.org/tft/latest/augment/pilfer) | 强化符文图标，PNG |
 | [`augment/{augment}/data`](https://cdn.communitydragon.org/tft/latest/augment/pilfer/data?lang=zh_cn) | 强化符文 |
 | [`augments`](https://cdn.communitydragon.org/tft/latest/augments?lang=zh_cn) | 全部强化符文 |
+| [`model/{key}`](https://cdn.communitydragon.org/tft/latest/model/chibiahri_base_classic) | 小小英雄、棋盘或野怪的 3D 模型，GLB |
+| [`models`](https://cdn.communitydragon.org/tft/latest/models) | 全部模型和它们的代号（`key`），从 `19.2` 开始 |
 | [`rules`](https://cdn.communitydragon.org/tft/latest/rules) | 商店概率、等级、收入和回合 |
 | [`names`](https://cdn.communitydragon.org/tft/latest/names?lang=zh_cn) | 以上所有内容的名称 |
 
@@ -383,6 +386,7 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 
 - [`/endpoints`](https://cdn.communitydragon.org/endpoints) 用 JSON 列出英雄联盟的所有链接，[`/endpoints/categorized`](https://cdn.communitydragon.org/endpoints/categorized) 还带有名称和分组。其他游戏要加上游戏的写法：[`/endpoints/tft`](https://cdn.communitydragon.org/endpoints/tft) 和 [`/endpoints/tft/categorized`](https://cdn.communitydragon.org/endpoints/tft/categorized)。
 - [`/patches`](https://cdn.communitydragon.org/patches) 是拳头从第 7 赛季起的英雄联盟版本列表。新版本可能已经在列表里，但文件还没有准备好。
+- `/links/{game}/{version}/{path}` 可以查到哪些短链接指向某个文件。`{path}` 是文件在 raw（`lol`）或 static（`tft`、`val`、`2xko`、`lor`）上的路径，不含版本：[示例](https://cdn.communitydragon.org/links/lol/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/103.png)。最合适的链接排在最前面，没有短链接时列表为空。指向 JSON 的链接不会列出。
 
 根据版本不同，副本会保留[一小时到 30 天](getting-started/caching.md#文件会缓存多久)。
 

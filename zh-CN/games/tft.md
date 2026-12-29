@@ -10,7 +10,7 @@ order: 1
 | --- | --- |
 | **整理好的列表**：最新赛季的弈子、羁绊、装备和强化符文，说明里已填好数值，另有商店概率 | [带数值的云顶之弈数据](tft-numbers.md) |
 | **阵容规划器代码**：每个弈子在代码里的编号 | [阵容规划器代码](#阵容规划器代码) |
-| **3D 模型**：弈子、野怪、小小英雄和竞技场，`.glb` 格式 | [云顶之弈 3D 模型](tft-models.md) |
+| **3D 模型**：弈子、野怪、小小英雄和棋盘，`.glb` 格式 | [云顶之弈 3D 模型](tft-models.md) |
 | **数据文件**：第 19 赛季和大多数以前赛季的弈子、羁绊、装备和强化符文，带数值、文本和图标 | [`raw/latest/cdragon/tft/`](https://raw.communitydragon.cn/latest/cdragon/tft/) |
 | **独立客户端的文件**：图片、文本、声音和视频 | [`explore/tft/latest/`](https://explore.communitydragon.cn/tft/latest/) |
 

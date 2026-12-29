@@ -206,6 +206,7 @@ The links start with `/tft/latest/`, and the data is from [these files](games/tf
 | [`champion/{champion}/splash-art`](https://cdn.communitydragon.org/tft/latest/champion/ahri/splash-art) | Splash art, PNG |
 | [`champion/{champion}/ability-icon`](https://cdn.communitydragon.org/tft/latest/champion/ahri/ability-icon) | Icon of the ability, PNG |
 | [`champion/{champion}/data`](https://cdn.communitydragon.org/tft/latest/champion/ahri/data) | The champion with all numbers |
+| [`champion/{champion}/model`](https://cdn.communitydragon.org/tft/latest/champion/ahri/model) | [3D model](games/tft-models.md) with animations, GLB |
 | [`champions`](https://cdn.communitydragon.org/tft/latest/champions) | All champions of the set |
 | [`trait/{trait}`](https://cdn.communitydragon.org/tft/latest/trait/pentakill) | Trait icon, PNG |
 | [`trait/{trait}/data`](https://cdn.communitydragon.org/tft/latest/trait/pentakill/data) | The trait |
@@ -216,6 +217,8 @@ The links start with `/tft/latest/`, and the data is from [these files](games/tf
 | [`augment/{augment}`](https://cdn.communitydragon.org/tft/latest/augment/pilfer) | Augment icon, PNG |
 | [`augment/{augment}/data`](https://cdn.communitydragon.org/tft/latest/augment/pilfer/data) | The augment |
 | [`augments`](https://cdn.communitydragon.org/tft/latest/augments) | All augments |
+| [`model/{key}`](https://cdn.communitydragon.org/tft/latest/model/chibiahri_base_classic) | 3D model of a little legend, arena or monster, GLB |
+| [`models`](https://cdn.communitydragon.org/tft/latest/models) | The list of models with their keys, since `19.2` |
 | [`rules`](https://cdn.communitydragon.org/tft/latest/rules) | Odds of the shop, levels, income and rounds |
 | [`names`](https://cdn.communitydragon.org/tft/latest/names) | The names of everything |
 
@@ -383,6 +386,7 @@ The links start with `/lor/latest/`, and the data is from [these files](games/ru
 
 - [`/endpoints`](https://cdn.communitydragon.org/endpoints) lists every link as JSON, and [`/endpoints/categorized`](https://cdn.communitydragon.org/endpoints/categorized) adds names and groups. They have the links of League; for another game add its word: [`/endpoints/tft`](https://cdn.communitydragon.org/endpoints/tft) and [`/endpoints/tft/categorized`](https://cdn.communitydragon.org/endpoints/tft/categorized).
 - [`/patches`](https://cdn.communitydragon.org/patches) is Riot's list of versions of League since season 7. A new version can be in it before its files are here.
+- `/links/{game}/{version}/{path}` says which short links lead to a file. `{path}` is the path on raw (for `lol`) or static (for `tft`, `val`, `2xko` and `lor`), without the version: [an example](https://cdn.communitydragon.org/links/lol/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/103.png). The best link is first, and the list is empty when there is none. Links to JSON are left out.
 
 Copies are kept [for an hour to 30 days](getting-started/caching.md#how-long-files-are-kept), depending on the patch.
 

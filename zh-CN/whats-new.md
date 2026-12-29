@@ -17,6 +17,8 @@ order: 2
 **短链接**
 
 - [对局数据里的每个 id 和代号](cdn.md#对局数据)在 cdn 上都有短链接：小龙、野怪营地和建筑、位置、强化符文、地图、模式、队列和小小英雄。[段位、英雄成就和挑战](cdn.md#段位英雄成就和挑战)、炫彩和表情也有。[这张表](league/riot-api.md#每个字段对应的短链接)列出了每个字段对应的链接。
+- [查一个文件有哪些短链接](cdn.md#给程序使用)：把文件路径发给 cdn，或者在 explore 上选中图片、声音或视频。
+- [云顶之弈的 3D 模型](cdn.md#云顶之弈)也有短链接：[`/tft/latest/champion/ahri/model`](https://cdn.communitydragon.org/tft/latest/champion/ahri/model)。
 - 对局里的 `gameVersion`（例如 `14.9.580.2108`）可以直接当作短链接的版本号。版本更新当天，在文件夹准备好之前，得到的是 `latest`。
 
 **无畏契约**
@@ -31,7 +33,7 @@ order: 2
 
 **云顶之弈**
 
-- [弈子、野怪、小小英雄和竞技场的 3D 模型](games/tft-models.md)，`.glb` 格式，带动画。列表里有名称，也有小小英雄在 Riot 对局数据里的编号。
+- [弈子、野怪、小小英雄和棋盘的 3D 模型](games/tft-models.md)，`.glb` 格式，带动画。列表里有名称，也有小小英雄在 Riot 对局数据里的编号。
 - explore 上可以[直接查看这些模型](https://explore.communitydragon.cn/tft/latest/?view=models)：转动模型、播放动画、保存文件。
 - [弈子、羁绊、装备和强化符文](games/tft-numbers.md)，数值全部填好。
 - 第 19 赛季的[阵容规划器编号](games/tft.md#阵容规划器代码)，文件格式和拳头的相同；弈子文件里的字段是 `plannerCode`。
@@ -47,7 +49,7 @@ order: 2
 - [版本改动](league/changes.md)。从 `11.1` 起，`text` 里是描述中有变化的句子，数值已经填好。海克斯大乱斗的强化符文和每个版本新增的强化符文也在里面。野怪、小兵和防御塔现在有各种语言的名称了，例如“苍蓝雕纹魔像”，以前只有 `sru_blue`。
 - 这些改动的名称和句子还有[另外 20 种语言](league/changes.md#其他语言的名称和句子)，云顶之弈有 17 种。
 - `11.1` 之前的版本现在也有技能加成的改动。
-- [JSON 里的路径可以直接当链接用](getting-started/asset-paths.md)：在前面加上 `https://raw.communitydragon.org/latest/` 就行，不用改小写，不用换扩展名，也不用去掉任何部分。
+- [JSON 里的路径可以直接当链接用](getting-started/asset-paths.md)：在前面加上 `https://raw.communitydragon.org/latest/` 就行，不用改小写，不用换扩展名，也不用去掉任何部分。把路径或链接粘贴到 explore 的搜索框里，也能找到对应的文件。
 - 装备、召唤师技能和符文的图标也可以直接用编号打开，例如闪现是 [`v1/summoner-spells/4.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/summoner-spells/4.png)。
 
 **所有游戏**
