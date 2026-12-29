@@ -131,7 +131,7 @@ base + elise.portrait;     // 头像
 
 ## 商店、等级和回合
 
-`rules.json` 是一局游戏里对所有玩家都相同的数值。商店的一个格子出现某名弈子的概率，等于这个费用的概率，乘以这名弈子剩余的张数，再除以这个费用所有弈子剩余的总张数。
+`rules.json` 是一局游戏里对所有玩家都相同的数值。商店的一个格子出现某名弈子的概率，等于这个费用的概率，乘以这名弈子剩余的张数，再除以这个费用所有弈子剩余的总张数。explore 上的[商店页面](https://explore.communitydragon.cn/tft/latest/?view=tftset&show=shop)可以查看这些数值，还能算出找到某名弈子的概率。
 
 ```js
 const rules = await (await fetch(`${base}cdragon/rules.json`)).json();

@@ -131,7 +131,7 @@ Each file is an object with the number of the `set` and the list. Everything has
 
 ## The shop, levels and rounds
 
-`rules.json` has the numbers of a match that are the same for everybody. The chance to see one certain champion in a slot of the shop is the chance of its cost, times the copies of it that are left, divided by all copies of that cost that are left.
+`rules.json` has the numbers of a match that are the same for everybody. The chance to see one certain champion in a slot of the shop is the chance of its cost, times the copies of it that are left, divided by all copies of that cost that are left. The [shop page](https://explore.communitydragon.org/tft/latest/?view=tftset&show=shop) on explore shows these numbers and works out how likely you are to find a champion.
 
 ```js
 const rules = await (await fetch(`${base}cdragon/rules.json`)).json();

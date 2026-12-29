@@ -22,7 +22,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 **Teamfight Tactics**
 
 - [Champions, traits, items and augments](games/tft-numbers.md) with all numbers filled in.
-- [`cdragon/rules.json`](https://static.communitydragon.org/tft/latest/cdragon/rules.json): the odds of the shop, levels, income and rounds. The champions have a new field `copies`: how many of each there are in a game.
+- [`cdragon/rules.json`](https://static.communitydragon.org/tft/latest/cdragon/rules.json): the odds of the shop, levels, income and rounds. The champions have a new field `copies`: how many of each there are in a game. The [shop page](https://explore.communitydragon.org/tft/latest/?view=tftset&show=shop) on explore works out how likely you are to find a champion.
 
 **League of Legends**
 

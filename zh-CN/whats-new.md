@@ -22,7 +22,7 @@ order: 2
 **云顶之弈**
 
 - [弈子、羁绊、装备和强化符文](games/tft-numbers.md)，数值全部填好。
-- [`cdragon/rules.json`](https://static.communitydragon.org/tft/latest/cdragon/rules.json)：商店概率、等级、收入和回合。弈子新增字段 `copies`，表示一局里每名弈子有多少张。
+- [`cdragon/rules.json`](https://static.communitydragon.org/tft/latest/cdragon/rules.json)：商店概率、等级、收入和回合。弈子新增字段 `copies`，表示一局里每名弈子有多少张。explore 上的[商店页面](https://explore.communitydragon.cn/tft/latest/?view=tftset&show=shop)可以算出找到某名弈子的概率。
 
 **英雄联盟**
 
