@@ -176,7 +176,7 @@ The game stores only hashes. These files have all names that are known today, fo
 
 ### New texts in a patch
 
-[`cdragon/texts/changes/lol/en_us.json`](https://raw.communitydragon.org/latest/cdragon/texts/changes/lol/en_us.json) lists every text that is not the same as in the patch before. For TFT put `tft` in place of `lol`. The file of [`pbe`](https://raw.communitydragon.org/pbe/cdragon/texts/changes/lol/en_us.json) compares the test server with the newest live patch.
+[`cdragon/texts/changes/lol/en_us.json`](https://raw.communitydragon.org/latest/cdragon/texts/changes/lol/en_us.json) lists every text that is not the same as in the patch before. For TFT put `tft` in place of `lol`. The file of [`pbe`](https://raw.communitydragon.org/pbe/cdragon/texts/changes/lol/en_us.json) compares the test server with the newest live patch. To read and search them, open [Texts on What changed](https://explore.communitydragon.org/lol/latest/?view=changes&texts=all).
 
 ```json
 {
