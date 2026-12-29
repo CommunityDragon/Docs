@@ -74,7 +74,8 @@ The title of a set, such as "Enchanted Wilds", is in [`v1/tftsets.json`](https:/
 | `apiName` | string | The same as `character_id` in the Riot API |
 | `characterName` | string | Name of its folder in the game files |
 | `name` | string, null | Translated |
-| `cost` | number | 1 to 5 for units you can buy |
+| `cost` | number | 1 to 5 for units you can buy: its place in the shop's odds |
+| `price` | number, optional | The gold it costs, from set 18 on. Mostly the same as `cost`, but Baron Nashor, Rakan, Smeech and Sona of set 19 have a cost of 5 and a price of 7 |
 | `traits` | string[] | Translated trait names, not `apiName`s |
 | `role` | string, null | Such as `ADCarry` |
 | `stats` | object | `hp`, `armor`, `damage`, `attackSpeed`, `mana`, `initialMana`, `range` and more |

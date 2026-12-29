@@ -40,6 +40,7 @@ order: 2
 - 第 19 赛季的[阵容规划器编号](games/tft.md#阵容规划器代码)，文件格式和拳头的相同；弈子文件里的字段是 `plannerCode`。
 - 弈子新增字段 [`price` 和 `sellsFor`](games/tft-numbers.md#弈子)：第 19 赛季有四名 5 费弈子需要 7 金币。合奏新增字段 [`lineUps`](games/tft-numbers.md#羁绊)，列出每局可能获得该羁绊的所有弈子组合。海之歌现在有各档效果了，大的数据文件里也有。
 - 装备和强化符文现在带有[以前在英雄联盟客户端里的 id](games/tft.md#第-18-和-19-赛季的不同之处)：大的数据文件里是 `formerApiName`，整理好的文件里是 `formerId`。以前赛季的攻略和阵容可以用它继续使用。同一节还列出了从第 18 赛季起所有写法上的变化。
+- 大的数据文件里，弈子现在带有[商店价格](games/tft.md#弈子) `price`。第 19 赛季的纳什男爵、洛、史密奇和娑娜，价格和 `cost` 不同。
 - [`cdragon/rules.json`](https://static.communitydragon.org/tft/latest/cdragon/rules.json)：商店概率、等级、收入和回合。弈子新增字段 `copies`，表示一局里每名弈子有多少张。explore 上的[商店页面](https://explore.communitydragon.cn/tft/latest/?view=tftset&show=shop)可以算出找到某名弈子的概率。
 
 **英雄联盟**

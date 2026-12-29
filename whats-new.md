@@ -40,6 +40,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 - [The numbers of the team planner](games/tft.md#team-planner-codes) for set 19, in a file of the same form as Riot's, and as `plannerCode` in the finished champions.
 - Champions have a [`price` and `sellsFor`](games/tft-numbers.md#champions): four of set 19 have a cost of 5 but take 7 gold. Collab has [`lineUps`](games/tft-numbers.md#traits), all the groups of champions a match can give it to. Beach Pop has its levels now, in the big data file too.
 - Items and augments say [the id they had in League's client](games/tft.md#sets-18-and-19-are-different): `formerApiName` in the big data file, `formerId` in the finished ones. Guides and boards from earlier sets keep working with it. The same section lists everything that is written differently since set 18.
+- Champions in the big data file say [what they cost in the shop](games/tft.md#units), `price`. For Baron Nashor, Rakan, Smeech and Sona of set 19 that is not the same as `cost`.
 - [`cdragon/rules.json`](https://static.communitydragon.org/tft/latest/cdragon/rules.json): the odds of the shop, levels, income and rounds. The champions have a new field `copies`: how many of each there are in a game. The [shop page](https://explore.communitydragon.org/tft/latest/?view=tftset&show=shop) on explore works out how likely you are to find a champion.
 
 **League of Legends**

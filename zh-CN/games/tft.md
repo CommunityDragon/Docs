@@ -74,7 +74,8 @@ const units = set.champions.filter((unit) => unit.traits.length > 0 && unit.cost
 | `apiName` | string | 和 Riot API 的 `character_id` 相同 |
 | `characterName` | string | 游戏文件里对应文件夹的名称 |
 | `name` | string, null | 有翻译 |
-| `cost` | number | 可以购买的弈子是 1 到 5 |
+| `cost` | number | 可以购买的弈子是 1 到 5，决定它在商店里的出现概率 |
+| `price` | number, optional | 购买需要的金币，从第 18 赛季开始提供。通常和 `cost` 相同，但第 19 赛季的纳什男爵、洛、史密奇和娑娜 `cost` 是 5，价格是 7 |
 | `traits` | string[] | 翻译后的羁绊名称，不是 `apiName` |
 | `role` | string, null | 例如 `ADCarry` |
 | `stats` | object | `hp`、`armor`、`damage`、`attackSpeed`、`mana`、`initialMana`、`range` 等 |
