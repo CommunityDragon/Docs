@@ -24,8 +24,10 @@ https://cdn.communitydragon.org/{patch}/{link}
 | `{patch}` | |
 | --- | --- |
 | `latest` | 最新的正式服版本 |
-| `16.24` | 某一个版本。也可以写成 Data Dragon 的 `16.24.1`，第三个数字会被忽略 |
+| `16.24` | 某个版本。只看前两个数字，所以 Data Dragon 的写法 `16.24.1` 和对局里的 `gameVersion`（例如 `16.24.812.4437`）都可以 |
 | `pbe` | 测试服 |
+
+版本更新当天，新版本的文件夹可能会晚几个小时。在那之前，新版本号得到的是 `latest`，所以刚打完的对局也有图片。
 
 ## 英雄
 
@@ -42,6 +44,7 @@ https://cdn.communitydragon.org/{patch}/{link}
 | [`champion/{champion}/data`](https://cdn.communitydragon.org/latest/champion/ahri/data?lang=zh_cn) | 该英雄的 [JSON 文件](league/champions.md) |
 | [`champion/generic/square`](https://cdn.communitydragon.org/latest/champion/generic/square) | “没有英雄”的占位图 |
 | [`champions`](https://cdn.communitydragon.org/latest/champions) | 所有英雄和皮肤的列表，JSON |
+| [`class/{class}`](https://cdn.communitydragon.org/latest/class/mage) | 英雄定位的图标，PNG：`assassin`、`fighter`、`mage`、`marksman`、`support` 或 `tank` |
 
 ### 皮肤
 
@@ -51,6 +54,8 @@ https://cdn.communitydragon.org/{patch}/{link}
 - [`champion/ahri/portrait/skin/1`](https://cdn.communitydragon.org/latest/champion/ahri/portrait/skin/1)
 
 编号在每个英雄内部计算，`0` 是默认皮肤。它就是[皮肤 id](league/skins.md) 的最后三位：`103001` 是英雄 `103` 的皮肤 `1`。
+
+[`chroma/{id}`](https://cdn.communitydragon.org/latest/chroma/103002) 是炫彩皮肤的图片，PNG。`{id}` 是炫彩的 id，或拥有炫彩的皮肤的 id。
 
 ### 选英雄时的声音
 
@@ -95,11 +100,62 @@ https://cdn.communitydragon.org/{patch}/{link}
 
 `{spell}` 是 id 或英文名：`4` 或 `flash`。
 
-## 图标、守卫和荣誉
+## 对局数据
+
+[Riot API 的对局数据](league/riot-api.md#每个字段对应的短链接)里的 id 和代号，只要在游戏里有图片或名称，都有对应的链接。
+
+| 链接 | 内容 |
+| --- | --- |
+| [`objective/{objective}`](https://cdn.communitydragon.org/latest/objective/baron) | 野怪或建筑在小地图上的图标，PNG |
+| [`objective/{objective}/team/{team}`](https://cdn.communitydragon.org/latest/objective/baron/team/100) | 队伍颜色的图标，PNG。`{team}` 是 `100` 或 `blue`（蓝色方）、`200` 或 `red`（红色方） |
+| [`objective/{objective}/square`](https://cdn.communitydragon.org/latest/objective/baron/square) | 野怪头像，PNG |
+| [`objective/{objective}/circle`](https://cdn.communitydragon.org/latest/objective/baron/circle) | 圆形的野怪头像 |
+| [`position/{position}`](https://cdn.communitydragon.org/latest/position/jungle) | 位置图标，SVG。`{position}` 是 `TOP`、`JUNGLE`、`MIDDLE`、`BOTTOM`、`UTILITY` 或 `fill` |
+| [`augment/{augment}`](https://cdn.communitydragon.org/latest/augment/1141) | 斗魂竞技场和海克斯大乱斗的[强化符文](league/augments.md)图标，PNG |
+| [`augment/{augment}/large`](https://cdn.communitydragon.org/latest/augment/1141/large) | 大图标 |
+| [`augment/{augment}/data`](https://cdn.communitydragon.org/latest/augment/1141/data?lang=zh_cn) | `cherry-augments.json` 里对应的条目 |
+| [`map/{map}`](https://cdn.communitydragon.org/latest/map/11) | 地图图标，PNG |
+| [`map/{map}/data`](https://cdn.communitydragon.org/latest/map/11/data?lang=zh_cn) | [`maps.json`](league/queues-and-maps.md#mapsjson) 里对应的条目 |
+| [`mode/{mode}`](https://cdn.communitydragon.org/latest/mode/ARAM) | 游戏模式图标，PNG。`{mode}` 是对局里的 `gameMode`，也可以是模式名称 |
+| [`mode/{mode}/data`](https://cdn.communitydragon.org/latest/mode/ARAM/data?lang=zh_cn) | 模式的名称和说明 |
+| [`queue/{queue}/data`](https://cdn.communitydragon.org/latest/queue/420/data?lang=zh_cn) | [`queues.json`](league/queues-and-maps.md) 里对应的条目。队列没有图片 |
+| [`tactician/{tactician}`](https://cdn.communitydragon.org/latest/tactician/13011) | 云顶之弈对局里的小小英雄，PNG |
+| [`tactician/{tactician}/data`](https://cdn.communitydragon.org/latest/tactician/13011/data?lang=zh_cn) | [`companions.json`](league/cosmetics.md#小小英雄) 里对应的条目 |
+
+列表是 [`augments`](https://cdn.communitydragon.org/latest/augments?lang=zh_cn)、[`maps`](https://cdn.communitydragon.org/latest/maps?lang=zh_cn)、[`queues`](https://cdn.communitydragon.org/latest/queues?lang=zh_cn) 和 [`tacticians`](https://cdn.communitydragon.org/latest/tacticians?lang=zh_cn)。
+
+`{objective}` 可以是拳头的代号，例如 `BARON_NASHOR` 或 `riftHerald`，也可以是中文名（例如“纳什男爵”）或下面的英文名：
+
+| | |
+| --- | --- |
+| 史诗级野怪 | `baron`、`rift-herald`、`voidgrub`、`atakhan`、`voracious-atakhan` |
+| 亚龙 | `dragon`（不分种类）、`infernal-dragon`、`ocean-dragon`、`mountain-dragon`、`cloud-dragon`、`hextech-dragon`、`chemtech-dragon`、`elder-dragon` |
+| 野怪营地 | `blue-buff`、`red-buff`、`gromp`、`krug`、`wolf`、`raptor`、`scuttle-crab` |
+| 建筑 | `tower`、`inhibitor`、`nexus` |
+
+小地图图标从 `10.18` 开始有，头像从 `12.22` 开始有，队伍颜色的图标从 `7.1` 开始有。野怪营地、虚空巢虫、厄塔汗、海克斯科技亚龙和炼金科技亚龙在游戏里没有队伍颜色的图标，请用普通图标。
+
+## 段位、英雄成就和挑战
+
+| 链接 | 内容 |
+| --- | --- |
+| [`rank/{rank}`](https://cdn.communitydragon.org/latest/rank/gold) | 段位徽章，PNG。`{rank}` 是 `IRON` 到 `CHALLENGER`，或 `unranked` |
+| [`rank/{rank}/crest`](https://cdn.communitydragon.org/latest/rank/gold/crest) | 段位的小图标，SVG |
+| [`mastery/{level}`](https://cdn.communitydragon.org/latest/mastery/10) | 英雄成就等级的徽章，PNG。等级超过最高的徽章时，得到的是最高的那个 |
+| [`challenge/{challenge}/level/{level}`](https://cdn.communitydragon.org/latest/challenge/101104/level/gold) | 挑战的徽章，PNG。`{level}` 是 `IRON` 到 `CHALLENGER`，很多挑战没有其中的某些等级 |
+| [`challenge/{challenge}/data`](https://cdn.communitydragon.org/latest/challenge/101104/data?lang=zh_cn) | [`challenges.json`](league/cosmetics.md#挑战) 里对应的条目 |
+| [`challenges`](https://cdn.communitydragon.org/latest/challenges?lang=zh_cn) | 全部挑战 |
+
+段位图片从 `12.1` 开始有。
+
+## 图标、表情、守卫和荣誉
 
 | 链接 | 内容 |
 | --- | --- |
 | [`profile-icon/{id}`](https://cdn.communitydragon.org/latest/profile-icon/588) | 召唤师图标，JPG |
+| [`emote/{emote}`](https://cdn.communitydragon.org/latest/emote/1030) | 表情，PNG。`{emote}` 是 id 或名称 |
+| [`emote/{emote}/data`](https://cdn.communitydragon.org/latest/emote/1030/data?lang=zh_cn) | [`summoner-emotes.json`](league/cosmetics.md#表情) 里对应的条目 |
+| [`emotes`](https://cdn.communitydragon.org/latest/emotes?lang=zh_cn) | 全部表情 |
 | [`ward/{id}`](https://cdn.communitydragon.org/latest/ward/1) | 守卫皮肤，PNG |
 | [`ward/{id}/shadow`](https://cdn.communitydragon.org/latest/ward/1/shadow) | 守卫的影子，PNG |
 | [`honor/emblem/{honor}`](https://cdn.communitydragon.org/latest/honor/emblem/3) | 荣誉徽章，PNG。`{honor}` 是 0 到 5 |

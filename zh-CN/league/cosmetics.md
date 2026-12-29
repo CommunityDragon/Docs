@@ -17,7 +17,7 @@ order: 9
 | 冠军杯赛奖杯 | [`v1/summoner-trophies.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/summoner-trophies.json) | 80 |
 | 水晶枢纽终结特效 | [`v1/nexusfinishers.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/nexusfinishers.json) | 7 |
 | 永恒星碑 | [`v1/statstones.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/statstones.json) | 519 组 |
-| 成就和头衔 | [`v1/challenges.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/challenges.json) | 406 和 360 |
+| 挑战和头衔 | [`v1/challenges.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/challenges.json) | 406 和 360 |
 | 小小英雄（包括 Q 版英雄） | [`v1/companions.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/companions.json) | 2,059 |
 | 云顶之弈的棋盘、攻击特效、传送门 | [`v1/tftmapskins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/tftmapskins.json)、[`v1/tftdamageskins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/tftdamageskins.json)、[`v1/tftzoomskins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/tftzoomskins.json) | 143、361、67 |
 | 战利品 | [`v1/loot.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/loot.json) | 3,801 件 |
@@ -97,16 +97,16 @@ https://cdn.communitydragon.org/latest/profile-icon/588
 
 单独的 `id` 会重复，请把 `id` 和 `idSecondary` 合在一起使用。
 
-## 成就
+## 挑战
 
-`challenges.json` 是一个对象，包含 `challenges` 和 `titles`。`challenges` 的键就是 Riot API 成就接口使用的 id。
+`challenges.json` 是一个对象，包含 `challenges` 和 `titles`。`challenges` 的键就是 Riot API 挑战接口使用的 id。
 
 <!-- check v1/challenges.json challenges{} -->
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
 | `name`, `description`, `descriptionShort` | string | 有翻译 |
-| `source` | string | 点数来源：对局（`EOGD`）、其他成就（`CHALLENGES`）等 |
+| `source` | string | 点数来源：对局（`EOGD`）、其他挑战（`CHALLENGES`）等 |
 | `tags` | object | `parent` 是上一级分组的 id |
 | `queueIds` | number[] | 计入哪些[队列](queues-and-maps.md)，为空表示不限 |
 | `seasons` | number[] | 所属赛季 |

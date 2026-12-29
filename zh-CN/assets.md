@@ -51,7 +51,7 @@ order: 60
 | 位置图标 | [PNG](https://raw.communitydragon.cn/latest/plugins/rcp-fe-lol-clash/global/default/assets/images/position-selector/positions/)、[SVG](https://raw.communitydragon.cn/latest/plugins/rcp-fe-lol-static-assets/global/default/svg/)，都有多种颜色 |
 | 金币、补刀等对局记录图标 | [`rcp-fe-lol-match-history`](https://raw.communitydragon.cn/latest/plugins/rcp-fe-lol-match-history/global/default/)，例如[金币](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-match-history/global/default/icon_gold.png)和[补刀](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-match-history/global/default/icon_minions.png) |
 
-## 段位、成就和英雄成就
+## 段位、挑战和英雄成就
 
 | 内容 | 位置 |
 | --- | --- |
@@ -61,7 +61,7 @@ order: 60
 | 晋级动画 | [`videos/`](https://raw.communitydragon.cn/latest/plugins/rcp-fe-lol-static-assets/global/default/videos/) |
 | 召唤师等级边框 | [`images/uikit/themed-borders/`](https://raw.communitydragon.cn/latest/plugins/rcp-fe-lol-static-assets/global/default/images/uikit/themed-borders/) |
 | 英雄成就 | [`game/assets/ux/mastery/legendarychampionmastery/`](https://raw.communitydragon.cn/latest/game/assets/ux/mastery/legendarychampionmastery/) |
-| 成就 | [`images/challenges-shared/`](https://raw.communitydragon.cn/latest/plugins/rcp-fe-lol-static-assets/global/default/images/challenges-shared/)，徽章的说明见[其他外观内容](league/cosmetics.md#成就) |
+| 挑战 | [`images/challenges-shared/`](https://raw.communitydragon.cn/latest/plugins/rcp-fe-lol-static-assets/global/default/images/challenges-shared/)，徽章的说明见[其他外观内容](league/cosmetics.md#挑战) |
 
 ## 英雄联盟的其他文件
 

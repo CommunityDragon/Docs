@@ -24,8 +24,10 @@ https://cdn.communitydragon.org/{patch}/{link}
 | `{patch}` | |
 | --- | --- |
 | `latest` | The newest live patch |
-| `16.24` | One patch. `16.24.1`, as Data Dragon writes it, is the same: the third number is ignored |
+| `16.24` | One patch. Only the first two numbers count, so `16.24.1`, as Data Dragon writes it, and `16.24.812.4437`, the `gameVersion` of a match, are the same |
 | `pbe` | The test server |
+
+On the day of a patch its folder can be a few hours late. Until then the number of that patch gives you `latest`, so new matches have pictures too.
 
 ## Champions
 
@@ -42,6 +44,7 @@ https://cdn.communitydragon.org/{patch}/{link}
 | [`champion/{champion}/data`](https://cdn.communitydragon.org/latest/champion/ahri/data) | The champion's [JSON file](league/champions.md) |
 | [`champion/generic/square`](https://cdn.communitydragon.org/latest/champion/generic/square) | Placeholder for "no champion" |
 | [`champions`](https://cdn.communitydragon.org/latest/champions) | List of all champions with their skins, JSON |
+| [`class/{class}`](https://cdn.communitydragon.org/latest/class/mage) | Icon of a class, PNG: `assassin`, `fighter`, `mage`, `marksman`, `support` or `tank` |
 
 ### Skins
 
@@ -51,6 +54,8 @@ Add `/skin/{number}` to `splash-art`, `splash-art/centered`, `tile` or `portrait
 - [`champion/ahri/portrait/skin/1`](https://cdn.communitydragon.org/latest/champion/ahri/portrait/skin/1)
 
 The number counts within the champion, and `0` is the base skin. It is the last three digits of the [skin id](league/skins.md): `103001` is champion `103`, skin `1`.
+
+[`chroma/{id}`](https://cdn.communitydragon.org/latest/chroma/103002) is the picture of a chroma, PNG. `{id}` is the id of the chroma, or of a skin that has chromas.
 
 ### Sounds of the champion select
 
@@ -95,11 +100,62 @@ Names work here too: `perk/electrocute`, `perk-style/domination`, `stat-mod/adap
 
 `{spell}` is the id or the English name: `4` or `flash`.
 
-## Icons, wards and honor
+## Match data
+
+These are the ids and words in the [match data of the Riot API](league/riot-api.md#short-links-for-every-field) that have a picture or a name in the game.
+
+| Link | Gives |
+| --- | --- |
+| [`objective/{objective}`](https://cdn.communitydragon.org/latest/objective/baron) | Icon of a monster or building on the minimap, PNG |
+| [`objective/{objective}/team/{team}`](https://cdn.communitydragon.org/latest/objective/baron/team/100) | The icon in the colour of a team, PNG. `{team}` is `100` or `blue`, `200` or `red` |
+| [`objective/{objective}/square`](https://cdn.communitydragon.org/latest/objective/baron/square) | Portrait of a monster, PNG |
+| [`objective/{objective}/circle`](https://cdn.communitydragon.org/latest/objective/baron/circle) | The same, round |
+| [`position/{position}`](https://cdn.communitydragon.org/latest/position/jungle) | Icon of a position, SVG. `{position}` is `TOP`, `JUNGLE`, `MIDDLE`, `BOTTOM`, `UTILITY` or `fill` |
+| [`augment/{augment}`](https://cdn.communitydragon.org/latest/augment/1141) | Icon of an [augment](league/augments.md) of Arena or ARAM: Mayhem, PNG |
+| [`augment/{augment}/large`](https://cdn.communitydragon.org/latest/augment/1141/large) | The large one |
+| [`augment/{augment}/data`](https://cdn.communitydragon.org/latest/augment/1141/data) | The entry from `cherry-augments.json` |
+| [`map/{map}`](https://cdn.communitydragon.org/latest/map/11) | Icon of a map, PNG |
+| [`map/{map}/data`](https://cdn.communitydragon.org/latest/map/11/data) | The entry from [`maps.json`](league/queues-and-maps.md#mapsjson) |
+| [`mode/{mode}`](https://cdn.communitydragon.org/latest/mode/ARAM) | Icon of a game mode, PNG. `{mode}` is `gameMode` of the match, or its name |
+| [`mode/{mode}/data`](https://cdn.communitydragon.org/latest/mode/ARAM/data) | Name and description of the mode |
+| [`queue/{queue}/data`](https://cdn.communitydragon.org/latest/queue/420/data) | The entry from [`queues.json`](league/queues-and-maps.md). A queue has no picture |
+| [`tactician/{tactician}`](https://cdn.communitydragon.org/latest/tactician/13011) | Little Legend of a TFT match, PNG |
+| [`tactician/{tactician}/data`](https://cdn.communitydragon.org/latest/tactician/13011/data) | The entry from [`companions.json`](league/cosmetics.md#little-legends-and-chibis) |
+
+Lists are at [`augments`](https://cdn.communitydragon.org/latest/augments), [`maps`](https://cdn.communitydragon.org/latest/maps), [`queues`](https://cdn.communitydragon.org/latest/queues) and [`tacticians`](https://cdn.communitydragon.org/latest/tacticians).
+
+`{objective}` is Riot's word, such as `BARON_NASHOR` or `riftHerald`, or one of these names:
+
+| | |
+| --- | --- |
+| Epic monsters | `baron`, `rift-herald`, `voidgrub`, `atakhan`, `voracious-atakhan` |
+| Dragons | `dragon` for no kind in particular, `infernal-dragon`, `ocean-dragon`, `mountain-dragon`, `cloud-dragon`, `hextech-dragon`, `chemtech-dragon`, `elder-dragon` |
+| Camps | `blue-buff`, `red-buff`, `gromp`, `krug`, `wolf`, `raptor`, `scuttle-crab` |
+| Buildings | `tower`, `inhibitor`, `nexus` |
+
+The icons are there since `10.18`, the portraits since `12.22` and the team colours since `7.1`. The game has no team colours for the camps, voidgrubs, Atakhan and the Hextech and Chemtech dragons: use the plain icon there.
+
+## Ranks, mastery and challenges
+
+| Link | Gives |
+| --- | --- |
+| [`rank/{rank}`](https://cdn.communitydragon.org/latest/rank/gold) | Emblem of a rank, PNG. `{rank}` is `IRON` to `CHALLENGER`, or `unranked` |
+| [`rank/{rank}/crest`](https://cdn.communitydragon.org/latest/rank/gold/crest) | The small crest, SVG |
+| [`mastery/{level}`](https://cdn.communitydragon.org/latest/mastery/10) | Crest of a champion mastery level, PNG. A level above the last crest has the last crest |
+| [`challenge/{challenge}/level/{level}`](https://cdn.communitydragon.org/latest/challenge/101104/level/gold) | Token of a challenge, PNG. `{level}` is `IRON` to `CHALLENGER`; many challenges skip some |
+| [`challenge/{challenge}/data`](https://cdn.communitydragon.org/latest/challenge/101104/data) | The entry from [`challenges.json`](league/cosmetics.md#challenges) |
+| [`challenges`](https://cdn.communitydragon.org/latest/challenges) | All challenges |
+
+Ranks are there since `12.1`.
+
+## Icons, emotes, wards and honor
 
 | Link | Gives |
 | --- | --- |
 | [`profile-icon/{id}`](https://cdn.communitydragon.org/latest/profile-icon/588) | Summoner icon, JPG |
+| [`emote/{emote}`](https://cdn.communitydragon.org/latest/emote/1030) | Emote, PNG. `{emote}` is the id or the name |
+| [`emote/{emote}/data`](https://cdn.communitydragon.org/latest/emote/1030/data) | The entry from [`summoner-emotes.json`](league/cosmetics.md#emotes) |
+| [`emotes`](https://cdn.communitydragon.org/latest/emotes) | All emotes |
 | [`ward/{id}`](https://cdn.communitydragon.org/latest/ward/1) | Ward skin, PNG |
 | [`ward/{id}/shadow`](https://cdn.communitydragon.org/latest/ward/1/shadow) | Its shadow, PNG |
 | [`honor/emblem/{honor}`](https://cdn.communitydragon.org/latest/honor/emblem/3) | Honor emblem, PNG. `{honor}` is 0 to 5 |

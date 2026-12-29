@@ -32,6 +32,47 @@ Special values:
 - Before patch 11.4, Riot's docs say, `championId` can be wrong. Use `championName` there and compare it with `alias`, without looking at case.
 - `cherry-augments.json` exists since 13.19.
 
+## Short links for every field
+
+If you only need the picture, a [short link](../cdn.md#match-data) saves you the JSON: `https://cdn.communitydragon.org/`, then `info.gameVersion` as it is, then the link with the value of the field. Letter case does not matter.
+
+```js
+const CDN = "https://cdn.communitydragon.org";
+const { gameVersion, participants } = match.info;
+
+const pictures = participants.map((player) => ({
+  champion: `${CDN}/${gameVersion}/champion/${player.championId}/square`,
+  items: [0, 1, 2, 3, 4, 5, 6]
+    .map((slot) => player[`item${slot}`])
+    .filter(Boolean)
+    .map((id) => `${CDN}/${gameVersion}/item/${id}`),
+}));
+```
+
+| Field | Link | |
+| --- | --- | --- |
+| `championId` | `champion/{championId}/square` | |
+| `item0` to `item6` | `item/{item0}` | |
+| `summoner1Id`, `summoner2Id` | `summoner-spell/{summoner1Id}` | |
+| `perks.styles[].style` | `perk-style/{style}` | |
+| `perks.styles[].selections[].perk` | `perk/{perk}` | |
+| `perks.statPerks.offense`, `flex`, `defense` | `stat-mod/{offense}` | |
+| `playerAugment1` and so on | `augment/{playerAugment1}` | |
+| `profileIcon` | `profile-icon/{profileIcon}` | |
+| `teamPosition` | `position/{teamPosition}` | Empty in modes without positions, such as ARAM |
+| `mapId` | `map/{mapId}` | |
+| `gameMode` | `mode/{gameMode}` | |
+| `queueId` | `queue/{queueId}/data` | The name; a queue has no picture |
+| `teams[].objectives` | `objective/{key}/team/{teamId}` | The keys are `baron`, `dragon`, `riftHerald`, `tower`, `inhibitor`. For `horde` and `atakhan` leave out `/team/{teamId}`. `champion` counts kills and has no picture |
+| Timeline: `monsterType`, `monsterSubType` | `objective/{monsterSubType}` | `monsterSubType` is only there for dragons |
+| Timeline: `buildingType` | `objective/{buildingType}` | `teamId` in this event is the team that lost the building |
+| league-v4: `tier` | `rank/{tier}` | |
+| champion-mastery-v4: `championLevel` | `mastery/{championLevel}` | |
+| lol-challenges-v1: `challengeId`, `level` | `challenge/{challengeId}/level/{level}` | A `level` of `NONE` has no picture |
+| tft-match-v1: `companion.item_ID` | `tactician/{item_ID}` | |
+
+Most of them give the name with `/data` at the end, in the language of `?lang=`. A patch from before a picture existed gives a 404; [the page about short links](../cdn.md#match-data) says since when there are icons.
+
 ## Use the patch of the match
 
 Names, pictures and even whole items change. If you read an old match with the files of `latest`, you show things the player never saw. `info.gameVersion` tells you the right folder: keep the first two numbers.

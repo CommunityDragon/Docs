@@ -37,6 +37,47 @@ order: 13
 - 拳头的文档说明，11.4 之前的 `championId` 可能有误。这时请用 `championName` 和 `alias` 比较，忽略大小写。
 - `cherry-augments.json` 从 13.19 开始才有。
 
+## 每个字段对应的短链接
+
+如果只需要图片，用[短链接](../cdn.md#对局数据)就不用读取 JSON：先写 `https://cdn.communitydragon.org/`，再写原样的 `info.gameVersion`，最后是带有字段值的链接。不区分大小写。
+
+```js
+const CDN = "https://cdn.communitydragon.org";
+const { gameVersion, participants } = match.info;
+
+const pictures = participants.map((player) => ({
+  champion: `${CDN}/${gameVersion}/champion/${player.championId}/square`,
+  items: [0, 1, 2, 3, 4, 5, 6]
+    .map((slot) => player[`item${slot}`])
+    .filter(Boolean)
+    .map((id) => `${CDN}/${gameVersion}/item/${id}`),
+}));
+```
+
+| 字段 | 链接 | |
+| --- | --- | --- |
+| `championId` | `champion/{championId}/square` | |
+| `item0` 到 `item6` | `item/{item0}` | |
+| `summoner1Id`、`summoner2Id` | `summoner-spell/{summoner1Id}` | |
+| `perks.styles[].style` | `perk-style/{style}` | |
+| `perks.styles[].selections[].perk` | `perk/{perk}` | |
+| `perks.statPerks.offense`、`flex`、`defense` | `stat-mod/{offense}` | |
+| `playerAugment1` 等 | `augment/{playerAugment1}` | |
+| `profileIcon` | `profile-icon/{profileIcon}` | |
+| `teamPosition` | `position/{teamPosition}` | 没有位置的模式（例如极地大乱斗）里是空的 |
+| `mapId` | `map/{mapId}` | |
+| `gameMode` | `mode/{gameMode}` | |
+| `queueId` | `queue/{queueId}/data` | 队列的名称，队列没有图片 |
+| `teams[].objectives` | `objective/{key}/team/{teamId}` | 键是 `baron`、`dragon`、`riftHerald`、`tower`、`inhibitor`。`horde` 和 `atakhan` 请去掉 `/team/{teamId}`。`champion` 是击杀数，没有图片 |
+| 时间线：`monsterType`、`monsterSubType` | `objective/{monsterSubType}` | 只有小龙才有 `monsterSubType` |
+| 时间线：`buildingType` | `objective/{buildingType}` | 这个事件里的 `teamId` 是失去建筑的一方 |
+| league-v4：`tier` | `rank/{tier}` | |
+| champion-mastery-v4：`championLevel` | `mastery/{championLevel}` | |
+| lol-challenges-v1：`challengeId`、`level` | `challenge/{challengeId}/level/{level}` | `level` 是 `NONE` 时没有图片 |
+| tft-match-v1：`companion.item_ID` | `tactician/{item_ID}` | |
+
+大部分链接加上 `/data?lang=zh_cn` 就能得到中文名称。如果某个版本的游戏里还没有这种图片，会返回 404；各种图标从哪个版本开始有，见[短链接](../cdn.md#对局数据)。
+
 ## 使用对局所在的版本
 
 名称、图片甚至整件装备都会变。用 `latest` 的文件读旧对局，会显示出玩家当时根本没见过的内容。`info.gameVersion` 能告诉你该用哪个文件夹：保留前两个数字。
@@ -106,7 +147,7 @@ function describe(patch, player) {
 | champion-v3（周免英雄） | `freeChampionIds` | `champion-summary.json` |
 | spectator-v5 | `spell1Id`、`spell2Id` | `summoner-spells.json` |
 | spectator-v5 | `perks.perkIds`、`perks.perkStyle`、`perks.perkSubStyle` | `perks.json`、`perkstyles.json` |
-| lol-challenges-v1 | `challengeId` | [`challenges.json`](cosmetics.md#成就) |
+| lol-challenges-v1 | `challengeId` | [`challenges.json`](cosmetics.md#挑战) |
 | tft-match-v1 | `character_id`、羁绊的 `name`、`itemNames` | [云顶之弈文件里的 `apiName`](../games/tft.md) |
 
 CommunityDragon 没有玩家数据：没有对局、段位，也没有玩家名称。这些要从 Riot API 获取。

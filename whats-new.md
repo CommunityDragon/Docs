@@ -10,6 +10,11 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 ## 29 December 2026
 
+**Short links**
+
+- [Every id and word in Riot's match data](cdn.md#match-data) has a short link on cdn: dragons, camps and buildings, positions, augments, maps, modes, queues and Little Legends. So do [ranks, mastery and challenges](cdn.md#ranks-mastery-and-challenges), chromas and emotes. [This table](league/riot-api.md#short-links-for-every-field) says which link belongs to which field.
+- `gameVersion` of a match, such as `14.9.580.2108`, works as the patch of a short link. On the day of a patch, before its folder is ready, you get `latest`.
+
 **VALORANT**
 
 - [Agents with their abilities, weapons, skins with levels and colours, maps, ranks and everything players collect](games/valorant-agents.md), finished with names and pictures in 18 languages, for every version since `1.07`.
