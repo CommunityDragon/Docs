@@ -30,6 +30,7 @@ That is the list of League champions of the newest patch. [Getting started](gett
 | Use TFT, VALORANT, 2XKO or Legends of Runeterra files | [Other games](games/README.md) |
 | Read exact ability numbers | [Bin files](binfile.md) and [tooltips](league/tooltips.md) |
 | Download many files | [Bulk downloads](getting-started/bulk-downloads.md) |
+| Count your requests, or let people log in to your site with their CommunityDragon account | [Keys and logins](accounts.md) |
 | Find a tool someone already wrote | [Tools](tools.md) |
 
 ## The games

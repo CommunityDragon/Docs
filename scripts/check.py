@@ -37,7 +37,12 @@ TYPES = {"number", "string", "boolean", "object", "array", "null",
 # Sites that answer scripts with an error although the page works in a browser.
 SKIP = ("https://discord.gg/", "https://kook.vip/")
 # Only the start of an address. There is no page at the address itself.
-PREFIXES = {"https://d28xe8vt774jo5.cloudfront.net/"}
+PREFIXES = {
+    "https://explore.communitydragon.org/changes/lol/",
+    "https://explore.communitydragon.org/changes/lol/files/",
+    "https://explore.communitydragon.org/changes/tft/",
+    "https://d28xe8vt774jo5.cloudfront.net/",
+}
 
 problems = []
 
