@@ -38,6 +38,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 - [What changed in a version](league/changes.md#valorant-2xko-and-legends-of-runeterra) is there for TFT, VALORANT, 2XKO and Runeterra too, back to their first versions.
 - [A page with every patch that changed one thing](league/changes.md), such as [Blade of the Ruined King](https://explore.communitydragon.org/lol/latest/?view=changes&of=items/3153) or [Astra](https://explore.communitydragon.org/val/latest/?view=changes&of=agents/rift). It works for items, runes, agents, fighters, cards and everything else on "What changed".
+- [Short links on cdn](cdn.md#links-of-the-other-games) by name or id for Teamfight Tactics, VALORANT, 2XKO and Legends of Runeterra, such as [`/val/latest/agent/gekko/portrait`](https://cdn.communitydragon.org/val/latest/agent/gekko/portrait). The [older TFT links](cdn.md#older-tft-links) know the current set again.
 - [`versions.json` and feeds](getting-started/patches.md#know-when-a-new-version-is-ready) say when a version is ready, and when our own files of it are.
 - [Keys and logins](accounts.md): count your requests with a key, or let people log in to your site with their CommunityDragon account. You still need neither to use the files.
 

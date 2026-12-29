@@ -177,7 +177,7 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 
 链接以 `/val/latest/` 开头，数据来自[这些文件](games/valorant-agents.md)。图片都是 PNG。
 
-### 特工
+### 英雄
 
 | 链接 | 内容 |
 | --- | --- |
@@ -187,8 +187,8 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 | [`agent/{agent}/killfeed`](https://cdn.communitydragon.org/val/latest/agent/gekko/killfeed) | 击杀信息里的头像 |
 | [`agent/{agent}/role-icon`](https://cdn.communitydragon.org/val/latest/agent/gekko/role-icon) | 定位图标 |
 | [`agent/{agent}/ability-icon/{ability}`](https://cdn.communitydragon.org/val/latest/agent/gekko/ability-icon/q) | 技能图标。`{ability}` 是按键（`q`、`e`、`c`、`x`）、`passive` 或技能的英文名 |
-| [`agent/{agent}/data`](https://cdn.communitydragon.org/val/latest/agent/gekko/data?lang=zh_cn) | 特工和技能 |
-| [`agents`](https://cdn.communitydragon.org/val/latest/agents?lang=zh_cn) | 全部特工 |
+| [`agent/{agent}/data`](https://cdn.communitydragon.org/val/latest/agent/gekko/data?lang=zh_cn) | 英雄和技能 |
+| [`agents`](https://cdn.communitydragon.org/val/latest/agents?lang=zh_cn) | 全部英雄 |
 
 ### 武器和皮肤
 
