@@ -119,6 +119,8 @@ The title of a set, such as "Enchanted Wilds", is in [`v1/tftsets.json`](https:/
 | `incompatibleTraits` | string[] | Traits whose units cannot hold it |
 | `tags` | string[] | Internal labels, some of them hashed |
 | `unique` | boolean | A unit can hold only one |
+| `tier` | string, optional | How rare an augment is: `Silver`, `Gold` or `Prismatic` |
+| `statLine` | string, optional | What an item gives, with the same placeholders as `desc` |
 | `id`, `from` | null | Always empty. Use `apiName` and `composition` |
 
 Some names of variables look like `{1543aa48}`. Those are [hashes](../hashes.md) of names nobody has found yet. The numbers next to them are right.

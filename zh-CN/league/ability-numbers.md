@@ -12,7 +12,10 @@ order: 2.5
 阿狸投出然后收回她的宝珠，在放出时会沿途对敌人造成35/60/85/110/135 (+50% 法术强度)魔法伤害 …
 ```
 
-CommunityDragon 根据游戏文件生成它们，包括最新版本和 `pbe`，每次导出之后几分钟更新。
+CommunityDragon 根据游戏文件生成它们，包括最新版本和 `pbe`，每次导出之后几分钟更新。[装备、符文和强化符文](item-numbers.md)也有同样的文件。
+
+> [!TIP]
+> 只是想查数值的话，打开 explore 上的[英雄与装备](https://explore.communitydragon.cn/lol/latest/?view=numbers)：选好英雄、等级和装备，每个描述都会算出实际的数值。它用的就是这些文件。
 
 | 文件 | 内容 |
 | --- | --- |
@@ -75,7 +78,7 @@ base + ahri.abilities[1].icon; // 图标
 | `name`, `description` | string | 有翻译。`description` 带数值 |
 | `summary` | string, optional | 一两句不带数值的简介，有翻译 |
 | `details` | string, optional | 按住 Shift 时游戏多显示的内容 |
-| `markup` | string, optional | 保留游戏标签的 `description`，例如 `<magicDamage>`，可以用来上色 |
+| `markup` | string, optional | 保留游戏标签的 `description`，例如 `<magicDamage>`，可以用来上色；[每个数值](#描述里的数值)外面也有一个标签 |
 | `icon` | string | 图标在版本文件夹里的路径 |
 | `ranks` | number | 有几级，被动是 1 |
 | `cooldown`, `cost`, `range` | number[], optional | 每级的冷却时间、消耗、施法距离。没有时不出现 |
@@ -84,7 +87,7 @@ base + ahri.abilities[1].icon; // 图标
 | `levelUp` | object[], optional | 升级技能时游戏列出的内容：`name` 和 `text` |
 | `values` | object, optional | 技能所有带名称的数值，按等级 |
 | `formulas` | object, optional | 描述背后的计算公式，见下文 |
-| `modes` | object, optional | 各个模式里的不同之处：`ARAM`（极地大乱斗）、`cherry`（斗魂竞技场）、`Kiwi`（海克斯大乱斗）、`SWIFTPLAY`、`URF`。每个模式有自己的 `values`，描述不同时还有 `description` |
+| `modes` | object, optional | 各个模式里的不同之处：`ARAM`（极地大乱斗）、`CHERRY`（斗魂竞技场）、`KIWI`（海克斯大乱斗）、`SWIFTPLAY`、`URF`。每个模式只列出有变化的 `values` 和 `formulas`，描述不同时还有 `description` 和 `markup` |
 | `shapes` | object[], optional | 同一个按键的另一种形态：奈德丽变成美洲狮后的技能，彗的九个技能 |
 | `live` | string[], optional | 只有游戏运行时才知道的占位符，例如当前层数。它们仍然以 `@f1@` 的形式留在描述里 |
 
@@ -105,7 +108,7 @@ at(ahri.abilities[1].cooldown, 3); // 7
   "text": "35/60/85/110/135 (+50% 法术强度)",
   "parts": [
     { "values": [35, 60, 85, 110, 135] },
-    { "by": "ap", "values": [0.5] }
+    { "by": "ap", "text": "50% 法术强度", "values": [0.5] }
   ]
 }
 ```
@@ -118,15 +121,45 @@ at(ahri.abilities[1].cooldown, 3); // 7
 | `levels` | 随英雄等级增长时代替 `values`：18 个数，对应 1 到 18 级 |
 | `ranksAndLevels` | 两者都有时代替 `values`：技能每级一个列表，各有 18 个数 |
 | `by` | 这个数要乘以什么。没有时直接相加 |
+| `text` | 这一部分在描述的括号里的写法。只有带 `by` 的部分才有 |
 | `percent`（在公式上） | `true` 表示游戏把结果显示成百分比：0.25 就是 25% |
 
-`by` 可能是：`ap` 法术强度、`ad` 攻击力、`health` 最大生命值、`mana` 最大法力值、`armor` 护甲、`magic resist` 魔法抗性、`attack speed` 攻击速度、`move speed` 移动速度、`crit chance` 暴击几率、`crit damage` 暴击伤害、`lethality` 穿甲、`ability haste` 技能急速、`life steal` 生命偷取、`current health` 当前生命值、`missing health` 已损失生命值，以及少数罕见的属性。
+`by` 可能是：`ap` 法术强度、`ad` 攻击力、`health` 最大生命值、`mana` 最大法力值、`armor` 护甲、`magic resist` 魔法抗性、`attack speed` 攻击速度、`move speed` 移动速度、`crit chance` 暴击几率、`crit damage` 暴击伤害、`lethality` 穿甲、`magic penetration` 法术穿透、`ability haste` 技能急速、`life steal` 生命偷取、`current health` 当前生命值、`missing health` 已损失生命值，以及少数罕见的属性。
 
 - `bonus ad` 和 `base ad` 只算额外或基础的部分。没有这样的词时算全部。
 - `target's health` 是被击中目标的生命值。
 - `crit chance`、`crit damage`、`attack speed` 和 `life steal` 以 1 表示 100%。`crit damage` 就是英雄的 `critDamage`，大多数是 2。
 - `stacks` 是技能自身效果的层数。
 - `ad*crit chance` 表示两者相乘。
+
+## 描述里的数值
+
+在 `markup` 里，每个数值外面都有一个标签，说明它的来源。这样就可以把某套出装的实际伤害填进描述，任何语言都可以：
+
+```html
+造成<magicDamage><number of="TotalDamage">35/60/85/110/135 (+50% 法术强度)</number>魔法伤害</magicDamage>
+```
+
+| 属性 | 含义 |
+| --- | --- |
+| `of` | `formulas` 里的名称；没有这个公式时，是 `values` 里的名称。`CaitlynW:HeadShotBonusDamage` 属于另一个技能，它以完整的名称放在 `formulas` 里 |
+| `times` | 游戏显示之前把结果乘以多少，百分比大多是 100 |
+| `unit` | 数值后面的单位：`%` |
+
+下面的代码填入某个等级的伤害，适用于只需要属性的公式：
+
+```js
+const Q = ahri.abilities[1];
+const stats = { ap: 200, "bonus ad": 0 };
+const rank = 5;
+
+const worked = (formula) =>
+  formula.parts.reduce((sum, part) => sum + at(part.values, rank) * (part.by ? stats[part.by] : 1), 0);
+
+Q.markup.replace(/<number of="([^"]+)"[^>]*>([^<]*)<\/number>/g, (tag, name, text) =>
+  name in (Q.formulas ?? {}) ? Math.round(worked(Q.formulas[name])) : text);
+// 描述里的 35/60/85/110/135 (+50% 法术强度) 变成 235
+```
 
 ## 数值的来源
 

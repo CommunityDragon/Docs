@@ -114,4 +114,4 @@ function matchLines(rune, selection) {
 
 ## 符文背后的数值
 
-只是给人看的话，`longDesc` 就够了。如果需要数值本身，它们在 [`game/perks.cdtb.bin.json`](https://raw.communitydragon.org/latest/game/perks.cdtb.bin.json) 里：找到 `mPerkId` 等于目标 id 的条目，读取它脚本数据里的 `mEffectAmount`。格式说明见 [bin 文件](../binfile.md)。
+只是给人看的话，`longDesc` 就够了。如果需要数值本身，[`cdragon/runes/zh_cn.json`](item-numbers.md#符文) 里有，还包括极地大乱斗等模式里的不同之处。旧版本的数值在 [`game/perks.cdtb.bin.json`](https://raw.communitydragon.org/latest/game/perks.cdtb.bin.json) 里：找到 `mPerkId` 等于目标 id 的条目，读取它脚本数据里的 `mEffectAmount`。格式说明见 [bin 文件](../binfile.md)。

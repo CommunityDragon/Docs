@@ -53,7 +53,7 @@ order: 4
 
 拿到什么 id，就查什么 id，不要去掉前缀：有些副本的名称和短 id 对应的装备并不相同。
 
-想得到召唤师峡谷的装备列表，用 `inStore`、`displayInItemSets` 和 `id < 10000` 过滤就很接近了。准确的答案在地图的 [bin 文件](../binfile.md)里：[`map11.bin.json`](https://raw.communitydragon.org/latest/game/data/maps/shipping/map11/map11.bin.json) 里有条目 `Maps/Shipping/Map11/Modes/CLASSIC`，它的 `itemLists` 指向由 `Items/{id}` 组成的列表。
+想得到某个模式的装备列表，请用 [`cdragon/items/zh_cn.json`](https://raw.communitydragon.org/latest/cdragon/items/zh_cn.json)，按 [`playedIn`](item-numbers.md#装备) 和 `inStore` 过滤。旧版本的答案在地图的 [bin 文件](../binfile.md)里：[`map11.bin.json`](https://raw.communitydragon.org/latest/game/data/maps/shipping/map11/map11.bin.json) 里有条目 `Maps/Shipping/Map11/Modes/CLASSIC`，它的 `itemLists` 指向由 `Items/{id}` 组成的列表。
 
 ```python
 import requests
@@ -72,7 +72,9 @@ arena = items_of("map30/map30.bin.json", "Maps/Shipping/Map30/Modes/CHERRY")
 
 ## 装备背后的数值
 
-`items.json` 只在说明文字里有数字，而且有些冷却时间显示成 `(0s)`。真正的数值在 [`game/items.cdtb.bin.json`](https://raw.communitydragon.org/latest/game/items.cdtb.bin.json)（约 16 MB）里，每件装备的键是 `Items/{id}`：
+`items.json` 只在说明文字里有数字，而且有些没有写出来：冷却时间显示成 `(0s)`，三相之力也不说伤害是多少。[`cdragon/items/zh_cn.json`](item-numbers.md) 里全都有，装备属性也是单独的数字。
+
+旧版本，或者想自己计算时，数值在 [`game/items.cdtb.bin.json`](https://raw.communitydragon.org/latest/game/items.cdtb.bin.json)（约 16 MB）里，每件装备的键是 `Items/{id}`：
 
 | `Items/3053`（斯特拉克的挑战护手）里的字段 | 含义 | 16.24 的值 |
 | --- | --- | --- |

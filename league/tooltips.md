@@ -15,7 +15,7 @@ Aatrox slams his greatsword, dealing <physicalDamage>@QDamage@ physical damage</
 The number behind `@QDamage@` is not in that file. It is in the champion's [bin file](../binfile.md). This page shows how to put the two together.
 
 > [!TIP]
-> For champions this is done already: [Abilities with their numbers](ability-numbers.md) has every ability text with the numbers in it. You need this page for items, older patches and your own calculations.
+> This is done already for [abilities](ability-numbers.md) and for [items, runes and augments](item-numbers.md): their files have every text with the numbers in it. You need this page for older patches, summoner spells and your own calculations.
 
 ## The three places
 

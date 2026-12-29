@@ -53,7 +53,7 @@ Modes have their own copies of items, with their own prices and numbers. At 16.2
 
 Always look up the exact id you were given. Do not cut off the prefix: some copies have another name than the item with the short id.
 
-For an item list of Summoner's Rift, filtering on `inStore`, `displayInItemSets` and `id < 10000` gets you close. The exact answer is in the map's [bin file](../binfile.md): [`map11.bin.json`](https://raw.communitydragon.org/latest/game/data/maps/shipping/map11/map11.bin.json) has the entry `Maps/Shipping/Map11/Modes/CLASSIC`, whose `itemLists` point to lists of `Items/{id}`.
+For the items of one mode, use [`cdragon/items/en_us.json`](https://raw.communitydragon.org/latest/cdragon/items/en_us.json) and filter on [`playedIn`](item-numbers.md#items) and `inStore`. For an older patch, look in the map's [bin file](../binfile.md): [`map11.bin.json`](https://raw.communitydragon.org/latest/game/data/maps/shipping/map11/map11.bin.json) has the entry `Maps/Shipping/Map11/Modes/CLASSIC`, whose `itemLists` point to lists of `Items/{id}`.
 
 ```python
 import requests
@@ -72,7 +72,9 @@ arena = items_of("map30/map30.bin.json", "Maps/Shipping/Map30/Modes/CHERRY")
 
 ## The numbers behind an item
 
-`items.json` has numbers only inside its text, and some cooldowns read `(0s)` there. For real values use [`game/items.cdtb.bin.json`](https://raw.communitydragon.org/latest/game/items.cdtb.bin.json) (about 16 MB). Its key for an item is `Items/{id}`:
+`items.json` has numbers only inside its text, and some are missing there: a cooldown reads `(0s)`, and Trinity Force does not say how much damage it deals. [`cdragon/items/en_us.json`](item-numbers.md) has all of them, and the stats of an item as numbers.
+
+For an older patch, or to work them out yourself, use [`game/items.cdtb.bin.json`](https://raw.communitydragon.org/latest/game/items.cdtb.bin.json) (about 16 MB). Its key for an item is `Items/{id}`:
 
 | In `Items/3053` (Sterak's Gage) | Meaning | At 16.24 |
 | --- | --- | --- |

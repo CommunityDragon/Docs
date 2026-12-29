@@ -1,0 +1,121 @@
+---
+title: Items, runes and augments with their numbers
+description: Every item, rune and augment with finished texts, stats as numbers and the modes it is in, in 28 languages.
+order: 2.6
+---
+
+# Items, runes and augments with their numbers
+
+The same as [Abilities with their numbers](ability-numbers.md), for everything else that has a text:
+
+```text
+After using an Ability, your next Attack deals 200% base AD bonus physical damage On-Hit.
+```
+
+| File | What it holds |
+| --- | --- |
+| [`cdragon/items/{language}.json`](https://raw.communitydragon.org/latest/cdragon/items/en_us.json) | `{ "items": [ … ] }`: every item of every mode |
+| [`cdragon/runes/{language}.json`](https://raw.communitydragon.org/latest/cdragon/runes/en_us.json) | `{ "runes": [ … ] }`: runes and stat shards |
+| [`cdragon/augments/{language}.json`](https://raw.communitydragon.org/latest/cdragon/augments/en_us.json) | `{ "augments": [ … ] }`: augments of Arena and ARAM: Mayhem |
+
+They exist for the newest patch and for `pbe`. The [languages](../getting-started/locales.md) are the same as elsewhere, and English is `en_us`. [Champions and items](https://explore.communitydragon.org/lol/latest/?view=numbers&show=items) on explore shows what is in them.
+
+```js
+const base = "https://raw.communitydragon.org/latest/";
+const { items } = await (await fetch(base + "cdragon/items/en_us.json")).json();
+
+const rift = items.filter((item) => item.playedIn.includes("CLASSIC") && item.inStore);
+const trinity = items.find((item) => item.id === 3078);
+
+trinity.stats;       // { abilityHaste: 15, attackDamage: 36, attackSpeed: 0.3, health: 333 }
+trinity.description; // "Spellblade (1.5s)\nAfter using an Ability, …"
+```
+
+## Texts and numbers
+
+Items, runes and augments all have these fields:
+
+| Field | Meaning |
+| --- | --- |
+| `description` | The text with its numbers. Empty for items that only give stats |
+| `summary` | A few words without numbers, such as "Anti-Tank" |
+| `details` | The extra lines the game shows while you hold Shift. Only items have them |
+| `markup` | `description` with the game's own tags, for colours, and a tag around [every number](ability-numbers.md#numbers-inside-a-text) |
+| `values`, `formulas` | The numbers behind the text, as [for an ability](ability-numbers.md#formulas) |
+| `modes` | What is different in a mode: the `values` and `formulas` that change there, and a `description` and `markup` when the text changes |
+| `live` | Placeholders only the running game can fill. They are still in the text, as `@f1@` |
+
+Many items do less for ranged champions. The text has both numbers: `Attacks deal 40% AD (ranged: 20% AD) physical damage`.
+
+## Items
+
+<!-- check cdragon/items/en_us.json items[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | number | The same as in [`v1/items.json`](items.md) and in match data |
+| `name` | string | Translated |
+| `icon` | string | Path of the picture in the patch folder |
+| `summary` | string, optional | Translated |
+| `price`, `priceTotal` | number | Cost of the last step, and of everything |
+| `from`, `to` | number[] | Ids of the parts, and of what it builds into |
+| `categories` | string[] | `Health`, `SpellDamage`, `Boots`… |
+| `inStore` | boolean | Can be bought in at least one mode |
+| `playedIn` | string[] | The modes that have the item: `CLASSIC` (Summoner's Rift), `SWIFTPLAY`, `ARAM`, `CHERRY` (Arena), `KIWI` (ARAM: Mayhem), `JADE` (Classic Rift) and [others](queues-and-maps.md#code-names). Empty for items that are in the files and in no mode |
+| `stats` | object | What the item gives, see below |
+| `description` | string | See [above](#texts-and-numbers), as for the next ones |
+| `details`, `markup` | string, optional | |
+| `live` | string[], optional | |
+| `values`, `formulas`, `modes` | object, optional | |
+
+`stats` has only what the item gives:
+
+| Stat | Good to know |
+| --- | --- |
+| `health`, `mana`, `attackDamage`, `abilityPower`, `armor`, `magicResist`, `abilityHaste`, `lethality`, `magicPenetration`, `moveSpeed` | As the game shows them |
+| `attackSpeed`, `critChance`, `critDamage`, `lifeSteal`, `omnivamp`, `tenacity`, `slowResist`, `healAndShieldPower` | `0.3` is 30% |
+| `moveSpeedPercent`, `armorPenetrationPercent`, `magicPenetrationPercent` | Also `0.3` for 30%, next to the flat stat of that name |
+| `baseHealthRegenPercent`, `baseManaRegenPercent` | `1` is "100% Base Health Regen" |
+| `healthRegen`, `manaRegen` | Per **second** |
+
+## Runes
+
+<!-- check cdragon/runes/en_us.json runes[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | number | The same as in [`v1/perks.json`](runes.md) and in match data |
+| `name` | string | Translated |
+| `icon` | string | Path of the picture in the patch folder |
+| `tree` | number, optional | Id of its tree |
+| `treeName` | string, optional | Translated |
+| `row` | string, optional | `keystone`, `1`, `2`, `3`, or `shard` for a stat shard. Runes without a row are old ones and internal entries |
+| `summary` | string, optional | Translated |
+| `description` | string | See [above](#texts-and-numbers), as for the next ones |
+| `markup` | string, optional | |
+| `live` | string[], optional | |
+| `values`, `formulas`, `modes` | object, optional | |
+
+## Augments
+
+<!-- check cdragon/augments/en_us.json augments[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | number | The value in match data |
+| `alias` | string | Internal name, the same in every language |
+| `name` | string | Translated |
+| `rarity` | string | `silver`, `gold`, `prismatic` or `eventchoice` |
+| `icon`, `iconLarge` | string | Paths of the pictures. They are white on a transparent background |
+| `tags` | string[] | `damage`, `utility`, `resilience`, `speed`… |
+| `playedIn` | string[] | `CHERRY` (Arena), `KIWI` (ARAM: Mayhem), `KIWI_JADE` (Mayhem with the items of Classic Rift) |
+| `levels` | number | How often you can upgrade it, counted from 1 |
+| `summary` | string, optional | Translated |
+| `description` | string | See [above](#texts-and-numbers), as for the next ones |
+| `markup` | string, optional | |
+| `live` | string[], optional | |
+| `values`, `formulas`, `modes` | object, optional | |
+
+An augment with several levels has a number for each: Typhoon's bolt deals `20/50% damage`. Augments that Riot has switched off are not in the file.
+
+Some augments of Mayhem change one ability of your champion. The game picks which one, so the text says `@SpellName@`.

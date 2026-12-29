@@ -6,15 +6,25 @@ order: 7
 
 # Augments
 
-Augments are the upgrades of Arena and ARAM: Mayhem. (For TFT's augments, see [Teamfight Tactics](../games/tft.md).) Three files matter:
+Augments are the upgrades of Arena and ARAM: Mayhem. (For TFT's augments, see [Teamfight Tactics](../games/tft.md).) Four files matter:
 
 | File | What it holds |
 | --- | --- |
 | [`v1/cherry-augments.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json) | Every augment of every mode: name, rarity, icon. No descriptions |
+| [`cdragon/augments/{language}.json`](https://raw.communitydragon.org/latest/cdragon/augments/en_us.json) | The augments of Arena **and** Mayhem with finished texts, numbers, rarity and icons. Newest patch and `pbe` |
 | [`cdragon/arena/{language}.json`](https://raw.communitydragon.org/latest/cdragon/arena/en_us.json) | The Arena augments with description, tooltip and numbers |
 | [`v1/augment-lists.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/augment-lists.json) | Which augments of the shared pool each mode uses |
 
-To put names and icons next to `playerAugment1` and so on from the Riot API, the first file is all you need.
+To put names and icons next to `playerAugment1` and so on from the Riot API, the first file is all you need. To tell people what an augment does, take the second one: [its fields](item-numbers.md#augments).
+
+```js
+const url = "https://raw.communitydragon.org/latest/cdragon/augments/en_us.json";
+const { augments } = await (await fetch(url)).json();
+
+const mayhem = augments.filter((augment) => augment.playedIn.includes("KIWI"));
+augments.find((augment) => augment.alias === "Typhoon").description;
+// "Your Attacks fire a bolt at an additional target dealing 20/50% damage and applying On-Hit effects."
+```
 
 ## cherry-augments.json
 
@@ -81,7 +91,7 @@ fill(augments.find((a) => a.apiName === "Typhoon"));
 
 ## ARAM: Mayhem
 
-There is no ready-made file for Mayhem, whose code name is "kiwi". The pool is in `augment-lists.json`: 244 paths at 16.24, each ending in the internal name.
+The code name of Mayhem is "kiwi". [`cdragon/augments`](item-numbers.md#augments) has its augments with everything filled in. For an older patch, start with the pool in `augment-lists.json`: 244 paths at 16.24, each ending in the internal name.
 
 ```js
 const base = "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/";

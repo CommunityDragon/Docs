@@ -6,15 +6,24 @@ order: 7
 
 # 强化符文
 
-这里说的是斗魂竞技场和海克斯大乱斗里的强化符文。云顶之弈的强化符文见[云顶之弈](../games/tft.md)。相关文件有三个：
+这里说的是斗魂竞技场和海克斯大乱斗里的强化符文。云顶之弈的强化符文见[云顶之弈](../games/tft.md)。相关文件有四个：
 
 | 文件 | 内容 |
 | --- | --- |
 | [`v1/cherry-augments.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/cherry-augments.json) | 所有模式的全部强化符文：名称、稀有度、图标。没有描述 |
+| [`cdragon/augments/{language}.json`](https://raw.communitydragon.org/latest/cdragon/augments/zh_cn.json) | 斗魂竞技场**和**海克斯大乱斗的强化符文，带数值的完整说明、稀有度和图标。只有最新版本和 `pbe` |
 | [`cdragon/arena/{language}.json`](https://raw.communitydragon.org/latest/cdragon/arena/zh_cn.json) | 斗魂竞技场的强化符文，带描述和数值 |
 | [`v1/augment-lists.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/augment-lists.json) | 各个模式使用公用强化符文里的哪些 |
 
-如果只是给 Riot API 里的 `playerAugment1` 等字段配上名称和图标，第一个文件就够了。
+如果只是给 Riot API 里的 `playerAugment1` 等字段配上名称和图标，第一个文件就够了。想说明强化符文的效果，请用第二个：[它的字段](item-numbers.md#强化符文)。
+
+```js
+const url = "https://raw.communitydragon.org/latest/cdragon/augments/zh_cn.json";
+const { augments } = await (await fetch(url)).json();
+
+const mayhem = augments.filter((augment) => augment.playedIn.includes("KIWI"));
+augments.find((augment) => augment.alias === "Typhoon").description; // 带数值的说明
+```
 
 ## cherry-augments.json
 
@@ -81,7 +90,7 @@ fill(augments.find((a) => a.apiName === "Typhoon"));
 
 ## 海克斯大乱斗
 
-海克斯大乱斗的内部代号是“kiwi”，没有现成的文件。它的强化符文池在 `augment-lists.json` 里：16.24 有 244 个路径，每个路径的最后一段是内部名称。
+海克斯大乱斗的内部代号是“kiwi”。[`cdragon/augments`](item-numbers.md#强化符文) 里有它的强化符文，数值都已经填好。旧版本请从 `augment-lists.json` 里的强化符文池开始：16.24 有 244 个路径，每个路径的最后一段是内部名称。
 
 ```js
 const base = "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/";

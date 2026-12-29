@@ -119,6 +119,8 @@ const units = set.champions.filter((unit) => unit.traits.length > 0 && unit.cost
 | `incompatibleTraits` | string[] | 有这些羁绊的弈子不能携带 |
 | `tags` | string[] | 内部标签，有一部分是哈希值 |
 | `unique` | boolean | 每个弈子只能携带一件 |
+| `tier` | string, optional | 强化符文的稀有度：`Silver`、`Gold` 或 `Prismatic` |
+| `statLine` | string, optional | 装备提供的属性，占位符和 `desc` 里的一样 |
 | `id`, `from` | null | 总是空。请使用 `apiName` 和 `composition` |
 
 有些变量名是 `{1543aa48}` 这样的形式，这是还没有人还原出来的名称的[哈希值](../hashes.md)。旁边的数值是正确的。

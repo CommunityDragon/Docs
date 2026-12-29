@@ -114,4 +114,4 @@ The lines do not always use the variables in order, so replace by number.
 
 ## The numbers behind a rune
 
-`longDesc` is enough for people. If you need the values themselves, they are in [`game/perks.cdtb.bin.json`](https://raw.communitydragon.org/latest/game/perks.cdtb.bin.json): find the entry whose `mPerkId` is your id and read `mEffectAmount` in its script data. [Bin files](../binfile.md) explains the format.
+`longDesc` is enough for people. If you need the values themselves, [`cdragon/runes/en_us.json`](item-numbers.md#runes) has them, with what is different in ARAM and other modes. For older patches they are in [`game/perks.cdtb.bin.json`](https://raw.communitydragon.org/latest/game/perks.cdtb.bin.json): find the entry whose `mPerkId` is your id and read `mEffectAmount` in its script data. [Bin files](../binfile.md) explains the format.

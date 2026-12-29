@@ -12,7 +12,10 @@ The client's texts have placeholders where the numbers belong. These files have 
 Ahri throws then pulls back her orb, dealing 35/60/85/110/135 (+50% AP) magic damage on the way out …
 ```
 
-CommunityDragon makes them from the game files for the newest patch and for `pbe`, a few minutes after each export.
+CommunityDragon makes them from the game files for the newest patch and for `pbe`, a few minutes after each export. There are such files for [items, runes and augments](item-numbers.md) too.
+
+> [!TIP]
+> To look something up, open [Champions and items](https://explore.communitydragon.org/lol/latest/?view=numbers) on explore. Pick a champion, a level and items, and every text shows what it comes to. It is made with these files.
 
 | File | What it holds |
 | --- | --- |
@@ -74,7 +77,7 @@ Stats do not grow in even steps. At level `n` the champion has `base + perLevel 
 | `name`, `description` | string | Translated. `description` has the numbers |
 | `summary` | string, optional | One or two sentences without numbers. Translated |
 | `details` | string, optional | The extra lines the game shows while you hold Shift |
-| `markup` | string, optional | `description` with the game's own tags, such as `<magicDamage>`, for colours |
+| `markup` | string, optional | `description` with the game's own tags, such as `<magicDamage>`, for colours, and a tag around [every number](#numbers-inside-a-text) |
 | `icon` | string | Path of the picture in the patch folder |
 | `ranks` | number | How many ranks it has: 1 for passives |
 | `cooldown`, `cost`, `range` | number[], optional | Per rank. Left out when there is none |
@@ -83,7 +86,7 @@ Stats do not grow in even steps. At level `n` the champion has `base + perLevel 
 | `levelUp` | object[], optional | What the game lists when you can learn the next rank: `name` and `text` |
 | `values` | object, optional | All named numbers of the ability, per rank |
 | `formulas` | object, optional | The calculations behind the texts, see below |
-| `modes` | object, optional | What is different in a mode: `ARAM`, `cherry` (Arena), `Kiwi` (ARAM: Mayhem), `SWIFTPLAY`, `URF`. Each has its own `values`, and a `description` when the text changes |
+| `modes` | object, optional | What is different in a mode: `ARAM`, `CHERRY` (Arena), `KIWI` (ARAM: Mayhem), `SWIFTPLAY`, `URF`. Each has only the `values` and `formulas` that change there, and a `description` and `markup` when the text changes |
 | `shapes` | object[], optional | The same key in another form: Nidalee as a cougar, Hwei's nine spells |
 | `live` | string[], optional | Placeholders only the running game can fill, such as how many stacks you have. They are still in the text, as `@f1@` |
 
@@ -104,7 +107,7 @@ To work with the numbers yourself, use `formulas` and not the text. Each one is 
   "text": "35/60/85/110/135 (+50% AP)",
   "parts": [
     { "values": [35, 60, 85, 110, 135] },
-    { "by": "ap", "values": [0.5] }
+    { "by": "ap", "text": "50% AP", "values": [0.5] }
   ]
 }
 ```
@@ -117,15 +120,45 @@ A part is a number, times the stat in `by`. Ahri's Q at rank 5 with 200 ability 
 | `levels` | In its place when the number grows with the champion's level: 18 numbers, for level 1 to 18 |
 | `ranksAndLevels` | In its place when it does both: a list of 18 numbers for every rank |
 | `by` | What the number is multiplied with. Without it, it counts as it is |
+| `text` | The part as it stands between brackets in the text. Only parts with a `by` have it. Translated |
 | `percent` (of the formula) | `true` when the game shows the result as a percentage: 0.25 is 25% |
 
-`by` has these names: `ap`, `ad`, `health`, `mana`, `armor`, `magic resist`, `attack speed`, `move speed`, `crit chance`, `crit damage`, `lethality`, `ability haste`, `life steal`, `current health`, `missing health` and a few rare ones.
+`by` has these names: `ap`, `ad`, `health`, `mana`, `armor`, `magic resist`, `attack speed`, `move speed`, `crit chance`, `crit damage`, `lethality`, `magic penetration`, `ability haste`, `life steal`, `current health`, `missing health` and a few rare ones.
 
 - `bonus ad` and `base ad` are only that part of the stat. Without such a word it is all of it.
 - `target's health` is the health of the one who is hit.
 - `crit chance`, `crit damage`, `attack speed` and `life steal` count 100% as 1. `crit damage` is the champion's `critDamage`, so 2 for most.
 - `stacks` is how many stacks of the ability's own effect there are.
 - `ad*crit chance` is both, multiplied.
+
+## Numbers inside a text
+
+In `markup` every number is in a tag that says where it comes from. With it you can put the real damage of a build into the text, in any language:
+
+```html
+dealing <magicDamage><number of="TotalDamage">35/60/85/110/135 (+50% AP)</number> magic damage</magicDamage>
+```
+
+| Attribute | Meaning |
+| --- | --- |
+| `of` | The name in `formulas`, or in `values` when there is no such formula. `CaitlynW:HeadShotBonusDamage` belongs to another spell, and is in `formulas` under that whole name |
+| `times` | What the game multiplies the result with before it shows it: 100 for most percentages |
+| `unit` | What stands behind the number: `%` |
+
+This fills in the damage at one rank, for formulas that only need stats:
+
+```js
+const Q = ahri.abilities[1];
+const stats = { ap: 200, "bonus ad": 0 };
+const rank = 5;
+
+const worked = (formula) =>
+  formula.parts.reduce((sum, part) => sum + at(part.values, rank) * (part.by ? stats[part.by] : 1), 0);
+
+Q.markup.replace(/<number of="([^"]+)"[^>]*>([^<]*)<\/number>/g, (tag, name, text) =>
+  name in (Q.formulas ?? {}) ? Math.round(worked(Q.formulas[name])) : text);
+// "Ahri throws then pulls back her orb, dealing <magicDamage>235 magic damage</magicDamage> on the way out …"
+```
 
 ## Where the numbers come from
 
