@@ -51,6 +51,12 @@ Riot uses its first internal names. Wukong is `MonkeyKing`. Take the `alias` fro
 
 On [explore](https://explore.communitydragon.org/lol/latest/?view=sounds), for every champion, skin and language. [Sounds](sounds.md#voices-and-effects-in-the-game) has the addresses for programs.
 
+## Where are the icons of the jungle monsters?
+
+The game has no `gromp.png` or `raptor.png`. On the minimap, all small camps share one icon, [`smallcamp.png`](https://raw.communitydragon.org/latest/game/assets/ux/minimap/icons/smallcamp.png). The buffs, the dragons, Baron, the Rift Herald, the voidgrubs and Atakhan have their own in the [same folder](https://raw.communitydragon.org/latest/game/assets/ux/minimap/icons/).
+
+The short links on cdn know every monster by its name: [`objective/raptor`](https://cdn.communitydragon.org/latest/objective/raptor) is the icon on the minimap and [`objective/raptor/square`](https://cdn.communitydragon.org/latest/objective/raptor/square) is the portrait. See [Match data](cdn.md#match-data) for all names.
+
 ## Where are the ability numbers?
 
 [Abilities with their numbers](league/ability-numbers.md) has every ability text with the numbers in it, and there are such files for [items, runes and augments](league/item-numbers.md) and for [TFT](games/tft-numbers.md). Everything else is in the bin files: [Tooltips](league/tooltips.md) explains how to fill the numbers into the text.

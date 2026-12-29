@@ -55,6 +55,12 @@ raw、cdn、explore 和 static 上的所有文件都允许任何网页请求。�
 
 在 [explore](https://explore.communitydragon.cn/lol/latest/?view=sounds) 上，每位英雄、每款皮肤、每种语言都有。程序使用的地址见[声音](sounds.md#对局里的语音和音效)。
 
+## 野怪的图标在哪里？
+
+游戏里没有 `gromp.png` 或 `raptor.png` 这样的文件。在小地图上，所有小型野怪共用一个图标 [`smallcamp.png`](https://raw.communitydragon.org/latest/game/assets/ux/minimap/icons/smallcamp.png)。红蓝 BUFF、小龙、纳什男爵、峡谷先锋、虚空巢虫和厄塔汗在[同一个文件夹](https://raw.communitydragon.org/latest/game/assets/ux/minimap/icons/)里有自己的图标。
+
+cdn 的短链接认识每种野怪的名称：[`objective/raptor`](https://cdn.communitydragon.org/latest/objective/raptor) 是小地图图标，[`objective/raptor/square`](https://cdn.communitydragon.org/latest/objective/raptor/square) 是头像。所有名称见[对局数据](cdn.md#对局数据)。
+
 ## 技能数值在哪里？
 
 英雄技能见[带数值的技能描述](league/ability-numbers.md)，每个描述里都有数值；[装备、符文和强化符文](league/item-numbers.md)以及[云顶之弈](games/tft-numbers.md)也有这样的文件。其他内容在 bin 文件里，怎样把数值填进描述，见[技能描述](league/tooltips.md)。
