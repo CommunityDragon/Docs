@@ -6,6 +6,9 @@ order: 2
 
 # VALORANT
 
+> [!TIP]
+> For agents with their abilities, skins, maps and everything players collect there are small, finished files: [VALORANT agents, skins and collectibles](valorant-agents.md). This page is about the game's own files.
+
 Browse the files at [explore.communitydragon.org/val](https://explore.communitydragon.org/val/latest/) and load them from `static.communitydragon.org/val/latest/`. Nearly everything is in [`shootergame/content/`](https://explore.communitydragon.org/val/latest/shootergame/content/):
 
 | Folder | Holds |
@@ -18,7 +21,7 @@ Browse the files at [explore.communitydragon.org/val](https://explore.communityd
 | `localization/` | All texts |
 | `wwiseaudio/` | Music, effects and voices |
 
-Numbers such as damage or prices are not in these files. If you need a list of agents, weapons or skins with ids and names, use the community project [valorant-api.com](https://valorant-api.com/). It goes well with our files, as [shown below](#from-valorant-apicom-to-a-folder).
+Numbers such as damage or prices are not in these files. The community project [valorant-api.com](https://valorant-api.com/) has them for weapons, and also bundles, battle passes and seasons. It goes well with our files, as [shown below](#from-valorant-apicom-to-a-folder).
 
 ## Pictures
 
@@ -35,7 +38,7 @@ All addresses start with `https://static.communitydragon.org/val/latest/shooterg
 
 A player card has three sizes: `_s` is square, `_w` wide and `_l` tall.
 
-Most of these names use the code name of the agent or map, but not all: some newer files have the public name, such as `tx_character_thumb_gekko.png`. Look into the folder first.
+Most of these names use the code name of the agent or map, but not all: some newer files have the public name, such as `tx_character_thumb_gekko.png`. Take the paths from the [finished files](valorant-agents.md), or look into the folder first.
 
 ## Code names
 

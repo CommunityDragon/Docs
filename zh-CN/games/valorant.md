@@ -6,19 +6,22 @@ order: 2
 
 # 无畏契约
 
+> [!TIP]
+> 特工和技能、皮肤、地图和全部收藏品有整理好的小文件：[无畏契约特工、皮肤与收藏品](valorant-agents.md)。这一页介绍的是游戏自己的文件。
+
 在 [explore.communitydragon.cn/val](https://explore.communitydragon.cn/val/latest/) 浏览文件，在程序里从 `static.communitydragon.org/val/latest/` 读取。几乎所有内容都在 [`shootergame/content/`](https://explore.communitydragon.cn/val/latest/shootergame/content/) 里：
 
 | 文件夹 | 内容 |
 | --- | --- |
 | `characters/` | 特工：贴图、特效、技能图标 |
 | `equippables/` | 武器和武器皮肤、挂饰 |
-| `personalization/` | 玩家卡面、喷漆、头衔等外观内容 |
+| `personalization/` | 玩家卡面、喷漆、称号等外观内容 |
 | `ui/` | 图标、头像、菜单、小地图、段位 |
 | `maps/`、`environment/` | 地图图片和贴图 |
 | `localization/` | 全部文本 |
 | `wwiseaudio/` | 音乐、音效和语音 |
 
-这些文件里没有伤害、价格等数值。如果需要带 id 和名称的特工、武器或皮肤列表，可以使用社区项目 [valorant-api.com](https://valorant-api.com/)。它和我们的文件配合得很好，[下文](#从-valorant-apicom-找到文件夹)有例子。
+这些文件里没有伤害、价格等数值。社区项目 [valorant-api.com](https://valorant-api.com/) 有武器的这些数值，还有套装、通行证和赛季。它和我们的文件配合得很好，[下文](#从-valorant-apicom-找到文件夹)有例子。
 
 ## 图片
 
@@ -35,7 +38,7 @@ order: 2
 
 玩家卡面有三种尺寸：`_s` 是方形，`_w` 是横向，`_l` 是竖向。
 
-大多数文件名使用特工或地图的内部代号，但也有例外：一些较新的文件用的是公开的英文名，例如 `tx_character_thumb_gekko.png`。请先看看文件夹。
+大多数文件名使用特工或地图的内部代号，但也有例外：一些较新的文件用的是公开的英文名，例如 `tx_character_thumb_gekko.png`。请使用[整理好的文件](valorant-agents.md)里的路径，或者先看看文件夹。
 
 ## 内部代号
 

@@ -1,0 +1,214 @@
+---
+title: 无畏契约特工、皮肤与收藏品
+description: 无畏契约的特工和技能、武器和全部皮肤、地图，以及玩家可以收集的全部内容，名称和图片都已整理好，共 18 种语言。
+order: 2.5
+---
+
+# 无畏契约特工、皮肤与收藏品
+
+在[游戏自己的文件](valorant.md)里，文本和图片放在不同的地方，也没有文件说明哪些内容属于同一样东西。这里的文件体积小，而且内容都已经整理好：名称、说明，以及图片的路径。
+
+`1.07` 起的每个版本的 `cdragon/` 里都有这些文件。
+
+| [`val/latest/`](https://explore.communitydragon.cn/val/latest/) 里的文件 | 内容 |
+| --- | --- |
+| [`cdragon/agents/{语言}.json`](https://static.communitydragon.org/val/latest/cdragon/agents/zh_cn.json) | 特工，带定位、头像和技能 |
+| [`cdragon/weapons/{语言}.json`](https://static.communitydragon.org/val/latest/cdragon/weapons/zh_cn.json) | 武器 |
+| [`cdragon/skins/{语言}.json`](https://static.communitydragon.org/val/latest/cdragon/skins/zh_cn.json) | 武器皮肤，带等级和炫彩 |
+| [`cdragon/themes/{语言}.json`](https://static.communitydragon.org/val/latest/cdragon/themes/zh_cn.json) | 皮肤系列，例如“掠影” |
+| [`cdragon/cards/{语言}.json`](https://static.communitydragon.org/val/latest/cdragon/cards/zh_cn.json)、[`titles`](https://static.communitydragon.org/val/latest/cdragon/titles/zh_cn.json)、[`borders`](https://static.communitydragon.org/val/latest/cdragon/borders/zh_cn.json) | 玩家卡面、称号和等级边框 |
+| [`cdragon/sprays/{语言}.json`](https://static.communitydragon.org/val/latest/cdragon/sprays/zh_cn.json)、[`buddies`](https://static.communitydragon.org/val/latest/cdragon/buddies/zh_cn.json)、[`flex`](https://static.communitydragon.org/val/latest/cdragon/flex/zh_cn.json) | 喷漆、挂饰和盘盘（Flex） |
+| [`cdragon/maps/{语言}.json`](https://static.communitydragon.org/val/latest/cdragon/maps/zh_cn.json)、[`modes`](https://static.communitydragon.org/val/latest/cdragon/modes/zh_cn.json) | 地图和游戏模式 |
+| [`cdragon/ranks/{语言}.json`](https://static.communitydragon.org/val/latest/cdragon/ranks/zh_cn.json) | 段位，从未定级到源能战魂 |
+| [`cdragon/tiers/{语言}.json`](https://static.communitydragon.org/val/latest/cdragon/tiers/zh_cn.json)、[`shields`](https://static.communitydragon.org/val/latest/cdragon/shields/zh_cn.json)、[`currencies`](https://static.communitydragon.org/val/latest/cdragon/currencies/zh_cn.json) | 皮肤品质、护甲和货币 |
+| [`cdragon/names/{语言}.json`](https://static.communitydragon.org/val/latest/cdragon/names/zh_cn.json) | 只有所有内容的名称，适合搜索框 |
+
+**里面没有伤害、价格等数值**，因为我们能得到的游戏文件里没有。也没有套装、通行证和赛季。
+
+`latest` 是最新版本，`13.11.00.6022148` 这样的版本不会再变。
+
+```js
+const base = "https://static.communitydragon.org/val/latest/";
+const load = async (kind) => (await (await fetch(`${base}cdragon/${kind}/zh_cn.json`)).json())[kind];
+const [agents, skins] = await Promise.all([load("agents"), load("skins")]);
+
+const jett = agents.find(({ name }) => name === "捷风");
+jett.id;        // "wushu"
+jett.role.name; // "决斗"
+const updraft = jett.abilities.find(({ slot }) => slot === "Q");
+updraft.name;   // "凌空"
+new URL(updraft.picture, base).href; // 技能图片
+
+const oni = skins.find(({ name }) => name === "般若假面 幻影");
+oni.colours.map(({ name }) => name); // ["般若假面 幻影", "般若假面 幻影 等级4 （炫彩1 浮云）", …]
+
+skins.filter(({ theme }) => theme === oni.theme).length; // “般若假面”系列有多少款皮肤
+```
+
+每个文件都是一个对象，包含版本号 `version` 和列表。每个版本、每种语言都有全部字段，游戏里没有的内容是 `[]`、`""` 或 `null`。
+
+`id` 是游戏内部的名称，全部小写。它在所有语言里相同，在版本之间几乎不会改变，文件之间用它互相引用。很多是内部代号：`wushu` 就是捷风。全部代号见[内部代号](valorant.md#内部代号)。
+
+`asset` 是它在游戏里的位置，和 [valorant-api.com](https://valorant-api.com/) 的 `assetPath` 相同，可以用来把两边的数据对应起来。比较之前请先把两者都转成小写。
+
+> [!NOTE]
+> 从 `11.02` 起的版本才有图片。更早的版本里，图片字段是 `null`。
+
+## 语言
+
+一共有 18 种，写法[和英雄联盟一样](../getting-started/locales.md)：`ar_ae`、`de_de`、`en_us`、`es_es`、`es_mx`、`fr_fr`、`id_id`、`it_it`、`ja_jp`、`ko_kr`、`pl_pl`、`pt_br`、`ru_ru`、`th_th`、`tr_tr`、`vi_vn`、`zh_cn` 和 `zh_tw`。没有翻译的内容是英文。
+
+## 特工
+
+<!-- check https://static.communitydragon.org/val/latest/cdragon/agents/zh_cn.json agents[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id`、`name`、`asset` | string | |
+| `description` | string | 人物介绍 |
+| `role` | object | 定位：`id`（`duelist`、`initiator`、`sentinel` 或 `controller`）、`name`、`description` 和 `icon` |
+| `portraits` | object | 四张图片的路径：`full`（全身）、`icon`（头像）、`minimap`（小地图）和 `killfeed`（击败提示） |
+| `abilities` | object[] | 技能，见下一个表格 |
+
+<!-- check https://static.communitydragon.org/val/latest/cdragon/agents/zh_cn.json agents[].abilities[] -->
+
+| 技能的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `slot` | string | 默认按键：`C`、`Q`、`E` 或 `X`。被动技能是 `passive` |
+| `name`、`description` | string | |
+| `picture` | string, null | 白色图标。大多数被动技能没有 |
+
+## 武器
+
+按商店里的顺序排列。
+
+<!-- check https://static.communitydragon.org/val/latest/cdragon/weapons/zh_cn.json weapons[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id`、`name`、`asset` | string | |
+| `class` | object | 类别：`id`（`sidearm`、`smg`、`shotgun`、`rifle`、`sniper`、`heavy` 或 `melee`）和 `name` |
+| `skin` | string | 武器自带皮肤的 `id` |
+| `picture`、`icon` | string | 彩色图片和白色小图标 |
+
+## 皮肤
+
+<!-- check https://static.communitydragon.org/val/latest/cdragon/skins/zh_cn.json skins[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id`、`name`、`asset` | string | |
+| `weapon` | string | 武器的 `id` |
+| `theme` | string, null | 皮肤系列在 `themes` 里的 `id`。武器自带的皮肤是 `null` |
+| `isStandard` | boolean | 是否为武器自带的皮肤 |
+| `picture` | string | |
+| `levels` | object[] | 等级，见下一个表格 |
+| `colours` | object[] | 炫彩，见再下一个表格 |
+
+每款皮肤至少有一个等级和一种颜色。两个列表的第一项都是皮肤原本的样子，名称也相同。
+
+<!-- check https://static.communitydragon.org/val/latest/cdragon/skins/zh_cn.json skins[].levels[] -->
+
+| 等级的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id`、`name`、`asset` | string | |
+| `level` | number | 从 1 开始 |
+| `description` | string | 这一级新增的内容。只有很少的皮肤写明 |
+| `picture` | string, null | 第一级之后的等级大多只增加特效，所以是 `null` |
+
+<!-- check https://static.communitydragon.org/val/latest/cdragon/skins/zh_cn.json skins[].colours[] -->
+
+| 炫彩的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id`、`name`、`asset` | string | |
+| `colour` | string | 名称里括号中的内容，例如“炫彩1 浮云” |
+| `isStandard` | boolean | 是否为皮肤原本的颜色 |
+| `picture` | string, null | |
+| `swatch` | string, null | 选择颜色用的小图。只有一种颜色的皮肤没有 |
+
+> [!IMPORTANT]
+> 我们能得到的文件里没有写明每款皮肤属于哪种品质（例如“卓越”或“传奇”）。`tiers` 只是品质的列表。
+
+## 皮肤系列
+
+<!-- check https://static.communitydragon.org/val/latest/cdragon/themes/zh_cn.json themes[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id`、`name`、`asset` | string | |
+| `skins` | string[] | 皮肤的 `id` |
+| `picture` | string, null | 商店里套装的图片 |
+| `symbol` | string, null | 商店里显示的标志，很多系列共用同一个 |
+
+## 收藏品
+
+玩家卡面、称号、等级边框、喷漆、挂饰和盘盘都有 `id`、`name` 和 `asset`。其他字段：
+
+| 文件 | 字段 | 含义 |
+| --- | --- | --- |
+| `cards` | `large`、`wide`、`small` | 竖向、横向和方形。少数动态卡面没有 `large` |
+| `titles` | `text` | 显示在玩家名字下方的文字。`name` 是收藏里的名称，后面带“称号”二字 |
+| `borders` | `level`、`picture` | 获得边框所需的账号等级。`7.06` 之前没有名称 |
+| `sprays`、`buddies`、`flex` | `picture` | |
+
+有一张卡面和一个喷漆（`playercard_cnyear3` 和 `spray_cnyear3`）在游戏里有图片但没有名称，它们的 `name` 是 `""`。
+
+## 地图和模式
+
+<!-- check https://static.communitydragon.org/val/latest/cdragon/maps/zh_cn.json maps[] -->
+
+| 地图的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id`、`name`、`asset` | string | |
+| `coordinates` | string | 加载画面上的坐标，小型地图为空 |
+| `picture` | string, null | 加载画面 |
+| `background`、`preview` | string, null | 大厅背景，以及列表里用的窄图 |
+| `minimap` | string, null | 小地图 |
+
+列表里有全部地图，也包括团队乱斗等模式的地图。
+
+<!-- check https://static.communitydragon.org/val/latest/cdragon/modes/zh_cn.json modes[] -->
+
+| 模式的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id`、`name`、`asset` | string | |
+| `description` | string | |
+| `icon`、`picture` | string, null | |
+
+限时模式只要还在游戏文件里，就会留在列表里。
+
+## 段位
+
+<!-- check https://static.communitydragon.org/val/latest/cdragon/ranks/zh_cn.json ranks[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id`、`name` | string | 例如 `gold_2` |
+| `number` | number | 游戏使用的编号，未定级是 0，源能战魂是 27。没有 1 和 2 |
+| `picture` | string | |
+| `up`、`down` | string, null | 幕段位徽章里的三角形。未定级没有 |
+
+`5.00` 之前没有超凡，源能战魂是 24。
+
+## 品质、护甲和货币
+
+都有 `id`、`name` 和 `asset`。品质和护甲有 `icon`，护甲有 `description`，货币有 `picture`。只有 `9.03` 以及 `10.04` 起的版本有品质的名称，其他版本里这个列表是空的。
+
+## 名称
+
+<!-- check https://static.communitydragon.org/val/latest/cdragon/names/zh_cn.json names[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `kind` | string | `agent`、`ability`、`weapon`、`skin`、`theme`、`card`、`spray`、`buddy`、`flex`、`title`、`border`、`map`、`mode`、`rank`、`tier`、`shield` 或 `currency` |
+| `key` | string | 在其他文件里的 `id`。技能前面带特工：`wushu/Q` |
+| `name` | string | 翻译后的名称 |
+| `english` | string, optional | 英文名，和 `name` 不同时才有 |
+| `about` | string, optional | 特工的定位、技能所属的特工、武器的类别，或皮肤所属的武器 |
+| `icon` | string, optional | |
+
+用法和[英雄联盟的名称文件](../league/names.md)一样。
+
+## 图片
+
+在路径前面加上版本的地址：`https://static.communitydragon.org/val/latest/` 加 `picture`。全部是 `.png`。

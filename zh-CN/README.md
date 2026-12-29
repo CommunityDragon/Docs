@@ -31,6 +31,7 @@ curl https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/
 | 使用云顶之弈、无畏契约、2XKO 或符文大地传说的文件 | [其他游戏](games/README.md) |
 | 读取技能、装备、符文或强化符文的准确数值 | [带数值的技能描述](league/ability-numbers.md)、[装备、符文和强化符文](league/item-numbers.md)、[云顶之弈](games/tft-numbers.md) |
 | 读取符文大地传说的卡牌，或英雄之路的英雄、圣物和能力 | [符文大地传说卡牌与英雄之路](games/runeterra-cards.md) |
+| 读取无畏契约的特工、皮肤、地图或收藏品 | [无畏契约特工、皮肤与收藏品](games/valorant-agents.md) |
 | 读取 2XKO 的角色、招式、皮肤或收藏品 | [2XKO 角色与收藏品](games/2xko-fighters.md) |
 | 自己从游戏文件里计算数值 | [bin 文件](binfile.md)和[技能描述](league/tooltips.md) |
 | 下载大量文件 | [批量下载](getting-started/bulk-downloads.md) |
