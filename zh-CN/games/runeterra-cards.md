@@ -149,6 +149,7 @@ new URL(card.picture, base).href;      // 卡图
 | `node` | number | 在这个列表里的编号 |
 | `star` | number, null | 在 `starPowers` 里的编号，中间的小星为 `null` |
 | `leadsTo` | number[] | 它解锁的星 |
+| `position` | number[] | 游戏绘制它的位置，依次为 x、y、z；星图位于 x 和 z 平面 |
 | `price` | object[] | `currency`、`region` 和 `amount`，需要全部支付 |
 | `name`, `description`, `markup` | string | |
 | `live` | array | |

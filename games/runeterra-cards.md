@@ -149,6 +149,7 @@ Both have `id`, `name` and `icon`. `isListed` is `true` for the ones players see
 | `node` | number | Its number in this list |
 | `star` | number, null | Its number in `starPowers`, `null` for the small ones between |
 | `leadsTo` | number[] | The nodes it opens |
+| `position` | number[] | Where the game draws it, as x, y and z; the map lies in x and z |
 | `price` | object[] | `currency`, `region` and `amount`. All of them have to be paid |
 | `name`, `description`, `markup` | string | |
 | `live` | array | |
