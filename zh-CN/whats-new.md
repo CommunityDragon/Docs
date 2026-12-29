@@ -31,6 +31,7 @@ order: 2
 - 英雄、装备、符文或强化符文在这些版本里的[全部改动历史](league/history.md)。
 - [按名称整理的全部文本](league/tooltips.md#文本表)，以及[一个版本的新文本](league/tooltips.md#版本里的新文本)。
 - [一个版本改了什么](league/changes.md)，云顶之弈也有。
+- 装备、召唤师技能和符文的图标也可以直接用编号打开，例如闪现是 [`v1/summoner-spells/4.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/summoner-spells/4.png)。
 
 **所有游戏**
 

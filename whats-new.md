@@ -31,6 +31,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 - [The history of a champion, item, rune or augment](league/history.md) through all these patches.
 - [All texts by name](league/tooltips.md#text-tables), and [the new texts of a patch](league/tooltips.md#new-texts-in-a-patch).
 - [What changed in a patch](league/changes.md), for TFT too.
+- Icons of items, summoner spells and runes also answer by their number, such as [`v1/summoner-spells/4.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/summoner-spells/4.png) for Flash.
 
 **For all games**
 
