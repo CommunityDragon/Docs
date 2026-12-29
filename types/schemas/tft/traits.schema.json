@@ -67,6 +67,16 @@
      "items": {
       "type": "string"
      }
+    },
+    "lineUps": {
+     "description": "For a trait that other champions get in each match, such as Collab in set 19: all the groups of champions the game picks one from. Those in `champions` always have it",
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
     }
    },
    "required": [

@@ -36,7 +36,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PATCH = "https://raw.communitydragon.org/latest/"
 CLIENT = PATCH + "plugins/rcp-be-lol-game-data/global/"
 TYPES = {"number", "string", "boolean", "object", "array", "null",
-         "number[]", "string[]", "object[]", "number[][]"}
+         "number[]", "string[]", "object[]", "number[][]", "string[][]"}
 
 # Sites that answer scripts with an error although the page works in a browser.
 SKIP = ("https://discord.gg/", "https://kook.vip/")

@@ -67,7 +67,9 @@ Each file is an object with the number of the `set` and the list. These fields m
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `key`, `id`, `name` | string | |
-| `cost` | number | In gold |
+| `cost` | number | Its place in the shop, from 1 to 5. The [odds](#the-shop-levels-and-rounds) and the colour of its frame go by it |
+| `price` | number | What it costs in gold. Mostly the same as `cost`, but Baron Nashor, Rakan, Smeech and Sona of set 19 have a cost of 5 and a price of 7 |
+| `sellsFor` | number[], optional | What it sells for with one, two and three stars |
 | `copies` | number, null | How many of it all players share. It can be `null`: set 18 has champions with a second form that the shop never offers, such as Elise's spider |
 | `plannerCode` | number, optional | Its number in the [codes of the team planner](tft.md#team-planner-codes) |
 | `role` | string | `APCaster`, `ADTank`… |
@@ -103,6 +105,7 @@ Each file is an object with the number of the `set` and the list. These fields m
 | `intro` | string | The text without what each level does |
 | `levels` | object[] | What it does with more and more champions, see the next table |
 | `champions` | string[] | Keys of the champions that have it |
+| `lineUps` | string[][], optional | For a trait that other champions get in each match, such as Collab in set 19: all the groups of champions the game picks one from. Those in `champions` always have it |
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/traits/en_us.json traits[].levels[] -->
 
@@ -201,9 +204,9 @@ rules.stages[2 - 1].rounds[3]; // "carousel", which is round 2-4
 
 | Field of a cost | Type | Meaning |
 | --- | --- | --- |
-| `cost` | number | In gold |
+| `cost` | number | The `cost` of a champion |
 | `copies` | number | How many of each champion of this cost all players share |
-| `sellsFor` | number[] | What a champion sells for with one, two and three stars |
+| `sellsFor` | number[] | What a champion sells for with one, two and three stars. One with another `price` has [its own](#champions) |
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json stages[] -->
 

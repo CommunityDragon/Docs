@@ -67,7 +67,9 @@ base + elise.portrait;     // 头像
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
 | `key`, `id`, `name` | string | |
-| `cost` | number | 费用 |
+| `cost` | number | 在商店里的费用档位，从 1 到 5，决定[刷新概率](#商店等级和回合)和边框颜色 |
+| `price` | number | 购买需要的金币。通常和 `cost` 相同，但第 19 赛季的纳什男爵、洛、史密奇和娑娜 `cost` 是 5，价格是 7 |
+| `sellsFor` | number[], optional | 一星、二星、三星的出售价格 |
 | `copies` | number, null | 所有玩家共用的卡池里有多少张。也可能是 `null`：第 18 赛季有些弈子有第二形态，不会出现在商店里，例如伊莉丝的蜘蛛形态 |
 | `plannerCode` | number, optional | 在[阵容规划器代码](tft.md#阵容规划器代码)里的编号 |
 | `role` | string | `APCaster`、`ADTank` 等 |
@@ -103,6 +105,7 @@ base + elise.portrait;     // 头像
 | `intro` | string | 不含各档效果的说明 |
 | `levels` | object[] | 各档的效果，见下表 |
 | `champions` | string[] | 拥有该羁绊的弈子的 `key` |
+| `lineUps` | string[][], optional | 有些羁绊每局会给不同的弈子，例如第 19 赛季的合奏：这里列出所有可能的组合，游戏每局选其中一组。`champions` 里的弈子始终拥有该羁绊 |
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/traits/zh_cn.json traits[].levels[] -->
 
@@ -201,9 +204,9 @@ rules.stages[2 - 1].rounds[3]; // "carousel"，即 2-4 回合
 
 | 每个费用的字段 | 类型 | 含义 |
 | --- | --- | --- |
-| `cost` | number | 费用 |
+| `cost` | number | 弈子的 `cost` |
 | `copies` | number | 这个费用的每名弈子，所有玩家共用多少张 |
-| `sellsFor` | number[] | 一星、二星、三星的出售价格 |
+| `sellsFor` | number[] | 一星、二星、三星的出售价格。`price` 不同的弈子有[自己的数值](#弈子) |
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json stages[] -->
 

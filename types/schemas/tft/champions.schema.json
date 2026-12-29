@@ -39,8 +39,19 @@
      "type": "string"
     },
     "cost": {
-     "description": "In gold",
+     "description": "Its place in the shop, from 1 to 5. The odds and the colour of its frame go by it",
      "type": "integer"
+    },
+    "price": {
+     "description": "What it costs in gold. Mostly the same as `cost`, but Baron Nashor, Rakan, Smeech and Sona of set 19 have a cost of 5 and a price of 7",
+     "type": "integer"
+    },
+    "sellsFor": {
+     "description": "What it sells for with one, two and three stars",
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
     },
     "copies": {
      "description": "How many of it all players share. It can be `null`: set 18 has champions with a second form that the shop never offers, such as Elise's spider",

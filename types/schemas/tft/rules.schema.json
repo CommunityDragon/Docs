@@ -120,7 +120,7 @@
    "type": "object",
    "properties": {
     "cost": {
-     "description": "In gold",
+     "description": "The `cost` of a champion",
      "type": "integer"
     },
     "copies": {
@@ -128,7 +128,7 @@
      "type": "integer"
     },
     "sellsFor": {
-     "description": "What a champion sells for with one, two and three stars",
+     "description": "What a champion sells for with one, two and three stars. One with another `price` has its own",
      "type": "array",
      "items": {
       "type": "integer"

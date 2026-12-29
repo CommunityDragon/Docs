@@ -472,8 +472,12 @@ export interface TftChampion {
   id: string;
   /** Translated */
   name: string;
-  /** In gold */
+  /** Its place in the shop, from 1 to 5. The odds and the colour of its frame go by it */
   cost: number;
+  /** What it costs in gold. Mostly the same as `cost`, but Baron Nashor, Rakan, Smeech and Sona of set 19 have a cost of 5 and a price of 7 */
+  price?: number;
+  /** What it sells for with one, two and three stars */
+  sellsFor?: number[];
   /** How many of it all players share. It can be `null`: set 18 has champions with a second form that the shop never offers, such as Elise's spider */
   copies: number | null;
   /** Its number in the codes of the team planner */
@@ -562,6 +566,8 @@ export interface TftTrait {
   levels: TftTraitLevel[];
   /** Keys of the champions that have it */
   champions: string[];
+  /** For a trait that other champions get in each match, such as Collab in set 19: all the groups of champions the game picks one from. Those in `champions` always have it */
+  lineUps?: string[][];
 }
 
 /** A level. See https://www.communitydragon.org/docs/games/tft-numbers#traits */
@@ -2359,11 +2365,11 @@ export interface TftRulesLevel {
 
 /** A cost. See https://www.communitydragon.org/docs/games/tft-numbers#the-shop-levels-and-rounds */
 export interface TftRulesCost {
-  /** In gold */
+  /** The `cost` of a champion */
   cost: number;
   /** How many of each champion of this cost all players share */
   copies: number;
-  /** What a champion sells for with one, two and three stars */
+  /** What a champion sells for with one, two and three stars. One with another `price` has its own */
   sellsFor: number[];
 }
 
