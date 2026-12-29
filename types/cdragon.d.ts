@@ -476,6 +476,8 @@ export interface TftChampion {
   cost: number;
   /** How many of it all players share. It can be `null`: set 18 has champions with a second form that the shop never offers, such as Elise's spider */
   copies: number | null;
+  /** Its number in the codes of the team planner */
+  plannerCode?: number;
   /** `APCaster`, `ADTank`… */
   role: string;
   /** Keys of its traits */

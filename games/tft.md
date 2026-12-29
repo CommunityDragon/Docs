@@ -9,6 +9,7 @@ order: 1
 | What | Where |
 | --- | --- |
 | **Finished lists**: champions, traits, items and augments of the newest set with the numbers in their texts, and the odds of the shop | [TFT with its numbers](tft-numbers.md) |
+| **Team planner codes**: the number each unit has in them | [Team planner codes](#team-planner-codes) |
 | **3D models**: champions, monsters, little legends and arenas as `.glb` | [TFT in 3D](tft-models.md) |
 | **The data file**: units, traits, items and augments of set 19 and most earlier sets, with numbers, texts and icons | [`raw/latest/cdragon/tft/`](https://raw.communitydragon.org/latest/cdragon/tft/) |
 | **The files of the TFT client**: pictures, texts, sounds and videos | [`explore/tft/latest/`](https://explore.communitydragon.org/tft/latest/) |
@@ -143,6 +144,46 @@ tftIcon(units[0].tileIcon);
 
 [Asset paths](../getting-started/asset-paths.md#rule-2-game-files) has the same rule in Python and C#.
 
+## Team planner codes
+
+The game's team planner copies a team as one line of text, and pastes it from one. To make or read these codes you need the number each unit has in the planner. Riot's list of them, `v1/tftchampions-teamplanner.json`, ends with set 18. Ours has the same form and set 19 too:
+
+```text
+https://raw.communitydragon.org/latest/cdragon/tft/teamplanner.json
+```
+
+It is an object with a list of units for each set, such as `TFTSet19`. The names are English.
+
+<!-- check cdragon/tft/teamplanner.json TFTSet19[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `character_id` | string | The `apiName` of the unit |
+| `display_name` | string | Its name |
+| `tier` | number | Its cost |
+| `team_planner_code` | number | Its number in the planner |
+| `traits` | object[] | `name`, `id` and `amount`, how often the unit counts for the trait |
+| `squareIconPath`, `squareSplashIconPath` | string | Its pictures. For set 19 they are game paths, see [Pictures](#pictures). The sets before have paths of the [League client](../getting-started/asset-paths.md) |
+
+A code is `02`, then ten places of three hexadecimal digits each, then the name of the set. A place holds the number of a unit, or `000` when it is empty.
+
+```js
+const url = "https://raw.communitydragon.org/latest/cdragon/tft/teamplanner.json";
+const planner = await (await fetch(url)).json();
+
+function teamCode(set, ids) {
+  const numbers = new Map(planner[set].map((unit) => [unit.character_id, unit.team_planner_code]));
+  const places = Array.from({ length: 10 }, (_, place) => numbers.get(ids[place]) ?? 0);
+  return "02" + places.map((number) => number.toString(16).padStart(3, "0")).join("") + set;
+}
+
+teamCode("TFTSet19", ["DA_Elise19", "DA_19_Ahri"]); // "023fd3e9000000000000000000000000TFTSet19"
+```
+
+Riot has no page about this format. It is the one of the example codes in the League client and in TFT's own.
+
+The [finished champions](tft-numbers.md#champions) have the same number as `plannerCode`, next to their names in 20 languages.
+
 ## More TFT files from League
 
 | File | Holds |
@@ -150,7 +191,7 @@ tftIcon(units[0].tileIcon);
 | [`v1/companions.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/companions.json) | Little Legends. `itemId` is `companion.item_ID` in the Riot API |
 | [`v1/tftmapskins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/tftmapskins.json) | Arenas |
 | [`v1/tftdamageskins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/tftdamageskins.json) | Booms |
-| [`v1/tftchampions-teamplanner.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/tftchampions-teamplanner.json) | Units with the codes of the team planner |
+| [`v1/tftchampions-teamplanner.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/tftchampions-teamplanner.json) | Riot's own list of the team planner. [Ours](#team-planner-codes) has set 19 too |
 
 ## The TFT client
 

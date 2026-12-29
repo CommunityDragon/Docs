@@ -9,6 +9,7 @@ order: 1
 | 内容 | 位置 |
 | --- | --- |
 | **整理好的列表**：最新赛季的弈子、羁绊、装备和强化符文，说明里已填好数值，另有商店概率 | [带数值的云顶之弈数据](tft-numbers.md) |
+| **阵容规划器代码**：每个弈子在代码里的编号 | [阵容规划器代码](#阵容规划器代码) |
 | **3D 模型**：弈子、野怪、小小英雄和竞技场，`.glb` 格式 | [云顶之弈 3D 模型](tft-models.md) |
 | **数据文件**：第 19 赛季和大多数以前赛季的弈子、羁绊、装备和强化符文，带数值、文本和图标 | [`raw/latest/cdragon/tft/`](https://raw.communitydragon.cn/latest/cdragon/tft/) |
 | **独立客户端的文件**：图片、文本、声音和视频 | [`explore/tft/latest/`](https://explore.communitydragon.cn/tft/latest/) |
@@ -143,6 +144,46 @@ tftIcon(units[0].tileIcon);
 
 Python 和 C# 的写法见[资源路径](../getting-started/asset-paths.md#规则二游戏文件)。
 
+## 阵容规划器代码
+
+游戏里的阵容规划器可以把阵容复制成一行文本，也可以从这样的文本粘贴。要生成或读取这种代码，需要知道每个弈子在规划器里的编号。拳头的列表 `v1/tftchampions-teamplanner.json` 只到第 18 赛季。我们的文件格式相同，并且包含第 19 赛季：
+
+```text
+https://raw.communitydragon.org/latest/cdragon/tft/teamplanner.json
+```
+
+文件是一个对象，每个赛季有一个弈子列表，例如 `TFTSet19`。名称是英文的。
+
+<!-- check cdragon/tft/teamplanner.json TFTSet19[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `character_id` | string | 弈子的 `apiName` |
+| `display_name` | string | 名称 |
+| `tier` | number | 费用 |
+| `team_planner_code` | number | 在规划器里的编号 |
+| `traits` | object[] | `name`、`id` 和 `amount`，即这名弈子为该羁绊计几次数 |
+| `squareIconPath`, `squareSplashIconPath` | string | 图片。第 19 赛季是游戏路径，见[图片](#图片)；更早的赛季是[客户端](../getting-started/asset-paths.md)的路径 |
+
+代码以 `02` 开头，接着是十个位置，每个位置三位十六进制数，最后是赛季名称。每个位置写一名弈子的编号，空位写 `000`。
+
+```js
+const url = "https://raw.communitydragon.org/latest/cdragon/tft/teamplanner.json";
+const planner = await (await fetch(url)).json();
+
+function teamCode(set, ids) {
+  const numbers = new Map(planner[set].map((unit) => [unit.character_id, unit.team_planner_code]));
+  const places = Array.from({ length: 10 }, (_, place) => numbers.get(ids[place]) ?? 0);
+  return "02" + places.map((number) => number.toString(16).padStart(3, "0")).join("") + set;
+}
+
+teamCode("TFTSet19", ["DA_Elise19", "DA_19_Ahri"]); // "023fd3e9000000000000000000000000TFTSet19"
+```
+
+拳头没有公开说明这种格式。英雄联盟客户端和云顶之弈独立客户端里的示例代码都是这样写的。
+
+[填好数值的弈子文件](tft-numbers.md#弈子)里也有这个编号，字段是 `plannerCode`，旁边有 20 种语言的名称。
+
 ## 英雄联盟里的其他云顶之弈文件
 
 | 文件 | 内容 |
@@ -150,7 +191,7 @@ Python 和 C# 的写法见[资源路径](../getting-started/asset-paths.md#规�
 | [`v1/companions.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/companions.json) | 小小英雄。`itemId` 就是 Riot API 的 `companion.item_ID` |
 | [`v1/tftmapskins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/tftmapskins.json) | 棋盘 |
 | [`v1/tftdamageskins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/tftdamageskins.json) | 攻击特效 |
-| [`v1/tftchampions-teamplanner.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/tftchampions-teamplanner.json) | 弈子，以及它们在阵容规划器里的代码 |
+| [`v1/tftchampions-teamplanner.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/tftchampions-teamplanner.json) | 拳头自己的阵容规划器列表。[我们的文件](#阵容规划器代码)还包含第 19 赛季 |
 
 ## 独立客户端
 

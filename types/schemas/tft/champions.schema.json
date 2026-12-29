@@ -49,6 +49,10 @@
       "null"
      ]
     },
+    "plannerCode": {
+     "description": "Its number in the codes of the team planner",
+     "type": "number"
+    },
     "role": {
      "description": "`APCaster`, `ADTank`…",
      "type": "string"

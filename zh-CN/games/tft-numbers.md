@@ -69,6 +69,7 @@ base + elise.portrait;     // 头像
 | `key`, `id`, `name` | string | |
 | `cost` | number | 费用 |
 | `copies` | number, null | 所有玩家共用的卡池里有多少张。也可能是 `null`：第 18 赛季有些弈子有第二形态，不会出现在商店里，例如伊莉丝的蜘蛛形态 |
+| `plannerCode` | number, optional | 在[阵容规划器代码](tft.md#阵容规划器代码)里的编号 |
 | `role` | string | `APCaster`、`ADTank` 等 |
 | `traits` | string[] | 羁绊的 `key` |
 | `icon`, `portrait`, `splash` | string | [图片](#图片)的路径 |

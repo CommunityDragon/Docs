@@ -33,11 +33,12 @@ order: 2
 
 - [弈子、野怪、小小英雄和竞技场的 3D 模型](games/tft-models.md)，`.glb` 格式，带动画。
 - [弈子、羁绊、装备和强化符文](games/tft-numbers.md)，数值全部填好。
+- 第 19 赛季的[阵容规划器编号](games/tft.md#阵容规划器代码)，文件格式和拳头的相同；弈子文件里的字段是 `plannerCode`。
 - [`cdragon/rules.json`](https://static.communitydragon.org/tft/latest/cdragon/rules.json)：商店概率、等级、收入和回合。弈子新增字段 `copies`，表示一局里每名弈子有多少张。explore 上的[商店页面](https://explore.communitydragon.cn/tft/latest/?view=tftset&show=shop)可以算出找到某名弈子的概率。
 
 **英雄联盟**
 
-- [带真实数值的技能](league/ability-numbers.md)，[装备、符文和强化符文](league/item-numbers.md)也有，从 `11.1` 起的每个版本都有。
+- [带真实数值的技能](league/ability-numbers.md)，[装备、符文和强化符文](league/item-numbers.md)也有，从 `11.1` 起的每个版本都有。文本里的属性名称也有各种语言。
 - [一个文件包含全部名称](league/names.md)，适合搜索框和机器人。
 - 英雄、装备、符文或强化符文在这些版本里的[全部改动历史](league/history.md)。
 - [按名称整理的全部文本](league/tooltips.md#文本表)，以及[一个版本的新文本](league/tooltips.md#版本里的新文本)。

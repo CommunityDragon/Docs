@@ -33,11 +33,12 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 - [Champions, monsters, little legends and arenas in 3D](games/tft-models.md), as `.glb` files with their animations.
 - [Champions, traits, items and augments](games/tft-numbers.md) with all numbers filled in.
+- [The numbers of the team planner](games/tft.md#team-planner-codes) for set 19, in a file of the same form as Riot's, and as `plannerCode` in the finished champions.
 - [`cdragon/rules.json`](https://static.communitydragon.org/tft/latest/cdragon/rules.json): the odds of the shop, levels, income and rounds. The champions have a new field `copies`: how many of each there are in a game. The [shop page](https://explore.communitydragon.org/tft/latest/?view=tftset&show=shop) on explore works out how likely you are to find a champion.
 
 **League of Legends**
 
-- [Abilities with their real numbers](league/ability-numbers.md), and the same for [items, runes and augments](league/item-numbers.md), for every patch since `11.1`.
+- [Abilities with their real numbers](league/ability-numbers.md), and the same for [items, runes and augments](league/item-numbers.md), for every patch since `11.1`. The stats in the texts have their names in every language of the game.
 - [One file with all names](league/names.md), for search boxes and bots.
 - [The history of a champion, item, rune or augment](league/history.md) through all these patches.
 - [All texts by name](league/tooltips.md#text-tables), and [the new texts of a patch](league/tooltips.md#new-texts-in-a-patch).

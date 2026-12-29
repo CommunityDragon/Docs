@@ -69,6 +69,7 @@ Each file is an object with the number of the `set` and the list. These fields m
 | `key`, `id`, `name` | string | |
 | `cost` | number | In gold |
 | `copies` | number, null | How many of it all players share. It can be `null`: set 18 has champions with a second form that the shop never offers, such as Elise's spider |
+| `plannerCode` | number, optional | Its number in the [codes of the team planner](tft.md#team-planner-codes) |
 | `role` | string | `APCaster`, `ADTank`… |
 | `traits` | string[] | Keys of its traits |
 | `icon`, `portrait`, `splash` | string | Paths of the [pictures](#pictures) |
