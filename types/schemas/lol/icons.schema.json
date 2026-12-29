@@ -1,0 +1,118 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lol/icons.schema.json",
+ "title": "LeagueIconsFile",
+ "description": "Summoner icons. See https://www.communitydragon.org/docs/league/collection",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The patch that the file is from: `16.24`, also in `latest`. In `pbe` it is `pbe`",
+   "type": "string"
+  },
+  "icons": {
+   "description": "Summoner icons",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LeagueIcon"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "icons"
+ ],
+ "$defs": {
+  "LeagueIcon": {
+   "description": "An icon. See https://www.communitydragon.org/docs/league/collection#icons-emotes-and-wards",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "What the Riot API calls `profileIconId`",
+     "type": "integer"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "description": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "year": {
+     "description": "When it came. Not known for all, and for none before `8.13`",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "isLegacy": {
+     "description": "No longer available. `null` before `8.14`",
+     "type": "boolean"
+    },
+    "since": {
+     "description": "The first patch with it",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "sets": {
+     "description": "Names of the sets it belongs to",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "esports": {
+     "description": "`event`, `team` and `region`",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/LeagueIconEsports"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "picture": {
+     "description": "Path of a picture",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "description",
+    "year",
+    "isLegacy",
+    "since",
+    "sets",
+    "esports",
+    "picture"
+   ]
+  },
+  "LeagueIconEsports": {
+   "description": "`event`, `team` and `region`",
+   "type": "object",
+   "properties": {
+    "event": {
+     "description": "`event`, `team` and `region`",
+     "type": "string"
+    },
+    "team": {
+     "description": "`event`, `team` and `region`",
+     "type": "string"
+    },
+    "region": {
+     "description": "`event`, `team` and `region`",
+     "type": "string"
+    }
+   },
+   "required": [
+    "event",
+    "team",
+    "region"
+   ]
+  }
+ }
+}

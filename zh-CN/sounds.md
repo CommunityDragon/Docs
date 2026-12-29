@@ -9,7 +9,7 @@ order: 50
 | 游戏 | 有什么 | 格式 |
 | --- | --- | --- |
 | [英雄联盟](#英雄联盟) | 对局和客户端里的语音、音效和音乐 | `.ogg`、`.wav` |
-| [云顶之弈](#云顶之弈) | 独立客户端的语音、音乐和音效 | `.binka` |
+| [云顶之弈](#云顶之弈) | 独立客户端的语音、音乐和音效 | `.ogg` |
 | [无畏契约](#无畏契约) | 语音、音乐和音效 | `.ogg` |
 | [2XKO](#2xko) | 语音、音乐和音效 | `.zip`，里面是 `.ogg` 或 `.wav` |
 | [符文大地传说](#符文大地传说) | 语音、音乐和音效 | `.ogg` |
@@ -68,15 +68,47 @@ new Audio(`${sounds}/${event.sounds[0].file}`).play();
 
 ## 云顶之弈
 
-独立客户端的声音文件名可以看懂。弈子的语音在 `tft/plugins/gamefeatures/set_19/content/champions/{unit}/audio/` 里，其他语言在 `set_19/content/l10n/{language}/champions/{unit}/audio/` 里，语言写作 `ja-jp` 这样的形式。
+独立客户端的每个声音都有两份：`.binka` 是原始文件，浏览器和大多数播放器都打不开；`.ogg` 才是需要的那一份。两份的文件名相同，把任何地址里的 `.binka` 换成 `.ogg` 就可以：
 
-文件格式是 `.binka`，这是虚幻引擎的格式，浏览器和大多数播放器都打不开。用 [vgmstream](https://github.com/vgmstream/vgmstream) 可以转换成 `.wav`：
+`https://static.communitydragon.org/tft/latest/tft/plugins/gamefeatures/arena_hexbattle/content/audio/soundwaves/`[`a_announcer_tft_hexbattle_onmerge3star01.ogg`](https://static.communitydragon.org/tft/latest/tft/plugins/gamefeatures/arena_hexbattle/content/audio/soundwaves/a_announcer_tft_hexbattle_onmerge3star01.ogg)
 
-```bash
-vgmstream-cli -o ahri.wav a_ahriskin04_move2dfirst01.binka
+[`cdragon/sounds/`](https://explore.communitydragon.org/tft/latest/cdragon/sounds/) 说明了每个声音是什么。[`index.json`](https://static.communitydragon.org/tft/latest/cdragon/sounds/index.json) 里，每个弈子、棋盘、小小英雄、攻击特效和羁绊各有一个列表，每个列表是单独的文件，例如 `19.2` 的 [`ahri.json`](https://static.communitydragon.org/tft/19.2/cdragon/sounds/ahri.json) 或 [`arena_hexbattle.json`](https://static.communitydragon.org/tft/latest/cdragon/sounds/arena_hexbattle.json)。
+
+```js
+const base = "https://static.communitydragon.org/tft/latest/";
+const arena = await (await fetch(`${base}cdragon/sounds/arena_hexbattle.json`)).json();
+const line = arena.voice.find(({ moment }) => moment === "threestar");
+const { file } = line.recordings.zh_cn[0];
+// 在浏览器里：new Audio(base + file).play()
 ```
 
-`.bk2` 视频是 Bink 2 格式，浏览器同样无法播放，可以用 [RAD Video Tools](https://www.radgametools.com/bnkdown.htm) 打开。
+`index.json` 里 `lists` 的每一项：
+
+<!-- check https://static.communitydragon.org/tft/19.2/cdragon/sounds/index.json lists[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id` | string | 列表的文件名 |
+| `kind` | string | `champion`（弈子）、`arena`（棋盘）、`tactician`（小小英雄）、`boom`（攻击特效）、`trait`（羁绊）、`portal`（传送门）、`emote`（表情）、`interface`（界面）、`set`（赛季音乐）等 |
+| `name` | string, optional | 棋盘或小小英雄的英文名称 |
+| `itemIds` | number[], optional | 它在拳头对局数据里的编号，也是 [`companions.json`](games/tft.md) 或 `tftmapskins.json` 里的编号 |
+| `champions` | string[], optional | 对应的[弈子](games/tft-numbers.md#弈子)的 `key` |
+| `voice`、`effects`、`music` | number, optional | 列表里语音、音效和音乐的数量。在列表文件里则是声音本身 |
+
+列表文件也有这些字段，声音本身在 `voice`、`effects` 和 `music` 里：
+
+<!-- check https://static.communitydragon.org/tft/19.2/cdragon/sounds/ahri.json voice[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id` | string | 游戏内部的名称 |
+| `moment` | string, null | 只有 `voice` 有。弈子的语音：`attack`（攻击）、`move`（移动）、`ability`（技能）、`kill`（击杀）、`laugh`（大笑）、`joke`（笑话）、`taunt`（嘲讽）、`dance`（跳舞）、`choose`（选用）、`encounter`（相遇）等。棋盘播报员的语音：`gamestart`（对局开始）、`planning`（备战阶段）、`roundstart`（回合开始）、`roundwin`（回合胜利）、`roundloss`（回合失败）、`winstreak`（连胜）、`lossstreak`（连败）、`twostar`（二星）、`threestar`（三星）、`trait`（激活羁绊）、`overtime`（加时）、`win`（第一名）、`top4`（前四名）、`loss`（出局）等 |
+| `skin` | number, optional | 只有 `voice` 有。语音来自《英雄联盟》的哪个皮肤 |
+| `recordings` | object | 语言对应的录音，每段录音有 `file` 和 `seconds`。游戏会选择其中一段播放 |
+
+语音有 16 种语言。音效、音乐和许多笑声在所有语言里都一样，语言的位置写的是 `all`。
+
+`.bk2` 视频是 Bink 2 格式，浏览器无法播放，可以用 [RAD Video Tools](https://www.radgametools.com/bnkdown.htm) 打开。
 
 ## 无畏契约
 

@@ -1,0 +1,80 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lol/wards.schema.json",
+ "title": "LeagueWardsFile",
+ "description": "Ward skins. See https://www.communitydragon.org/docs/league/collection",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The patch that the file is from: `16.24`, also in `latest`. In `pbe` it is `pbe`",
+   "type": "string"
+  },
+  "wards": {
+   "description": "Ward skins",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LeagueWard"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "wards"
+ ],
+ "$defs": {
+  "LeagueWard": {
+   "description": "A ward. See https://www.communitydragon.org/docs/league/collection#icons-emotes-and-wards",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "Riot's number, the same in every patch and language. Banners and trophies have a name like `flag-noxus-2`, as Riot has no number for them",
+     "type": "integer"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "description": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "isLegacy": {
+     "description": "No longer available. `null` before `8.14`",
+     "type": "boolean"
+    },
+    "since": {
+     "description": "The first patch with it",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "sets": {
+     "description": "Names of the sets it belongs to",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "picture": {
+     "description": "Path of a picture",
+     "type": "string"
+    },
+    "shadow": {
+     "description": "Its shadow, to put underneath",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "description",
+    "isLegacy",
+    "since",
+    "sets",
+    "picture",
+    "shadow"
+   ]
+  }
+ }
+}

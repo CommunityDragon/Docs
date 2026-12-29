@@ -1,0 +1,480 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lol/skins.schema.json",
+ "title": "LeagueSkinsFile",
+ "description": "Skins with their chromas and pictures. See https://www.communitydragon.org/docs/league/collection",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The patch that the file is from: `16.24`, also in `latest`. In `pbe` it is `pbe`",
+   "type": "string"
+  },
+  "skins": {
+   "description": "Skins with their chromas and pictures",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LeagueSkin"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "skins"
+ ],
+ "$defs": {
+  "LeagueSkin": {
+   "description": "Skins. See https://www.communitydragon.org/docs/league/collection#skins",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The number of the champion × 1000 and the number of the skin",
+     "type": "integer"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "description": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "champion": {
+     "description": "The name in the files, in small letters: `monkeyking`. It is the `alias` of the champions",
+     "type": "string"
+    },
+    "championName": {
+     "description": "Translated: Wukong",
+     "type": "string"
+    },
+    "isBase": {
+     "description": "What the champion looks like without a skin",
+     "type": "boolean"
+    },
+    "isLegacy": {
+     "description": "In the legacy vault. `null` before `7.14`",
+     "type": "boolean"
+    },
+    "rarity": {
+     "description": "`rare`, `epic`, `legendary`, `mythic`, `ultimate`, `exalted` or `transcendent`",
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "rare",
+      "epic",
+      "legendary",
+      "mythic",
+      "ultimate",
+      "exalted",
+      "transcendent",
+      null
+     ]
+    },
+    "regionRarity": {
+     "description": "An object with `id`, `name` and `picture` in `zh_cn`: China has its own",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/LeagueSkinRegionRarity"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "emblems": {
+     "description": "Small signs with `name` and `picture`. Empty but in `zh_cn`",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueSkinEmblem"
+     }
+    },
+    "since": {
+     "description": "The first patch with it",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "lines": {
+     "description": "Ids of the skin lines",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "features": {
+     "description": "What is new about it. The game says it for very few",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "splash": {
+     "description": "The full splash art",
+     "type": "string"
+    },
+    "centered": {
+     "description": "The splash art with the champion in the middle",
+     "type": "string"
+    },
+    "tile": {
+     "description": "A square part of it",
+     "type": "string"
+    },
+    "loading": {
+     "description": "The tall picture of the loading screen",
+     "type": "string"
+    },
+    "loadingOld": {
+     "description": "The same with the old border",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "chromaPicture": {
+     "description": "The skin itself, drawn like its chromas. `null` for skins without chromas",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "borders": {
+     "description": "Borders for the loading screen",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "animated": {
+     "description": "Videos: `splash`, `centered` and `card`. Each can be `null`",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/LeagueSkinAnimated"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "youtube": {
+     "description": "A link to a video",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "folder": {
+     "description": "The folder with the model and the textures. `null` where a patch has none",
+     "type": "string"
+    },
+    "previews": {
+     "description": "Videos of its abilities",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueSkinPreview"
+     }
+    },
+    "chromas": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueSkinChroma"
+     }
+    },
+    "tiers": {
+     "description": "The forms of a skin that changes",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueSkinTier"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "description",
+    "champion",
+    "championName",
+    "isBase",
+    "isLegacy",
+    "rarity",
+    "regionRarity",
+    "emblems",
+    "since",
+    "lines",
+    "features",
+    "splash",
+    "centered",
+    "tile",
+    "loading",
+    "loadingOld",
+    "chromaPicture",
+    "borders",
+    "animated",
+    "youtube",
+    "folder",
+    "previews",
+    "chromas",
+    "tiers"
+   ]
+  },
+  "LeagueSkinRegionRarity": {
+   "description": "An object with `id`, `name` and `picture` in `zh_cn`: China has its own",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "Riot's number, the same in every patch and language. Banners and trophies have a name like `flag-noxus-2`, as Riot has no number for them",
+     "type": "integer"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "picture": {
+     "description": "Path of a picture",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "picture"
+   ]
+  },
+  "LeagueSkinEmblem": {
+   "description": "Small signs with `name` and `picture`. Empty but in `zh_cn`",
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "picture": {
+     "description": "Path of a picture",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "picture"
+   ]
+  },
+  "LeagueSkinAnimated": {
+   "description": "Videos: `splash`, `centered` and `card`. Each can be `null`",
+   "type": "object",
+   "properties": {
+    "splash": {
+     "description": "Videos: `splash`, `centered` and `card`. Each can be `null`",
+     "type": "string"
+    },
+    "centered": {
+     "description": "Videos: `splash`, `centered` and `card`. Each can be `null`",
+     "type": "string"
+    },
+    "card": {
+     "description": "Videos: `splash`, `centered` and `card`. Each can be `null`",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "splash",
+    "centered",
+    "card"
+   ]
+  },
+  "LeagueSkinPreview": {
+   "description": "A preview. See https://www.communitydragon.org/docs/league/collection#skins",
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "description": {
+     "description": "Empty for all of them so far",
+     "type": "string"
+    },
+    "icon": {
+     "description": "A small picture of the ability",
+     "type": "string"
+    },
+    "video": {
+     "description": "`.webm`",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "description",
+    "icon",
+    "video"
+   ]
+  },
+  "LeagueSkinChroma": {
+   "description": "A chroma. See https://www.communitydragon.org/docs/league/collection#skins",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "Counts with the skins of the champion",
+     "type": "integer"
+    },
+    "name": {
+     "description": "\"K/DA Ahri (Ahri-versary)\"",
+     "type": "string"
+    },
+    "colour": {
+     "description": "What stands in brackets in the name",
+     "type": "string"
+    },
+    "colours": {
+     "description": "One or two colours for the button, such as `#2e38c4`",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "since": {
+     "description": "Many came long after their skin",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "description": {
+     "description": "How players got it. Often empty",
+     "type": "string"
+    },
+    "picture": {
+     "description": "Path of a picture",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "colour",
+    "colours",
+    "since",
+    "description",
+    "picture"
+   ]
+  },
+  "LeagueSkinTier": {
+   "description": "A tier. See https://www.communitydragon.org/docs/league/collection#skins",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "Riot's number, the same in every patch and language. Banners and trophies have a name like `flag-noxus-2`, as Riot has no number for them",
+     "type": "integer"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "shortName": {
+     "type": "string"
+    },
+    "description": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "tier": {
+     "description": "Counted from 1",
+     "type": "number"
+    },
+    "splash": {
+     "description": "As above",
+     "type": "string"
+    },
+    "centered": {
+     "description": "As above",
+     "type": "string"
+    },
+    "tile": {
+     "description": "As above",
+     "type": "string"
+    },
+    "loading": {
+     "description": "As above",
+     "type": "string"
+    },
+    "loadingOld": {
+     "description": "As above",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "youtube": {
+     "description": "A link to a video. No tier has one so far",
+     "type": "null"
+    },
+    "borders": {
+     "description": "As above",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "animated": {
+     "description": "As above",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/LeagueSkinTierAnimated"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "folder": {
+     "description": "As above",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "shortName",
+    "description",
+    "tier",
+    "splash",
+    "centered",
+    "tile",
+    "loading",
+    "loadingOld",
+    "youtube",
+    "borders",
+    "animated",
+    "folder"
+   ]
+  },
+  "LeagueSkinTierAnimated": {
+   "description": "As above",
+   "type": "object",
+   "properties": {
+    "splash": {
+     "type": "string"
+    },
+    "centered": {
+     "type": "string"
+    },
+    "card": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "splash",
+    "centered",
+    "card"
+   ]
+  }
+ }
+}

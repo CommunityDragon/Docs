@@ -8,6 +8,8 @@ order: 9
 
 Champion skins have [their own page](skins.md). Everything else you can own or show is here. All names and descriptions are translated.
 
+Icons, emotes, wards, banners, trophies and finishers are also in [finished files](collection.md), with the patch each of them came with.
+
 | What | File | Entries at 16.24 |
 | --- | --- | --- |
 | Summoner icons | [`v1/summoner-icons.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/summoner-icons.json), [`v1/summoner-icon-sets.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/summoner-icon-sets.json) | 5,234 |

@@ -1,0 +1,69 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lol/finishers.schema.json",
+ "title": "LeagueFinishersFile",
+ "description": "Nexus finishers. See https://www.communitydragon.org/docs/league/collection",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The patch that the file is from: `16.24`, also in `latest`. In `pbe` it is `pbe`",
+   "type": "string"
+  },
+  "finishers": {
+   "description": "Nexus finishers",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LeagueFinisher"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "finishers"
+ ],
+ "$defs": {
+  "LeagueFinisher": {
+   "description": "A finisher. See https://www.communitydragon.org/docs/league/collection#banners-trophies-and-finishers",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "Riot's number, the same in every patch and language. Banners and trophies have a name like `flag-noxus-2`, as Riot has no number for them",
+     "type": "integer"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "description": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "since": {
+     "description": "The first patch with it",
+     "type": "string"
+    },
+    "icon": {
+     "description": "A square one and a wide one",
+     "type": "string"
+    },
+    "picture": {
+     "description": "A square one and a wide one",
+     "type": "string"
+    },
+    "video": {
+     "description": "`.webm`",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "description",
+    "since",
+    "icon",
+    "picture",
+    "video"
+   ]
+  }
+ }
+}

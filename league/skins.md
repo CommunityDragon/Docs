@@ -6,6 +6,9 @@ order: 3
 
 # Skins and chromas
 
+> [!TIP]
+> [Skins and everything players collect](collection.md) has all of this finished in one file: paths that work as they are, the names of the skin lines, and the patch each skin came with. This page is about Riot's own files.
+
 Skins are in two places with the same fields:
 
 - in `skins` of [`v1/champions/{id}.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champions/266.json), for one champion (small),

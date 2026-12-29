@@ -1,0 +1,93 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lol/banners.schema.json",
+ "title": "LeagueBannersFile",
+ "description": "Banners of the profile, and the prizes of Clash. See https://www.communitydragon.org/docs/league/collection",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The patch that the file is from: `16.24`, also in `latest`. In `pbe` it is `pbe`",
+   "type": "string"
+  },
+  "banners": {
+   "description": "Banners of the profile, and the prizes of Clash",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LeagueBanner"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "banners"
+ ],
+ "$defs": {
+  "LeagueBanner": {
+   "description": "A banner. See https://www.communitydragon.org/docs/league/collection#banners-trophies-and-finishers",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "Riot's number, the same in every patch and language. Banners and trophies have a name like `flag-noxus-2`, as Riot has no number for them",
+     "type": "string"
+    },
+    "type": {
+     "description": "`banner` for the profile, `flag` and `frame` for Clash",
+     "type": "string",
+     "enum": [
+      "banner",
+      "flag",
+      "frame"
+     ]
+    },
+    "name": {
+     "description": "Empty for the prizes of Clash and the ranks",
+     "type": "string"
+    },
+    "description": {
+     "description": "Empty for all of them so far",
+     "type": "string"
+    },
+    "rank": {
+     "description": "`gold`, for the banner of a rank",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "theme": {
+     "description": "`Noxus`, for a flag of Clash. Only in English",
+     "type": "string"
+    },
+    "level": {
+     "description": "The level of a flag or a frame",
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "since": {
+     "description": "The first patch with it",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "picture": {
+     "description": "Path of a picture",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "type",
+    "name",
+    "description",
+    "rank",
+    "theme",
+    "level",
+    "since",
+    "picture"
+   ]
+  }
+ }
+}

@@ -8,6 +8,8 @@ order: 9
 
 英雄皮肤有[单独的一页](skins.md)，其他可以拥有或展示的内容都在这里。所有名称和描述都有翻译。
 
+头像、表情、守卫、旗帜、奖杯和终结特效也有[整理好的文件](collection.md)，并写明首次出现的版本。
+
 | 内容 | 文件 | 16.24 的条目数 |
 | --- | --- | --- |
 | 召唤师图标 | [`v1/summoner-icons.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/summoner-icons.json)、[`v1/summoner-icon-sets.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/summoner-icon-sets.json) | 5,234 |

@@ -1,0 +1,85 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lol/emotes.schema.json",
+ "title": "LeagueEmotesFile",
+ "description": "Emotes. See https://www.communitydragon.org/docs/league/collection",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The patch that the file is from: `16.24`, also in `latest`. In `pbe` it is `pbe`",
+   "type": "string"
+  },
+  "emotes": {
+   "description": "Emotes",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LeagueEmote"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "emotes"
+ ],
+ "$defs": {
+  "LeagueEmote": {
+   "description": "An emote. See https://www.communitydragon.org/docs/league/collection#icons-emotes-and-wards",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "Riot's number, the same in every patch and language. Banners and trophies have a name like `flag-noxus-2`, as Riot has no number for them",
+     "type": "integer"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "description": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "since": {
+     "description": "The first patch with it",
+     "type": "string"
+    },
+    "champions": {
+     "description": "Who is on it, with `id` and `name`",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueEmoteChampion"
+     }
+    },
+    "picture": {
+     "description": "Path of a picture",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "description",
+    "since",
+    "champions",
+    "picture"
+   ]
+  },
+  "LeagueEmoteChampion": {
+   "description": "Who is on it, with `id` and `name`",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "Riot's number, the same in every patch and language. Banners and trophies have a name like `flag-noxus-2`, as Riot has no number for them",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "name"
+   ]
+  }
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lol/lines.schema.json",
+ "title": "LeagueLinesFile",
+ "description": "Skin lines, such as Star Guardian, and their universes. See https://www.communitydragon.org/docs/league/collection",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The patch that the file is from: `16.24`, also in `latest`. In `pbe` it is `pbe`",
+   "type": "string"
+  },
+  "lines": {
+   "description": "Skin lines, such as Star Guardian, and their universes",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LeagueLine"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "lines"
+ ],
+ "$defs": {
+  "LeagueLine": {
+   "description": "Skin lines. See https://www.communitydragon.org/docs/league/collection#skin-lines",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "Riot's number, the same in every patch and language. Banners and trophies have a name like `flag-noxus-2`, as Riot has no number for them",
+     "type": "integer"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "description": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "since": {
+     "description": "A few lines were only made after their first skins",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "universes": {
+     "description": "What it belongs to, with `id`, `name` and `description`. Can be none or several",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueLineUniverse"
+     }
+    },
+    "skins": {
+     "description": "Ids of the skins",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "description",
+    "since",
+    "universes",
+    "skins"
+   ]
+  },
+  "LeagueLineUniverse": {
+   "description": "What it belongs to, with `id`, `name` and `description`. Can be none or several",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "Riot's number, the same in every patch and language. Banners and trophies have a name like `flag-noxus-2`, as Riot has no number for them",
+     "type": "integer"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "description": {
+     "description": "Translated",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "description"
+   ]
+  }
+ }
+}

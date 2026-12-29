@@ -9,7 +9,7 @@ order: 50
 | Game | What there is | Format |
 | --- | --- | --- |
 | [League of Legends](#league-of-legends) | Voices, effects and music of the game and of the client | `.ogg`, `.wav` |
-| [Teamfight Tactics](#teamfight-tactics) | Voices, music and effects of TFT's client | `.binka` |
+| [Teamfight Tactics](#teamfight-tactics) | Voices, music and effects of TFT's client | `.ogg` |
 | [VALORANT](#valorant) | Voices, music and effects | `.ogg` |
 | [2XKO](#2xko) | Voices, music and effects | `.zip` with `.ogg` or `.wav` |
 | [Legends of Runeterra](#legends-of-runeterra) | Voices, music and effects | `.ogg` |
@@ -68,15 +68,47 @@ new Audio(`${sounds}/${event.sounds[0].file}`).play();
 
 ## Teamfight Tactics
 
-The sounds of TFT's client have names you can read. Voices of a unit are in `tft/plugins/gamefeatures/set_19/content/champions/{unit}/audio/`. Other languages are in `set_19/content/l10n/{language}/champions/{unit}/audio/`, with languages written as `ja-jp`.
+Every sound of TFT's client is there twice: as `.binka`, the original, which browsers and most players cannot open, and as `.ogg`, the one you want. The names are the same, so change `.binka` to `.ogg` in any address:
 
-The files are `.binka`, a format of Unreal Engine that browsers and most players cannot open. [vgmstream](https://github.com/vgmstream/vgmstream) turns them into `.wav`:
+`https://static.communitydragon.org/tft/latest/tft/plugins/gamefeatures/arena_hexbattle/content/audio/soundwaves/`[`a_announcer_tft_hexbattle_onmerge3star01.ogg`](https://static.communitydragon.org/tft/latest/tft/plugins/gamefeatures/arena_hexbattle/content/audio/soundwaves/a_announcer_tft_hexbattle_onmerge3star01.ogg)
 
-```bash
-vgmstream-cli -o ahri.wav a_ahriskin04_move2dfirst01.binka
+[`cdragon/sounds/`](https://explore.communitydragon.org/tft/latest/cdragon/sounds/) says what they are. [`index.json`](https://static.communitydragon.org/tft/latest/cdragon/sounds/index.json) has a list for every champion, arena, little legend, boom and trait, and each list is a file of its own, such as [`ahri.json`](https://static.communitydragon.org/tft/19.2/cdragon/sounds/ahri.json) in `19.2` or [`arena_hexbattle.json`](https://static.communitydragon.org/tft/latest/cdragon/sounds/arena_hexbattle.json).
+
+```js
+const base = "https://static.communitydragon.org/tft/latest/";
+const arena = await (await fetch(`${base}cdragon/sounds/arena_hexbattle.json`)).json();
+const line = arena.voice.find(({ moment }) => moment === "threestar");
+const { file } = line.recordings.en_us[0];
+// in a browser: new Audio(base + file).play()
 ```
 
-The `.bk2` videos are Bink 2 files. They do not play in a browser either. The [RAD Video Tools](https://www.radgametools.com/bnkdown.htm) can open them.
+An entry of `lists` in `index.json`:
+
+<!-- check https://static.communitydragon.org/tft/19.2/cdragon/sounds/index.json lists[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | string | The name of the list's file |
+| `kind` | string | `champion`, `arena`, `tactician` (little legends), `boom`, `trait`, `portal`, `emote`, `interface`, `set` (the music of the set) and a few more |
+| `name` | string, optional | What players call the arena or little legend, in English |
+| `itemIds` | number[], optional | Its numbers in Riot's match data and in [`companions.json`](games/tft.md) or `tftmapskins.json` |
+| `champions` | string[], optional | The `key` of the [champions](games/tft-numbers.md#champions) it belongs to |
+| `voice`, `effects`, `music` | number, optional | How many sounds the list has. In the list itself, the sounds |
+
+The list itself has the same fields, with the sounds in `voice`, `effects` and `music`:
+
+<!-- check https://static.communitydragon.org/tft/19.2/cdragon/sounds/ahri.json voice[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | string | The game's name for it |
+| `moment` | string, null | Only in `voice`. Of a champion: `attack`, `move`, `ability`, `kill`, `laugh`, `joke`, `taunt`, `dance`, `choose`, `encounter` and others. Of an arena's announcer: `gamestart`, `planning`, `roundstart`, `roundwin`, `roundloss`, `winstreak`, `lossstreak`, `twostar`, `threestar`, `trait`, `overtime`, `win`, `top4`, `loss` and others |
+| `skin` | number, optional | Only in `voice`. The number of the League skin the voice is from |
+| `recordings` | object | Language to recordings, each with its `file` and `seconds`. The game picks one of them |
+
+Voices are in 16 languages. What sounds the same in all of them, such as effects, music and many laughs, has `all` in place of a language.
+
+The `.bk2` videos are Bink 2 files. They do not play in a browser. The [RAD Video Tools](https://www.radgametools.com/bnkdown.htm) can open them.
 
 ## VALORANT
 

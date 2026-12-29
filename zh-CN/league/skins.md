@@ -6,6 +6,9 @@ order: 3
 
 # 皮肤和炫彩
 
+> [!TIP]
+> [皮肤和全部收藏品](collection.md)把这些内容整理成了一个文件：路径可以直接使用，带有皮肤系列的名称，以及每款皮肤首次出现的版本。本页介绍的是拳头自己的文件。
+
 皮肤数据在两个地方，字段相同：
 
 - [`v1/champions/{id}.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/champions/266.json) 的 `skins` 里，只有一个英雄的皮肤（文件小）；

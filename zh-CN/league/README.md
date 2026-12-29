@@ -12,7 +12,7 @@ order: 30
 | --- | --- | --- |
 | [`plugins/rcp-be-lol-game-data/global/`](https://raw.communitydragon.cn/latest/plugins/rcp-be-lol-game-data/global/) | 客户端的数据：整理好的 JSON 文件，带有名称、文本和图片路径 | 几乎所有用途 |
 | [`game/`](https://raw.communitydragon.cn/latest/game/) | 游戏本体的文件：贴图、[bin 文件](../binfile.md)、文本表 | 准确数值、游戏内图片 |
-| [`cdragon/`](https://raw.communitydragon.cn/latest/cdragon/) | CommunityDragon 根据前两部分生成的文件 | [带数值的技能描述](ability-numbers.md)、[装备、符文和强化符文](item-numbers.md)、[云顶之弈](../games/tft-numbers.md)、[斗魂竞技场强化符文](augments.md)、[文件清单](../getting-started/bulk-downloads.md) |
+| [`cdragon/`](https://raw.communitydragon.cn/latest/cdragon/) | CommunityDragon 根据前两部分生成的文件 | [带数值的技能描述](ability-numbers.md)、[装备、符文和强化符文](item-numbers.md)、[云顶之弈](../games/tft-numbers.md)、[皮肤和收藏品](collection.md)、[斗魂竞技场强化符文](augments.md)、[文件清单](../getting-started/bulk-downloads.md) |
 
 先从第一个文件夹看起。中文 JSON 在 [`zh_cn/v1/`](https://raw.communitydragon.cn/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/)，英文 JSON 和所有图片在 [`default/v1/`](https://raw.communitydragon.cn/latest/plugins/rcp-be-lol-game-data/global/default/v1/)。两边的文件名和 id 完全相同，只有皮肤的[稀有度](skins.md#国服的稀有度)不一样。这几页里把地址简写成 `v1/…`，链接指向中文文件。
 
@@ -27,6 +27,7 @@ order: 30
 | [`cdragon/names/zh_cn.json`](https://raw.communitydragon.org/latest/cdragon/names/zh_cn.json) | 所有英雄、技能、装备、符文和强化符文的名称 | [按名称查找](names.md) |
 | [`cdragon/history/champions/zh_cn/ahri.json`](https://raw.communitydragon.org/latest/cdragon/history/champions/zh_cn/ahri.json) | 每个英雄、装备、符文和强化符文在 11.1 以来各版本的内容 | [英雄和装备的历史](history.md) |
 | [`cdragon/texts/lol/zh_cn.json`](https://raw.communitydragon.org/latest/cdragon/texts/lol/zh_cn.json) | 按键排列的全部游戏文本，11.1 以来每个版本都有 | [技能描述](tooltips.md#文本表) |
+| [`cdragon/skins/zh_cn.json`](https://raw.communitydragon.org/latest/cdragon/skins/zh_cn.json)，还有 `lines`、`icons`、`emotes`、`wards` 等 | 全部皮肤的炫彩、图片和首次出现的版本，以及其他收藏品 | [皮肤和全部收藏品](collection.md) |
 | [`v1/skins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/skins.json) | 所有皮肤和炫彩 | [皮肤和炫彩](skins.md) |
 | [`v1/items.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/items.json) | 装备、价格和合成路线 | [装备](items.md) |
 | [`v1/perks.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/perks.json)、[`v1/perkstyles.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/perkstyles.json) | 符文、属性碎片和符文系 | [符文](runes.md) |

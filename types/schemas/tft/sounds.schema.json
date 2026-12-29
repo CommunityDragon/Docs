@@ -1,0 +1,141 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/tft/sounds.schema.json",
+ "title": "TftSounds",
+ "type": "object",
+ "properties": {
+  "id": {
+   "description": "The name of the list's file",
+   "type": "string"
+  },
+  "kind": {
+   "description": "`champion`, `arena`, `tactician` (little legends), `boom`, `trait`, `portal`, `emote`, `interface`, `set` (the music of the set) and a few more",
+   "type": "string"
+  },
+  "name": {
+   "description": "What players call the arena or little legend, in English",
+   "type": "string"
+  },
+  "itemIds": {
+   "description": "Its numbers in Riot's match data and in `companions.json` or `tftmapskins.json`",
+   "type": "array",
+   "items": {
+    "type": "number"
+   }
+  },
+  "champions": {
+   "description": "The `key` of the champions it belongs to",
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "voice": {
+   "description": "How many sounds the list has. In the list itself, the sounds",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TftVoiceLine"
+   }
+  },
+  "effects": {
+   "description": "How many sounds the list has. In the list itself, the sounds",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TftSound"
+   }
+  },
+  "music": {
+   "description": "How many sounds the list has. In the list itself, the sounds",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TftSound"
+   }
+  },
+  "version": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "id",
+  "kind",
+  "effects",
+  "version"
+ ],
+ "$defs": {
+  "TftVoiceLine": {
+   "description": "Teamfight Tactics. See https://www.communitydragon.org/docs/sounds#teamfight-tactics",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The game's name for it",
+     "type": "string"
+    },
+    "moment": {
+     "description": "Only in `voice`. Of a champion: `attack`, `move`, `ability`, `kill`, `laugh`, `joke`, `taunt`, `dance`, `choose`, `encounter` and others. Of an arena's announcer: `gamestart`, `planning`, `roundstart`, `roundwin`, `roundloss`, `winstreak`, `lossstreak`, `twostar`, `threestar`, `trait`, `overtime`, `win`, `top4`, `loss` and others",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "skin": {
+     "description": "Only in `voice`. The number of the League skin the voice is from",
+     "type": "number"
+    },
+    "recordings": {
+     "description": "Language to recordings, each with its `file` and `seconds`. The game picks one of them",
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/TftRecording"
+      }
+     }
+    }
+   },
+   "required": [
+    "id",
+    "moment",
+    "recordings"
+   ]
+  },
+  "TftRecording": {
+   "type": "object",
+   "properties": {
+    "file": {
+     "type": "string"
+    },
+    "seconds": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "file",
+    "seconds"
+   ]
+  },
+  "TftSound": {
+   "description": "How many sounds the list has. In the list itself, the sounds",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The game's name for it",
+     "type": "string"
+    },
+    "recordings": {
+     "description": "Language to recordings, each with its `file` and `seconds`. The game picks one of them",
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/TftRecording"
+      }
+     }
+    }
+   },
+   "required": [
+    "id",
+    "recordings"
+   ]
+  }
+ }
+}

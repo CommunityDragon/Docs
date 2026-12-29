@@ -1,0 +1,78 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/tft/sounds-index.schema.json",
+ "title": "TftSoundsIndex",
+ "type": "object",
+ "properties": {
+  "version": {
+   "type": "string"
+  },
+  "languages": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "lists": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TftSoundsIndexList"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "languages",
+  "lists"
+ ],
+ "$defs": {
+  "TftSoundsIndexList": {
+   "description": "Teamfight Tactics. See https://www.communitydragon.org/docs/sounds#teamfight-tactics",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The name of the list's file",
+     "type": "string"
+    },
+    "kind": {
+     "description": "`champion`, `arena`, `tactician` (little legends), `boom`, `trait`, `portal`, `emote`, `interface`, `set` (the music of the set) and a few more",
+     "type": "string"
+    },
+    "name": {
+     "description": "What players call the arena or little legend, in English",
+     "type": "string"
+    },
+    "itemIds": {
+     "description": "Its numbers in Riot's match data and in `companions.json` or `tftmapskins.json`",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "champions": {
+     "description": "The `key` of the champions it belongs to",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "voice": {
+     "description": "How many sounds the list has. In the list itself, the sounds",
+     "type": "number"
+    },
+    "effects": {
+     "description": "How many sounds the list has. In the list itself, the sounds",
+     "type": "number"
+    },
+    "music": {
+     "description": "How many sounds the list has. In the list itself, the sounds",
+     "type": "number"
+    }
+   },
+   "required": [
+    "id",
+    "kind"
+   ]
+  }
+ }
+}

@@ -37,6 +37,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 - [Champions, monsters, little legends and arenas in 3D](games/tft-models.md), as `.glb` files with their animations. The list has their names, and the number of every little legend in Riot's match data.
 - [All of them to look at](https://explore.communitydragon.org/tft/latest/?view=models) on explore: turn a model, play its animations and save the file.
+- [Every sound as an `.ogg` file](sounds.md#teamfight-tactics) that plays anywhere, with lists of what belongs to which champion, arena, little legend or boom. The voices are there in all languages of the game.
 - [Champions, traits, items and augments](games/tft-numbers.md) with all numbers filled in.
 - [The same for sets 4 to 17](games/tft-numbers.md#earlier-sets): every patch from `10.19` to `16.16` as it was, and [what each of them changed](league/changes.md#teamfight-tactics). On explore: [Neon Nights in 12.4](https://explore.communitydragon.org/lol/12.4/?view=tftset).
 - [The numbers of the team planner](games/tft.md#team-planner-codes) for set 19, in a file of the same form as Riot's, and as `plannerCode` in the finished champions.
@@ -47,6 +48,8 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 **League of Legends**
 
+- [Every skin with its chromas, all skin lines, icons, emotes, wards and more](league/collection.md), finished with names and pictures and the patch each of them first came with, for every patch since `7.1`.
+- [A page with all of it](https://explore.communitydragon.org/lol/latest/?view=skins) on explore: large splash arts, chromas to click through, skin lines as galleries, and what is new in a patch or coming with the next one.
 - [Abilities with their real numbers](league/ability-numbers.md), and the same for [items, runes and augments](league/item-numbers.md), for every patch since `11.1`. The stats in the texts have their names in every language of the game.
 - [One file with all names](league/names.md), for search boxes and bots.
 - [The history of a champion, item, rune or augment](league/history.md) through all these patches.

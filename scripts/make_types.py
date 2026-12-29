@@ -46,7 +46,8 @@ PREFIX = {"lol": "League", "tft": "Tft", "val": "Valorant", "2xko": "TwoXko", "l
 
 # The lists of each game: cdragon/<kind>/<language>.json
 KINDS = {
-    "lol": "champions items runes augments names",
+    "lol": "champions items runes augments names skins lines icons emotes wards banners trophies "
+           "finishers collectibles",
     "tft": "champions traits items augments names",
     "val": "agents weapons skins themes cards titles borders sprays buddies flex maps modes "
            "ranks tiers shields currencies names",
@@ -67,6 +68,8 @@ OTHERS = {
     "lol/changes-file": "LeagueFileChanges",
     "tft/rules": "TftRules",
     "tft/models": "TftModels",
+    "tft/sounds": "TftSounds",
+    "tft/sounds-index": "TftSoundsIndex",
     "2xko/sounds": "TwoXkoSounds",
     "2xko/sounds-index": "TwoXkoSoundsIndex",
     "tft/changes-champions": "TftChangesChampion",
@@ -97,6 +100,12 @@ NAMES = {
     "RuneterraChampion.constellation": "RuneterraConstellationNode",
     "RuneterraChampion.deck": "RuneterraDeckCard",
     "TwoXkoFile.avatar": "TwoXkoClothes",
+    "LeagueCollectiblesFile.names": "LeagueCollectible",
+    "TftSounds.voice": "TftVoiceLine",
+    "TftSounds.effects": "TftSound",
+    "TftSounds.music": "TftSound",
+    "TftVoiceLine.recordings": "TftRecording",
+    "TftSound.recordings": "TftRecording",
     "TwoXkoSounds.voice": "TwoXkoVoiceLine",
     "TwoXkoSounds.effects": "TwoXkoSound",
     "TwoXkoSounds.music": "TwoXkoSound",
@@ -147,6 +156,7 @@ LIKE = {
     "ChangesText": "ChangesName", "ChangesListedThing": "ChangesNewThing",
     "ChangesEntry": "ChangesNewThing",
     "TwoXkoSound": "TwoXkoVoiceLine",
+    "TftSound": "TftVoiceLine", "TftSounds": "TftSoundsIndexList",
 }
 for _kind in ("Taunt", "Sticker", "Card", "Clothes", "Emote", "Finisher", "Stage"):
     LIKE["TwoXko" + _kind] = "TwoXkoTitle"
@@ -159,7 +169,7 @@ for _kind in ("Champion", "Item", "Rune"):
 SAME_WORDS = {"TwoXkoName.tier": "TwoXkoSkin.rarity"}
 
 # Lists of words that can grow with any patch, although the page names all there are today.
-OPEN = {"playedIn", "modes"}
+OPEN = {"playedIn", "modes", "TftVoiceLine.moment"}
 
 # Numbers that count or name something. The others can get a fraction with any patch,
 # even when they have none today.
@@ -202,8 +212,8 @@ def kind_of(url):
             (rf"{STATIC}tft/[^/]+/cdragon/rules\.json", "tft/rules"),
             (rf"{STATIC}tft/[^/]+/cdragon/models/models\.json", "tft/models"),
             (rf"{STATIC}(\w+)/[^/]+/cdragon/(\w+)/{language}\.json", r"\1/\2"),
-            (rf"{STATIC}2xko/[^/]+/cdragon/sounds/index\.json", "2xko/sounds-index"),
-            (rf"{STATIC}2xko/[^/]+/cdragon/sounds/\w+\.json", "2xko/sounds"),
+            (rf"{STATIC}(tft|2xko)/[^/]+/cdragon/sounds/index\.json", r"\1/sounds-index"),
+            (rf"{STATIC}(tft|2xko)/[^/]+/cdragon/sounds/\w+\.json", r"\1/sounds"),
             (rf"{CHANGES}lol/files/.+", "lol/changes-file"),
             (rf"{CHANGES}tft/champions\.json", "tft/changes-champions"),
             (rf"{CHANGES}\w+/index\.json", "all/changes-index"),
@@ -272,6 +282,9 @@ def addresses(live, count):
     def number(version):
         return [int(part) for part in version.split(".")]
 
+    # What players collect is there for more patches than the rest, and the oldest lack the most.
+    urls += [f"{RAW}{version}/cdragon/{kind}/en_us.json" for version in ("7.2", "7.24", "8.12", "9.24")
+             for kind in KINDS["lol"].split()[5:]]
     since = {"lol": [11, 1], "tft": [18, 7], "val": [1, 7], "2xko": [0], "lor": [1, 11, 18]}
     for game, kinds in KINDS.items():
         base = RAW if game == "lol" else f"{STATIC}{game}/"
@@ -319,6 +332,14 @@ def addresses(live, count):
     for version in ("latest", "0.5.1"):
         urls += [f"{STATIC}2xko/{version}/cdragon/sounds/{name}.json"
                  for name in ("index", "ahri", "blitzcrank", "announcer", "music", "others")]
+    for version in ("19.2", "18.7", "pbe"):
+        lists = live.json(f"{STATIC}tft/{version}/cdragon/sounds/index.json")
+        kinds = {}
+        for one in lists["lists"] if lists else []:
+            kinds.setdefault((one["kind"], *one), []).append(one["id"])
+        urls.append(f"{STATIC}tft/{version}/cdragon/sounds/index.json")
+        urls += [f"{STATIC}tft/{version}/cdragon/sounds/{name}.json"
+                 for ids in kinds.values() for name in spread(ids, 2)]
     urls.append(CHANGES + "tft/champions.json")
     for path in ("game/data/characters/ahri/ahri.bin",
                  "game/assets/characters/brand/skins/base/particles/"
@@ -549,11 +570,12 @@ class Pages:
                     for field in re.findall(r"`([^`]+)`", row[1]):
                         self.tables.setdefault(name, {})[field] = (row[-1], set())
         elif head[0].startswith("File"):
+            holds = 1 if head[-1].startswith("Since") else -1
             for row in rows:
                 for file in re.findall(r"`([^`]+)`", row[0]):
                     kind = self.kind_of_row(page, file)
                     if kind:
-                        self.files.setdefault(kind, []).append((page, row[-1]))
+                        self.files.setdefault(kind, []).append((page, row[holds]))
         elif head[0] == "Field" and not typed:
             for row in rows:
                 for field in re.findall(r"`([^`]+)`", row[0]):
@@ -617,7 +639,9 @@ class Pages:
         rows = self.files.get(kind)
         if not rows:
             return None
-        entry = self.model.at(kind, kind.split("/")[1] + "[]") if kind not in OTHERS else None
+        # the list has the name of the file, but that of the collectibles has names
+        name = {"collectibles": "names"}.get(kind.split("/")[1], kind.split("/")[1])
+        entry = self.model.at(kind, name + "[]") if kind not in OTHERS else None
         page = self.where.get(entry, (None,))[0]
         rows = [row for row in rows if row[0] == page] or [
             row for row in rows if not row[0].endswith("README.md")] or rows
@@ -688,7 +712,7 @@ class Schemas:
     def words(self, shape, name, field):
         """The closed list of words the page gives for a field, when the files agree."""
         live = shape.words
-        if not live or field in OPEN:
+        if not live or field in OPEN or f"{name}.{field}" in OPEN:
             return None
         key = SAME_WORDS.get(f"{name}.{field}", f"{name}.{field}")
         lists = [words_in(self.pages.row(*key.split("."))[0]), words_in(self.pages.inline(name, field))]

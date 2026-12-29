@@ -1,0 +1,71 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lol/collectibles.schema.json",
+ "title": "LeagueCollectiblesFile",
+ "description": "Only the names of all of them, for a search box. See https://www.communitydragon.org/docs/league/collection",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The patch that the file is from: `16.24`, also in `latest`. In `pbe` it is `pbe`",
+   "type": "string"
+  },
+  "names": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LeagueCollectible"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "names"
+ ],
+ "$defs": {
+  "LeagueCollectible": {
+   "description": "Names. See https://www.communitydragon.org/docs/league/collection#names",
+   "type": "object",
+   "properties": {
+    "kind": {
+     "description": "`skin`, `line`, `icon`, `emote`, `ward`, `banner`, `trophy` or `finisher`",
+     "type": "string",
+     "enum": [
+      "skin",
+      "line",
+      "icon",
+      "emote",
+      "ward",
+      "banner",
+      "trophy",
+      "finisher"
+     ]
+    },
+    "key": {
+     "description": "Its `id` in the other files, always as text",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "english": {
+     "description": "The English name, when it is a different one",
+     "type": "string"
+    },
+    "about": {
+     "description": "The champion of a skin or an emote, or the set of an icon or a ward. Empty for the others",
+     "type": "string"
+    },
+    "icon": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind",
+    "key",
+    "name",
+    "about",
+    "icon"
+   ]
+  }
+ }
+}

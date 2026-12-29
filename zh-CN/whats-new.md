@@ -37,6 +37,7 @@ order: 2
 
 - [弈子、野怪、小小英雄和棋盘的 3D 模型](games/tft-models.md)，`.glb` 格式，带动画。列表里有名称，也有小小英雄在 Riot 对局数据里的编号。
 - explore 上可以[直接查看这些模型](https://explore.communitydragon.cn/tft/latest/?view=models)：转动模型、播放动画、保存文件。
+- [全部声音的 `.ogg` 文件](sounds.md#云顶之弈)，在哪里都能播放，还有列表说明每个声音属于哪名弈子、哪个棋盘、哪个小小英雄或攻击特效。语音包含游戏支持的所有语言。
 - [弈子、羁绊、装备和强化符文](games/tft-numbers.md)，数值全部填好。
 - [第 4 至 17 赛季也有同样的文件](games/tft-numbers.md#以前的赛季)：从 `10.19` 到 `16.16` 的每个版本，以及[每个版本改了什么](league/changes.md#云顶之弈)。在 explore 上查看：[12.4 版本的霓虹之夜](https://explore.communitydragon.cn/lol/12.4/?view=tftset)。
 - 第 19 赛季的[阵容规划器编号](games/tft.md#阵容规划器代码)，文件格式和拳头的相同；弈子文件里的字段是 `plannerCode`。
@@ -47,6 +48,8 @@ order: 2
 
 **英雄联盟**
 
+- [全部皮肤和炫彩、皮肤系列、头像、表情、守卫等](league/collection.md)，名称和图片都已整理好，并写明每一样内容首次出现的版本，从 `7.1` 起的每个版本都有。
+- explore 上有[一个页面](https://explore.communitydragon.cn/lol/latest/?view=skins)可以查看全部内容：大幅原画、可以逐个点击的炫彩、皮肤系列的画廊，以及每个版本新增和即将推出的内容。
 - [带真实数值的技能](league/ability-numbers.md)，[装备、符文和强化符文](league/item-numbers.md)也有，从 `11.1` 起的每个版本都有。文本里的属性名称也有各种语言。
 - [一个文件包含全部名称](league/names.md)，适合搜索框和机器人。
 - 英雄、装备、符文或强化符文在这些版本里的[全部改动历史](league/history.md)。

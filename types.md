@@ -125,7 +125,7 @@ For the lists of a game, the schema has the name of the file's folder. In TypeSc
 
 | Game | Schemas | TypeScript |
 | --- | --- | --- |
-| [League](league/ability-numbers.md) | `lol/…` | `League…` |
+| [League](league/ability-numbers.md), also its [skins, icons and so on](league/collection.md) | `lol/…` | `League…` |
 | [Teamfight Tactics](games/tft-numbers.md) | `tft/…` | `Tft…` |
 | [VALORANT](games/valorant-agents.md) | `val/…` | `Valorant…` |
 | [2XKO](games/2xko-fighters.md) | `2xko/…` | `TwoXko…` |
@@ -139,6 +139,7 @@ These files have another form:
 | [History of a champion, item, rune or augment](league/history.md) | `lol/history-champion`, `history-item`, `history-rune`, `history-augment` | `LeagueChampionHistory`, `LeagueItemHistory`, `LeagueRuneHistory`, `LeagueAugmentHistory` |
 | [TFT's `rules.json`](games/tft-numbers.md#the-shop-levels-and-rounds) | `tft/rules` | `TftRules` |
 | [The list of TFT's 3D models](games/tft-models.md) | `tft/models` | `TftModels` |
+| [TFT's sounds](sounds.md#teamfight-tactics) of a champion, an arena and so on, and their `index.json` | `tft/sounds`, `tft/sounds-index` | `TftSounds`, `TftSoundsIndex` |
 | [2XKO's sounds](sounds.md#2xko) of a fighter, and their `index.json` | `2xko/sounds`, `2xko/sounds-index` | `TwoXkoSounds`, `TwoXkoSoundsIndex` |
 | [What changed in a patch](league/changes.md), for all games | `all/changes` | `Changes` |
 | Its `index.json` | `all/changes-index` | `ChangesIndex` |

@@ -456,6 +456,402 @@ export interface LeagueName {
   icon: string;
 }
 
+/** Skins with their chromas and pictures. See https://www.communitydragon.org/docs/league/collection */
+export interface LeagueSkinsFile {
+  /** The patch that the file is from: `16.24`, also in `latest`. In `pbe` it is `pbe` */
+  version: string;
+  /** Skins with their chromas and pictures */
+  skins: LeagueSkin[];
+}
+
+/** Skins. See https://www.communitydragon.org/docs/league/collection#skins */
+export interface LeagueSkin {
+  /** The number of the champion × 1000 and the number of the skin */
+  id: number;
+  /** Translated */
+  name: string;
+  /** Translated */
+  description: string;
+  /** The name in the files, in small letters: `monkeyking`. It is the `alias` of the champions */
+  champion: string;
+  /** Translated: Wukong */
+  championName: string;
+  /** What the champion looks like without a skin */
+  isBase: boolean;
+  /** In the legacy vault. `null` before `7.14` */
+  isLegacy: boolean;
+  /** `rare`, `epic`, `legendary`, `mythic`, `ultimate`, `exalted` or `transcendent` */
+  rarity: "rare" | "epic" | "legendary" | "mythic" | "ultimate" | "exalted" | "transcendent" | null;
+  /** An object with `id`, `name` and `picture` in `zh_cn`: China has its own */
+  regionRarity: LeagueSkinRegionRarity | null;
+  /** Small signs with `name` and `picture`. Empty but in `zh_cn` */
+  emblems: LeagueSkinEmblem[];
+  /** The first patch with it */
+  since: string | null;
+  /** Ids of the skin lines */
+  lines: number[];
+  /** What is new about it. The game says it for very few */
+  features: string[];
+  /** The full splash art */
+  splash: string;
+  /** The splash art with the champion in the middle */
+  centered: string;
+  /** A square part of it */
+  tile: string;
+  /** The tall picture of the loading screen */
+  loading: string;
+  /** The same with the old border */
+  loadingOld: string | null;
+  /** The skin itself, drawn like its chromas. `null` for skins without chromas */
+  chromaPicture: string | null;
+  /** Borders for the loading screen */
+  borders: string[];
+  /** Videos: `splash`, `centered` and `card`. Each can be `null` */
+  animated: LeagueSkinAnimated | null;
+  /** A link to a video */
+  youtube: string | null;
+  /** The folder with the model and the textures. `null` where a patch has none */
+  folder: string;
+  /** Videos of its abilities */
+  previews: LeagueSkinPreview[];
+  chromas: LeagueSkinChroma[];
+  /** The forms of a skin that changes */
+  tiers: LeagueSkinTier[];
+}
+
+/** An object with `id`, `name` and `picture` in `zh_cn`: China has its own */
+export interface LeagueSkinRegionRarity {
+  /** Riot's number, the same in every patch and language. Banners and trophies have a name like `flag-noxus-2`, as Riot has no number for them */
+  id: number;
+  /** Translated */
+  name: string;
+  /** Path of a picture */
+  picture: string;
+}
+
+/** Small signs with `name` and `picture`. Empty but in `zh_cn` */
+export interface LeagueSkinEmblem {
+  /** Translated */
+  name: string;
+  /** Path of a picture */
+  picture: string;
+}
+
+/** Videos: `splash`, `centered` and `card`. Each can be `null` */
+export interface LeagueSkinAnimated {
+  /** Videos: `splash`, `centered` and `card`. Each can be `null` */
+  splash: string;
+  /** Videos: `splash`, `centered` and `card`. Each can be `null` */
+  centered: string;
+  /** Videos: `splash`, `centered` and `card`. Each can be `null` */
+  card: string | null;
+}
+
+/** A preview. See https://www.communitydragon.org/docs/league/collection#skins */
+export interface LeagueSkinPreview {
+  /** Translated */
+  name: string;
+  /** Empty for all of them so far */
+  description: string;
+  /** A small picture of the ability */
+  icon: string;
+  /** `.webm` */
+  video: string;
+}
+
+/** A chroma. See https://www.communitydragon.org/docs/league/collection#skins */
+export interface LeagueSkinChroma {
+  /** Counts with the skins of the champion */
+  id: number;
+  /** "K/DA Ahri (Ahri-versary)" */
+  name: string;
+  /** What stands in brackets in the name */
+  colour: string;
+  /** One or two colours for the button, such as `#2e38c4` */
+  colours: string[];
+  /** Many came long after their skin */
+  since: string | null;
+  /** How players got it. Often empty */
+  description: string;
+  /** Path of a picture */
+  picture: string;
+}
+
+/** A tier. See https://www.communitydragon.org/docs/league/collection#skins */
+export interface LeagueSkinTier {
+  /** Riot's number, the same in every patch and language. Banners and trophies have a name like `flag-noxus-2`, as Riot has no number for them */
+  id: number;
+  /** Translated */
+  name: string;
+  shortName: string;
+  /** Translated */
+  description: string;
+  /** Counted from 1 */
+  tier: number;
+  /** As above */
+  splash: string;
+  /** As above */
+  centered: string;
+  /** As above */
+  tile: string;
+  /** As above */
+  loading: string;
+  /** As above */
+  loadingOld: string | null;
+  /** A link to a video. No tier has one so far */
+  youtube: null;
+  /** As above */
+  borders: string[];
+  /** As above */
+  animated: LeagueSkinTierAnimated | null;
+  /** As above */
+  folder: string;
+}
+
+/** As above */
+export interface LeagueSkinTierAnimated {
+  splash: string;
+  centered: string;
+  card: string | null;
+}
+
+/** Skin lines, such as Star Guardian, and their universes. See https://www.communitydragon.org/docs/league/collection */
+export interface LeagueLinesFile {
+  /** The patch that the file is from: `16.24`, also in `latest`. In `pbe` it is `pbe` */
+  version: string;
+  /** Skin lines, such as Star Guardian, and their universes */
+  lines: LeagueLine[];
+}
+
+/** Skin lines. See https://www.communitydragon.org/docs/league/collection#skin-lines */
+export interface LeagueLine {
+  /** Riot's number, the same in every patch and language. Banners and trophies have a name like `flag-noxus-2`, as Riot has no number for them */
+  id: number;
+  /** Translated */
+  name: string;
+  /** Translated */
+  description: string;
+  /** A few lines were only made after their first skins */
+  since: string | null;
+  /** What it belongs to, with `id`, `name` and `description`. Can be none or several */
+  universes: LeagueLineUniverse[];
+  /** Ids of the skins */
+  skins: number[];
+}
+
+/** What it belongs to, with `id`, `name` and `description`. Can be none or several */
+export interface LeagueLineUniverse {
+  /** Riot's number, the same in every patch and language. Banners and trophies have a name like `flag-noxus-2`, as Riot has no number for them */
+  id: number;
+  /** Translated */
+  name: string;
+  /** Translated */
+  description: string;
+}
+
+/** Summoner icons. See https://www.communitydragon.org/docs/league/collection */
+export interface LeagueIconsFile {
+  /** The patch that the file is from: `16.24`, also in `latest`. In `pbe` it is `pbe` */
+  version: string;
+  /** Summoner icons */
+  icons: LeagueIcon[];
+}
+
+/** An icon. See https://www.communitydragon.org/docs/league/collection#icons-emotes-and-wards */
+export interface LeagueIcon {
+  /** What the Riot API calls `profileIconId` */
+  id: number;
+  /** Translated */
+  name: string;
+  /** Translated */
+  description: string;
+  /** When it came. Not known for all, and for none before `8.13` */
+  year: number | null;
+  /** No longer available. `null` before `8.14` */
+  isLegacy: boolean;
+  /** The first patch with it */
+  since: string | null;
+  /** Names of the sets it belongs to */
+  sets: string[];
+  /** `event`, `team` and `region` */
+  esports: LeagueIconEsports | null;
+  /** Path of a picture */
+  picture: string;
+}
+
+/** `event`, `team` and `region` */
+export interface LeagueIconEsports {
+  /** `event`, `team` and `region` */
+  event: string;
+  /** `event`, `team` and `region` */
+  team: string;
+  /** `event`, `team` and `region` */
+  region: string;
+}
+
+/** Emotes. See https://www.communitydragon.org/docs/league/collection */
+export interface LeagueEmotesFile {
+  /** The patch that the file is from: `16.24`, also in `latest`. In `pbe` it is `pbe` */
+  version: string;
+  /** Emotes */
+  emotes: LeagueEmote[];
+}
+
+/** An emote. See https://www.communitydragon.org/docs/league/collection#icons-emotes-and-wards */
+export interface LeagueEmote {
+  /** Riot's number, the same in every patch and language. Banners and trophies have a name like `flag-noxus-2`, as Riot has no number for them */
+  id: number;
+  /** Translated */
+  name: string;
+  /** Translated */
+  description: string;
+  /** The first patch with it */
+  since: string;
+  /** Who is on it, with `id` and `name` */
+  champions: LeagueEmoteChampion[];
+  /** Path of a picture */
+  picture: string;
+}
+
+/** Who is on it, with `id` and `name` */
+export interface LeagueEmoteChampion {
+  /** Riot's number, the same in every patch and language. Banners and trophies have a name like `flag-noxus-2`, as Riot has no number for them */
+  id: string;
+  /** Translated */
+  name: string;
+}
+
+/** Ward skins. See https://www.communitydragon.org/docs/league/collection */
+export interface LeagueWardsFile {
+  /** The patch that the file is from: `16.24`, also in `latest`. In `pbe` it is `pbe` */
+  version: string;
+  /** Ward skins */
+  wards: LeagueWard[];
+}
+
+/** A ward. See https://www.communitydragon.org/docs/league/collection#icons-emotes-and-wards */
+export interface LeagueWard {
+  /** Riot's number, the same in every patch and language. Banners and trophies have a name like `flag-noxus-2`, as Riot has no number for them */
+  id: number;
+  /** Translated */
+  name: string;
+  /** Translated */
+  description: string;
+  /** No longer available. `null` before `8.14` */
+  isLegacy: boolean;
+  /** The first patch with it */
+  since: string | null;
+  /** Names of the sets it belongs to */
+  sets: string[];
+  /** Path of a picture */
+  picture: string;
+  /** Its shadow, to put underneath */
+  shadow: string;
+}
+
+/** Banners of the profile, and the prizes of Clash. See https://www.communitydragon.org/docs/league/collection */
+export interface LeagueBannersFile {
+  /** The patch that the file is from: `16.24`, also in `latest`. In `pbe` it is `pbe` */
+  version: string;
+  /** Banners of the profile, and the prizes of Clash */
+  banners: LeagueBanner[];
+}
+
+/** A banner. See https://www.communitydragon.org/docs/league/collection#banners-trophies-and-finishers */
+export interface LeagueBanner {
+  /** Riot's number, the same in every patch and language. Banners and trophies have a name like `flag-noxus-2`, as Riot has no number for them */
+  id: string;
+  /** `banner` for the profile, `flag` and `frame` for Clash */
+  type: "banner" | "flag" | "frame";
+  /** Empty for the prizes of Clash and the ranks */
+  name: string;
+  /** Empty for all of them so far */
+  description: string;
+  /** `gold`, for the banner of a rank */
+  rank: string | null;
+  /** `Noxus`, for a flag of Clash. Only in English */
+  theme: string;
+  /** The level of a flag or a frame */
+  level: number | null;
+  /** The first patch with it */
+  since: string | null;
+  /** Path of a picture */
+  picture: string;
+}
+
+export interface LeagueTrophiesFile {
+  version: string;
+  trophies: LeagueTrophy[];
+}
+
+/** A trophy. See https://www.communitydragon.org/docs/league/collection#banners-trophies-and-finishers */
+export interface LeagueTrophy {
+  /** Riot's number, the same in every patch and language. Banners and trophies have a name like `flag-noxus-2`, as Riot has no number for them */
+  id: string;
+  /** `trophy` or `pedestal` */
+  type: "trophy" | "pedestal";
+  /** Always empty */
+  name: string;
+  /** `Noxus`. Only in English */
+  theme: string;
+  /** How many teams the tournament had: 4, 8 or 16. `null` for the first trophy and for pedestals */
+  teams: number | null;
+  /** The level of a pedestal */
+  level: number | null;
+  /** The first patch with it */
+  since: string;
+  /** Path of a picture */
+  picture: string;
+}
+
+/** Nexus finishers. See https://www.communitydragon.org/docs/league/collection */
+export interface LeagueFinishersFile {
+  /** The patch that the file is from: `16.24`, also in `latest`. In `pbe` it is `pbe` */
+  version: string;
+  /** Nexus finishers */
+  finishers: LeagueFinisher[];
+}
+
+/** A finisher. See https://www.communitydragon.org/docs/league/collection#banners-trophies-and-finishers */
+export interface LeagueFinisher {
+  /** Riot's number, the same in every patch and language. Banners and trophies have a name like `flag-noxus-2`, as Riot has no number for them */
+  id: number;
+  /** Translated */
+  name: string;
+  /** Translated */
+  description: string;
+  /** The first patch with it */
+  since: string;
+  /** A square one and a wide one */
+  icon: string;
+  /** A square one and a wide one */
+  picture: string;
+  /** `.webm` */
+  video: string;
+}
+
+/** Only the names of all of them, for a search box. See https://www.communitydragon.org/docs/league/collection */
+export interface LeagueCollectiblesFile {
+  /** The patch that the file is from: `16.24`, also in `latest`. In `pbe` it is `pbe` */
+  version: string;
+  names: LeagueCollectible[];
+}
+
+/** Names. See https://www.communitydragon.org/docs/league/collection#names */
+export interface LeagueCollectible {
+  /** `skin`, `line`, `icon`, `emote`, `ward`, `banner`, `trophy` or `finisher` */
+  kind: "skin" | "line" | "icon" | "emote" | "ward" | "banner" | "trophy" | "finisher";
+  /** Its `id` in the other files, always as text */
+  key: string;
+  /** Translated */
+  name: string;
+  /** The English name, when it is a different one */
+  english?: string;
+  /** The champion of a skin or an emote, or the set of an icon or a ward. Empty for the others */
+  about: string;
+  icon: string;
+}
+
 /** Champions with the stats and the ability for one, two and three stars. See https://www.communitydragon.org/docs/games/tft-numbers */
 export interface TftChampionsFile {
   /** The number of the set */
@@ -2468,6 +2864,77 @@ export interface TftModelsModelAnimation {
   seconds: number;
   /** `idle`, `run`, `attack` or `death`, when the game says so */
   role?: "idle" | "run" | "attack" | "death";
+}
+
+export interface TftSounds {
+  /** The name of the list's file */
+  id: string;
+  /** `champion`, `arena`, `tactician` (little legends), `boom`, `trait`, `portal`, `emote`, `interface`, `set` (the music of the set) and a few more */
+  kind: string;
+  /** What players call the arena or little legend, in English */
+  name?: string;
+  /** Its numbers in Riot's match data and in `companions.json` or `tftmapskins.json` */
+  itemIds?: number[];
+  /** The `key` of the champions it belongs to */
+  champions?: string[];
+  /** How many sounds the list has. In the list itself, the sounds */
+  voice?: TftVoiceLine[];
+  /** How many sounds the list has. In the list itself, the sounds */
+  effects: TftSound[];
+  /** How many sounds the list has. In the list itself, the sounds */
+  music?: TftSound[];
+  version: string;
+}
+
+/** Teamfight Tactics. See https://www.communitydragon.org/docs/sounds#teamfight-tactics */
+export interface TftVoiceLine {
+  /** The game's name for it */
+  id: string;
+  /** Only in `voice`. Of a champion: `attack`, `move`, `ability`, `kill`, `laugh`, `joke`, `taunt`, `dance`, `choose`, `encounter` and others. Of an arena's announcer: `gamestart`, `planning`, `roundstart`, `roundwin`, `roundloss`, `winstreak`, `lossstreak`, `twostar`, `threestar`, `trait`, `overtime`, `win`, `top4`, `loss` and others */
+  moment: string | null;
+  /** Only in `voice`. The number of the League skin the voice is from */
+  skin?: number;
+  /** Language to recordings, each with its `file` and `seconds`. The game picks one of them */
+  recordings: Record<string, TftRecording[]>;
+}
+
+export interface TftRecording {
+  file: string;
+  seconds: number;
+}
+
+/** How many sounds the list has. In the list itself, the sounds */
+export interface TftSound {
+  /** The game's name for it */
+  id: string;
+  /** Language to recordings, each with its `file` and `seconds`. The game picks one of them */
+  recordings: Record<string, TftRecording[]>;
+}
+
+export interface TftSoundsIndex {
+  version: string;
+  languages: string[];
+  lists: TftSoundsIndexList[];
+}
+
+/** Teamfight Tactics. See https://www.communitydragon.org/docs/sounds#teamfight-tactics */
+export interface TftSoundsIndexList {
+  /** The name of the list's file */
+  id: string;
+  /** `champion`, `arena`, `tactician` (little legends), `boom`, `trait`, `portal`, `emote`, `interface`, `set` (the music of the set) and a few more */
+  kind: string;
+  /** What players call the arena or little legend, in English */
+  name?: string;
+  /** Its numbers in Riot's match data and in `companions.json` or `tftmapskins.json` */
+  itemIds?: number[];
+  /** The `key` of the champions it belongs to */
+  champions?: string[];
+  /** How many sounds the list has. In the list itself, the sounds */
+  voice?: number;
+  /** How many sounds the list has. In the list itself, the sounds */
+  effects?: number;
+  /** How many sounds the list has. In the list itself, the sounds */
+  music?: number;
 }
 
 export interface TwoXkoSounds {

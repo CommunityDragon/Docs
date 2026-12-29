@@ -125,7 +125,7 @@ func main() {
 
 | 游戏 | Schema | TypeScript |
 | --- | --- | --- |
-| [英雄联盟](league/ability-numbers.md) | `lol/…` | `League…` |
+| [英雄联盟](league/ability-numbers.md)，包括[皮肤、头像等](league/collection.md) | `lol/…` | `League…` |
 | [云顶之弈](games/tft-numbers.md) | `tft/…` | `Tft…` |
 | [无畏契约](games/valorant-agents.md) | `val/…` | `Valorant…` |
 | [2XKO](games/2xko-fighters.md) | `2xko/…` | `TwoXko…` |
@@ -139,6 +139,7 @@ func main() {
 | [英雄、装备、符文或强化符文的历史](league/history.md) | `lol/history-champion`、`history-item`、`history-rune`、`history-augment` | `LeagueChampionHistory`、`LeagueItemHistory`、`LeagueRuneHistory`、`LeagueAugmentHistory` |
 | [云顶之弈的 `rules.json`](games/tft-numbers.md#商店等级和回合) | `tft/rules` | `TftRules` |
 | [云顶之弈 3D 模型的列表](games/tft-models.md) | `tft/models` | `TftModels` |
+| [云顶之弈的声音](sounds.md#云顶之弈)：弈子、棋盘等的列表和 `index.json` | `tft/sounds`、`tft/sounds-index` | `TftSounds`、`TftSoundsIndex` |
 | [2XKO 的声音](sounds.md#2xko)：单个角色的列表和 `index.json` | `2xko/sounds`、`2xko/sounds-index` | `TwoXkoSounds`、`TwoXkoSoundsIndex` |
 | [版本改动](league/changes.md)，所有游戏通用 | `all/changes` | `Changes` |
 | 版本改动的 `index.json` | `all/changes-index` | `ChangesIndex` |
