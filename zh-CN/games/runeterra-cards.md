@@ -14,6 +14,8 @@ order: 4.5
 
 `1.11.18` 起的每个版本的 `cdragon/` 里都有这些文件。explore 上的[符文大地卡牌](https://explore.communitydragon.cn/lor/latest/?view=cards)可以直接查看这些内容。
 
+只需要一张图片或一个条目时，可以用名称组成[短链接](../cdn.md#符文大地传说)：[`cdn.communitydragon.org/lor/latest/card/01PZ040/art`](https://cdn.communitydragon.org/lor/latest/card/01PZ040/art)。
+
 | [`lor/latest/`](https://explore.communitydragon.cn/lor/latest/) 里的文件 | 内容 |
 | --- | --- |
 | [`cdragon/cards/{语言}.json`](https://static.communitydragon.org/lor/latest/cdragon/cards/zh_cn.json) | 所有卡牌，包括无法收集的 |

@@ -14,6 +14,8 @@ Transform into Spider Form, gaining 280/330/400 (AP) Health.
 
 They are in `cdragon/` of every version from `19.1` on, and of `18.7`. [TFT champions and traits](https://explore.communitydragon.org/tft/latest/?view=tftset) on explore shows what is in them.
 
+For one picture or entry by its name there are [short links](../cdn.md#teamfight-tactics): [`cdn.communitydragon.org/tft/latest/champion/ahri/square`](https://cdn.communitydragon.org/tft/latest/champion/ahri/square).
+
 | File in [`tft/latest/`](https://explore.communitydragon.org/tft/latest/) | What it holds |
 | --- | --- |
 | [`cdragon/champions/{language}.json`](https://static.communitydragon.org/tft/latest/cdragon/champions/en_us.json) | Champions with the stats and the ability for one, two and three stars |

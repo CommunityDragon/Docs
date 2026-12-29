@@ -14,6 +14,8 @@ order: 1.5
 
 `19.1` 起的每个版本以及 `18.7` 的 `cdragon/` 里都有这些文件。explore 上的[云顶之弈英雄与羁绊](https://explore.communitydragon.cn/tft/latest/?view=tftset)可以直接查看这些内容。
 
+只需要一张图片或一个条目时，可以用名称组成[短链接](../cdn.md#云顶之弈)：[`cdn.communitydragon.org/tft/latest/champion/ahri/square`](https://cdn.communitydragon.org/tft/latest/champion/ahri/square)。
+
 | [`tft/latest/`](https://explore.communitydragon.cn/tft/latest/) 里的文件 | 内容 |
 | --- | --- |
 | [`cdragon/champions/{语言}.json`](https://static.communitydragon.org/tft/latest/cdragon/champions/zh_cn.json) | 弈子，带一星、二星、三星的属性和技能 |

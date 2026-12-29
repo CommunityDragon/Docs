@@ -10,6 +10,8 @@ order: 3.5
 
 `0.5.1` 起的每个版本的 `cdragon/` 里都有这些文件。explore 上的[2XKO 英雄](https://explore.communitydragon.cn/2xko/latest/?view=fighters)可以直接查看这些内容。
 
+只需要一张图片或一个条目时，可以用名称组成[短链接](../cdn.md#2xko)：[`cdn.communitydragon.org/2xko/latest/fighter/ahri/square`](https://cdn.communitydragon.org/2xko/latest/fighter/ahri/square)。
+
 | [`2xko/latest/`](https://explore.communitydragon.cn/2xko/latest/) 里的文件 | 内容 |
 | --- | --- |
 | [`cdragon/fighters/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/fighters/zh_tw.json) | 角色，带故事、头像、招式和视频 |

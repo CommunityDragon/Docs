@@ -10,6 +10,8 @@ order: 2.5
 
 `1.07` 起的每个版本的 `cdragon/` 里都有这些文件。explore 上的[无畏契约英雄](https://explore.communitydragon.cn/val/latest/?view=agents)可以直接查看这些内容。
 
+只需要一张图片或一个条目时，可以用名称组成[短链接](../cdn.md#无畏契约)：[`cdn.communitydragon.org/val/latest/agent/gekko/square`](https://cdn.communitydragon.org/val/latest/agent/gekko/square)。
+
 | [`val/latest/`](https://explore.communitydragon.cn/val/latest/) 里的文件 | 内容 |
 | --- | --- |
 | [`cdragon/agents/{语言}.json`](https://static.communitydragon.org/val/latest/cdragon/agents/zh_cn.json) | 英雄，带定位、头像和技能 |

@@ -10,6 +10,8 @@ In the [game's own files](2xko.md) the texts are in one place and the pictures i
 
 They are in `cdragon/` of every version from `0.5.1` on. [2XKO fighters](https://explore.communitydragon.org/2xko/latest/?view=fighters) on explore shows what is in them.
 
+For one picture or entry by its name there are [short links](../cdn.md#2xko): [`cdn.communitydragon.org/2xko/latest/fighter/ahri/square`](https://cdn.communitydragon.org/2xko/latest/fighter/ahri/square).
+
 | File in [`2xko/latest/`](https://explore.communitydragon.org/2xko/latest/) | What it holds |
 | --- | --- |
 | [`cdragon/fighters/{language}.json`](https://static.communitydragon.org/2xko/latest/cdragon/fighters/en_us.json) | Fighters with their story, portraits, moves and videos |

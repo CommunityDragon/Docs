@@ -10,6 +10,8 @@ In the [game's own files](valorant.md) the texts are in one place and the pictur
 
 They are in `cdragon/` of every version from `1.07` on. [VALORANT agents](https://explore.communitydragon.org/val/latest/?view=agents) on explore shows what is in them.
 
+For one picture or entry by its name there are [short links](../cdn.md#valorant): [`cdn.communitydragon.org/val/latest/agent/gekko/square`](https://cdn.communitydragon.org/val/latest/agent/gekko/square).
+
 | File in [`val/latest/`](https://explore.communitydragon.org/val/latest/) | What it holds |
 | --- | --- |
 | [`cdragon/agents/{language}.json`](https://static.communitydragon.org/val/latest/cdragon/agents/en_us.json) | Agents with their role, portraits and abilities |

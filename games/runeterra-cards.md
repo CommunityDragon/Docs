@@ -14,6 +14,8 @@ Game Start: Summon 2 Armed Gearhead.
 
 They are in `cdragon/` of every version from `1.11.18` on. [Runeterra cards](https://explore.communitydragon.org/lor/latest/?view=cards) on explore shows what is in them.
 
+For one picture or entry by its name there are [short links](../cdn.md#legends-of-runeterra): [`cdn.communitydragon.org/lor/latest/card/01PZ040/art`](https://cdn.communitydragon.org/lor/latest/card/01PZ040/art).
+
 | File in [`lor/latest/`](https://explore.communitydragon.org/lor/latest/) | What it holds |
 | --- | --- |
 | [`cdragon/cards/{language}.json`](https://static.communitydragon.org/lor/latest/cdragon/cards/en_us.json) | Every card, also those you cannot collect |
