@@ -93,7 +93,7 @@ const champions = summary.filter((c) => c.id > 0 && c.id < 60000);
 | `coefficients`, `effectAmounts`, `ammo` | object | 旧的数值字段，大多是 0 |
 | `maxLevel` | number | 总是 0 |
 
-普通技能有五级，大多数终极技能有三级，所以六个数里最后几个可以忽略。伤害数值和加成在英雄的 [bin 文件](../binfile.md)里，[技能描述](tooltips.md)一页讲怎样填进占位符。
+普通技能有五级，大多数终极技能有三级，所以六个数里最后几个可以忽略。这个文件里没有伤害数值和加成：[带数值的技能描述](ability-numbers.md)里有同样的文本，数值都已经填好。
 
 演示视频不在 raw 上。在 `abilityVideoPath` 前面加上 `https://d28xe8vt774jo5.cloudfront.net/` 就能打开：[阿狸的 Q](https://d28xe8vt774jo5.cloudfront.net/champion-abilities/0103/ability_0103_Q1.webm)。这是拳头自己的服务器。
 

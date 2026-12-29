@@ -90,7 +90,7 @@ Each entry of `spells` has these fields. `passive` has only the name, the descri
 | `coefficients`, `effectAmounts`, `ammo` | object | Old number fields, mostly zero |
 | `maxLevel` | number | Always 0 |
 
-Basic abilities have five ranks and most ultimates three, so ignore the last numbers of the six. For damage numbers and ratios you need the champion's [bin file](../binfile.md); [Tooltips](tooltips.md) shows how to fill in the placeholders.
+Basic abilities have five ranks and most ultimates three, so ignore the last numbers of the six. Damage numbers and ratios are not in this file: [Abilities with their numbers](ability-numbers.md) has the same texts with everything filled in.
 
 The preview videos are not on raw. Put `https://d28xe8vt774jo5.cloudfront.net/` in front of `abilityVideoPath`: [Ahri's Q](https://d28xe8vt774jo5.cloudfront.net/champion-abilities/0103/ability_0103_Q1.webm).
 

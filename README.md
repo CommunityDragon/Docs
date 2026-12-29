@@ -28,7 +28,8 @@ That is the list of League champions of the newest patch. [Getting started](gett
 | See what a League or TFT patch changed | [What changed in a patch](league/changes.md) |
 | Move from Data Dragon | [Coming from Data Dragon](league/data-dragon.md) |
 | Use TFT, VALORANT, 2XKO or Legends of Runeterra files | [Other games](games/README.md) |
-| Read exact ability numbers | [Bin files](binfile.md) and [tooltips](league/tooltips.md) |
+| Read exact ability numbers | [Abilities with their numbers](league/ability-numbers.md) |
+| Work out numbers from the game files yourself | [Bin files](binfile.md) and [tooltips](league/tooltips.md) |
 | Download many files | [Bulk downloads](getting-started/bulk-downloads.md) |
 | Count your requests, or let people log in to your site with their CommunityDragon account | [Keys and logins](accounts.md) |
 | Find a tool someone already wrote | [Tools](tools.md) |

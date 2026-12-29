@@ -1,0 +1,134 @@
+---
+title: Abilities with their numbers
+description: Every champion in one file, with the real numbers already in the ability texts, in 28 languages.
+order: 2.5
+---
+
+# Abilities with their numbers
+
+The client's texts have placeholders where the numbers belong. These files have the numbers:
+
+```text
+Ahri throws then pulls back her orb, dealing 35/60/85/110/135 (+50% AP) magic damage on the way out …
+```
+
+CommunityDragon makes them from the game files for the newest patch and for `pbe`, a few minutes after each export.
+
+| File | What it holds |
+| --- | --- |
+| [`cdragon/champions/{language}.json`](https://raw.communitydragon.org/latest/cdragon/champions/en_us.json) | All champions in one file, about 2 MB: `{ "champions": [ … ] }` |
+| [`cdragon/champions/{language}/{alias}.json`](https://raw.communitydragon.org/latest/cdragon/champions/en_us/ahri.json) | One champion, about 10 KB. The alias is in lower case |
+
+The [languages](../getting-started/locales.md) have the same names as elsewhere, except that English is `en_us` here and not `default`. The champions of the Classic Rift mode have a file of their own (`jade_ahri.json`) and are not in the file with all champions.
+
+```js
+const base = "https://raw.communitydragon.org/latest/";
+const ahri = await (await fetch(base + "cdragon/champions/en_us/ahri.json")).json();
+
+ahri.abilities[1].description; // "Ahri throws then pulls back her orb, dealing 35/60/85/110/135 (+50% AP) …"
+ahri.abilities[1].cooldown;    // [7]
+base + ahri.abilities[1].icon; // the picture
+```
+
+## A champion
+
+<!-- check cdragon/champions/en_us.json champions[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | number | Champion id, the same as in the [client's files](champions.md) |
+| `alias` | string | Internal name. Wukong is `MonkeyKing` |
+| `name` | string | The champion's own name. Translated |
+| `title` | string | "the Nine-Tailed Fox". Translated |
+| `roles` | string[] | The same as in the client's files |
+| `icon` | string | Path of the square portrait in the patch folder |
+| `resource` | string, optional | What the champion casts with: "Mana", "Energy", "Fury". Left out when abilities are free |
+| `stats` | object | Base stats, see below |
+| `abilities` | object[] | Always five: passive, Q, W, E, R |
+
+Simplified Chinese has the names the right way round here: `name` is 阿狸 and `title` is 九尾妖狐.
+
+## Base stats
+
+`stats` has the numbers at level 1, and what each level adds under the same name with `PerLevel`: `health` and `healthPerLevel`. A stat that never grows has no second number.
+
+| Stat | Good to know |
+| --- | --- |
+| `health`, `mana` | `mana` is the length of the bar, whatever the resource is |
+| `healthRegen`, `manaRegen` | Per **second**. The game shows them per 5 seconds |
+| `attackDamage`, `armor`, `magicResist`, `moveSpeed`, `attackRange` | As the game shows them |
+| `attackSpeed`, `attackSpeedRatio` | Attacks per second. Bonus attack speed is multiplied with the ratio |
+| `attackSpeedPerLevel` | In percent |
+| `critDamage` | `2` is twice the damage |
+
+Stats do not grow in even steps. At level `n` the champion has `base + perLevel × (n − 1) × (0.7025 + 0.0175 × (n − 1))`.
+
+## An ability
+
+<!-- check cdragon/champions/en_us.json champions[].abilities[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `slot` | string | `P`, `Q`, `W`, `E` or `R` |
+| `spell` | string | Name of the spell in the [bin file](../binfile.md) |
+| `name`, `description` | string | Translated. `description` has the numbers |
+| `summary` | string, optional | One or two sentences without numbers. Translated |
+| `details` | string, optional | The extra lines the game shows while you hold Shift |
+| `markup` | string, optional | `description` with the game's own tags, such as `<magicDamage>`, for colours |
+| `icon` | string | Path of the picture in the patch folder |
+| `ranks` | number | How many ranks it has: 1 for passives |
+| `cooldown`, `cost`, `range` | number[], optional | Per rank. Left out when there is none |
+| `costText` | string, optional | "55/65/75/85/95 Mana" |
+| `charges`, `recharge` | number[], optional | How many can be stored, and the seconds until the next one |
+| `levelUp` | object[], optional | What the game lists when you can learn the next rank: `name` and `text` |
+| `values` | object, optional | All named numbers of the ability, per rank |
+| `formulas` | object, optional | The calculations behind the texts, see below |
+| `modes` | object, optional | What is different in a mode: `ARAM`, `cherry` (Arena), `Kiwi` (ARAM: Mayhem), `SWIFTPLAY`, `URF`. Each has its own `values`, and a `description` when the text changes |
+| `shapes` | object[], optional | The same key in another form: Nidalee as a cougar, Hwei's nine spells |
+| `live` | string[], optional | Placeholders only the running game can fill, such as how many stacks you have. They are still in the text, as `@f1@` |
+
+**A list with one number means that every rank has it.** Read it like this:
+
+```js
+const at = (values, rank) => values[Math.min(rank, values.length) - 1];
+at(ahri.abilities[1].cost, 3);     // 75
+at(ahri.abilities[1].cooldown, 3); // 7
+```
+
+## Formulas
+
+To work with the numbers yourself, use `formulas` and not the text. Each one is a sum of parts:
+
+```json
+"TotalDamage": {
+  "text": "35/60/85/110/135 (+50% AP)",
+  "parts": [
+    { "values": [35, 60, 85, 110, 135] },
+    { "by": "ap", "values": [0.5] }
+  ]
+}
+```
+
+A part is a number, times the stat in `by`. Ahri's Q at rank 5 with 200 ability power is 135 + 0.5 × 200 = 235.
+
+| Field | Meaning |
+| --- | --- |
+| `values` | The number per rank |
+| `levels` | In its place when the number grows with the champion's level: 18 numbers, for level 1 to 18 |
+| `ranksAndLevels` | In its place when it does both: a list of 18 numbers for every rank |
+| `by` | What the number is multiplied with. Without it, it counts as it is |
+| `percent` (of the formula) | `true` when the game shows the result as a percentage: 0.25 is 25% |
+
+`by` has these names: `ap`, `ad`, `health`, `mana`, `armor`, `magic resist`, `attack speed`, `move speed`, `crit chance`, `crit damage`, `lethality`, `ability haste`, `life steal`, `current health`, `missing health` and a few rare ones.
+
+- `bonus ad` and `base ad` are only that part of the stat. Without such a word it is all of it.
+- `target's health` is the health of the one who is hit.
+- `crit chance`, `crit damage`, `attack speed` and `life steal` count 100% as 1. `crit damage` is the champion's `critDamage`, so 2 for most.
+- `stacks` is how many stacks of the ability's own effect there are.
+- `ad*crit chance` is both, multiplied.
+
+## Where the numbers come from
+
+They are worked out from the champion's bin file, the way [Tooltips](tooltips.md) describes. Use that page if you need an older patch, or something these files do not have. A condition such as "while empowered" is in the text and not in the formula.
+
+If a number is wrong, tell us on [Discord](https://discord.gg/rZQwuek).

@@ -28,7 +28,8 @@ curl https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/
 | 查看英雄联盟或云顶之弈某个版本改了什么 | [版本改动](league/changes.md) |
 | 从 Data Dragon 迁移过来 | [从 Data Dragon 迁移](league/data-dragon.md) |
 | 使用云顶之弈、无畏契约、2XKO 或符文大地传说的文件 | [其他游戏](games/README.md) |
-| 读取准确的技能数值 | [bin 文件](binfile.md)和[技能描述](league/tooltips.md) |
+| 读取准确的技能数值 | [带数值的技能描述](league/ability-numbers.md) |
+| 自己从游戏文件里计算数值 | [bin 文件](binfile.md)和[技能描述](league/tooltips.md) |
 | 下载大量文件 | [批量下载](getting-started/bulk-downloads.md) |
 | 统计自己的请求次数，或让用户用 CommunityDragon 账号登录你的网站 | [密钥和登录](accounts.md) |
 | 找现成的工具 | [工具](tools.md) |

@@ -12,7 +12,7 @@ League comes in two parts, and each patch folder on raw holds both:
 | --- | --- | --- |
 | [`plugins/rcp-be-lol-game-data/global/default/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/) | Data of the League client: finished JSON files with names, texts and picture paths | Almost everything |
 | [`game/`](https://raw.communitydragon.org/latest/game/) | Files of the game itself: textures, [bin files](../binfile.md), text tables | Exact numbers, in-game pictures |
-| [`cdragon/`](https://raw.communitydragon.org/latest/cdragon/) | Files CommunityDragon builds from the two above | [TFT](../games/tft.md), [Arena augments](augments.md), [file lists](../getting-started/bulk-downloads.md) |
+| [`cdragon/`](https://raw.communitydragon.org/latest/cdragon/) | Files CommunityDragon builds from the two above | [Abilities with their numbers](ability-numbers.md), [TFT](../games/tft.md), [Arena augments](augments.md), [file lists](../getting-started/bulk-downloads.md) |
 
 Start in the first folder. Its JSON files are in [`v1/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/), and these pages shorten their addresses to `v1/…`.
 
@@ -22,6 +22,7 @@ Start in the first folder. Its JSON files are in [`v1/`](https://raw.communitydr
 | --- | --- | --- |
 | [`v1/champion-summary.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-summary.json) | List of champions | [Champions](champions.md) |
 | [`v1/champions/{id}.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champions/103.json) | One champion with skins and abilities | [Champions](champions.md) |
+| [`cdragon/champions/en_us.json`](https://raw.communitydragon.org/latest/cdragon/champions/en_us.json) | Ability texts with their numbers, base stats | [Abilities with their numbers](ability-numbers.md) |
 | [`v1/skins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/skins.json) | All skins and chromas | [Skins and chromas](skins.md) |
 | [`v1/items.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/items.json) | Items, prices and recipes | [Items](items.md) |
 | [`v1/perks.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/perks.json), [`v1/perkstyles.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/perkstyles.json) | Runes, stat shards and rune trees | [Runes](runes.md) |

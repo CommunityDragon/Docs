@@ -57,7 +57,7 @@ raw、cdn、explore 和 static 上的所有文件都允许任何网页请求。�
 
 ## 技能数值在哪里？
 
-在 bin 文件里。怎样把数值填进描述，见[技能描述](league/tooltips.md)。
+英雄技能见[带数值的技能描述](league/ability-numbers.md)，每个描述里都有数值。其他内容在 bin 文件里，怎样把数值填进描述，见[技能描述](league/tooltips.md)。
 
 ## `{1543aa48}` 这样的名称是什么意思？
 
