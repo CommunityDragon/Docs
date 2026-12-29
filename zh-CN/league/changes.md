@@ -27,6 +27,8 @@ order: 15
 
 这一页的前半部分讲的是英雄联盟。[云顶之弈](#云顶之弈)和[其他游戏](#无畏契约2xko-和符文大地传说)也有相同结构的文件。
 
+在 TypeScript 里，版本文件是 `Changes`，`index.json` 是 `ChangesIndex`，历史文件是 `ChangesHistory`。C#、Python、Go 等语言的类型见[各种编程语言的类型](../types.md)。
+
 ## 文件里有什么
 
 一个版本的文件：

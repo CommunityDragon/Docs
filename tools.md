@@ -14,6 +14,7 @@ order: 70
 | [CDTB](https://github.com/CommunityDragon/CDTB) | Python toolbox and command line: downloads Riot's games, unpacks WAD archives, reads bin files and text tables |
 | [cdragon-rs](https://github.com/CommunityDragon/cdragon-rs) | Much of the same as Rust libraries and commands |
 | [Bin viewer](https://raw.communitydragon.org/binviewer/) | Browse the [bin files](binfile.md) of `pbe` in your browser |
+| [Types](types.md) | The fields of our finished files for TypeScript, and as schemas for C#, Python, Go and others |
 | [Data](https://github.com/CommunityDragon/Data) | The lists of [known names](hashes.md) |
 | [awesome-league](https://github.com/CommunityDragon/awesome-league) | List of apps that work with the League client and the in-game API |
 

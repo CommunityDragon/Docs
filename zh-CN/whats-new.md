@@ -47,6 +47,7 @@ order: 2
 - [单个内容的全部改动](league/changes.md)也有了自己的页面，例如[破败王者之刃](https://explore.communitydragon.cn/lol/latest/?view=changes&of=items/3153)和[星礈](https://explore.communitydragon.cn/val/latest/?view=changes&of=agents/rift)。装备、符文、英雄、斗士、卡牌以及“版本改动”里的其他内容都可以这样查看。
 - [cdn 短链接](cdn.md#其他游戏的链接)支持云顶之弈、无畏契约、2XKO 和符文大地传说，可以用名称或 id，例如 [`/val/latest/agent/gekko/portrait`](https://cdn.communitydragon.org/val/latest/agent/gekko/portrait)。[云顶之弈的旧链接](cdn.md#云顶之弈的旧链接)也能找到当前赛季的内容了。
 - [`versions.json` 和订阅源](getting-started/patches.md#怎样知道新版本已经准备好)会告诉你新版本和我们整理的文件什么时候准备好。
+- [各种编程语言的类型](types.md)：我们整理的文件的全部字段，有现成的 TypeScript 类型，也有可以生成 C#、Python、Go 等语言代码的 schema。
 - [密钥和登录](accounts.md)：用密钥统计自己的请求次数，或者让用户用 CommunityDragon 账号登录你的网站。使用文件本身仍然不需要密钥和账号。
 
 ## 2026 年 12 月 28 日

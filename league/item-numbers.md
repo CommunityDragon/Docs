@@ -20,6 +20,8 @@ After using an Ability, your next Attack deals 200% base AD bonus physical damag
 
 They exist for every patch since 11.1 and for `pbe`. The [languages](../getting-started/locales.md) are the same as elsewhere, and English is `en_us`. [Champions and items](https://explore.communitydragon.org/lol/latest/?view=numbers&show=items) on explore shows what is in them. To find one by its name, there is a [smaller file](names.md).
 
+In TypeScript, they are `LeagueItemsFile`, `LeagueRunesFile` and `LeagueAugmentsFile`. [Types for your language](../types.md) has them for C#, Python, Go and others too.
+
 ```js
 const base = "https://raw.communitydragon.org/latest/";
 const { items } = await (await fetch(base + "cdragon/items/en_us.json")).json();

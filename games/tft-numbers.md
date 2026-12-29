@@ -27,6 +27,8 @@ For one picture or entry by its name there are [short links](../cdn.md#teamfight
 
 `latest` is the set people play now, `pbe` the one on the test server, and `19.2` stays as it is. The languages are the 20 that TFT itself has. They are written [as in League](../getting-started/locales.md), but there is no Greek, Romanian or Indonesian, and `zh_sg` is Chinese for Singapore.
 
+In TypeScript, these files are `TftChampionsFile`, `TftTraitsFile` and so on, and `rules.json` is `TftRules`. [Types for your language](../types.md) has them for C#, Python, Go and others too.
+
 ```js
 const base = "https://static.communitydragon.org/tft/latest/";
 const load = async (kind) => (await (await fetch(`${base}cdragon/${kind}/en_us.json`)).json())[kind];

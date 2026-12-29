@@ -29,6 +29,8 @@ order: 3.5
 
 `latest` 是最新版本，`1.3.3` 这样的版本不会再变。
 
+在 TypeScript 里，这些文件是 `TwoXkoFightersFile`、`TwoXkoSkinsFile` 等。C#、Python、Go 等语言的类型见[各种编程语言的类型](../types.md)。
+
 ```js
 const base = "https://static.communitydragon.org/2xko/latest/";
 const load = async (kind) => (await (await fetch(`${base}cdragon/${kind}/zh_tw.json`)).json())[kind];

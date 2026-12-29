@@ -158,6 +158,8 @@ fill("造成@QDamage@物理伤害，边缘命中造成@QEdgeDamage@", q, at);
 
 换语言或版本时只改对应的部分：`14.1/cdragon/texts/lol/en_us.json`。14.14 及以前，两个游戏共用一张表，所以这两个文件内容相同。
 
+在 TypeScript 里，这些文件是 `Texts`，[版本里的新文本](#版本里的新文本)是 `TextChanges`。C#、Python、Go 等语言的类型见[各种编程语言的类型](../types.md)。
+
 文本在 `entries` 里，键都是小写：
 
 ```json

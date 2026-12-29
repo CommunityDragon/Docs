@@ -27,6 +27,8 @@ Every new or different text, with all languages, is in [another file](tooltips.m
 
 The first part of this page is about League. [TFT](#teamfight-tactics) and [the other games](#valorant-2xko-and-legends-of-runeterra) have files of the same shape.
 
+In TypeScript, the files of a patch are `Changes`, `index.json` is `ChangesIndex` and a history is `ChangesHistory`. [Types for your language](../types.md) has them for C#, Python, Go and others too.
+
 ## What is in a file
 
 The file of a patch:

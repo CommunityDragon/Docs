@@ -64,6 +64,8 @@ const items = `${url}plugins/rcp-be-lol-game-data/global/zh_cn/v1/items.json`;
 | `ready` | string | 这次构建的全部文件准备好的时间（UTC） |
 | `finished` | string, null | [`cdragon/`](../league/README.md) 里的文件根据这次构建生成好的时间。在那之前是 `null`，通常不到一小时；没有这类文件的游戏一直是 `null` |
 
+在 TypeScript 里，`versions.json` 是 `Versions`。C#、Python、Go 等语言的类型见[各种编程语言的类型](../types.md)。
+
 如果想收到通知，可以用任何 RSS 阅读器、机器人或自动化工具订阅。每个新版本和测试服的每次新构建都会有一条：
 
 - [`versions.atom`](https://static.communitydragon.org/versions.atom)：所有游戏

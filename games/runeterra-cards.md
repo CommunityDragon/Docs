@@ -38,6 +38,8 @@ These are about The Path of Champions:
 
 `latest` is the newest version, and `7.11.16` stays as it is.
 
+In TypeScript, these files are `RuneterraCardsFile`, `RuneterraChampionsFile` and so on. [Types for your language](../types.md) has them for C#, Python, Go and others too.
+
 ```js
 const base = "https://static.communitydragon.org/lor/latest/";
 const load = async (kind) => (await (await fetch(`${base}cdragon/${kind}/en_us.json`)).json())[kind];

@@ -20,6 +20,8 @@ order: 2.8
 
 它们只在 `latest` 里，每次版本更新后重新生成。[语言](../getting-started/locales.md)的写法和其他地方一样，简体中文是 `zh_cn`。
 
+在 TypeScript 里，它们是 `LeagueChampionHistory`、`LeagueItemHistory`、`LeagueRuneHistory` 和 `LeagueAugmentHistory`。C#、Python、Go 等语言的类型见[各种编程语言的类型](../types.md)。
+
 ```js
 const base = "https://raw.communitydragon.org/latest/cdragon/history/";
 const { versions } = await (await fetch(base + "champions/zh_cn/ahri.json")).json();

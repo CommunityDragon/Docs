@@ -10,6 +10,8 @@ Someone types "trinity" or "ahri q", and you want to know what they mean. [`cdra
 
 It exists for every patch since 11.1 and for `pbe`, in the same [languages](../getting-started/locales.md) as everything else. English is `en_us`.
 
+In TypeScript, it is `LeagueNamesFile`. [Types for your language](../types.md) has it for C#, Python, Go and others too.
+
 ```js
 const base = "https://raw.communitydragon.org/latest/";
 const { names } = await (await fetch(base + "cdragon/names/de_de.json")).json();

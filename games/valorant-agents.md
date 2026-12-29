@@ -29,6 +29,8 @@ For one picture or entry by its name there are [short links](../cdn.md#valorant)
 
 `latest` is the newest version, and `13.11.00.6022148` stays as it is.
 
+In TypeScript, these files are `ValorantAgentsFile`, `ValorantWeaponsFile` and so on. [Types for your language](../types.md) has them for C#, Python, Go and others too.
+
 ```js
 const base = "https://static.communitydragon.org/val/latest/";
 const load = async (kind) => (await (await fetch(`${base}cdragon/${kind}/en_us.json`)).json())[kind];

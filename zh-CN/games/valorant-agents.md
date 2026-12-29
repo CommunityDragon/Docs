@@ -29,6 +29,8 @@ order: 2.5
 
 `latest` 是最新版本，`13.11.00.6022148` 这样的版本不会再变。
 
+在 TypeScript 里，这些文件是 `ValorantAgentsFile`、`ValorantWeaponsFile` 等。C#、Python、Go 等语言的类型见[各种编程语言的类型](../types.md)。
+
 ```js
 const base = "https://static.communitydragon.org/val/latest/";
 const load = async (kind) => (await (await fetch(`${base}cdragon/${kind}/zh_cn.json`)).json())[kind];

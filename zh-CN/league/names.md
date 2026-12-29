@@ -10,6 +10,8 @@ order: 2.7
 
 11.1 以来的每个版本和 `pbe` 都有这个文件，[语言](../getting-started/locales.md)和其他文件相同，简体中文是 `zh_cn`。
 
+在 TypeScript 里，它是 `LeagueNamesFile`。C#、Python、Go 等语言的类型见[各种编程语言的类型](../types.md)。
+
 ```js
 const base = "https://raw.communitydragon.org/latest/";
 const { names } = await (await fetch(base + "cdragon/names/zh_cn.json")).json();

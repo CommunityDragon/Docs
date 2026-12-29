@@ -158,6 +158,8 @@ CommunityDragon keeps all texts of the game at the same address for every patch 
 
 For another language or patch change only that part: `14.1/cdragon/texts/lol/de_de.json`. Up to 14.14 the game had one table for both, so the two files are the same there.
 
+In TypeScript, the files are `Texts`, and those with [the new texts of a patch](#new-texts-in-a-patch) are `TextChanges`. [Types for your language](../types.md) has them for C#, Python, Go and others too.
+
 The texts are in `entries`, with keys in lower case:
 
 ```json

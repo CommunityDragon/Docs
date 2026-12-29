@@ -35,6 +35,7 @@ That is the list of League champions of the newest patch. [Getting started](gett
 | Read VALORANT's agents, skins, maps or collectibles | [VALORANT agents, skins and collectibles](games/valorant-agents.md) |
 | Read 2XKO's fighters, moves, skins or collectibles | [2XKO fighters and collectibles](games/2xko-fighters.md) |
 | Work out numbers from the game files yourself | [Bin files](binfile.md) and [tooltips](league/tooltips.md) |
+| Have types for TypeScript, C#, Python, Go or another language | [Types for your language](types.md) |
 | Download many files | [Bulk downloads](getting-started/bulk-downloads.md) |
 | Count your requests, or let people log in to your site with their CommunityDragon account | [Keys and logins](accounts.md) |
 | Find a tool someone already wrote | [Tools](tools.md) |
@@ -54,7 +55,7 @@ That is the list of League champions of the newest patch. [Getting started](gett
 
 Ask on [Discord](https://discord.gg/rZQwuek), or start with the [FAQ](faq.md). Every page has a link to its source on [GitHub](https://github.com/CommunityDragon/Docs): if something is wrong or missing, open an issue or a pull request.
 
-To change a page, edit its Markdown file and the file with the same name in `zh-CN/`, which holds the Chinese pages. Then run `python3 scripts/check.py`: it tests every link and compares the field tables with the live files.
+To change a page, edit its Markdown file and the file with the same name in `zh-CN/`, which holds the Chinese pages. Then run `python3 scripts/check.py`: it tests every link and compares the field tables with the live files. After a change in a field table, also run `python3 scripts/make_types.py`: it writes the [types](types.md) again.
 
 When you report a broken file, include the full link, what you expected and what you got.
 

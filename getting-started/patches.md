@@ -64,6 +64,8 @@ Check again every few minutes or every hour, as you like. When the number change
 | `ready` | string | When all files of this build were here, in UTC |
 | `finished` | string, null | When the files in [`cdragon/`](../league/README.md) were made from this build. `null` until then, usually for less than an hour, and for games that have none |
 
+In TypeScript, `versions.json` is `Versions`. [Types for your language](../types.md) has it for C#, Python, Go and others too.
+
 If you would rather be told, follow a feed with any feed reader, Discord bot or automation tool. It gets an entry for each new version and each new build of the test server:
 
 - [`versions.atom`](https://static.communitydragon.org/versions.atom) for all games

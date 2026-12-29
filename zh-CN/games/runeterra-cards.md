@@ -38,6 +38,8 @@ order: 4.5
 
 `latest` 是最新版本，`7.11.16` 这样的版本不会再变。
 
+在 TypeScript 里，这些文件是 `RuneterraCardsFile`、`RuneterraChampionsFile` 等。C#、Python、Go 等语言的类型见[各种编程语言的类型](../types.md)。
+
 ```js
 const base = "https://static.communitydragon.org/lor/latest/";
 const load = async (kind) => (await (await fetch(`${base}cdragon/${kind}/zh_cn.json`)).json())[kind];

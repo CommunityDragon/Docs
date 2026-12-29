@@ -20,6 +20,8 @@ When did Ahri's Q get weaker, and what did it do before? For every champion, ite
 
 They are only in `latest`, and they are made again after each patch. The [languages](../getting-started/locales.md) are the same as elsewhere, and English is `en_us`.
 
+In TypeScript, they are `LeagueChampionHistory`, `LeagueItemHistory`, `LeagueRuneHistory` and `LeagueAugmentHistory`. [Types for your language](../types.md) has them for C#, Python, Go and others too.
+
 ```js
 const base = "https://raw.communitydragon.org/latest/cdragon/history/";
 const { versions } = await (await fetch(base + "champions/en_us/ahri.json")).json();

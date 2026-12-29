@@ -27,6 +27,8 @@ order: 1.5
 
 `latest` 是正式服当前的赛季，`pbe` 是测试服的赛季，`19.2` 这样的版本不会再变。语言是云顶之弈自带的 20 种，写法[和英雄联盟一样](../getting-started/locales.md)，但没有希腊语、罗马尼亚语和印尼语，另有新加坡中文 `zh_sg`。
 
+在 TypeScript 里，这些文件是 `TftChampionsFile`、`TftTraitsFile` 等，`rules.json` 是 `TftRules`。C#、Python、Go 等语言的类型见[各种编程语言的类型](../types.md)。
+
 ```js
 const base = "https://static.communitydragon.org/tft/latest/";
 const load = async (kind) => (await (await fetch(`${base}cdragon/${kind}/zh_cn.json`)).json())[kind];

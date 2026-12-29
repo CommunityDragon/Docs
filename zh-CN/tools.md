@@ -14,6 +14,7 @@ order: 70
 | [CDTB](https://github.com/CommunityDragon/CDTB) | Python 工具箱和命令行程序：下载拳头的游戏、解包 WAD、读取 bin 文件和文本表 |
 | [cdragon-rs](https://github.com/CommunityDragon/cdragon-rs) | 功能大致相同，提供 Rust 代码库和命令行程序 |
 | [bin 查看器](https://raw.communitydragon.cn/binviewer/) | 在浏览器里查看 `pbe` 的 [bin 文件](binfile.md) |
+| [类型](types.md) | 我们整理的文件的 TypeScript 类型，以及用于 C#、Python、Go 等语言的 schema |
 | [Data](https://github.com/CommunityDragon/Data) | [已知名称](hashes.md)的列表 |
 | [awesome-league](https://github.com/CommunityDragon/awesome-league) | 配合英雄联盟客户端和游戏内 API 使用的应用列表 |
 

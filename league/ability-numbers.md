@@ -24,6 +24,8 @@ CommunityDragon makes them from the game files for every patch since 11.1 of Jan
 
 The [languages](../getting-started/locales.md) have the same names as elsewhere, except that English is `en_us` here and not `default`. The champions of the Classic Rift mode have a file of their own (`jade_ahri.json`) and are not in the file with all champions.
 
+In TypeScript, these files are `LeagueChampionsFile` and `LeagueChampion`. [Types for your language](../types.md) has them for C#, Python, Go and others too.
+
 ```js
 const base = "https://raw.communitydragon.org/latest/";
 const ahri = await (await fetch(base + "cdragon/champions/en_us/ahri.json")).json();
