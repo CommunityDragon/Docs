@@ -24,6 +24,7 @@ order: 30
 | [`v1/champions/{id}.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/champions/103.json) | 单个英雄，含皮肤和技能 | [英雄](champions.md) |
 | [`cdragon/champions/zh_cn.json`](https://raw.communitydragon.org/latest/cdragon/champions/zh_cn.json) | 带数值的技能描述，基础属性 | [带数值的技能描述](ability-numbers.md) |
 | [`cdragon/items/zh_cn.json`](https://raw.communitydragon.org/latest/cdragon/items/zh_cn.json)，还有 `runes` 和 `augments` | 装备、符文和强化符文的数值 | [带数值的装备、符文和强化符文](item-numbers.md) |
+| [`cdragon/names/zh_cn.json`](https://raw.communitydragon.org/latest/cdragon/names/zh_cn.json) | 所有英雄、技能、装备、符文和强化符文的名称 | [按名称查找](names.md) |
 | [`v1/skins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/skins.json) | 所有皮肤和炫彩 | [皮肤和炫彩](skins.md) |
 | [`v1/items.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/items.json) | 装备、价格和合成路线 | [装备](items.md) |
 | [`v1/perks.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/perks.json)、[`v1/perkstyles.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/perkstyles.json) | 符文、属性碎片和符文系 | [符文](runes.md) |

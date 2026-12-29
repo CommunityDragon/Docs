@@ -24,6 +24,7 @@ Start in the first folder. Its JSON files are in [`v1/`](https://raw.communitydr
 | [`v1/champions/{id}.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champions/103.json) | One champion with skins and abilities | [Champions](champions.md) |
 | [`cdragon/champions/en_us.json`](https://raw.communitydragon.org/latest/cdragon/champions/en_us.json) | Ability texts with their numbers, base stats | [Abilities with their numbers](ability-numbers.md) |
 | [`cdragon/items/en_us.json`](https://raw.communitydragon.org/latest/cdragon/items/en_us.json), also `runes` and `augments` | The same for items, runes and augments | [Items, runes and augments with their numbers](item-numbers.md) |
+| [`cdragon/names/en_us.json`](https://raw.communitydragon.org/latest/cdragon/names/en_us.json) | The name of every champion, ability, item, rune and augment | [Find things by name](names.md) |
 | [`v1/skins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/skins.json) | All skins and chromas | [Skins and chromas](skins.md) |
 | [`v1/items.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/items.json) | Items, prices and recipes | [Items](items.md) |
 | [`v1/perks.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/perks.json), [`v1/perkstyles.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/perkstyles.json) | Runes, stat shards and rune trees | [Runes](runes.md) |

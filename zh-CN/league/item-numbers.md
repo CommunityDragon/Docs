@@ -18,7 +18,7 @@ order: 2.6
 | [`cdragon/runes/{语言}.json`](https://raw.communitydragon.org/latest/cdragon/runes/zh_cn.json) | `{ "runes": [ … ] }`：符文和属性碎片 |
 | [`cdragon/augments/{语言}.json`](https://raw.communitydragon.org/latest/cdragon/augments/zh_cn.json) | `{ "augments": [ … ] }`：斗魂竞技场和海克斯大乱斗的强化符文 |
 
-最新版本和 `pbe` 有这些文件。[语言](../getting-started/locales.md)的写法和其他地方一样，英语是 `en_us`。explore 上的[英雄与装备](https://explore.communitydragon.cn/lol/latest/?view=numbers&show=items)可以直接查看这些内容。
+最新版本和 `pbe` 有这些文件。[语言](../getting-started/locales.md)的写法和其他地方一样，英语是 `en_us`。explore 上的[英雄与装备](https://explore.communitydragon.cn/lol/latest/?view=numbers&show=items)可以直接查看这些内容。只想按名称查找，有一个[更小的文件](names.md)。
 
 ```js
 const base = "https://raw.communitydragon.org/latest/";
