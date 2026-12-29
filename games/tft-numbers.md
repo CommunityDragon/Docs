@@ -39,7 +39,15 @@ elise.traits.map((key) => traits.find((trait) => trait.key === key).name); // ["
 base + elise.portrait;     // her picture
 ```
 
-Each file is an object with the number of the `set` and the list. Everything has a short `key`, the same in every language, and the files name each other by it. The `id` is what the Riot API and the big data file call it.
+Each file is an object with the number of the `set` and the list. These fields mean the same in all of them:
+
+| Field | Meaning |
+| --- | --- |
+| `set` | The number of the set |
+| `key` | A short name, the same in every language. The files name each other by it |
+| `id` | What the Riot API and the big data file call it |
+| `name` | Translated |
+| `icon` | Path of the [picture](#pictures) |
 
 ## Texts
 
@@ -56,14 +64,14 @@ Each file is an object with the number of the `set` and the list. Everything has
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `key`, `id`, `name` | string | The name is translated |
+| `key`, `id`, `name` | string | |
 | `cost` | number | In gold |
-| `copies` | number | How many of it all players share. It can be `null`: set 18 has champions with a second form that the shop never offers, such as Elise's spider |
+| `copies` | number, null | How many of it all players share. It can be `null`: set 18 has champions with a second form that the shop never offers, such as Elise's spider |
 | `role` | string | `APCaster`, `ADTank`… |
 | `traits` | string[] | Keys of its traits |
-| `icon`, `portrait`, `splash` | string | Paths of the pictures, see [below](#pictures) |
-| `stats` | object | See the next table |
-| `ability` | object | `name`, `icon` and its [text](#texts) |
+| `icon`, `portrait`, `splash` | string | Paths of the [pictures](#pictures) |
+| `stats` | object | Its base stats, see the next table |
+| `ability` | object | Its ability: `name`, `icon` and the [text](#texts) |
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/champions/en_us.json champions[].stats -->
 
@@ -72,10 +80,12 @@ Each file is an object with the number of the `set` and the list. Everything has
 | `health` | number[], null | For one, two and three stars. `null` for the few whose health is not in the files, such as Tibbers |
 | `attackDamage` | number[] | For one, two and three stars |
 | `attackSpeed` | number | Attacks per second |
-| `armor`, `magicResist` | number | |
-| `mana`, `startingMana` | number | What a cast needs, and what it starts a round with |
+| `armor`, `magicResist` | number | The same for any number of stars |
+| `mana` | number | What a cast needs |
+| `startingMana` | number | What it starts a round with |
 | `range` | number | In hexes |
-| `critChance`, `critDamage` | number | `0.25` is 25%, and `1.4` is 140% |
+| `critChance` | number | `0.25` is 25% |
+| `critDamage` | number | `1.4` is 140% |
 
 ## Traits
 
@@ -83,11 +93,12 @@ Each file is an object with the number of the `set` and the list. Everything has
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `key`, `id`, `name`, `icon` | string | The icon is white on a transparent background |
+| `key`, `id`, `name` | string | |
+| `icon` | string | Path of the picture. It is white on a transparent background |
 | `isUnique` | boolean | It belongs to a single champion |
 | `description` | string | The whole text |
 | `intro` | string | The text without what each level does |
-| `levels` | object[] | See the next table |
+| `levels` | object[] | What it does with more and more champions, see the next table |
 | `champions` | string[] | Keys of the champions that have it |
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/traits/en_us.json traits[].levels[] -->
@@ -109,14 +120,23 @@ Each file is an object with the number of the `set` and the list. Everything has
 | --- | --- | --- |
 | `key`, `id`, `name`, `icon` | string | |
 | `kind` | string | `component`, `craftable` (made of two components), `emblem`, `radiant`, `artifact`, `support`, `consumable` or `special` |
-| `stats` | object | What it gives: `health`, `armor`, `magicResist`, `mana` and `manaRegen` as the game shows them, all others as a share: `0.6` is 60% |
-| `from`, `to` | string[] | Keys of the two components, and of what it is a part of |
+| `stats` | object | What it gives, see the next table |
+| `from` | string[] | Keys of the two components |
+| `to` | string[] | Keys of what it is a part of |
 | `isUnique` | boolean | A champion can hold only one |
 | `trait` | string, optional | The key of the trait an emblem gives |
-| `radiant`, `normal` | string, optional | The key of the radiant version, or of the plain one |
+| `radiant` | string, optional | The key of its radiant version |
+| `normal` | string, optional | The key of the plain version of a radiant item |
 | `description`, `markup` | string | Its [text](#texts) |
 | `values` | object | |
 | `live` | string[], optional | |
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/items/en_us.json items[].stats -->
+
+| Stat | Good to know |
+| --- | --- |
+| `health`, `armor`, `magicResist`, `mana`, `manaRegen` | As the game shows it |
+| `attackDamage`, `abilityPower`, `attackSpeed`, `critChance`, `omnivamp`, `durability`, `damageAmp` | A share, as all others: `0.6` is 60% |
 
 ## Augments
 
@@ -150,20 +170,45 @@ rules.stages[2 - 1].rounds[3]; // "carousel", which is round 2-4
 | --- | --- | --- |
 | `set` | number | |
 | `player` | object | What everybody starts with, see the next table |
-| `levels` | object[] | For each level its number, the `experience` from there to the next (`null` for the last), and the `odds` of each cost, from 1 gold up. `0.43` is 43% |
-| `costs` | object[] | For each `cost` the `copies` of one champion, and what it `sellsFor` with one, two and three stars |
-| `income` | object | See below |
-| `stages` | object[] | For each `stage` its `rounds`, and the `damage` a lost round does on top of the damage for the enemy's champions |
+| `levels` | object[] | Experience and odds of each level, see below |
+| `costs` | object[] | How many champions there are of each cost, see below |
+| `income` | object | Gold for each round, see below |
+| `stages` | object[] | The rounds of each stage, see below |
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json player -->
 
 | Field of `player` | Type | Meaning |
 | --- | --- | --- |
-| `health` | number | |
+| `health` | number | What every player starts with |
 | `maxLevel` | number | `levels` can have more than this, because the game has odds for them |
 | `rerollPrice` | number | Gold for a new shop |
-| `experiencePrice`, `experienceBought` | number | Gold for a click on the button, and the experience it gives |
-| `experiencePerRound` | number | What every round gives for free |
+| `experiencePrice` | number | Gold for a click on the button that gives experience |
+| `experienceBought` | number | The experience of one click |
+| `experiencePerRound` | number | The experience every round gives for free |
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json levels[] -->
+
+| Field of a level | Type | Meaning |
+| --- | --- | --- |
+| `level` | number | Counted from 1 |
+| `experience` | number, null | What it takes to get to the next level. `null` from `maxLevel` on |
+| `odds` | number[] | The chance of each cost in a slot of the shop, from 1 gold up. `0.43` is 43% |
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json costs[] -->
+
+| Field of a cost | Type | Meaning |
+| --- | --- | --- |
+| `cost` | number | In gold |
+| `copies` | number | How many of each champion of this cost all players share |
+| `sellsFor` | number[] | What a champion sells for with one, two and three stars |
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json stages[] -->
+
+| Field of a stage | Type | Meaning |
+| --- | --- | --- |
+| `stage` | number | Counted from 1 |
+| `rounds` | string[] | What each round is: `players`, `monsters`, `carousel`, `augment` (choosing one) or `encounter` |
+| `damage` | number | What a lost round costs, on top of the damage for the enemy's champions |
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json income -->
 
@@ -173,8 +218,6 @@ rules.stages[2 - 1].rounds[3]; // "carousel", which is round 2-4
 | `wins`, `losses` | number[] | Gold on top of it for a streak of 1, 2, 3… |
 
 The last number of these three lists counts for everything after it. Interest is not in the file: the game's tables do not have it.
-
-A round is `players`, `monsters`, `carousel`, `augment` (choosing one) or `encounter`.
 
 ## Names
 

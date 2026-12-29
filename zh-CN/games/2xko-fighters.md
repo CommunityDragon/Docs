@@ -46,7 +46,19 @@ skins.filter(({ fighter }) => fighter === "ahri").map(({ name }) => name); // ["
 
 每个文件都是一个对象，包含版本号 `version` 和列表。每个版本、每种语言都有全部字段，游戏里没有的内容是 `[]`、`""` 或 `null`。
 
-`id` 在所有语言里相同，文件之间用它互相引用。游戏的制作者在版本之间改过少数内容的名称。要跨版本跟踪同一样东西，请用不会改变的 `itemId`。
+这些字段在所有文件里含义相同：
+
+| 字段 | 含义 |
+| --- | --- |
+| `version` | 文件对应的游戏版本 |
+| `id` | 所有语言相同，文件之间用它互相引用 |
+| `itemId` | 游戏自己的编号，不会改变 |
+| `name`、`description` | 有翻译 |
+| `fighter` | 角色的 `id` |
+| `picture`、`icon` | [图片](#图片和视频)的路径 |
+| `video` | [视频](#图片和视频)的路径 |
+
+游戏的制作者在版本之间改过少数内容的名称。要跨版本跟踪同一样东西，请用 `itemId`。
 
 ## 语言
 
@@ -60,16 +72,26 @@ skins.filter(({ fighter }) => fighter === "ahri").map(({ name }) => name); // ["
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
-| `id`、`itemId` | string | 例如 `ahri`，以及她在游戏里的编号 |
-| `name`、`nickname` | string | 名称和称号 |
-| `bio`、`story` | string | 战斗风格的简短介绍，以及较长的背景故事 |
-| `skin`、`taunt` | string | 角色自带的皮肤和嘲讽的 `id` |
+| `id`、`itemId`、`name` | string | |
+| `nickname` | string | 称号，例如“九尾妖狐”，有翻译 |
+| `bio` | string | 战斗风格的简短介绍 |
+| `story` | string | 较长的背景故事 |
+| `skin` | string | 角色自带皮肤的 `id` |
+| `taunt` | string | 角色自带嘲讽的 `id` |
 | `portraits` | object | 图片路径，见下文 |
-| `moves` | object[] | 招式，见下一个表格 |
+| `moves` | object[] | 出招表里的招式，见[招式](#招式) |
 | `videos` | object[] | 出招表里的全部视频 |
 | `augments` | object[] | 这名角色在生存模式里可以获得的强化：`id`、`name` 和 `description`。从 `1.2.3` 开始 |
 
-头像有 `small`（战斗中）、`large`、`largeGray`、`wide`（菜单里）、`screen` 和 `talking`。有些角色的最后两项是 `null`。
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/fighters/zh_tw.json fighters[].portraits -->
+
+| 头像 | 说明 |
+| --- | --- |
+| `small` | 战斗中使用 |
+| `large` | 最大的一张 |
+| `largeGray` | 同一张图，没有颜色 |
+| `wide` | 菜单里使用 |
+| `screen`、`talking` | 有些角色是 `null` |
 
 列表里只有可以使用的角色。
 
@@ -79,7 +101,8 @@ skins.filter(({ fighter }) => fighter === "ahri").map(({ name }) => name); // ["
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
-| `id`、`name` | string | `id` 来自英文名 |
+| `id` | string | 来自英文名 |
+| `name` | string | |
 | `kind` | string, null | `normal`、`special`、`super`、`ultimate`、`assist` 或 `superAssist` |
 | `input` | string, null | [按键](#按键) |
 | `bars` | number, null | 消耗几格能量，仅在游戏写明时才有 |
@@ -128,7 +151,7 @@ skins.filter(({ fighter }) => fighter === "ahri").map(({ name }) => name); // ["
 | `rarity` | string, null | 稀有度：`common`、`uncommon`、`rare`、`epic`、`legendary`、`mythic` 或 `ultimate` |
 | `isBase` | boolean | 是否为角色自带的皮肤 |
 | `picture` | string | |
-| `colours` | object[] | 炫彩，见下一个表格 |
+| `colours` | object[] | 同一款皮肤的其他颜色，见下一个表格 |
 
 <!-- check https://static.communitydragon.org/2xko/latest/cdragon/skins/zh_tw.json skins[].colours[] -->
 
@@ -136,7 +159,7 @@ skins.filter(({ fighter }) => fighter === "ahri").map(({ name }) => name); // ["
 | --- | --- | --- |
 | `id`、`itemId`、`name` | string | |
 | `isDefault` | boolean | 是否为皮肤原本的颜色 |
-| `rarity` | string, null | |
+| `rarity` | string, null | 和皮肤相同 |
 | `picture` | string, null | 只有第一种颜色和少数其他颜色有图片 |
 
 ## 收藏品

@@ -57,8 +57,10 @@ trinity.description; // 带数值的说明
 | `name` | string | 有翻译 |
 | `icon` | string | 图标在版本文件夹里的路径 |
 | `summary` | string, optional | 有翻译 |
-| `price`, `priceTotal` | number | 最后一步的价格，以及总价 |
-| `from`, `to` | number[] | 合成所需装备的 id，以及可以合成的装备的 id |
+| `price` | number | 最后一步的价格 |
+| `priceTotal` | number | 总价 |
+| `from` | number[] | 合成所需装备的 id |
+| `to` | number[] | 可以合成的装备的 id |
 | `categories` | string[] | `Health`、`SpellDamage`、`Boots` 等 |
 | `inStore` | boolean | 至少在一个模式里可以购买 |
 | `playedIn` | string[] | 有这件装备的模式：`CLASSIC`（召唤师峡谷）、`SWIFTPLAY`、`ARAM`（极地大乱斗）、`CHERRY`（斗魂竞技场）、`KIWI`（海克斯大乱斗）、`JADE`（经典召唤师峡谷）和[其他模式](queues-and-maps.md#内部代号)。只存在于文件里、不在任何模式中的装备为空 |
@@ -70,13 +72,17 @@ trinity.description; // 带数值的说明
 
 `stats` 里只有装备提供的属性：
 
+<!-- check cdragon/items/zh_cn.json items[].stats -->
+
 | 属性 | 说明 |
 | --- | --- |
-| `health`, `mana`, `attackDamage`, `abilityPower`, `armor`, `magicResist`, `abilityHaste`, `lethality`, `magicPenetration`, `moveSpeed` | 生命值、法力值、攻击力、法术强度、护甲、魔法抗性、技能急速、穿甲、法术穿透、移动速度，和游戏里显示的一样 |
+| `health`, `mana`, `attackDamage`, `abilityPower`, `armor`, `magicResist`, `abilityHaste`, `lethality`, `magicPenetration`, `armorPenetration`, `moveSpeed`, `attackRange` | 生命值、法力值、攻击力、法术强度、护甲、魔法抗性、技能急速、穿甲、法术穿透、护甲穿透、移动速度、攻击距离，和游戏里显示的一样 |
 | `attackSpeed`, `critChance`, `critDamage`, `lifeSteal`, `omnivamp`, `tenacity`, `slowResist`, `healAndShieldPower` | 攻击速度、暴击几率、暴击伤害、生命偷取、全能吸血、韧性、减速抗性、治疗和护盾强度。`0.3` 就是 30% |
-| `moveSpeedPercent`, `armorPenetrationPercent`, `magicPenetrationPercent` | 百分比的移动速度、护甲穿透和法术穿透，`0.3` 也是 30% |
+| `moveSpeedPercent`, `armorPenetrationPercent`, `magicPenetrationPercent` | 百分比的移动速度、护甲穿透和法术穿透，`0.3` 就是 30%。固定数值的属性名称里没有 `Percent` |
+| `totalAttackSpeedPercent` | `0.15` 让所有来源的攻击速度总共提高 15% |
 | `baseHealthRegenPercent`, `baseManaRegenPercent` | 基础生命和法力回复的百分比，`1` 是 100% |
 | `healthRegen`, `manaRegen` | **每秒**回复 |
+| `cooldown` | 只有少数内部条目才有 |
 
 ## 符文
 

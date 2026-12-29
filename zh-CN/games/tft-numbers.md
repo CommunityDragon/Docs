@@ -39,7 +39,15 @@ elise.traits.map((key) => traits.find((trait) => trait.key === key).name); // ["
 base + elise.portrait;     // 头像
 ```
 
-每个文件都是一个对象，包含赛季编号 `set` 和列表。每一项都有简短的 `key`，所有语言相同，文件之间用它互相引用。`id` 是 Riot API 和大数据文件里的名称。
+每个文件都是一个对象，包含赛季编号 `set` 和列表。这些字段在所有文件里含义相同：
+
+| 字段 | 含义 |
+| --- | --- |
+| `set` | 赛季编号 |
+| `key` | 简短的名称，所有语言相同，文件之间用它互相引用 |
+| `id` | Riot API 和大数据文件里的名称 |
+| `name` | 有翻译 |
+| `icon` | [图片](#图片)的路径 |
 
 ## 说明
 
@@ -56,14 +64,14 @@ base + elise.portrait;     // 头像
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
-| `key`, `id`, `name` | string | 名称有翻译 |
+| `key`, `id`, `name` | string | |
 | `cost` | number | 费用 |
-| `copies` | number | 所有玩家共用的卡池里有多少张。也可能是 `null`：第 18 赛季有些弈子有第二形态，不会出现在商店里，例如伊莉丝的蜘蛛形态 |
+| `copies` | number, null | 所有玩家共用的卡池里有多少张。也可能是 `null`：第 18 赛季有些弈子有第二形态，不会出现在商店里，例如伊莉丝的蜘蛛形态 |
 | `role` | string | `APCaster`、`ADTank` 等 |
 | `traits` | string[] | 羁绊的 `key` |
-| `icon`, `portrait`, `splash` | string | 图片路径，见[下文](#图片) |
-| `stats` | object | 见下表 |
-| `ability` | object | `name`、`icon` 和[说明](#说明) |
+| `icon`, `portrait`, `splash` | string | [图片](#图片)的路径 |
+| `stats` | object | 基础属性，见下表 |
+| `ability` | object | 技能：`name`、`icon` 和[说明](#说明) |
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/champions/zh_cn.json champions[].stats -->
 
@@ -72,10 +80,12 @@ base + elise.portrait;     // 头像
 | `health` | number[], null | 一星、二星、三星的生命值。少数弈子（例如提伯斯）的生命值不在文件里，为 `null` |
 | `attackDamage` | number[] | 一星、二星、三星的攻击力 |
 | `attackSpeed` | number | 每秒攻击次数 |
-| `armor`, `magicResist` | number | |
-| `mana`, `startingMana` | number | 施放技能需要的法力值，以及回合开始时的法力值 |
+| `armor`, `magicResist` | number | 护甲和魔法抗性，每个星级都一样 |
+| `mana` | number | 施放技能需要的法力值 |
+| `startingMana` | number | 回合开始时的法力值 |
 | `range` | number | 以格为单位 |
-| `critChance`, `critDamage` | number | `0.25` 是 25%，`1.4` 是 140% |
+| `critChance` | number | 暴击几率，`0.25` 是 25% |
+| `critDamage` | number | 暴击伤害，`1.4` 是 140% |
 
 ## 羁绊
 
@@ -83,11 +93,12 @@ base + elise.portrait;     // 头像
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
-| `key`, `id`, `name`, `icon` | string | 图标是透明背景上的白色图案 |
+| `key`, `id`, `name` | string | |
+| `icon` | string | 图片的路径，是透明背景上的白色图案 |
 | `isUnique` | boolean | 只属于一名弈子 |
 | `description` | string | 完整说明 |
 | `intro` | string | 不含各档效果的说明 |
-| `levels` | object[] | 见下表 |
+| `levels` | object[] | 各档的效果，见下表 |
 | `champions` | string[] | 拥有该羁绊的弈子的 `key` |
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/traits/zh_cn.json traits[].levels[] -->
@@ -109,14 +120,23 @@ base + elise.portrait;     // 头像
 | --- | --- | --- |
 | `key`, `id`, `name`, `icon` | string | |
 | `kind` | string | `component`（散件）、`craftable`（两件散件合成）、`emblem`（纹章）、`radiant`（光明装备）、`artifact`、`support`、`consumable` 或 `special` |
-| `stats` | object | 提供的属性：`health`、`armor`、`magicResist`、`mana` 和 `manaRegen` 与游戏显示相同，其他都是比例：`0.6` 是 60% |
-| `from`, `to` | string[] | 两件散件的 `key`，以及能合成的装备的 `key` |
+| `stats` | object | 提供的属性，见下表 |
+| `from` | string[] | 两件散件的 `key` |
+| `to` | string[] | 能合成的装备的 `key` |
 | `isUnique` | boolean | 一名弈子只能携带一件 |
 | `trait` | string, optional | 纹章提供的羁绊的 `key` |
-| `radiant`, `normal` | string, optional | 光明版本或普通版本的 `key` |
+| `radiant` | string, optional | 光明版本的 `key` |
+| `normal` | string, optional | 光明装备对应的普通版本的 `key` |
 | `description`, `markup` | string | [说明](#说明) |
 | `values` | object | |
 | `live` | string[], optional | |
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/items/zh_cn.json items[].stats -->
+
+| 属性 | 说明 |
+| --- | --- |
+| `health`, `armor`, `magicResist`, `mana`, `manaRegen` | 生命值、护甲、魔法抗性、法力值、法力回复，与游戏显示相同 |
+| `attackDamage`, `abilityPower`, `attackSpeed`, `critChance`, `omnivamp`, `durability`, `damageAmp` | 攻击力、法术加成、攻击速度、暴击几率、全能吸血、伤害减免、伤害增幅。这些和其他属性都是比例：`0.6` 是 60% |
 
 ## 强化符文
 
@@ -150,20 +170,45 @@ rules.stages[2 - 1].rounds[3]; // "carousel"，即 2-4 回合
 | --- | --- | --- |
 | `set` | number | |
 | `player` | object | 每名玩家的初始数值，见下表 |
-| `levels` | object[] | 每个等级的编号、升到下一级需要的经验 `experience`（最后一级为 `null`），以及从 1 费开始每个费用的概率 `odds`。`0.43` 是 43% |
-| `costs` | object[] | 每个费用 `cost` 对应一名弈子的张数 `copies`，以及一星、二星、三星的出售价格 `sellsFor` |
-| `income` | object | 见下文 |
-| `stages` | object[] | 每个阶段 `stage` 的回合 `rounds`，以及战败时的基础伤害 `damage`，对方存活弈子造成的伤害另算 |
+| `levels` | object[] | 每个等级的经验和概率，见下文 |
+| `costs` | object[] | 每个费用的弈子有多少张，见下文 |
+| `income` | object | 每回合的金币，见下文 |
+| `stages` | object[] | 每个阶段的回合，见下文 |
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json player -->
 
 | `player` 的字段 | 类型 | 含义 |
 | --- | --- | --- |
-| `health` | number | |
+| `health` | number | 每名玩家开始时的生命值 |
 | `maxLevel` | number | `levels` 里的等级可能比它多，因为游戏里也有那些等级的概率 |
 | `rerollPrice` | number | 刷新商店需要的金币 |
-| `experiencePrice`, `experienceBought` | number | 购买一次经验需要的金币，以及得到的经验 |
+| `experiencePrice` | number | 购买一次经验需要的金币 |
+| `experienceBought` | number | 购买一次得到的经验 |
 | `experiencePerRound` | number | 每回合自动获得的经验 |
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json levels[] -->
+
+| 每个等级的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `level` | number | 从 1 开始 |
+| `experience` | number, null | 升到下一级需要的经验。从 `maxLevel` 起为 `null` |
+| `odds` | number[] | 商店的一个格子出现每个费用的概率，从 1 费开始。`0.43` 是 43% |
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json costs[] -->
+
+| 每个费用的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `cost` | number | 费用 |
+| `copies` | number | 这个费用的每名弈子，所有玩家共用多少张 |
+| `sellsFor` | number[] | 一星、二星、三星的出售价格 |
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json stages[] -->
+
+| 每个阶段的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `stage` | number | 从 1 开始 |
+| `rounds` | string[] | 每个回合是什么：`players`（玩家对战）、`monsters`（野怪）、`carousel`（选秀）、`augment`（选择强化符文）或 `encounter`（奇遇） |
+| `damage` | number | 战败时的基础伤害，对方存活弈子造成的伤害另算 |
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json income -->
 
@@ -173,8 +218,6 @@ rules.stages[2 - 1].rounds[3]; // "carousel"，即 2-4 回合
 | `wins`, `losses` | number[] | 连胜或连败 1、2、3…… 次时额外获得的金币 |
 
 这三个列表的最后一个数值适用于之后的所有情况。文件里没有利息，因为游戏的数据表里没有。
-
-回合有 `players`（玩家对战）、`monsters`（野怪）、`carousel`（选秀）、`augment`（选择强化符文）和 `encounter`（奇遇）。
 
 ## 名称
 

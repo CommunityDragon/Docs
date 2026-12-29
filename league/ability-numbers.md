@@ -55,16 +55,20 @@ Simplified Chinese has the names the right way round here: `name` is 阿狸 and 
 
 ## Base stats
 
-`stats` has the numbers at level 1, and what each level adds under the same name with `PerLevel`: `health` and `healthPerLevel`. A stat that never grows has no second number.
+`stats` has the numbers at level 1, and what each level adds under the same name with `PerLevel`.
+
+<!-- check cdragon/champions/en_us.json champions[].stats -->
 
 | Stat | Good to know |
 | --- | --- |
-| `health`, `mana` | `mana` is the length of the bar, whatever the resource is |
-| `healthRegen`, `manaRegen` | Per **second**. The game shows them per 5 seconds |
-| `attackDamage`, `armor`, `magicResist`, `moveSpeed`, `attackRange` | As the game shows them |
-| `attackSpeed`, `attackSpeedRatio` | Attacks per second. Bonus attack speed is multiplied with the ratio |
-| `attackSpeedPerLevel` | In percent |
+| `health`, `attackDamage`, `armor`, `magicResist`, `moveSpeed`, `attackRange` | As the game shows it |
+| `mana` | The length of the bar, whatever the resource is |
+| `healthRegen`, `manaRegen` | Per **second**. The game shows it per 5 seconds |
+| `attackSpeed` | Attacks per second |
+| `attackSpeedRatio` | Bonus attack speed is multiplied with it |
 | `critDamage` | `2` is twice the damage |
+| `healthPerLevel`, `manaPerLevel`, `healthRegenPerLevel`, `manaRegenPerLevel`, `attackDamagePerLevel`, `armorPerLevel`, `magicResistPerLevel` | What each level adds. Left out when the stat never grows |
+| `attackSpeedPerLevel` | What each level adds, in percent |
 
 Stats do not grow in even steps. At level `n` the champion has `base + perLevel × (n − 1) × (0.7025 + 0.0175 × (n − 1))`.
 
@@ -76,7 +80,8 @@ Stats do not grow in even steps. At level `n` the champion has `base + perLevel 
 | --- | --- | --- |
 | `slot` | string | `P`, `Q`, `W`, `E` or `R` |
 | `spell` | string | Name of the spell in the [bin file](../binfile.md) |
-| `name`, `description` | string | Translated. `description` has the numbers |
+| `name` | string | Translated |
+| `description` | string | The text with its numbers. Translated |
 | `summary` | string, optional | One or two sentences without numbers. Translated |
 | `details` | string, optional | The extra lines the game shows while you hold Shift |
 | `markup` | string, optional | `description` with the game's own tags, such as `<magicDamage>`, for colours, and a tag around [every number](#numbers-inside-a-text) |
@@ -84,8 +89,9 @@ Stats do not grow in even steps. At level `n` the champion has `base + perLevel 
 | `ranks` | number | How many ranks it has: 1 for passives |
 | `cooldown`, `cost`, `range` | number[], optional | Per rank. Left out when there is none |
 | `costText` | string, optional | "55/65/75/85/95 Mana" |
-| `charges`, `recharge` | number[], optional | How many can be stored, and the seconds until the next one |
-| `levelUp` | object[], optional | What the game lists when you can learn the next rank: `name` and `text` |
+| `charges` | number[], optional | How many can be stored, per rank |
+| `recharge` | number[], optional | Seconds until the next one is stored, per rank |
+| `levelUp` | object[], optional | What the game lists when you can learn the next rank: `name` ("Damage") and `text` ("35/60/85/110/135") |
 | `values` | object, optional | All named numbers of the ability, per rank |
 | `formulas` | object, optional | The calculations behind the texts, see below |
 | `modes` | object, optional | What is different in a mode: `ARAM`, `CHERRY` (Arena), `KIWI` (ARAM: Mayhem), `SWIFTPLAY`, `URF`. Each has only the `values` and `formulas` that change there, and a `description` and `markup` when the text changes |
@@ -116,14 +122,23 @@ To work with the numbers yourself, use `formulas` and not the text. Each one is 
 
 A part is a number, times the stat in `by`. Ahri's Q at rank 5 with 200 ability power is 135 + 0.5 × 200 = 235.
 
-| Field | Meaning |
-| --- | --- |
-| `values` | The number per rank |
-| `levels` | In its place when the number grows with the champion's level: 18 numbers, for level 1 to 18 |
-| `ranksAndLevels` | In its place when it does both: a list of 18 numbers for every rank |
-| `by` | What the number is multiplied with. Without it, it counts as it is |
-| `text` | The part as it stands between brackets in the text. Only parts with a `by` have it. Translated |
-| `percent` (of the formula) | `true` when the game shows the result as a percentage: 0.25 is 25% |
+<!-- check cdragon/champions/en_us.json champions[].abilities[].formulas{} -->
+
+| Field of a formula | Type | Meaning |
+| --- | --- | --- |
+| `text` | string | The result as it stands in the text. Translated |
+| `parts` | object[] | What is added up, see the next table. Empty when the result is always 0 |
+| `percent` | boolean, optional | `true` when the game shows the result as a percentage: 0.25 is 25% |
+
+<!-- check cdragon/champions/en_us.json champions[].abilities[].formulas{}.parts[] -->
+
+| Field of a part | Type | Meaning |
+| --- | --- | --- |
+| `values` | number[], optional | The number per rank |
+| `levels` | number[], optional | In place of `values` when the number grows with the champion's level: 18 numbers, for level 1 to 18 |
+| `ranksAndLevels` | number[][], optional | In place of `values` when it does both: a list of 18 numbers for every rank |
+| `by` | string, optional | What the number is multiplied with. Without it, it counts as it is |
+| `text` | string, optional | The part as it stands between brackets in the text. Only parts with a `by` have it. Translated |
 
 `by` has these names: `ap`, `ad`, `health`, `mana`, `armor`, `magic resist`, `attack speed`, `move speed`, `crit chance`, `crit damage`, `lethality`, `magic penetration`, `ability haste`, `life steal`, `current health`, `missing health` and a few rare ones.
 

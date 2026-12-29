@@ -51,7 +51,21 @@ const card = cards.find(({ id }) => id === jinx.card);
 new URL(card.picture, base).href;      // her picture
 ```
 
-Each file is an object with the `version` and the list. Everything has an `id` that is the same in every language, and the files name each other by it. The ids of cards, relics, powers and items are Riot's own codes, such as `01PZ040` and `R0153`, so they fit deck codes and Riot's API. A power without a code has the name of its file in the game.
+Each file is an object with the `version` and the list. These fields mean the same in all of them:
+
+| Field | Meaning |
+| --- | --- |
+| `version` | The version of the game that the file is from |
+| `id` | The same in every language. The files name each other by it |
+| `name` | Translated |
+| `regions` | Ids of the regions |
+| `powers` | Ids of the powers it gives |
+| `items` | Items it puts on cards: `card` and `item`. `card` is `null` when it is not for a certain card |
+| `associatedCards` | Ids of the cards it creates, summons or turns into |
+| `isListed` | Players see it in the lists of the game |
+| `picture`, `icon` | Path of a [picture](#pictures) |
+
+The ids of cards, relics, powers and items are Riot's own codes, such as `01PZ040` and `R0153`, so they fit deck codes and Riot's API. A power without a code has the name of its file in the game.
 
 Every field is in every version. What an older version did not have yet is `[]`, `""`, `0` or `null`.
 
@@ -77,11 +91,13 @@ Riot translated only a part into **Simplified Chinese** (`zh_cn`): most cards, b
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `id`, `name` | string | The code of the card, and its translated name |
+| `id` | string | The code of the card |
+| `name` | string | |
 | `type` | string, null | `unit`, `spell`, `ability`, `landmark`, `equipment` or `trap`. `null` for two that are no real cards |
 | `rarity` | string, null | `common`, `rare`, `epic` or `champion`. `null` for many you cannot collect |
-| `isChampion`, `isCollectible` | boolean | You cannot collect cards that others create, such as the second level of a champion |
-| `cost`, `attack`, `health` | number | |
+| `isChampion` | boolean | A champion, on any of its levels |
+| `isCollectible` | boolean | `false` for cards that others create, such as the second level of a champion |
+| `cost`, `attack`, `health` | number | As on the card |
 | `speed` | string, null | `burst`, `focus`, `fast` or `slow` for a spell |
 | `regions` | string[] | Ids of its regions |
 | `set` | string, null | The id of its set |
@@ -93,7 +109,7 @@ Riot translated only a part into **Simplified Chinese** (`zh_cn`): most cards, b
 | `levelUp` | object, null | The text that says how a champion levels up, with the same three fields |
 | `flavor` | string | The quote or story on the card |
 | `values` | object | Numbers of the text, by the name the game has for them |
-| `associatedCards` | string[] | Cards it creates, summons or turns into |
+| `associatedCards` | string[] | |
 | `alternateCards` | string[] | Other versions of the same card |
 | `baseCard` | string, null | The card this one is a version of |
 | `championSpell` | string, null | The champion's own spell |
@@ -107,15 +123,42 @@ The list also has cards that never came out. Filter by `isCollectible` for the o
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `id`, `name` | string | `QuickStrike` and `Quick Attack`: the id is the game's own name |
+| `id` | string | The game's own name: `QuickStrike` for "Quick Attack" |
+| `name` | string | |
 | `kind` | string | `keyword` for what a card can have, `term` for other words with an explanation |
 | `description`, `markup` | string | Its [text](#texts) |
 | `live` | array | |
 | `icon` | string, null | |
 
-## Regions and sets
+## Regions, sets and words
 
-Both have `id`, `name` and `icon`. `isListed` is `true` for the ones players see. Regions also have an `abbreviation` (`PZ`), a `color` and a `greyIcon`, and sets have their `code` (`03`).
+<!-- check https://static.communitydragon.org/lor/latest/cdragon/regions/en_us.json regions[] -->
+
+| Field of a region | Type | Meaning |
+| --- | --- | --- |
+| `id`, `name` | string | |
+| `abbreviation` | string | `PZ` |
+| `color` | string, null | `#e57021` |
+| `isListed` | boolean | |
+| `icon` | string, null | In colour |
+| `greyIcon` | string | Without colour |
+
+<!-- check https://static.communitydragon.org/lor/latest/cdragon/sets/en_us.json sets[] -->
+
+| Field of a set | Type | Meaning |
+| --- | --- | --- |
+| `id`, `name` | string | |
+| `code` | string | `03`, the first two characters in the codes of its cards |
+| `isListed` | boolean | |
+| `icon` | string, null | |
+
+<!-- check https://static.communitydragon.org/lor/latest/cdragon/words/en_us.json words[] -->
+
+| Field of a word | Type | Meaning |
+| --- | --- | --- |
+| `kind` | string | `types`, `rarities`, `subtypes`, `formats`, `playStyles` or `difficulties` |
+| `id` | string | The word as it is in the other files, such as `Yordle` |
+| `name` | string | |
 
 ## Champions
 
@@ -123,7 +166,9 @@ Both have `id`, `name` and `icon`. `isListed` is `true` for the ones players see
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `id`, `name`, `title`, `lore` | string | |
+| `id`, `name` | string | |
+| `title` | string | "The Tiny Master Of Evil". Translated |
+| `lore` | string | Who the champion is |
 | `card` | string | The id of the champion's card |
 | `regions` | string[] | |
 | `difficulty` | number | 1 to 3 |
@@ -132,7 +177,8 @@ Both have `id`, `name` and `icon`. `isListed` is `true` for the ones players see
 | `starPowers` | object[] | The numbered stars, see the next table |
 | `constellation` | object[] | All stars with the way between them and their price |
 | `levels` | object[] | What each level gives |
-| `picture`, `background` | string | The card's picture, and the one behind the constellation |
+| `picture` | string | The picture of the card |
+| `background` | string | The picture behind the constellation |
 
 <!-- check https://static.communitydragon.org/lor/latest/cdragon/champions/en_us.json champions[].starPowers[] -->
 
@@ -141,8 +187,8 @@ Both have `id`, `name` and `icon`. `isListed` is `true` for the ones players see
 | `star` | number | 1 for the first |
 | `name`, `description`, `markup` | string | Its [text](#texts) |
 | `live` | array | |
-| `powers` | string[] | Ids of the powers it gives |
-| `items` | array | Items it puts on cards, see the next table |
+| `powers` | string[] | |
+| `items` | array | |
 
 <!-- check https://static.communitydragon.org/lor/latest/cdragon/champions/en_us.json champions[].constellation[] -->
 
@@ -156,13 +202,13 @@ Both have `id`, `name` and `icon`. `isListed` is `true` for the ones players see
 | `name`, `description`, `markup` | string | |
 | `live` | array | |
 | `powers` | string[] | |
-| `items` | object[] | Items it puts on cards: `card` and `item`. `card` is `null` when it is not for a certain card |
+| `items` | object[] | |
 
 <!-- check https://static.communitydragon.org/lor/latest/cdragon/champions/en_us.json champions[].levels[] -->
 
 | Field of a level | Type | Meaning |
 | --- | --- | --- |
-| `level` | number | |
+| `level` | number | Counted from 1 |
 | `experience` | number | How much it takes from the first level to this one |
 | `name`, `description`, `markup` | string | |
 | `live` | array | |
@@ -179,17 +225,24 @@ The constellations came with `5.05.94`. Before, `constellation` is empty and `st
 | --- | --- | --- |
 | `id`, `name` | string | |
 | `rarity` | string | `common`, `rare` or `epic` |
-| `isListed` | boolean | The game shows it in its lists |
+| `isListed` | boolean | |
 | `description`, `markup` | string | Its [text](#texts) |
 | `live` | array | |
 | `cost`, `attack`, `health` | number | What it adds to the card. `-1` makes it cheaper |
 | `keywords` | string[] | Keywords it gives |
 | `cardTypes` | string[] | The types of cards it is for, empty when it does not say |
 | `associatedCards` | string[] | |
-| `icon` | string | |
+| `icon` | string, null | |
 | `champions` | string[] | The champion it was made for |
 
-Items have the same fields. Only the last one is different: `isPermanent` is `true` for the improvements a champion keeps after an adventure.
+Items have the same fields without `champions`. These are different:
+
+<!-- check https://static.communitydragon.org/lor/latest/cdragon/items/en_us.json items[] -->
+
+| Field of an item | Type | Meaning |
+| --- | --- | --- |
+| `rarity` | string | `common`, `rare`, `epic` or `special` |
+| `isPermanent` | boolean | `true` for the improvements a champion keeps after an adventure |
 
 ## Powers
 
@@ -200,7 +253,7 @@ Items have the same fields. Only the last one is different: `isPermanent` is `tr
 | `id`, `name` | string | |
 | `kind` | string, null | `champion`, `adventure`, `foe` or `relic`, by the folder the game keeps it in |
 | `rarity` | string | `common`, `rare`, `epic`, `legendary` or `special` |
-| `isListed` | boolean | The game shows it in its lists |
+| `isListed` | boolean | |
 | `description`, `markup` | string | Its [text](#texts) |
 | `live` | string[] | |
 | `asYours` | object, null | For some powers of foes: the text for when you have it ("You summon…" and not "The Foe summons…") |
@@ -244,7 +297,7 @@ Items have the same fields. Only the last one is different: `isPermanent` is `tr
 | --- | --- | --- |
 | `id`, `name`, `description` | string | |
 | `type` | string, null | `enemy`, `strongEnemy`, `miniboss`, `boss`, `healer`, `shop`, `treasure`, `special`, `reward`, `supportChampion` or `home` |
-| `rarity` | string | |
+| `rarity` | string | `common`, `rare`, `epic`, `legendary` or `special` |
 | `card` | string | The card that stands for it |
 | `choices` | object[] | What you can do: `name` and `description` |
 | `battles` | object[] | The enemy's side, see the next table |
@@ -256,7 +309,7 @@ Items have the same fields. Only the last one is different: `isPermanent` is `tr
 | --- | --- | --- |
 | `level` | number | The higher the adventure, the higher the level it takes |
 | `health`, `mana` | number, null | What the enemy starts with |
-| `powers` | string[] | |
+| `powers` | string[] | Ids of the enemy's powers |
 | `items` | object[] | Items on the enemy's cards: `card` and `item` |
 
 The **enemy's deck** and the places on the map are not in the game's files. Only Riot's servers know them.
@@ -272,7 +325,7 @@ The **enemy's deck** and the places on the map are not in the game's files. Only
 | `name` | string | Translated |
 | `english` | string, optional | The English name, when it is a different one |
 | `about` | string, optional | The title of a champion, the regions of a card, the champions of a relic or power, or the boss of an adventure |
-| `tier` | string, optional | The rarity |
+| `tier` | string, optional | The rarity: `common`, `rare`, `epic`, `champion`, `legendary` or `special` |
 | `icon` | string, optional | |
 
 It works like the [file with League's names](../league/names.md).

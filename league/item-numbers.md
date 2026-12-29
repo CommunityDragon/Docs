@@ -57,8 +57,10 @@ Many items do less for ranged champions. The text has both numbers: `Attacks dea
 | `name` | string | Translated |
 | `icon` | string | Path of the picture in the patch folder |
 | `summary` | string, optional | Translated |
-| `price`, `priceTotal` | number | Cost of the last step, and of everything |
-| `from`, `to` | number[] | Ids of the parts, and of what it builds into |
+| `price` | number | Cost of the last step |
+| `priceTotal` | number | Cost of everything |
+| `from` | number[] | Ids of the parts |
+| `to` | number[] | Ids of what it builds into |
 | `categories` | string[] | `Health`, `SpellDamage`, `Boots`… |
 | `inStore` | boolean | Can be bought in at least one mode |
 | `playedIn` | string[] | The modes that have the item: `CLASSIC` (Summoner's Rift), `SWIFTPLAY`, `ARAM`, `CHERRY` (Arena), `KIWI` (ARAM: Mayhem), `JADE` (Classic Rift) and [others](queues-and-maps.md#code-names). Empty for items that are in the files and in no mode |
@@ -70,13 +72,17 @@ Many items do less for ranged champions. The text has both numbers: `Attacks dea
 
 `stats` has only what the item gives:
 
+<!-- check cdragon/items/en_us.json items[].stats -->
+
 | Stat | Good to know |
 | --- | --- |
-| `health`, `mana`, `attackDamage`, `abilityPower`, `armor`, `magicResist`, `abilityHaste`, `lethality`, `magicPenetration`, `moveSpeed` | As the game shows them |
+| `health`, `mana`, `attackDamage`, `abilityPower`, `armor`, `magicResist`, `abilityHaste`, `lethality`, `magicPenetration`, `armorPenetration`, `moveSpeed`, `attackRange` | As the game shows it |
 | `attackSpeed`, `critChance`, `critDamage`, `lifeSteal`, `omnivamp`, `tenacity`, `slowResist`, `healAndShieldPower` | `0.3` is 30% |
-| `moveSpeedPercent`, `armorPenetrationPercent`, `magicPenetrationPercent` | Also `0.3` for 30%, next to the flat stat of that name |
+| `moveSpeedPercent`, `armorPenetrationPercent`, `magicPenetrationPercent` | `0.3` is 30%. The flat stat has the name without `Percent` |
+| `totalAttackSpeedPercent` | `0.15` makes attack speed from all sources 15% higher |
 | `baseHealthRegenPercent`, `baseManaRegenPercent` | `1` is "100% Base Health Regen" |
 | `healthRegen`, `manaRegen` | Per **second** |
+| `cooldown` | Only a few internal entries have it |
 
 ## Runes
 

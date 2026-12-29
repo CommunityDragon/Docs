@@ -39,12 +39,12 @@ for (const { patch, data } of versions) {
 | `first` | string | The oldest patch there is anything of in this language |
 | `versions` | object[] | One for each patch that changed something, the newest first |
 
-<!-- check cdragon/history/champions/en_us/ahri.json versions[] -->
+<!-- check cdragon/history/augments/en_us/338.json versions[] -->
 
-| Field | Type | Meaning |
+| Field of a version | Type | Meaning |
 | --- | --- | --- |
 | `patch` | string | The first patch with these numbers and texts. They stay until the next entry above |
-| `data` | object | What it was. `null` when the patch did not have it, for example an item that was taken out |
+| `data` | object, null | What it was. `null` when the patch did not have it, for example an item that was taken out |
 
 A patch that is not in the list changed nothing. When the last entry has another patch than `first`, that is the patch the thing came with.
 
@@ -60,7 +60,13 @@ The fields are those of [Abilities with their numbers](ability-numbers.md) and [
 | Rune | `name`, `description` and `details` |
 | Augment | `name`, `rarity`, `description` and `details` |
 
-`parts` is only here: the names of the items it was made of, because an old recipe can have items that are gone.
+One field is only here:
+
+<!-- check cdragon/history/items/en_us/3078.json versions[].data -->
+
+| Field of an item | Type | Meaning |
+| --- | --- | --- |
+| `parts` | string[], optional | The names of the items it was made of, because an old recipe can have items that are gone |
 
 ## Good to know
 

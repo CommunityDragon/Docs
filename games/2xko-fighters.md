@@ -46,7 +46,19 @@ skins.filter(({ fighter }) => fighter === "ahri").map(({ name }) => name); // ["
 
 Each file is an object with the `version` and the list. Every field is in every version and every language. What the game does not have is `[]`, `""` or `null`.
 
-The `id` is the same in every language, and the files name each other by it. The makers of the game renamed a few things from one version to the next. To follow something through versions, use its `itemId`, which never changes.
+These fields mean the same in all of them:
+
+| Field | Meaning |
+| --- | --- |
+| `version` | The version of the game that the file is from |
+| `id` | The same in every language. The files name each other by it |
+| `itemId` | The game's own number for it. It never changes |
+| `name`, `description` | Translated |
+| `fighter` | The id of the fighter |
+| `picture`, `icon` | Path of a [picture](#pictures-and-videos) |
+| `video` | Path of a [video](#pictures-and-videos) |
+
+The makers of the game renamed a few things from one version to the next. To follow something through versions, use its `itemId`.
 
 ## Languages
 
@@ -60,16 +72,26 @@ The game writes some names only in capitals, such as `SKULLCRACK`. When it write
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `id`, `itemId` | string | `ahri`, and the game's number for her |
-| `name`, `nickname` | string | |
-| `bio`, `story` | string | A short text about how they fight, and a longer one about who they are |
-| `skin`, `taunt` | string | Ids of the skin and the taunt a fighter comes with |
+| `id`, `itemId`, `name` | string | |
+| `nickname` | string | "The Nine-Tailed Fox". Translated |
+| `bio` | string | A short text about how they fight |
+| `story` | string | A longer text about who they are |
+| `skin` | string | The id of the skin a fighter comes with |
+| `taunt` | string | The id of the taunt a fighter comes with |
 | `portraits` | object | Paths of pictures, see below |
-| `moves` | object[] | See the next table |
+| `moves` | object[] | What the command list has, see [Moves](#moves) |
 | `videos` | object[] | All videos of the command list |
 | `augments` | object[] | What this fighter can pick up in the survival mode: `id`, `name` and `description`. Since `1.2.3` |
 
-The portraits are `small` (in a fight), `large`, `largeGray`, `wide` (in the menus), `screen` and `talking`. The last two are `null` for some.
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/fighters/en_us.json fighters[].portraits -->
+
+| Portrait | Good to know |
+| --- | --- |
+| `small` | From a fight |
+| `large` | The biggest one |
+| `largeGray` | The same without colour |
+| `wide` | From the menus |
+| `screen`, `talking` | `null` for some fighters |
 
 Only fighters you can play are in the list.
 
@@ -79,7 +101,8 @@ Only fighters you can play are in the list.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `id`, `name` | string | The `id` is made from the English name |
+| `id` | string | Made from the English name |
+| `name` | string | |
 | `kind` | string, null | `normal`, `special`, `super`, `ultimate`, `assist` or `superAssist` |
 | `input` | string, null | The [buttons](#buttons) |
 | `bars` | number, null | How many bars of the super meter it costs, when the game says so |
@@ -128,7 +151,7 @@ The game writes them in several ways. We write all of them in this one:
 | `rarity` | string, null | `common`, `uncommon`, `rare`, `epic`, `legendary`, `mythic` or `ultimate` |
 | `isBase` | boolean | The one a fighter comes with |
 | `picture` | string | |
-| `colours` | object[] | See the next table |
+| `colours` | object[] | The same skin in other colours, see the next table |
 
 <!-- check https://static.communitydragon.org/2xko/latest/cdragon/skins/en_us.json skins[].colours[] -->
 
@@ -136,7 +159,7 @@ The game writes them in several ways. We write all of them in this one:
 | --- | --- | --- |
 | `id`, `itemId`, `name` | string | |
 | `isDefault` | boolean | The skin as it is |
-| `rarity` | string, null | |
+| `rarity` | string, null | As for the skin |
 | `picture` | string, null | Only the first colour and a few others have one |
 
 ## Collectibles

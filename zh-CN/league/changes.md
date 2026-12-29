@@ -15,7 +15,7 @@ order: 15
 | [`index.json`](https://explore.communitydragon.org/changes/lol/index.json) | 所有版本，最新的在前，以及每个版本改动的数量。`pbe` 排在最前面 |
 | [`16.24.json`](https://explore.communitydragon.org/changes/lol/16.24.json) | 一个版本：新增内容和改动的数值 |
 | [`pbe.json`](https://explore.communitydragon.org/changes/lol/pbe.json) | 测试服与正式服的不同之处 |
-| [`history/champions/ahri.json`](https://explore.communitydragon.org/changes/lol/history/champions/ahri.json) | 所有改动过阿狸的版本，最新的在前 |
+| [`history/champions/ahri.json`](https://explore.communitydragon.org/changes/lol/history/champions/ahri.json) | 所有改动过某一项内容的版本，这里是阿狸，最新的在前 |
 | [`words/16.24/de_de.json`](https://explore.communitydragon.org/changes/lol/words/16.24/de_de.json) | 一个版本的名称和句子的[其他语言](#其他语言的名称和句子) |
 | [`16.24.files.txt`](https://explore.communitydragon.org/changes/lol/16.24.files.txt) | 所有新增、不同、移动或删除的文件 |
 
@@ -26,6 +26,41 @@ order: 15
 每条新增或不同的文本都在[另一个文件](tooltips.md#版本里的新文本)里，各种语言都有。
 
 这一页的前半部分讲的是英雄联盟。[云顶之弈](#云顶之弈)和[其他游戏](#无畏契约2xko-和符文大地传说)也有相同结构的文件。
+
+## 文件里有什么
+
+一个版本的文件：
+
+<!-- check https://explore.communitydragon.org/changes/lol/16.24.json . -->
+
+| 版本文件的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `format` | number | 这个文件的格式版本 |
+| `patch` | string | 版本号，或 `pbe` |
+| `previous` | string | 与哪个版本对比 |
+| `files` | object, optional | 新增（`added`）、改动（`changed`）、移动（`moved`）和删除（`removed`）的文件数量，只有英雄联盟才有 |
+| `new` | object[] | [新增内容](#新增内容)，每种内容一组 |
+| `numbers` | object[] | [改动的数值和文本](#一个版本的数值)，每种内容一组 |
+
+`index.json` 是一个列表，每个版本一项：
+
+<!-- check https://explore.communitydragon.org/changes/lol/index.json [] -->
+
+| 列表里每一项的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `patch` | string | 版本号，或 `pbe` |
+| `changed` | object, optional | 每种内容改动了多少个 |
+| `new` | object, optional | 每种内容新增了多少个 |
+| `files` | object, optional | 新增（`added`）、改动（`changed`）、移动（`moved`）和删除（`removed`）的文件数量 |
+
+历史文件也是一个列表，列出改动过这一项内容的版本：
+
+<!-- check https://explore.communitydragon.org/changes/lol/history/champions/ahri.json [] -->
+
+| 历史的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `patch` | string | 版本号，或 `pbe` |
+| `parts` | object[] | 改动了什么，和版本文件里的写法一样 |
 
 ## 一个版本的数值
 
@@ -50,29 +85,45 @@ for (const champion of champions?.entries ?? []) {
 
 `numbers` 按 `kind` 分组，每组是一种有改动的内容：`champions`（英雄）、`items`（装备）、`runes`（符文）、`augments`（强化符文）、`spells`（召唤师技能）、`units`（野怪、小兵和防御塔）、`classic`（League Classic 的英雄）和 `modes`（其他模式的英雄）。没有改动的种类不会出现。
 
-`entries` 里的每一项是一个英雄、一件装备等等：
+<!-- check https://explore.communitydragon.org/changes/lol/16.24.json numbers[] -->
 
-<!-- check https://explore.communitydragon.org/changes/lol/16.24.json numbers[].entries[] -->
-
-| 字段 | 类型 | 含义 |
+| 每组的字段 | 类型 | 含义 |
 | --- | --- | --- |
-| `id` | number | 与其他文件里相同的 id。`units` 没有 id |
+| `kind` | string | `champions`、`items`、`runes` 等 |
+| `entries` | object[] | 每个英雄、每件装备等各一项，见下一个表格 |
+
+<!-- check https://explore.communitydragon.org/changes/lol/16.11.json numbers[].entries[] -->
+
+| 每一项的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id` | number, optional | 与其他文件里相同的 id。`units` 没有 id |
+| `ids` | number[], optional | 同一件装备的其他 id，改动相同。很多装备在每个模式里各有一个 id |
 | `key` | string, optional | 英雄或单位在文件里的名称，例如 `MonkeyKing`。改成小写就是 `history/` 里的文件名；其他内容用 `id` 作文件名 |
-| `name` | object | `en` 和 `zh`。两者相同时没有 `zh` |
-| `picture` | string | raw 上该版本文件夹下的路径 |
+| `name` | object | `en` 和 `zh`。两者相同时没有 `zh`；游戏文件里没有名称时，两个都没有 |
+| `picture` | string, optional | raw 上该版本文件夹下的路径 |
 | `parts` | object[] | 英雄的技能和基础属性。其他内容只有一项 |
 | `modes` | string[], optional | 强化符文出现在哪些模式：`CHERRY` 是斗魂竞技场，`KIWI` 是海克斯大乱斗 |
 
 <!-- check https://explore.communitydragon.org/changes/lol/16.24.json numbers[].entries[].parts[] -->
 
-| 字段 | 类型 | 含义 |
+| 每个部分的字段 | 类型 | 含义 |
 | --- | --- | --- |
 | `slot` | string, optional | `base` 是基础属性，`attack` 是普通攻击，`P` 是被动，其余是 `Q`、`W`、`E`、`R` |
 | `name` | object, optional | 技能的名称 |
 | `picture` | string, optional | 技能的图标 |
-| `changes` | object[] | 不同之处 |
+| `changes` | object[] | 不同之处，见下一个表格 |
 
-每个改动都有 `what`，以及改动前后的值 `from` 和 `to`：
+<!-- check https://explore.communitydragon.org/changes/lol/16.11.json numbers[].entries[].parts[].changes[] -->
+
+| 每个改动的字段 | 含义 |
+| --- | --- |
+| `what` | 哪个数值或哪段文字变了，见下文 |
+| `from`、`to` | 改动前后的值。新增或被删除时，其中一个是 `null` |
+| `by` | 数值与哪个属性相乘 |
+| `mode` | 只在某个模式里有效时，写明是哪个模式 |
+| `percent` | 游戏里以百分比显示时为 `true`：`0.15` 就是 15% |
+
+`what` 里最常见的名称：
 
 | `what` | 含义 |
 | --- | --- |
@@ -83,11 +134,9 @@ for (const champion of champions?.entries ?? []) {
 | `price`、`combine`、`recipe` | 装备的总价、合成费用和配方 |
 | `text` | 描述里有变化的句子，数值已经填好 |
 
-- `from` 和 `to` 是列表，每个技能等级一个数；所有等级都相同时只有一个数。有 18 个数的列表对应英雄的 18 个等级。
-- 数值是新增的或被删除时，其中一个是 `null`。
+- `from` 和 `to` 是列表，每个技能等级一个数。所有等级都相同时，列表里只有一个数；有 18 个数时，对应英雄的 18 个等级。
 - 比例写成 `0.6`，表示 60%。
-- `text` 的值是带 `en` 和 `zh` 的对象，`recipe` 的值是装备列表。`text` 里每个句子占一行，没有变化的句子不会列出。11.1 之前的版本是整段描述，数值的位置是 `@TotalDamage@` 这样的名称。
-- `mode` 表示这个数值只在哪个模式里有效，`by` 表示数值与哪个属性相乘。
+- `text` 的值是带 `en` 和 `zh` 的对象，`recipe` 的值是装备列表，每件装备有 `id`、`name` 和 `picture`。`text` 里每个句子占一行，没有变化的句子不会列出。11.1 之前的版本是整段描述，数值的位置是 `@TotalDamage@` 这样的名称。
 
 有 `text` 时请先显示它。单看一个 `value` 可能会误解，因为拳头有时会用意思相反的数值替换原来的数值。在 16.24 里，阿克尚的 `OnHitDamageReduction`（25%）被删除，新增了 `OnHitRatio`（30%）。句子说明了实际的改动：攻击特效的效能从 25% 变成 30%。
 
@@ -95,18 +144,27 @@ for (const champion of champions?.entries ?? []) {
 
 ## 新增内容
 
-`new` 也按 `kind` 分组，例如 `champions`、`skins`（皮肤）、`chromas`（炫彩）、`items`、`runes`、`augments`（强化符文）、`icons`（图标）、`emotes`（表情）、`wards`（守卫皮肤）和 `companions`（小小英雄）。`gone` 是被移除的数量。
+`new` 也按 `kind` 分组，每组是一种新增的内容：
+
+<!-- check https://explore.communitydragon.org/changes/2xko/1.3.3.json new[] -->
+
+| 每组的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `kind` | string | `champions`、`skins`（皮肤）、`chromas`（炫彩）、`items`、`runes`、`augments`（强化符文）、`icons`（图标）、`emotes`（表情）、`wards`（守卫皮肤）、`companions`（小小英雄）等 |
+| `list` | object[] | 新增的内容，见下一个表格 |
+| `gone` | number, optional | 被移除的数量 |
+| `removed` | object[], optional | 被移除的内容，字段和 `list` 里的一样。英雄联盟和云顶之弈只有数量 |
 
 <!-- check https://explore.communitydragon.org/changes/lol/16.21.json new[].list[] -->
 
-| 字段 | 类型 | 含义 |
+| 新增内容的字段 | 类型 | 含义 |
 | --- | --- | --- |
 | `id` | number | 客户端文件里的 id，见[皮肤](skins.md)、[装备](items.md)和[其他外观](cosmetics.md) |
 | `name` | object | `en` 和 `zh` |
-| `picture` | string | raw 上该版本文件夹下的路径 |
+| `picture` | string, optional | raw 上该版本文件夹下的路径 |
 | `champion` | string, optional | 皮肤属于哪个英雄 |
 | `rarity` | string, optional | 例如 `epic` |
-| `count` | number, optional | 炫彩：这款皮肤新增了几个 |
+| `count` | number, optional | 炫彩：这款皮肤新增了几个。卡牌：外观相同的有几张 |
 | `modes` | string[], optional | 强化符文出现在哪些模式 |
 
 ## 其他语言的名称和句子
@@ -202,11 +260,26 @@ for line in urllib.request.urlopen(request).read().decode().splitlines():
 
 - 种类有 `champions`（英雄）、`traits`（羁绊）、`items`（装备）和 `augments`（强化符文）。每一项有 `key`，没有 `id`；`history/` 里的文件名就是这个 `key`。
 - 英雄的 `parts` 里，`slot` 是 `base`（基础属性）或 `ability`（技能）。
-- `per` 说明多个数值分别对应什么：`star` 是一星、二星和三星；`units` 是 `units` 字段里的英雄数量，例如 `[2, 4, 6]`。
-- 游戏里以百分比显示的数值，`percent` 为 `true`：`0.15` 就是 15%。
 - `what` 还可能是 `gold`（英雄费用）、`traits`（羁绊）、`role`（定位）、`tier`（强化符文的品质）或 `units`（羁绊需要的英雄数量）。
 - `text` 里的数值已经填好。
 - [其他语言](#其他语言的名称和句子)也有同样的文件，例如 [`words/19.2/ko_kr.json`](https://explore.communitydragon.org/changes/tft/words/19.2/ko_kr.json) 和 [`words-of/ko_kr/champions/19_ahri`](https://explore.communitydragon.org/changes/tft/words-of/ko_kr/champions/19_ahri)。新增内容在那里也有 `key`。
+- 改动和新增内容各多两个字段：
+
+<!-- check https://explore.communitydragon.org/changes/tft/19.2.json numbers[].entries[].parts[].changes[] -->
+
+| 每个改动的字段 | 含义 |
+| --- | --- |
+| `per` | 多个数值分别对应什么：`star` 是一星、二星和三星，`units` 是羁绊的英雄数量 |
+| `units` | 对应的英雄数量，例如 `[2, 4, 6]` |
+
+<!-- check https://explore.communitydragon.org/changes/tft/19.1.json new[].list[] -->
+
+| 新增内容的字段 | 含义 |
+| --- | --- |
+| `key` | 它在 `history/` 里的文件名 |
+| `cost` | 新英雄的费用（金币） |
+
+`champions.json` 是一个列表：
 
 <!-- check https://explore.communitydragon.org/changes/tft/champions.json [] -->
 
@@ -231,20 +304,26 @@ for line in urllib.request.urlopen(request).read().decode().splitlines():
 
 这里没有 `pbe.json`，也没有文件列表。`kind` 大多就是我们整理的文件的名称（[无畏契约](../games/valorant-agents.md)、[2XKO](../games/2xko-fighters.md)、[符文大地传说](../games/runeterra-cards.md)），`key` 就是那些文件里的 `id`。符文大地传说另外还有两种：`created` 是由其他卡牌生成的卡牌，`foes` 是敌人的能力。
 
-<!-- check https://explore.communitydragon.org/changes/2xko/1.1.3.json new[].list[] -->
+<!-- check https://explore.communitydragon.org/changes/2xko/1.0.1.json new[].list[] -->
 
-| 字段 | 类型 | 含义 |
+| 新增内容的字段 | 类型 | 含义 |
 | --- | --- | --- |
 | `id` | number | 只是列表里的序号，请使用 `key` |
 | `key` | string | 整理好的文件里的 `id` |
 | `name` | object | `en` 和 `zh`。2XKO 的 `zh` 是繁体中文，因为游戏只有繁体中文 |
 | `picture` | string, optional | 在 `https://static.communitydragon.org/` 上版本文件夹下的路径，例如 `lor/7.11.16/` |
 | `about` | object, optional | 它属于什么，有 `en` 和 `zh`：皮肤对应的武器、嘲讽动作对应的角色、卡牌所属的地区 |
-| `count` | number, optional | 外观相同的有几个，例如同一张卡牌的副本 |
+| `pictureOf` | string, optional | 这个版本没有图片时，写明哪个版本有这张图片 |
 
-- 这个版本没有图片时会有 `pictureOf`，它写明哪个版本有这张图片。
-- `gone` 是被移除的数量，`removed` 列出这些内容，字段相同。
-- 带有 `fate` 的部分本身是新增（`added`）或移除（`removed`）的，例如角色新获得的招式。
+改动的内容也有其中一些字段，`about` 和 `pictureOf` 的含义相同。每个部分另外多两个字段：
+
+<!-- check https://explore.communitydragon.org/changes/2xko/1.1.3.json numbers[].entries[].parts[] -->
+
+| 每个部分的字段 | 含义 |
+| --- | --- |
+| `key` | 技能、招式或星在整理好的文件里的 `id` |
+| `fate` | 这个部分本身是新增（`added`）或移除（`removed`）的，例如角色新获得的招式 |
+
 - `what` 大多是 `text` 或 `name`。符文大地传说的卡牌还有 `mana`（法力值）、`attack`（攻击力）、`health`（生命值）、`keywords`（关键词）、`tribes`（种族）、`rarity`（稀有度）和 `levelUp`（升级条件）。
 - 无畏契约的伤害和价格不在我们拥有的文件里，所以只改了这些数值的改动不会出现在这里。
 

@@ -37,19 +37,32 @@ Check again every few minutes or every hour, as you like. When the number change
 
 ## Know when a new version is ready
 
-[`https://static.communitydragon.org/versions.json`](https://static.communitydragon.org/versions.json) has an entry for `lol`, `tft`, `val`, `2xko` and `lor`. In each of them, `latest` is the live game and `pbe` the test server, or `null` for games without one:
+[`https://static.communitydragon.org/versions.json`](https://static.communitydragon.org/versions.json) says it for all games:
+
+<!-- check https://static.communitydragon.org/versions.json . -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `games` | object | An entry for each game: `lol`, `tft`, `val`, `2xko` and `lor` |
+
+<!-- check https://static.communitydragon.org/versions.json games{} -->
+
+| Field of a game | Type | Meaning |
+| --- | --- | --- |
+| `name` | string | The name of the game |
+| `latest` | object | The live game, see the next table |
+| `pbe` | object, null | The test server, with the same fields. `null` for games without one |
+| `versions` | object[] | All versions with a folder, newest first: `version` (such as `16.24`) and `date` (the day it came out, `null` when we do not know it) |
 
 <!-- check https://static.communitydragon.org/versions.json games{}.latest -->
 
-| Field | Type | Meaning |
+| Field of `latest` and `pbe` | Type | Meaning |
 | --- | --- | --- |
 | `version` | string | The version. For the live game it is also the name of its folder |
 | `build` | string | Changes with every build, also when Riot fixes something within a patch. Only compare whether it is the same |
 | `url` | string | The folder of the files |
 | `ready` | string | When all files of this build were here, in UTC |
 | `finished` | string, null | When the files in [`cdragon/`](../league/README.md) were made from this build. `null` until then, usually for less than an hour, and for games that have none |
-
-`versions` lists all versions with a folder, newest first, with the day each came out.
 
 If you would rather be told, follow a feed with any feed reader, Discord bot or automation tool. It gets an entry for each new version and each new build of the test server:
 

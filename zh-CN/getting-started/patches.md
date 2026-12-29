@@ -37,19 +37,32 @@ const items = `${url}plugins/rcp-be-lol-game-data/global/zh_cn/v1/items.json`;
 
 ## 怎样知道新版本已经准备好
 
-[`https://static.communitydragon.org/versions.json`](https://static.communitydragon.org/versions.json) 里有 `lol`、`tft`、`val`、`2xko` 和 `lor` 五项。每一项里，`latest` 是正式服，`pbe` 是测试服；没有测试服的游戏是 `null`：
+[`https://static.communitydragon.org/versions.json`](https://static.communitydragon.org/versions.json) 里有所有游戏的情况：
+
+<!-- check https://static.communitydragon.org/versions.json . -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `games` | object | 每个游戏一项：`lol`、`tft`、`val`、`2xko` 和 `lor` |
+
+<!-- check https://static.communitydragon.org/versions.json games{} -->
+
+| 每个游戏的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `name` | string | 游戏的名称 |
+| `latest` | object | 正式服，见下一个表格 |
+| `pbe` | object, null | 测试服，字段和正式服一样。没有测试服的游戏是 `null` |
+| `versions` | object[] | 所有有文件夹的版本，最新的在前：`version`（例如 `16.24`）和 `date`（发布的日期，不知道时是 `null`） |
 
 <!-- check https://static.communitydragon.org/versions.json games{}.latest -->
 
-| 字段 | 类型 | 含义 |
+| `latest` 和 `pbe` 的字段 | 类型 | 含义 |
 | --- | --- | --- |
 | `version` | string | 版本号。正式服的版本号也就是文件夹的名字 |
 | `build` | string | 每次构建都会变，拳头在同一个版本里修复问题时也会变。只用来比较是否相同 |
 | `url` | string | 文件所在的文件夹 |
 | `ready` | string | 这次构建的全部文件准备好的时间（UTC） |
 | `finished` | string, null | [`cdragon/`](../league/README.md) 里的文件根据这次构建生成好的时间。在那之前是 `null`，通常不到一小时；没有这类文件的游戏一直是 `null` |
-
-`versions` 按从新到旧列出所有有文件夹的版本，以及每个版本发布的日期。
 
 如果想收到通知，可以用任何 RSS 阅读器、机器人或自动化工具订阅。每个新版本和测试服的每次新构建都会有一条：
 

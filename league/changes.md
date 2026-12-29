@@ -15,7 +15,7 @@ The addresses start with `https://explore.communitydragon.org/changes/lol/`:
 | [`index.json`](https://explore.communitydragon.org/changes/lol/index.json) | All patches, newest first, with how much each one changed. `pbe` comes before them |
 | [`16.24.json`](https://explore.communitydragon.org/changes/lol/16.24.json) | One patch: new things and changed numbers |
 | [`pbe.json`](https://explore.communitydragon.org/changes/lol/pbe.json) | What the test server has that the live game does not |
-| [`history/champions/ahri.json`](https://explore.communitydragon.org/changes/lol/history/champions/ahri.json) | Every patch that changed Ahri, newest first |
+| [`history/champions/ahri.json`](https://explore.communitydragon.org/changes/lol/history/champions/ahri.json) | Every patch that changed one thing, here Ahri, newest first |
 | [`words/16.24/de_de.json`](https://explore.communitydragon.org/changes/lol/words/16.24/de_de.json) | The names and sentences of a patch in [another language](#names-and-sentences-in-other-languages) |
 | [`16.24.files.txt`](https://explore.communitydragon.org/changes/lol/16.24.files.txt) | Every file that is new, different, moved or gone |
 
@@ -26,6 +26,41 @@ Items, runes, augments and the rest have a history too, in the folder of their `
 Every new or different text, with all languages, is in [another file](tooltips.md#new-texts-in-a-patch).
 
 The first part of this page is about League. [TFT](#teamfight-tactics) and [the other games](#valorant-2xko-and-legends-of-runeterra) have files of the same shape.
+
+## What is in a file
+
+The file of a patch:
+
+<!-- check https://explore.communitydragon.org/changes/lol/16.24.json . -->
+
+| Field of a patch | Type | Meaning |
+| --- | --- | --- |
+| `format` | number | The version of the format of this file |
+| `patch` | string | The patch, or `pbe` |
+| `previous` | string | The patch it is compared with |
+| `files` | object, optional | How many files are `added`, `changed`, `moved` or `removed`. Only League has it |
+| `new` | object[] | [New things](#new-things), a group for each kind |
+| `numbers` | object[] | [Changed numbers and texts](#the-numbers-of-a-patch), a group for each kind |
+
+`index.json` is a list with one of these for each patch:
+
+<!-- check https://explore.communitydragon.org/changes/lol/index.json [] -->
+
+| Field of the index | Type | Meaning |
+| --- | --- | --- |
+| `patch` | string | The patch, or `pbe` |
+| `changed` | object, optional | How many things of each kind it changed |
+| `new` | object, optional | How many new things of each kind it has |
+| `files` | object, optional | How many files are `added`, `changed`, `moved` or `removed` |
+
+And a history is a list with the patches that changed one thing:
+
+<!-- check https://explore.communitydragon.org/changes/lol/history/champions/ahri.json [] -->
+
+| Field of a history | Type | Meaning |
+| --- | --- | --- |
+| `patch` | string | The patch, or `pbe` |
+| `parts` | object[] | What it changed, as in the file of the patch |
 
 ## The numbers of a patch
 
@@ -48,29 +83,45 @@ for (const champion of champions?.entries ?? []) {
 
 `numbers` has one group for each `kind` with changes: `champions`, `items`, `runes`, `augments`, `spells` (summoner spells), `units` (monsters, minions and turrets), `classic` (champions of League Classic) and `modes` (champions of other modes). A kind without changes is left out.
 
-Each of its `entries` is one champion, item and so on:
+<!-- check https://explore.communitydragon.org/changes/lol/16.24.json numbers[] -->
 
-<!-- check https://explore.communitydragon.org/changes/lol/16.24.json numbers[].entries[] -->
-
-| Field | Type | Meaning |
+| Field of a group | Type | Meaning |
 | --- | --- | --- |
-| `id` | number | The id used everywhere else. `units` have none |
+| `kind` | string | `champions`, `items`, `runes`… |
+| `entries` | object[] | One for each champion, item and so on, see the next table |
+
+<!-- check https://explore.communitydragon.org/changes/lol/16.11.json numbers[].entries[] -->
+
+| Field of an entry | Type | Meaning |
+| --- | --- | --- |
+| `id` | number, optional | The id used everywhere else. `units` have none |
+| `ids` | number[], optional | Other ids of the same item with the same changes. Many items have one for each mode |
 | `key` | string, optional | The name of a champion or a unit in the files, such as `MonkeyKing`. In small letters it is the name of the file in `history/`. The others have their `id` there |
-| `name` | object | `en` and `zh`. `zh` is left out when it is the same |
-| `picture` | string | Path below the folder of the patch on raw |
+| `name` | object | `en` and `zh`. `zh` is left out when it is the same, and both when the game's files have no name for it |
+| `picture` | string, optional | Path below the folder of the patch on raw |
 | `parts` | object[] | A champion's abilities and base stats. Everything else has one part |
 | `modes` | string[], optional | The modes an augment is in: `CHERRY` is Arena and `KIWI` is ARAM: Mayhem |
 
 <!-- check https://explore.communitydragon.org/changes/lol/16.24.json numbers[].entries[].parts[] -->
 
-| Field | Type | Meaning |
+| Field of a part | Type | Meaning |
 | --- | --- | --- |
 | `slot` | string, optional | `base` for the base stats, `attack`, `P` for the passive, `Q`, `W`, `E` or `R` |
 | `name` | object, optional | Name of the ability |
 | `picture` | string, optional | Its icon |
-| `changes` | object[] | What is different |
+| `changes` | object[] | What is different, see the next table |
 
-Each change has a `what`, and the values `from` and `to`:
+<!-- check https://explore.communitydragon.org/changes/lol/16.11.json numbers[].entries[].parts[].changes[] -->
+
+| Field of a change | Meaning |
+| --- | --- |
+| `what` | The number or text that is different, see below |
+| `from`, `to` | The value before and after. `null` when it is new or gone |
+| `by` | The stat a number is multiplied with |
+| `mode` | The game mode, when the number counts only there |
+| `percent` | `true` when the game shows a share as a percentage: `0.15` is 15% |
+
+The most common words in `what`:
 
 | `what` | Meaning |
 | --- | --- |
@@ -81,11 +132,9 @@ Each change has a `what`, and the values `from` and `to`:
 | `price`, `combine`, `recipe` | Of an item. `combine` is the gold on top of its parts |
 | `text` | The sentences of the description that read differently, with their numbers filled in |
 
-- `from` and `to` are lists with one number per rank, or a single number when all ranks have the same. A list of 18 numbers has one per champion level.
-- One of them is `null` when the number is new or gone.
+- `from` and `to` are lists with one number per rank. The list has a single number when all ranks have the same, and 18 when there is one per champion level.
 - Shares are written as `0.6` for 60%.
-- For `text` they are objects with `en` and `zh`, and for `recipe` lists of items. Each sentence is on a line of its own, and sentences that stayed the same are left out. Before patch 11.1 it is the whole description, with names such as `@TotalDamage@` in place of the numbers.
-- `mode` names the game mode when the number counts only there, and `by` the stat a number is multiplied with.
+- For `text` they are objects with `en` and `zh`, and for `recipe` lists of items with `id`, `name` and `picture`. Each sentence of a `text` is on a line of its own, and sentences that stayed the same are left out. Before patch 11.1 it is the whole description, with names such as `@TotalDamage@` in place of the numbers.
 
 Show the `text` first when there is one. A `value` alone can mislead, because Riot sometimes replaces one by another that means the opposite. In 16.24 Akshan's `OnHitDamageReduction` of 25% is gone and an `OnHitRatio` of 30% is new. The sentences say what that means: on-hit effects went from 25% to 30%.
 
@@ -93,18 +142,27 @@ More names can appear with any patch. Show the ones you do not know as they are.
 
 ## New things
 
-`new` has a group for each kind of new things, such as `champions`, `skins`, `chromas`, `items`, `runes`, `augments`, `icons`, `emotes`, `wards` and `companions` (Little Legends). `gone` counts the ones that were taken out.
+`new` has a group for each kind of new things:
+
+<!-- check https://explore.communitydragon.org/changes/2xko/1.3.3.json new[] -->
+
+| Field of a group | Type | Meaning |
+| --- | --- | --- |
+| `kind` | string | `champions`, `skins`, `chromas`, `items`, `runes`, `augments`, `icons`, `emotes`, `wards`, `companions` (Little Legends)… |
+| `list` | object[] | The new things, see the next table |
+| `gone` | number, optional | How many were taken out |
+| `removed` | object[], optional | What was taken out, with the same fields as in `list`. League and TFT only count them |
 
 <!-- check https://explore.communitydragon.org/changes/lol/16.21.json new[].list[] -->
 
-| Field | Type | Meaning |
+| Field of a new thing | Type | Meaning |
 | --- | --- | --- |
 | `id` | number | The id in the client's files. See [skins](skins.md), [items](items.md) and [other cosmetics](cosmetics.md) |
 | `name` | object | `en` and `zh` |
-| `picture` | string | Path below the folder of the patch on raw |
+| `picture` | string, optional | Path below the folder of the patch on raw |
 | `champion` | string, optional | Whose skin it is |
 | `rarity` | string, optional | Such as `epic` |
-| `count` | number, optional | For chromas, how many new ones the skin has |
+| `count` | number, optional | For chromas, how many new ones the skin has. For cards, how many look the same |
 | `modes` | string[], optional | The modes an augment is in |
 
 ## Names and sentences in other languages
@@ -200,11 +258,26 @@ There is no list of files for TFT. These things are different from League:
 
 - The kinds are `champions`, `traits`, `items` and `augments`. Each entry has a `key` and no `id`, and `history/` has its file under that key.
 - A champion's parts have the `slot` `base` or `ability`.
-- `per` says what several numbers are for. With `star` they are for one, two and three stars. With `units` they are for the numbers of champions in `units`, such as `[2, 4, 6]`.
-- `percent` is `true` when the game shows a share as a percentage: `0.15` is 15%.
 - `what` can also be `gold` (what a champion costs), `traits`, `role`, `tier` (of an augment) or `units` (how many champions a trait needs).
 - `text` has its numbers filled in.
 - The [other languages](#names-and-sentences-in-other-languages) have the same files here, such as [`words/19.2/ko_kr.json`](https://explore.communitydragon.org/changes/tft/words/19.2/ko_kr.json) and [`words-of/ko_kr/champions/19_ahri`](https://explore.communitydragon.org/changes/tft/words-of/ko_kr/champions/19_ahri). New things have their `key` there too.
+- A change and a new thing have two more fields each:
+
+<!-- check https://explore.communitydragon.org/changes/tft/19.2.json numbers[].entries[].parts[].changes[] -->
+
+| Field of a change | Meaning |
+| --- | --- |
+| `per` | What several numbers are for: `star` for one, two and three stars, or `units` for how many champions of a trait there are |
+| `units` | These numbers of champions, such as `[2, 4, 6]` |
+
+<!-- check https://explore.communitydragon.org/changes/tft/19.1.json new[].list[] -->
+
+| Field of a new thing | Meaning |
+| --- | --- |
+| `key` | The name of its file in `history/` |
+| `cost` | What a new champion costs in gold |
+
+`champions.json` is a list:
 
 <!-- check https://explore.communitydragon.org/changes/tft/champions.json [] -->
 
@@ -229,20 +302,26 @@ These three have the same files under their own names. The pages are [VALORANT](
 
 There is no `pbe.json` and no list of files. The words in `kind` are mostly the names of the finished files of [VALORANT](../games/valorant-agents.md), [2XKO](../games/2xko-fighters.md) and [Runeterra](../games/runeterra-cards.md), and `key` is the `id` in them. Runeterra has two more: `created` for cards that other cards create, and `foes` for the powers of opponents.
 
-<!-- check https://explore.communitydragon.org/changes/2xko/1.1.3.json new[].list[] -->
+<!-- check https://explore.communitydragon.org/changes/2xko/1.0.1.json new[].list[] -->
 
-| Field | Type | Meaning |
+| Field of a new thing | Type | Meaning |
 | --- | --- | --- |
 | `id` | number | Only its place in the list. Use the `key` |
 | `key` | string | The `id` in the finished files |
 | `name` | object | `en` and `zh`. For 2XKO `zh` is Traditional Chinese, the only one the game has |
 | `picture` | string, optional | Path below the folder of the version on `https://static.communitydragon.org/`, such as `lor/7.11.16/` |
 | `about` | object, optional | What it belongs to, in `en` and `zh`: the weapon of a skin, the fighter of a taunt, the region of a card |
-| `count` | number, optional | How many look the same, such as copies of a card |
+| `pictureOf` | string, optional | The version that has the picture, when this one does not |
 
-- `pictureOf` is there when this version does not have the picture. It names the version that does.
-- `gone` counts what was taken out, and `removed` lists it with the same fields.
-- A part with `fate` is itself `added` or `removed`, such as a move that a fighter got.
+What is changed has some of these fields too, `about` and `pictureOf` with the same meaning. A part has two more:
+
+<!-- check https://explore.communitydragon.org/changes/2xko/1.1.3.json numbers[].entries[].parts[] -->
+
+| Field of a part | Meaning |
+| --- | --- |
+| `key` | The `id` of the ability, move or star in the finished files |
+| `fate` | `added` or `removed` when the part itself is new or gone, such as a move that a fighter got |
+
 - `what` is `text` or `name` most of the time. Runeterra's cards also have `mana`, `attack`, `health`, `keywords`, `tribes`, `rarity` and `levelUp`.
 - VALORANT's damage and prices are not in the files we have, so a change of only those is not here.
 

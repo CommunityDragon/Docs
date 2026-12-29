@@ -153,8 +153,8 @@ fill("造成@QDamage@物理伤害，边缘命中造成@QEdgeDamage@", q, at);
 
 | 文件 | 内容 |
 | --- | --- |
-| [`cdragon/texts/lol/zh_cn.json`](https://raw.communitydragon.org/latest/cdragon/texts/lol/zh_cn.json) | 英雄联盟，约 33 MB |
-| [`cdragon/texts/tft/zh_cn.json`](https://raw.communitydragon.org/latest/cdragon/texts/tft/zh_cn.json) | 云顶之弈，约 25 MB |
+| [`cdragon/texts/lol/zh_cn.json`](https://raw.communitydragon.org/latest/cdragon/texts/lol/zh_cn.json) | 英雄联盟的全部文本，约 33 MB |
+| [`cdragon/texts/tft/zh_cn.json`](https://raw.communitydragon.org/latest/cdragon/texts/tft/zh_cn.json) | 云顶之弈的全部文本，约 25 MB |
 
 换语言或版本时只改对应的部分：`14.1/cdragon/texts/lol/en_us.json`。14.14 及以前，两个游戏共用一张表，所以这两个文件内容相同。
 
@@ -169,6 +169,11 @@ fill("造成@QDamage@物理伤害，边缘命中造成@QEdgeDamage@", q, at);
   "version": 5
 }
 ```
+
+| 字段 | 含义 |
+| --- | --- |
+| `entries` | 所有文本，以键查找 |
+| `version` | 游戏自己的文本格式的版本 |
 
 bin 文件在 `mClientData.mTooltipData.mLocKeys` 里写明使用哪些文本，例如 `"keyTooltip": "Spell_AatroxQ_Tooltip"`。把键转成小写再查找。如果找不到，说明这个名称还没有被还原，它是以 `{00003bb5e4}` 这样的[哈希值](../hashes.md#文本键)保存的。
 
@@ -187,6 +192,15 @@ bin 文件在 `mClientData.mTooltipData.mLocKeys` 里写明使用哪些文本，
   "removed": {}
 }
 ```
+
+<!-- check cdragon/texts/changes/lol/zh_cn.json . -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `from`、`to` | string | 对比的两个版本 |
+| `added` | object | 新增的文本，以键查找 |
+| `changed` | object | 每个键改动前后的文本：`from` 和 `to` |
+| `removed` | object | 已经删除的文本 |
 
 没有名称的文本以哈希值列出。14.15 换了存储方式，无法完整比较：那个版本不列出删除的文本，也不列出没有名称的新文本。
 

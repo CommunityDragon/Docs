@@ -49,9 +49,17 @@ skins.filter(({ theme }) => theme === oni.theme).length; // “般若假面”�
 
 每个文件都是一个对象，包含版本号 `version` 和列表。每个版本、每种语言都有全部字段，游戏里没有的内容是 `[]`、`""` 或 `null`。
 
-`id` 是游戏内部的名称，全部小写。它在所有语言里相同，在版本之间几乎不会改变，文件之间用它互相引用。很多是内部代号：`wushu` 就是捷风。全部代号见[内部代号](valorant.md#内部代号)。
+这些字段在所有文件里含义相同：
 
-`asset` 是它在游戏里的位置，和 [valorant-api.com](https://valorant-api.com/) 的 `assetPath` 相同，可以用来把两边的数据对应起来。比较之前请先把两者都转成小写。
+| 字段 | 含义 |
+| --- | --- |
+| `version` | 文件对应的游戏版本 |
+| `id` | 游戏内部的名称，全部小写，所有语言相同。文件之间用它互相引用 |
+| `name`、`description` | 有翻译 |
+| `asset` | 在游戏里的位置，和 [valorant-api.com](https://valorant-api.com/) 的 `assetPath` 相同。比较之前请先把两者都转成小写 |
+| `picture`、`icon` | [图片](#图片)的路径 |
+
+`id` 在版本之间几乎不会改变。很多是内部代号：`wushu` 就是捷风。全部代号见[内部代号](valorant.md#内部代号)。
 
 > [!NOTE]
 > 从 `11.02` 起的版本才有图片。更早的版本里，图片字段是 `null`。
@@ -70,7 +78,7 @@ skins.filter(({ theme }) => theme === oni.theme).length; // “般若假面”�
 | `description` | string | 人物介绍 |
 | `role` | object | 定位：`id`（`duelist`、`initiator`、`sentinel` 或 `controller`）、`name`、`description` 和 `icon` |
 | `portraits` | object | 四张图片的路径：`full`（全身）、`icon`（头像）、`minimap`（小地图）和 `killfeed`（击败提示） |
-| `abilities` | object[] | 技能，见下一个表格 |
+| `abilities` | object[] | 四个或五个技能，见下一个表格 |
 
 <!-- check https://static.communitydragon.org/val/latest/cdragon/agents/zh_cn.json agents[].abilities[] -->
 
@@ -91,7 +99,8 @@ skins.filter(({ theme }) => theme === oni.theme).length; // “般若假面”�
 | `id`、`name`、`asset` | string | |
 | `class` | object | 类别：`id`（`sidearm`、`smg`、`shotgun`、`rifle`、`sniper`、`heavy` 或 `melee`）和 `name` |
 | `skin` | string | 武器自带皮肤的 `id` |
-| `picture`、`icon` | string | 彩色图片和白色小图标 |
+| `picture` | string | 武器的彩色图片 |
+| `icon` | string | 白色小图标 |
 
 ## 皮肤
 
@@ -164,7 +173,8 @@ skins.filter(({ theme }) => theme === oni.theme).length; // “般若假面”�
 | `id`、`name`、`asset` | string | |
 | `coordinates` | string | 加载画面上的坐标，小型地图为空 |
 | `picture` | string, null | 加载画面 |
-| `background`、`preview` | string, null | 大厅背景，以及列表里用的窄图 |
+| `background` | string, null | 大厅背景 |
+| `preview` | string, null | 列表里用的窄图 |
 | `minimap` | string, null | 小地图 |
 
 列表里有全部地图，也包括团队乱斗等模式的地图。
@@ -185,16 +195,25 @@ skins.filter(({ theme }) => theme === oni.theme).length; // “般若假面”�
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
-| `id`、`name` | string | 例如 `gold_2` |
+| `id` | string | 例如 `gold_2` |
+| `name` | string | 有翻译 |
 | `number` | number | 游戏使用的编号，未定级是 0，源能战魂是 27。没有 1 和 2 |
 | `picture` | string | |
-| `up`、`down` | string, null | 幕段位徽章里的三角形。未定级没有 |
+| `up`、`down` | string, null | 幕段位徽章里朝上或朝下的三角形。未定级没有 |
 
 `5.00` 之前没有超凡，源能战魂是 24。
 
 ## 品质、护甲和货币
 
-都有 `id`、`name` 和 `asset`。品质和护甲有 `icon`，护甲有 `description`，货币有 `picture`。只有 `9.03` 以及 `10.04` 起的版本有品质的名称，其他版本里这个列表是空的。
+都有 `id`、`name` 和 `asset`。其他字段：
+
+| 文件 | 字段 | 含义 |
+| --- | --- | --- |
+| `tiers`、`shields` | `icon` | |
+| `shields` | `description` | 护甲的作用 |
+| `currencies` | `picture` | |
+
+只有 `9.03` 以及 `10.04` 起的版本有品质的名称，其他版本里这个列表是空的。
 
 ## 名称
 

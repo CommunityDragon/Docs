@@ -14,7 +14,11 @@ The first word is the file: `v1/...` is in the client data folder (`zh_cn` for
 the pages in zh-CN, `default` for the others), anything else is a path in the
 patch folder, and a full address works too. The second is the place in the
 file: `.` is the file itself, `[]` every entry of a list, `{}` every value of an
-object, so `styles[].slots[]` is each slot of each style.
+object, so `styles[].slots[]` is each slot of each style. In a table without a
+column for the type, only the names are checked.
+
+The same tables are the comments of the types in types/. After a change in one,
+run scripts/make_types.py.
 """
 import gzip
 import json
@@ -43,6 +47,9 @@ PREFIXES = {
     "https://explore.communitydragon.org/changes/tft/",
     "https://d28xe8vt774jo5.cloudfront.net/",
 }
+
+# Files of this repository.
+TYPE_FILES = "https://static.communitydragon.org/types/"
 
 problems = []
 
@@ -175,6 +182,12 @@ def check_table(page, file, place, rows, load):
     documented = set()
     for row in rows:
         cells = [cell.strip() for cell in re.split(r"(?<!\\)\|", row)[1:-1]]
+        if len(cells) == 2:
+            for field in re.findall(r"`([^`]+)`", cells[0]):
+                documented.add(field)
+                if not any(field in entry for entry in entries):
+                    problem(page, f"{name}: `{field}` does not exist")
+            continue
         declared = {word.strip() for word in cells[1].split(",")}
         optional = "optional" in declared
         declared.discard("optional")
@@ -186,12 +199,16 @@ def check_table(page, file, place, rows, load):
             if not values:
                 problem(page, f"{name}: `{field}` does not exist")
                 continue
-            if optional != (len(values) < len(entries)):
+            if optional and len(values) == len(entries):
+                print(f"  note: {page.relative_to(ROOT)}: {name}: `{field}` is never missing today")
+            elif not optional and len(values) < len(entries):
                 problem(page, f"{name}: `{field}` is in {len(values)} of {len(entries)} entries")
             seen = {type_of(value) for value in values}
             if seen - {"array"} and any(kind.endswith("[]") for kind in declared):
                 seen.discard("array")  # an empty list next to filled ones
-            if seen != declared:
+            if declared - seen == {"null"}:
+                print(f"  note: {page.relative_to(ROOT)}: {name}: `{field}` is never null today")
+            elif seen != declared:
                 problem(page, f"{name}: `{field}` is {sorted(seen)}, the page says {cells[1]}")
     missing = {field for entry in entries for field in entry} - documented
     if missing:
@@ -233,6 +250,8 @@ def check_links():
     print(f"{len(where)} addresses")
 
     def status_of(url):
+        if url.startswith(TYPE_FILES):
+            return 200 if (ROOT / "types" / url[len(TYPE_FILES):]).exists() else "not in types/:"
         # Folders and pages do not all answer HEAD, so those are fetched.
         big_file = re.search(r"\.\w{2,5}$", urllib.parse.urlsplit(url).path)
         return request(url, "HEAD" if big_file else "GET")[0]

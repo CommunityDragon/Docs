@@ -56,16 +56,20 @@ base + ahri.abilities[1].icon; // 图标
 
 ## 基础属性
 
-`stats` 里是 1 级时的数值；每级增加的数值在同名加 `PerLevel` 的字段里：`health` 和 `healthPerLevel`。不随等级增长的属性没有第二个数。
+`stats` 里是 1 级时的数值；每级增加的数值在同名加 `PerLevel` 的字段里。
+
+<!-- check cdragon/champions/zh_cn.json champions[].stats -->
 
 | 属性 | 说明 |
 | --- | --- |
-| `health`, `mana` | 生命值，以及资源条的长度（不管是哪种资源） |
+| `health`, `attackDamage`, `armor`, `magicResist`, `moveSpeed`, `attackRange` | 生命值、攻击力、护甲、魔法抗性、移动速度、攻击距离，和游戏里显示的一样 |
+| `mana` | 资源条的长度，不管是哪种资源 |
 | `healthRegen`, `manaRegen` | **每秒**回复。游戏里显示的是每 5 秒 |
-| `attackDamage`, `armor`, `magicResist`, `moveSpeed`, `attackRange` | 攻击力、护甲、魔法抗性、移动速度、攻击距离，和游戏里显示的一样 |
-| `attackSpeed`, `attackSpeedRatio` | 每秒攻击次数。额外攻击速度乘以后面这个系数 |
-| `attackSpeedPerLevel` | 百分比 |
+| `attackSpeed` | 每秒攻击次数 |
+| `attackSpeedRatio` | 额外攻击速度要乘以这个系数 |
 | `critDamage` | `2` 表示两倍伤害 |
+| `healthPerLevel`, `manaPerLevel`, `healthRegenPerLevel`, `manaRegenPerLevel`, `attackDamagePerLevel`, `armorPerLevel`, `magicResistPerLevel` | 每级增加多少。不随等级增长的属性没有这个字段 |
+| `attackSpeedPerLevel` | 每级增加多少，单位是百分比 |
 
 属性不是均匀增长的。`n` 级时的数值是 `基础 + 每级 × (n − 1) × (0.7025 + 0.0175 × (n − 1))`。
 
@@ -77,7 +81,8 @@ base + ahri.abilities[1].icon; // 图标
 | --- | --- | --- |
 | `slot` | string | `P`（被动）、`Q`、`W`、`E` 或 `R` |
 | `spell` | string | 技能在 [bin 文件](../binfile.md)里的名称 |
-| `name`, `description` | string | 有翻译。`description` 带数值 |
+| `name` | string | 有翻译 |
+| `description` | string | 带数值的描述，有翻译 |
 | `summary` | string, optional | 一两句不带数值的简介，有翻译 |
 | `details` | string, optional | 按住 Shift 时游戏多显示的内容 |
 | `markup` | string, optional | 保留游戏标签的 `description`，例如 `<magicDamage>`，可以用来上色；[每个数值](#描述里的数值)外面也有一个标签 |
@@ -85,8 +90,9 @@ base + ahri.abilities[1].icon; // 图标
 | `ranks` | number | 有几级，被动是 1 |
 | `cooldown`, `cost`, `range` | number[], optional | 每级的冷却时间、消耗、施法距离。没有时不出现 |
 | `costText` | string, optional | “55/65/75/85/95 法力” |
-| `charges`, `recharge` | number[], optional | 最多储存几次，以及充能一次的秒数 |
-| `levelUp` | object[], optional | 升级技能时游戏列出的内容：`name` 和 `text` |
+| `charges` | number[], optional | 每级最多储存几次 |
+| `recharge` | number[], optional | 每级充能一次需要的秒数 |
+| `levelUp` | object[], optional | 升级技能时游戏列出的内容：`name`（“伤害”）和 `text`（“35/60/85/110/135”） |
 | `values` | object, optional | 技能所有带名称的数值，按等级 |
 | `formulas` | object, optional | 描述背后的计算公式，见下文 |
 | `modes` | object, optional | 各个模式里的不同之处：`ARAM`（极地大乱斗）、`CHERRY`（斗魂竞技场）、`KIWI`（海克斯大乱斗）、`SWIFTPLAY`、`URF`。每个模式只列出有变化的 `values` 和 `formulas`，描述不同时还有 `description` 和 `markup` |
@@ -117,14 +123,23 @@ at(ahri.abilities[1].cooldown, 3); // 7
 
 每个部分是一个数，乘以 `by` 里的属性。阿狸的 Q 在 5 级、有 200 法术强度时是 135 + 0.5 × 200 = 235。
 
-| 字段 | 含义 |
-| --- | --- |
-| `values` | 技能每级的数 |
-| `levels` | 随英雄等级增长时代替 `values`：18 个数，对应 1 到 18 级 |
-| `ranksAndLevels` | 两者都有时代替 `values`：技能每级一个列表，各有 18 个数 |
-| `by` | 这个数要乘以什么。没有时直接相加 |
-| `text` | 这一部分在描述的括号里的写法。只有带 `by` 的部分才有 |
-| `percent`（在公式上） | `true` 表示游戏把结果显示成百分比：0.25 就是 25% |
+<!-- check cdragon/champions/zh_cn.json champions[].abilities[].formulas{} -->
+
+| 公式的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `text` | string | 结果在描述里的写法，有翻译 |
+| `parts` | object[] | 要相加的各个部分，见下一个表格。结果总是 0 时为空 |
+| `percent` | boolean, optional | `true` 表示游戏把结果显示成百分比：0.25 就是 25% |
+
+<!-- check cdragon/champions/zh_cn.json champions[].abilities[].formulas{}.parts[] -->
+
+| 每个部分的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `values` | number[], optional | 技能每级的数 |
+| `levels` | number[], optional | 随英雄等级增长时代替 `values`：18 个数，对应 1 到 18 级 |
+| `ranksAndLevels` | number[][], optional | 两者都有时代替 `values`：技能每级一个列表，各有 18 个数 |
+| `by` | string, optional | 这个数要乘以什么。没有时直接相加 |
+| `text` | string, optional | 这一部分在描述的括号里的写法，有翻译。只有带 `by` 的部分才有 |
 
 `by` 可能是：`ap` 法术强度、`ad` 攻击力、`health` 最大生命值、`mana` 最大法力值、`armor` 护甲、`magic resist` 魔法抗性、`attack speed` 攻击速度、`move speed` 移动速度、`crit chance` 暴击几率、`crit damage` 暴击伤害、`lethality` 穿甲、`magic penetration` 法术穿透、`ability haste` 技能急速、`life steal` 生命偷取、`current health` 当前生命值、`missing health` 已损失生命值，以及少数罕见的属性。
 

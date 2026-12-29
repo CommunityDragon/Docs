@@ -51,7 +51,21 @@ const card = cards.find(({ id }) => id === jinx.card);
 new URL(card.picture, base).href;      // 卡图
 ```
 
-每个文件都是一个对象，包含版本号 `version` 和列表。每一项都有 `id`，所有语言相同，文件之间用它互相引用。卡牌、圣物、能力和道具的 `id` 是拳头自己的代码，例如 `01PZ040` 和 `R0153`，所以和卡组代码、Riot API 一致。没有代码的能力用它在游戏里的文件名。
+每个文件都是一个对象，包含版本号 `version` 和列表。这些字段在所有文件里含义相同：
+
+| 字段 | 含义 |
+| --- | --- |
+| `version` | 文件对应的游戏版本 |
+| `id` | 所有语言相同，文件之间用它互相引用 |
+| `name` | 有翻译 |
+| `regions` | 阵营的 `id` |
+| `powers` | 获得的能力的 `id` |
+| `items` | 装到卡牌上的道具：`card` 和 `item`。不限定某张卡牌时，`card` 为 `null` |
+| `associatedCards` | 它生成、召唤或变成的卡牌的 `id` |
+| `isListed` | 玩家能在游戏的列表里看到 |
+| `picture`、`icon` | [图片](#图片)的路径 |
+
+卡牌、圣物、能力和道具的 `id` 是拳头自己的代码，例如 `01PZ040` 和 `R0153`，所以和卡组代码、Riot API 一致。没有代码的能力用它在游戏里的文件名。
 
 每个版本都有全部字段。旧版本里还没有的内容是 `[]`、`""`、`0` 或 `null`。
 
@@ -77,13 +91,15 @@ new URL(card.picture, base).href;      // 卡图
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
-| `id`, `name` | string | 卡牌代码，以及翻译后的名称 |
+| `id` | string | 卡牌代码 |
+| `name` | string | |
 | `type` | string, null | `unit`（单位）、`spell`（法术）、`ability`（技能）、`landmark`（地标）、`equipment`（装备）或 `trap`（陷阱）。有两项不是真正的卡牌，为 `null` |
 | `rarity` | string, null | `common`、`rare`、`epic` 或 `champion`。许多无法收集的卡牌为 `null` |
-| `isChampion`, `isCollectible` | boolean | 由其他卡牌生成的卡牌无法收集，例如英雄的二级形态 |
+| `isChampion` | boolean | 是否为英雄，每个等级的形态都算 |
+| `isCollectible` | boolean | 由其他卡牌生成的卡牌为 `false`，例如英雄的二级形态 |
 | `cost`, `attack`, `health` | number | 费用、攻击力和生命值 |
 | `speed` | string, null | 法术的速度：`burst`、`focus`、`fast` 或 `slow` |
-| `regions` | string[] | 阵营的 `id` |
+| `regions` | string[] | 所属阵营的 `id` |
 | `set` | string, null | 系列的 `id` |
 | `formats` | string[] | 赛制：`Standard`、`Eternal` 等 |
 | `keywords` | string[] | 关键词的 `id` |
@@ -93,7 +109,7 @@ new URL(card.picture, base).href;      // 卡图
 | `levelUp` | object, null | 英雄的升级条件，字段同样是这三个 |
 | `flavor` | string | 卡牌上的背景文字 |
 | `values` | object | 说明里的数值，以游戏里的名称为键 |
-| `associatedCards` | string[] | 它生成、召唤或变成的卡牌 |
+| `associatedCards` | string[] | |
 | `alternateCards` | string[] | 同一张卡牌的其他版本 |
 | `baseCard` | string, null | 原本的卡牌 |
 | `championSpell` | string, null | 英雄的专属法术 |
@@ -107,15 +123,42 @@ new URL(card.picture, base).href;      // 卡图
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
-| `id`, `name` | string | `id` 是游戏内部的名称，例如 Quick Attack 是 `QuickStrike` |
+| `id` | string | 游戏内部的名称，例如 Quick Attack 是 `QuickStrike` |
+| `name` | string | |
 | `kind` | string | `keyword` 是卡牌可以拥有的关键词，`term` 是其他有解释的词 |
 | `description`, `markup` | string | [说明](#说明) |
 | `live` | array | |
 | `icon` | string, null | |
 
-## 阵营和系列
+## 阵营、系列和词语
 
-两者都有 `id`、`name` 和 `icon`。玩家能看到的，`isListed` 为 `true`。阵营还有缩写 `abbreviation`（`PZ`）、颜色 `color` 和灰色图标 `greyIcon`，系列还有编号 `code`（`03`）。
+<!-- check https://static.communitydragon.org/lor/latest/cdragon/regions/zh_cn.json regions[] -->
+
+| 阵营的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id`, `name` | string | |
+| `abbreviation` | string | 缩写，例如 `PZ` |
+| `color` | string, null | 颜色，例如 `#e57021` |
+| `isListed` | boolean | |
+| `icon` | string, null | 彩色图标 |
+| `greyIcon` | string | 灰色图标 |
+
+<!-- check https://static.communitydragon.org/lor/latest/cdragon/sets/zh_cn.json sets[] -->
+
+| 系列的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id`, `name` | string | |
+| `code` | string | 编号，例如 `03`，也就是其中卡牌代码的前两位 |
+| `isListed` | boolean | |
+| `icon` | string, null | |
+
+<!-- check https://static.communitydragon.org/lor/latest/cdragon/words/zh_cn.json words[] -->
+
+| 词语的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `kind` | string | `types`（卡牌类型）、`rarities`（稀有度）、`subtypes`（种族）、`formats`（赛制）、`playStyles`（玩法风格）或 `difficulties`（难度） |
+| `id` | string | 其他文件里的写法，例如 `Yordle` |
+| `name` | string | |
 
 ## 英雄
 
@@ -123,7 +166,9 @@ new URL(card.picture, base).href;      // 卡图
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
-| `id`, `name`, `title`, `lore` | string | |
+| `id`, `name` | string | |
+| `title` | string | 英雄的称号，有翻译 |
+| `lore` | string | 英雄的介绍 |
 | `card` | string | 英雄卡牌的 `id` |
 | `regions` | string[] | |
 | `difficulty` | number | 1 到 3 |
@@ -132,7 +177,8 @@ new URL(card.picture, base).href;      // 卡图
 | `starPowers` | object[] | 带编号的星，见下表 |
 | `constellation` | object[] | 所有的星，以及它们之间的路线和价格 |
 | `levels` | object[] | 每一级的奖励 |
-| `picture`, `background` | string | 卡图，以及星座后面的背景图 |
+| `picture` | string | 卡图 |
+| `background` | string | 星座后面的背景图 |
 
 <!-- check https://static.communitydragon.org/lor/latest/cdragon/champions/zh_cn.json champions[].starPowers[] -->
 
@@ -141,8 +187,8 @@ new URL(card.picture, base).href;      // 卡图
 | `star` | number | 第一颗是 1 |
 | `name`, `description`, `markup` | string | [说明](#说明) |
 | `live` | array | |
-| `powers` | string[] | 获得的能力的 `id` |
-| `items` | array | 装到卡牌上的道具，见下表 |
+| `powers` | string[] | |
+| `items` | array | |
 
 <!-- check https://static.communitydragon.org/lor/latest/cdragon/champions/zh_cn.json champions[].constellation[] -->
 
@@ -156,13 +202,13 @@ new URL(card.picture, base).href;      // 卡图
 | `name`, `description`, `markup` | string | |
 | `live` | array | |
 | `powers` | string[] | |
-| `items` | object[] | 装到卡牌上的道具：`card` 和 `item`。不限定某张卡牌时，`card` 为 `null` |
+| `items` | object[] | |
 
 <!-- check https://static.communitydragon.org/lor/latest/cdragon/champions/zh_cn.json champions[].levels[] -->
 
 | 每一级的字段 | 类型 | 含义 |
 | --- | --- | --- |
-| `level` | number | |
+| `level` | number | 从 1 开始 |
 | `experience` | number | 从第一级到这一级需要的经验值 |
 | `name`, `description`, `markup` | string | |
 | `live` | array | |
@@ -179,17 +225,24 @@ new URL(card.picture, base).href;      // 卡图
 | --- | --- | --- |
 | `id`, `name` | string | |
 | `rarity` | string | `common`、`rare` 或 `epic` |
-| `isListed` | boolean | 游戏的列表里会显示 |
+| `isListed` | boolean | |
 | `description`, `markup` | string | [说明](#说明) |
 | `live` | array | |
 | `cost`, `attack`, `health` | number | 给卡牌增加的数值，`-1` 表示费用减少 |
 | `keywords` | string[] | 给卡牌的关键词 |
 | `cardTypes` | string[] | 适用的卡牌类型，没有限定时为空 |
 | `associatedCards` | string[] | |
-| `icon` | string | |
+| `icon` | string, null | |
 | `champions` | string[] | 专属于哪位英雄 |
 
-道具的字段相同，只有最后一个不同：`isPermanent` 为 `true` 时，是冒险结束后英雄仍然保留的强化。
+道具的字段相同，只是没有 `champions`。不同的有：
+
+<!-- check https://static.communitydragon.org/lor/latest/cdragon/items/zh_cn.json items[] -->
+
+| 道具的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `rarity` | string | `common`、`rare`、`epic` 或 `special` |
+| `isPermanent` | boolean | `true` 表示冒险结束后英雄仍然保留的强化 |
 
 ## 能力
 
@@ -200,7 +253,7 @@ new URL(card.picture, base).href;      // 卡图
 | `id`, `name` | string | |
 | `kind` | string, null | `champion`、`adventure`、`foe`（敌人）或 `relic`，根据它在游戏里的文件夹 |
 | `rarity` | string | `common`、`rare`、`epic`、`legendary` 或 `special` |
-| `isListed` | boolean | 游戏的列表里会显示 |
+| `isListed` | boolean | |
 | `description`, `markup` | string | [说明](#说明) |
 | `live` | string[] | |
 | `asYours` | object, null | 部分敌人的能力另有一段说明，用于你自己拥有它的时候（“你召唤……”，而不是“敌人召唤……”） |
@@ -244,7 +297,7 @@ new URL(card.picture, base).href;      // 卡图
 | --- | --- | --- |
 | `id`, `name`, `description` | string | |
 | `type` | string, null | `enemy`、`strongEnemy`、`miniboss`、`boss`、`healer`、`shop`、`treasure`、`special`、`reward`、`supportChampion` 或 `home` |
-| `rarity` | string | |
+| `rarity` | string | `common`、`rare`、`epic`、`legendary` 或 `special` |
 | `card` | string | 代表它的卡牌 |
 | `choices` | object[] | 可以做的选择：`name` 和 `description` |
 | `battles` | object[] | 敌方的情况，见下表 |
@@ -256,7 +309,7 @@ new URL(card.picture, base).href;      // 卡图
 | --- | --- | --- |
 | `level` | number | 冒险难度越高，使用的等级越高 |
 | `health`, `mana` | number, null | 敌方开始时的生命值和法力值 |
-| `powers` | string[] | |
+| `powers` | string[] | 敌方能力的 `id` |
 | `items` | object[] | 敌方卡牌上的道具：`card` 和 `item` |
 
 **敌方的牌组**和地图上的位置不在游戏文件里，只有拳头的服务器知道。
@@ -272,7 +325,7 @@ new URL(card.picture, base).href;      // 卡图
 | `name` | string | 有翻译时是中文 |
 | `english` | string, optional | 与译名不同时的英文名 |
 | `about` | string, optional | 英雄的称号、卡牌的阵营、圣物或能力所属的英雄，或冒险的首领 |
-| `tier` | string, optional | 稀有度 |
+| `tier` | string, optional | 稀有度：`common`、`rare`、`epic`、`champion`、`legendary` 或 `special` |
 | `icon` | string, optional | |
 
 用法和[英雄联盟的名称文件](../league/names.md)一样。

@@ -49,9 +49,17 @@ skins.filter(({ theme }) => theme === oni.theme).length; // how many Oni skins t
 
 Each file is an object with the `version` and the list. Every field is in every version and every language. What the game does not have is `[]`, `""` or `null`.
 
-The `id` is the game's own name for something, in small letters. It is the same in every language, almost never changes from one version to the next, and the files name each other by it. Many are code names: `wushu` is Jett. The [list of code names](valorant.md#code-names) has all of them.
+These fields mean the same in all of them:
 
-The `asset` is the place in the game. It is the `assetPath` of [valorant-api.com](https://valorant-api.com/), so you can join both, but write both in lower case first.
+| Field | Meaning |
+| --- | --- |
+| `version` | The version of the game that the file is from |
+| `id` | The game's own name for it, in small letters and the same in every language. The files name each other by it |
+| `name`, `description` | Translated |
+| `asset` | The place in the game. It is the `assetPath` of [valorant-api.com](https://valorant-api.com/), but write both in lower case before you compare them |
+| `picture`, `icon` | Path of a [picture](#pictures) |
+
+An `id` almost never changes from one version to the next. Many are code names: `wushu` is Jett. The [list of code names](valorant.md#code-names) has all of them.
 
 > [!NOTE]
 > We have pictures only from `11.02` on. In older versions the fields for pictures are `null`.
@@ -70,7 +78,7 @@ There are 18, written [as in League](../getting-started/locales.md): `ar_ae`, `d
 | `description` | string | Who they are |
 | `role` | object | `id` (`duelist`, `initiator`, `sentinel` or `controller`), `name`, `description` and `icon` |
 | `portraits` | object | Paths of four pictures: `full`, `icon`, `minimap` and `killfeed` |
-| `abilities` | object[] | See the next table |
+| `abilities` | object[] | Four or five, see the next table |
 
 <!-- check https://static.communitydragon.org/val/latest/cdragon/agents/en_us.json agents[].abilities[] -->
 
@@ -91,7 +99,8 @@ They are in the order of the shop.
 | `id`, `name`, `asset` | string | |
 | `class` | object | `id` (`sidearm`, `smg`, `shotgun`, `rifle`, `sniper`, `heavy` or `melee`) and `name` |
 | `skin` | string | The id of the skin it comes with |
-| `picture`, `icon` | string | The weapon in colour, and a small white one |
+| `picture` | string | The weapon in colour |
+| `icon` | string | A small white picture |
 
 ## Skins
 
@@ -104,8 +113,8 @@ They are in the order of the shop.
 | `theme` | string, null | The id of the skin line in `themes`. `null` for the skins the weapons come with |
 | `isStandard` | boolean | The one a weapon comes with |
 | `picture` | string | |
-| `levels` | object[] | See the next table |
-| `colours` | object[] | See the table after it |
+| `levels` | object[] | What you can upgrade, see the next table |
+| `colours` | object[] | The same skin in other colours, see the table after it |
 
 Every skin has at least one level and one colour. The first of each is the skin as it is, with the same name.
 
@@ -164,8 +173,9 @@ One card and one spray (`playercard_cnyear3` and `spray_cnyear3`) have a picture
 | `id`, `name`, `asset` | string | |
 | `coordinates` | string | As on the loading screen. Empty for the small maps |
 | `picture` | string, null | The loading screen |
-| `background`, `preview` | string, null | Behind the lobby, and a narrow one for lists |
-| `minimap` | string, null | |
+| `background` | string, null | The picture behind the lobby |
+| `preview` | string, null | A narrow picture for lists |
+| `minimap` | string, null | The map from above |
 
 All maps are in the list, those of Team Deathmatch and Skirmish too.
 
@@ -185,16 +195,25 @@ Modes that were only there for a while stay in the list as long as the game has 
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `id`, `name` | string | `gold_2`. The game writes the names in capitals |
+| `id` | string | `gold_2` |
+| `name` | string | Translated. The game writes it in capitals |
 | `number` | number | The number the game counts with, from 0 for Unranked to 27 for Radiant. 1 and 2 are not used |
 | `picture` | string | |
-| `up`, `down` | string, null | The triangles of an act rank. Unranked has none |
+| `up`, `down` | string, null | A triangle of an act rank that points up or down. Unranked has none |
 
 Before `5.00` there was no Ascendant, and Radiant was 24.
 
 ## Tiers, shields and currencies
 
-All have `id`, `name` and `asset`. Tiers and shields have an `icon`, shields a `description`, and currencies a `picture`. The tiers have names in `9.03` and since `10.04`. In the other versions that list is empty.
+All have `id`, `name` and `asset`. These are the other fields:
+
+| File | Field | Meaning |
+| --- | --- | --- |
+| `tiers`, `shields` | `icon` | |
+| `shields` | `description` | What it does |
+| `currencies` | `picture` | |
+
+The tiers have names in `9.03` and since `10.04`. In the other versions that list is empty.
 
 ## Names
 

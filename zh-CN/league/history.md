@@ -39,12 +39,12 @@ for (const { patch, data } of versions) {
 | `first` | string | 这种语言最早有数据的版本 |
 | `versions` | object[] | 每个有变化的版本一项，最新的在前 |
 
-<!-- check cdragon/history/champions/zh_cn/ahri.json versions[] -->
+<!-- check cdragon/history/augments/zh_cn/338.json versions[] -->
 
-| 字段 | 类型 | 含义 |
+| 每个版本的字段 | 类型 | 含义 |
 | --- | --- | --- |
 | `patch` | string | 从哪个版本开始是这样，一直到上面一项的版本为止 |
-| `data` | object | 当时的内容。那个版本没有它时是 `null`，例如被移除的装备 |
+| `data` | object, null | 当时的内容。那个版本没有它时是 `null`，例如被移除的装备 |
 
 列表里没有的版本就是没有变化。如果最后一项的版本不是 `first`，说明它是在那个版本加入的。
 
@@ -60,7 +60,13 @@ for (const { patch, data } of versions) {
 | 符文 | `name`、`description` 和 `details` |
 | 强化符文 | `name`、`rarity`、`description` 和 `details` |
 
-`parts` 只有这里有：合成它的装备名称，因为旧的合成路线里可能有已经移除的装备。
+有一个字段只有这里有：
+
+<!-- check cdragon/history/items/zh_cn/3078.json versions[].data -->
+
+| 装备的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `parts` | string[], optional | 合成它的装备的名称。用名称而不用 id，是因为旧的合成路线里可能有已经移除的装备 |
 
 ## 注意事项
 

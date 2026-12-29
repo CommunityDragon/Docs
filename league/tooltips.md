@@ -153,8 +153,8 @@ CommunityDragon keeps all texts of the game at the same address for every patch 
 
 | File | Holds |
 | --- | --- |
-| [`cdragon/texts/lol/en_us.json`](https://raw.communitydragon.org/latest/cdragon/texts/lol/en_us.json) | League, about 33 MB |
-| [`cdragon/texts/tft/en_us.json`](https://raw.communitydragon.org/latest/cdragon/texts/tft/en_us.json) | TFT, about 25 MB |
+| [`cdragon/texts/lol/en_us.json`](https://raw.communitydragon.org/latest/cdragon/texts/lol/en_us.json) | All texts of League, about 33 MB |
+| [`cdragon/texts/tft/en_us.json`](https://raw.communitydragon.org/latest/cdragon/texts/tft/en_us.json) | All texts of TFT, about 25 MB |
 
 For another language or patch change only that part: `14.1/cdragon/texts/lol/de_de.json`. Up to 14.14 the game had one table for both, so the two files are the same there.
 
@@ -169,6 +169,11 @@ The texts are in `entries`, with keys in lower case:
   "version": 5
 }
 ```
+
+| Field | Meaning |
+| --- | --- |
+| `entries` | Every text by its key |
+| `version` | The version of the game's own text format |
 
 A bin file names its texts in `mClientData.mTooltipData.mLocKeys`, for example `"keyTooltip": "Spell_AatroxQ_Tooltip"`. Make the key lower case and look it up. If it is not there, its name is not known yet and it is stored as a [hash](../hashes.md#text-keys) such as `{00003bb5e4}`.
 
@@ -187,6 +192,15 @@ The game stores only hashes. These files have all names that are known today, fo
   "removed": {}
 }
 ```
+
+<!-- check cdragon/texts/changes/lol/en_us.json . -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `from`, `to` | string | The two patches that are compared |
+| `added` | object | New texts by their key |
+| `changed` | object | For each key the text before and after: `from` and `to` |
+| `removed` | object | Texts that are gone |
 
 Texts without a name are in there under their hash. Riot stores the texts in another way since 14.15, so that patch cannot be compared fully: it lists no removed texts, and no new ones without a name.
 
