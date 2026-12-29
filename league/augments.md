@@ -11,7 +11,7 @@ Augments are the upgrades of Arena and ARAM: Mayhem. (For TFT's augments, see [T
 | File | What it holds |
 | --- | --- |
 | [`v1/cherry-augments.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json) | Every augment of every mode: name, rarity, icon. No descriptions |
-| [`cdragon/augments/{language}.json`](https://raw.communitydragon.org/latest/cdragon/augments/en_us.json) | The augments of Arena **and** Mayhem with finished texts, numbers, rarity and icons. Newest patch and `pbe` |
+| [`cdragon/augments/{language}.json`](https://raw.communitydragon.org/latest/cdragon/augments/en_us.json) | The augments of Arena **and** Mayhem with finished texts, numbers, rarity and icons. For every patch since `13.14` |
 | [`cdragon/arena/{language}.json`](https://raw.communitydragon.org/latest/cdragon/arena/en_us.json) | The Arena augments with description, tooltip and numbers |
 | [`v1/augment-lists.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/augment-lists.json) | Which augments of the shared pool each mode uses |
 
@@ -50,6 +50,9 @@ The small icons are white shapes on a transparent background, so give them a dar
 CommunityDragon builds this file. It has one key, `augments`, with the 225 augments that are switched on in Arena at 16.24. There is one file for each [language](../getting-started/locales.md); English is `en_us`.
 
 `augment-lists.json` names 57 more augments for `CHERRY`. They are not in this file.
+
+> [!WARNING]
+> In old patches the names in this file are wrong. From `13.14` to `14.14` `name` is a key, such as `Cherry_Typhoon_Name`, and in `14.18` and from `14.22` to `15.1` about a dozen are pieces of other texts. `cdragon/augments` has the right names for all of them, with the same ids.
 
 <!-- check cdragon/arena/en_us.json augments[] -->
 

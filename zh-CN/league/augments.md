@@ -11,7 +11,7 @@ order: 7
 | 文件 | 内容 |
 | --- | --- |
 | [`v1/cherry-augments.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/cherry-augments.json) | 所有模式的全部强化符文：名称、稀有度、图标。没有描述 |
-| [`cdragon/augments/{language}.json`](https://raw.communitydragon.org/latest/cdragon/augments/zh_cn.json) | 斗魂竞技场**和**海克斯大乱斗的强化符文，带数值的完整说明、稀有度和图标。只有最新版本和 `pbe` |
+| [`cdragon/augments/{language}.json`](https://raw.communitydragon.org/latest/cdragon/augments/zh_cn.json) | 斗魂竞技场**和**海克斯大乱斗的强化符文，带数值的完整说明、稀有度和图标。从 `13.14` 起的每个版本都有 |
 | [`cdragon/arena/{language}.json`](https://raw.communitydragon.org/latest/cdragon/arena/zh_cn.json) | 斗魂竞技场的强化符文，带描述和数值 |
 | [`v1/augment-lists.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/augment-lists.json) | 各个模式使用公用强化符文里的哪些 |
 
@@ -49,6 +49,9 @@ augments.find((augment) => augment.alias === "Typhoon").description; // 带数�
 这个文件由 CommunityDragon 生成。它只有一个键 `augments`，里面是 16.24 在斗魂竞技场中启用的 225 个强化符文。每种[语言](../getting-started/locales.md)一个文件，简体中文是 `zh_cn`。
 
 `augment-lists.json` 的 `CHERRY` 列表里还有另外 57 个强化符文，不在这个文件里。
+
+> [!WARNING]
+> 旧版本里，这个文件的名称是错的。从 `13.14` 到 `14.14`，`name` 是 `Cherry_Typhoon_Name` 这样的代号；在 `14.18`，以及从 `14.22` 到 `15.1`，有十几个名称是其他文本的片段。`cdragon/augments` 里的名称都是对的，id 也相同。
 
 <!-- check cdragon/arena/zh_cn.json augments[] -->
 
