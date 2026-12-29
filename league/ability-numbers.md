@@ -12,10 +12,10 @@ The client's texts have placeholders where the numbers belong. These files have 
 Ahri throws then pulls back her orb, dealing 35/60/85/110/135 (+50% AP) magic damage on the way out …
 ```
 
-CommunityDragon makes them from the game files for the newest patch and for `pbe`, a few minutes after each export. There are such files for [items, runes and augments](item-numbers.md) too.
+CommunityDragon makes them from the game files for every patch since 11.1 of January 2021 and for `pbe`, a few minutes after each export. There are such files for [items, runes and augments](item-numbers.md) too.
 
 > [!TIP]
-> To look something up, open [Champions and items](https://explore.communitydragon.org/lol/latest/?view=numbers) on explore. Pick a champion, a level and items, and every text shows what it comes to. It is made with these files.
+> To look something up, open [Champions and items](https://explore.communitydragon.org/lol/latest/?view=numbers) on explore. Pick a champion, a level and items, and every text shows what it comes to. Choose an older patch to compare with, and it shows [what is different since then](https://explore.communitydragon.org/lol/latest/?view=numbers&champion=ahri&since=14.1). It is made with these files.
 
 | File | What it holds |
 | --- | --- |
@@ -32,6 +32,8 @@ ahri.abilities[1].description; // "Ahri throws then pulls back her orb, dealing 
 ahri.abilities[1].cooldown;    // [7]
 base + ahri.abilities[1].icon; // the picture
 ```
+
+Put a patch in the place of `latest` for the numbers of that time: `14.1/cdragon/champions/en_us/ahri.json`. The fields are the same in every patch, and stats have today's names. Arabic starts with 13.20 and Indonesian with 15.1.
 
 ## A champion
 
@@ -162,6 +164,6 @@ Q.markup.replace(/<number of="([^"]+)"[^>]*>([^<]*)<\/number>/g, (tag, name, tex
 
 ## Where the numbers come from
 
-They are worked out from the champion's bin file, the way [Tooltips](tooltips.md) describes. Use that page if you need an older patch, or something these files do not have. A condition such as "while empowered" is in the text and not in the formula.
+They are worked out from the champion's bin file, the way [Tooltips](tooltips.md) describes. Use that page if you need a patch before 11.1, or something these files do not have. A condition such as "while empowered" is in the text and not in the formula.
 
 If a number is wrong, tell us on [Discord](https://discord.gg/rZQwuek).

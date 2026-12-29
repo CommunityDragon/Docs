@@ -18,7 +18,7 @@ After using an Ability, your next Attack deals 200% base AD bonus physical damag
 | [`cdragon/runes/{language}.json`](https://raw.communitydragon.org/latest/cdragon/runes/en_us.json) | `{ "runes": [ … ] }`: runes and stat shards |
 | [`cdragon/augments/{language}.json`](https://raw.communitydragon.org/latest/cdragon/augments/en_us.json) | `{ "augments": [ … ] }`: augments of Arena and ARAM: Mayhem |
 
-They exist for the newest patch and for `pbe`. The [languages](../getting-started/locales.md) are the same as elsewhere, and English is `en_us`. [Champions and items](https://explore.communitydragon.org/lol/latest/?view=numbers&show=items) on explore shows what is in them. To find one by its name, there is a [smaller file](names.md).
+They exist for every patch since 11.1 and for `pbe`. The [languages](../getting-started/locales.md) are the same as elsewhere, and English is `en_us`. [Champions and items](https://explore.communitydragon.org/lol/latest/?view=numbers&show=items) on explore shows what is in them. To find one by its name, there is a [smaller file](names.md).
 
 ```js
 const base = "https://raw.communitydragon.org/latest/";
@@ -116,6 +116,6 @@ Many items do less for ranged champions. The text has both numbers: `Attacks dea
 | `live` | string[], optional | |
 | `values`, `formulas`, `modes` | object, optional | |
 
-An augment with several levels has a number for each: Typhoon's bolt deals `20/50% damage`. Augments that Riot has switched off are not in the file.
+An augment with several levels has a number for each: Typhoon's bolt deals `20/50% damage`. Augments that Riot has switched off are not in the file. The first ones came with Arena in 13.14, and before that the list is empty.
 
 Some augments of Mayhem change one ability of your champion. The game picks which one, so the text says `@SpellName@`.

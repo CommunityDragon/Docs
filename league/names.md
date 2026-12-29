@@ -8,7 +8,7 @@ order: 2.7
 
 Someone types "trinity" or "ahri q", and you want to know what they mean. [`cdragon/names/{language}.json`](https://raw.communitydragon.org/latest/cdragon/names/en_us.json) has every name in one small file (about 40 KB on the way to a browser), so you do not need the big ones for that. The search on [explore](https://explore.communitydragon.org/lol/latest/) uses it.
 
-It exists for the newest patch and for `pbe`, in the same [languages](../getting-started/locales.md) as everything else. English is `en_us`.
+It exists for every patch since 11.1 and for `pbe`, in the same [languages](../getting-started/locales.md) as everything else. English is `en_us`.
 
 ```js
 const base = "https://raw.communitydragon.org/latest/";

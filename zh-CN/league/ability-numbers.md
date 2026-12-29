@@ -12,10 +12,10 @@ order: 2.5
 阿狸投出然后收回她的宝珠，在放出时会沿途对敌人造成35/60/85/110/135 (+50% 法术强度)魔法伤害 …
 ```
 
-CommunityDragon 根据游戏文件生成它们，包括最新版本和 `pbe`，每次导出之后几分钟更新。[装备、符文和强化符文](item-numbers.md)也有同样的文件。
+CommunityDragon 根据游戏文件生成它们，包括 2021 年 1 月的 11.1 以来的每个版本和 `pbe`，每次导出之后几分钟更新。[装备、符文和强化符文](item-numbers.md)也有同样的文件。
 
 > [!TIP]
-> 只是想查数值的话，打开 explore 上的[英雄与装备](https://explore.communitydragon.cn/lol/latest/?view=numbers)：选好英雄、等级和装备，每个描述都会算出实际的数值。它用的就是这些文件。
+> 只是想查数值的话，打开 explore 上的[英雄与装备](https://explore.communitydragon.cn/lol/latest/?view=numbers)：选好英雄、等级和装备，每个描述都会算出实际的数值。再选一个旧版本，就能看到[此后有哪些变化](https://explore.communitydragon.cn/lol/latest/?view=numbers&champion=ahri&since=14.1)。它用的就是这些文件。
 
 | 文件 | 内容 |
 | --- | --- |
@@ -32,6 +32,8 @@ ahri.abilities[1].description; // 带数值的描述
 ahri.abilities[1].cooldown;    // [7]
 base + ahri.abilities[1].icon; // 图标
 ```
+
+把 `latest` 换成版本号，就是当时的数值：`14.1/cdragon/champions/zh_cn/ahri.json`。每个版本的字段都一样，属性用的是现在的名称。
 
 ## 英雄
 
@@ -163,6 +165,6 @@ Q.markup.replace(/<number of="([^"]+)"[^>]*>([^<]*)<\/number>/g, (tag, name, tex
 
 ## 数值的来源
 
-数值是按[技能描述](tooltips.md)一页的方法，从英雄的 bin 文件里算出来的。需要旧版本，或者这些文件里没有的内容时，请看那一页。“强化后”这类条件只写在描述里，公式里没有。
+数值是按[技能描述](tooltips.md)一页的方法，从英雄的 bin 文件里算出来的。需要 11.1 之前的版本，或者这些文件里没有的内容时，请看那一页。“强化后”这类条件只写在描述里，公式里没有。
 
 如果发现数值有误，请在 [KOOK 频道](https://kook.vip/q4dute)里告诉我们。

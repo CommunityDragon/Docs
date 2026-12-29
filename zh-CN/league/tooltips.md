@@ -15,7 +15,7 @@ order: 10
 `@QDamage@` 的数值不在这个文件里，而在英雄的 [bin 文件](../binfile.md)里。这一页讲怎样把两者结合起来。
 
 > [!TIP]
-> 多数时候不需要自己动手：[技能](ability-numbers.md)以及[装备、符文和强化符文](item-numbers.md)都有现成的文件，数值已经填好。旧版本、召唤师技能和自己计算时才需要这一页。
+> 多数时候不需要自己动手：[技能](ability-numbers.md)以及[装备、符文和强化符文](item-numbers.md)都有现成的文件，数值已经填好。11.1 之前的版本、召唤师技能和自己计算时才需要这一页。
 
 ## 三个位置
 
@@ -144,6 +144,8 @@ fill("造成@QDamage@物理伤害，边缘命中造成@QEdgeDamage@", q, at);
 
 > [!NOTE]
 > 旧版本里这些列表的名称不同：15.16 及以前是 `mDataValues`，里面是 `mName` 和 `mValues`；15.17 到 16.5 是 `DataValues`，里面是 `mName` 和 `mValues`；16.6 起是 `DataValues`，里面是 `name` 和 `values`。
+>
+> Riot 还在原有属性之间插入过新的属性，所以旧版本里 `mStat` 的编号不同。穿甲现在是 29，在 11.1 是 23，11.4 起是 24，11.10 是 25，11.11 起是 26，15.7 到 15.15 是 27。魔法抗性现在是 6，15.6 及以前是 5，11.11 之前是 4。
 
 ## 文本表
 
@@ -174,7 +176,7 @@ bin 文件在 `mClientData.mTooltipData.mLocKeys` 里写明使用哪些文本，
 
 | 版本 | 简体中文文件 |
 | --- | --- |
-| 12.22 及以前 | `game/data/menu/fontconfig_zh_cn.txt.json` |
+| 11.1 到 12.22 | `game/data/menu/fontconfig_zh_cn.txt.json`。11.1 之前只有二进制的 `.txt` |
 | 12.23 到 14.3 | `game/data/menu/main_zh_cn.stringtable.json` |
 | 14.4 到 14.14 | `game/zh_cn/data/menu/en_us/main.stringtable.json` |
 | 14.15 起 | 上面的 `lol.stringtable.json` 和 `tft.stringtable.json` |

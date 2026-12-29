@@ -15,7 +15,7 @@ Aatrox slams his greatsword, dealing <physicalDamage>@QDamage@ physical damage</
 The number behind `@QDamage@` is not in that file. It is in the champion's [bin file](../binfile.md). This page shows how to put the two together.
 
 > [!TIP]
-> This is done already for [abilities](ability-numbers.md) and for [items, runes and augments](item-numbers.md): their files have every text with the numbers in it. You need this page for older patches, summoner spells and your own calculations.
+> This is done already for [abilities](ability-numbers.md) and for [items, runes and augments](item-numbers.md): their files have every text with the numbers in it. You need this page for patches before 11.1, summoner spells and your own calculations.
 
 ## The three places
 
@@ -144,6 +144,8 @@ It covers the common cases. For all champions you also need:
 
 > [!NOTE]
 > The lists had other names in older patches: `mDataValues` with `mName` and `mValues` up to 15.16, `DataValues` with `mName` and `mValues` from 15.17 to 16.5, and `DataValues` with `name` and `values` since 16.6.
+>
+> Riot also put new stats between the old ones, so `mStat` has other numbers in older patches. Lethality is 29 today and was 23 in 11.1, 24 from 11.4, 25 in 11.10, 26 from 11.11 and 27 from 15.7 to 15.15. Magic resist is 6 today and was 5 up to 15.6, and 4 before 11.11.
 
 ## Text tables
 
@@ -174,7 +176,7 @@ Older patches keep the texts elsewhere:
 
 | Patches | English file |
 | --- | --- |
-| up to 12.22 | `game/data/menu/fontconfig_en_us.txt.json` |
+| 11.1 to 12.22 | `game/data/menu/fontconfig_en_us.txt.json`. Before 11.1 there is only the binary `.txt` |
 | 12.23 to 14.3 | `game/data/menu/main_en_us.stringtable.json` |
 | 14.4 to 14.14 | `game/en_us/data/menu/en_us/main.stringtable.json` |
 | since 14.15 | `lol.stringtable.json` and `tft.stringtable.json` as above |

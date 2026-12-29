@@ -18,7 +18,7 @@ order: 2.6
 | [`cdragon/runes/{语言}.json`](https://raw.communitydragon.org/latest/cdragon/runes/zh_cn.json) | `{ "runes": [ … ] }`：符文和属性碎片 |
 | [`cdragon/augments/{语言}.json`](https://raw.communitydragon.org/latest/cdragon/augments/zh_cn.json) | `{ "augments": [ … ] }`：斗魂竞技场和海克斯大乱斗的强化符文 |
 
-最新版本和 `pbe` 有这些文件。[语言](../getting-started/locales.md)的写法和其他地方一样，英语是 `en_us`。explore 上的[英雄与装备](https://explore.communitydragon.cn/lol/latest/?view=numbers&show=items)可以直接查看这些内容。只想按名称查找，有一个[更小的文件](names.md)。
+11.1 以来的每个版本和 `pbe` 都有这些文件。[语言](../getting-started/locales.md)的写法和其他地方一样，英语是 `en_us`。explore 上的[英雄与装备](https://explore.communitydragon.cn/lol/latest/?view=numbers&show=items)可以直接查看这些内容。只想按名称查找，有一个[更小的文件](names.md)。
 
 ```js
 const base = "https://raw.communitydragon.org/latest/";
@@ -116,6 +116,6 @@ trinity.description; // 带数值的说明
 | `live` | string[], optional | |
 | `values`, `formulas`, `modes` | object, optional | |
 
-有多个等级的强化符文，每一级都有一个数：“台风”的弹体造成 `20/50%伤害`。Riot 关闭的强化符文不在文件里。
+有多个等级的强化符文，每一级都有一个数：“台风”的弹体造成 `20/50%伤害`。Riot 关闭的强化符文不在文件里。最早的强化符文随 13.14 的斗魂竞技场一起出现，在那之前列表是空的。
 
 海克斯大乱斗的一些强化符文会改变英雄的某个技能。具体是哪个由游戏决定，所以说明里写的是 `@SpellName@`。
