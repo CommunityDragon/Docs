@@ -18,6 +18,7 @@ order: 2
 
 - [对局数据里的每个 id 和代号](cdn.md#对局数据)在 cdn 上都有短链接：小龙、野怪营地和建筑、位置、强化符文、地图、模式、队列和小小英雄。[段位、英雄成就和挑战](cdn.md#段位英雄成就和挑战)、炫彩和表情也有。[这张表](league/riot-api.md#每个字段对应的短链接)列出了每个字段对应的链接。
 - [查一个文件有哪些短链接](cdn.md#给程序使用)：把文件路径发给 cdn，或者在 explore 上选中图片、声音或视频。
+- [OpenAPI 格式的全部短链接](cdn.md#给程序使用)，可以用工具生成客户端代码。
 - [云顶之弈的 3D 模型](cdn.md#云顶之弈)也有短链接：[`/tft/latest/champion/ahri/model`](https://cdn.communitydragon.org/tft/latest/champion/ahri/model)。
 - 对局里的 `gameVersion`（例如 `14.9.580.2108`）可以直接当作短链接的版本号。版本更新当天，在文件夹准备好之前，得到的是 `latest`。
 

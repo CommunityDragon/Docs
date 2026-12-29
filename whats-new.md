@@ -18,6 +18,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 - [Every id and word in Riot's match data](cdn.md#match-data) has a short link on cdn: dragons, camps and buildings, positions, augments, maps, modes, queues and Little Legends. So do [ranks, mastery and challenges](cdn.md#ranks-mastery-and-challenges), chromas and emotes. [This table](league/riot-api.md#short-links-for-every-field) says which link belongs to which field.
 - [Which short links lead to a file](cdn.md#for-programs): ask cdn with its path, or select a picture, sound or video on explore.
+- [All links in OpenAPI's format](cdn.md#for-programs), so a tool can write a client for them.
 - [3D models of Teamfight Tactics](cdn.md#teamfight-tactics) by name: [`/tft/latest/champion/ahri/model`](https://cdn.communitydragon.org/tft/latest/champion/ahri/model).
 - `gameVersion` of a match, such as `14.9.580.2108`, works as the patch of a short link. On the day of a patch, before its folder is ready, you get `latest`.
 

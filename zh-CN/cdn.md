@@ -384,6 +384,7 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 
 ## 给程序使用
 
+- [`/openapi.json`](https://cdn.communitydragon.org/openapi.json) 用 OpenAPI 格式描述全部链接。可以用工具直接生成客户端代码，例如 `npx openapi-typescript https://cdn.communitydragon.org/openapi.json -o cdragon.d.ts`，也可以导入 Postman 或 Insomnia 试用。
 - [`/endpoints`](https://cdn.communitydragon.org/endpoints) 用 JSON 列出英雄联盟的所有链接，[`/endpoints/categorized`](https://cdn.communitydragon.org/endpoints/categorized) 还带有名称和分组。其他游戏要加上游戏的写法：[`/endpoints/tft`](https://cdn.communitydragon.org/endpoints/tft) 和 [`/endpoints/tft/categorized`](https://cdn.communitydragon.org/endpoints/tft/categorized)。
 - [`/patches`](https://cdn.communitydragon.org/patches) 是拳头从第 7 赛季起的英雄联盟版本列表。新版本可能已经在列表里，但文件还没有准备好。
 - `/links/{game}/{version}/{path}` 可以查到哪些短链接指向某个文件。`{path}` 是文件在 raw（`lol`）或 static（`tft`、`val`、`2xko`、`lor`）上的路径，不含版本：[示例](https://cdn.communitydragon.org/links/lol/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/103.png)。最合适的链接排在最前面，没有短链接时列表为空。指向 JSON 的链接不会列出。

@@ -384,6 +384,7 @@ The links start with `/lor/latest/`, and the data is from [these files](games/ru
 
 ## For programs
 
+- [`/openapi.json`](https://cdn.communitydragon.org/openapi.json) describes every link in OpenAPI's format. A tool can write a client from it, such as `npx openapi-typescript https://cdn.communitydragon.org/openapi.json -o cdragon.d.ts`, and Postman or Insomnia can import it to try the links.
 - [`/endpoints`](https://cdn.communitydragon.org/endpoints) lists every link as JSON, and [`/endpoints/categorized`](https://cdn.communitydragon.org/endpoints/categorized) adds names and groups. They have the links of League; for another game add its word: [`/endpoints/tft`](https://cdn.communitydragon.org/endpoints/tft) and [`/endpoints/tft/categorized`](https://cdn.communitydragon.org/endpoints/tft/categorized).
 - [`/patches`](https://cdn.communitydragon.org/patches) is Riot's list of versions of League since season 7. A new version can be in it before its files are here.
 - `/links/{game}/{version}/{path}` says which short links lead to a file. `{path}` is the path on raw (for `lol`) or static (for `tft`, `val`, `2xko` and `lor`), without the version: [an example](https://cdn.communitydragon.org/links/lol/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/103.png). The best link is first, and the list is empty when there is none. Links to JSON are left out.
