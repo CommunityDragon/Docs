@@ -1,12 +1,28 @@
 ---
 title: 资源路径
-description: 两条规则，把 JSON 里的路径变成能打开的链接。
+description: 一行代码，把 JSON 里的路径变成能打开的链接。
 order: 3
 ---
 
 # 资源路径
 
-这些文件里到处都是 `/lol-game-data/assets/ASSETS/Characters/Ahri/…` 这样的路径。它们是写给游戏自己用的，直接接在我们的地址后面会得到 404。路径分两种，每种对应一条规则。
+这些文件里到处都是 `/lol-game-data/assets/ASSETS/Characters/Ahri/…` 这样的路径。在前面加上 `https://raw.communitydragon.org/latest/`，路径本身不用改，就能得到图片：
+
+| 文件里的路径 | 链接 |
+| --- | --- |
+| `/lol-game-data/assets/ASSETS/Characters/Aatrox/Skins/Base/AatroxLoadscreen.jpg` | [`…/latest/lol-game-data/assets/ASSETS/Characters/Aatrox/Skins/Base/AatroxLoadscreen.jpg`](https://raw.communitydragon.org/latest/lol-game-data/assets/ASSETS/Characters/Aatrox/Skins/Base/AatroxLoadscreen.jpg) |
+| `ASSETS/Characters/Aatrox/HUD/Icons2D/Aatrox_Q.dds` | [`…/latest/ASSETS/Characters/Aatrox/HUD/Icons2D/Aatrox_Q.dds`](https://raw.communitydragon.org/latest/ASSETS/Characters/Aatrox/HUD/Icons2D/Aatrox_Q.dds)，得到的是 `.png` |
+
+```js
+const assetUrl = (path, patch = "latest") =>
+  `https://raw.communitydragon.org/${patch}/${path.replace(/^\//, "").split("/").map(encodeURIComponent).join("/")}`;
+```
+
+这个方法在 raw 上对每个版本都有效。raw 会查出文件的实际位置，并在响应头 `Content-Location` 里给出文件自己的地址。
+
+## 文件自己的地址
+
+在 explore 和 cdn 上、在下载清单里，或者要加载成千上万个文件时，请使用文件的实际地址。路径分两种，每种对应一条规则。
 
 | 路径的样子 | 来自 | 规则 |
 | --- | --- | --- |
@@ -38,6 +54,8 @@ order: 3
 | 链接 | [`…/latest/game/assets/characters/aatrox/hud/icons2d/aatrox_q.png`](https://raw.communitydragon.org/latest/game/assets/characters/aatrox/hud/icons2d/aatrox_q.png) |
 
 ## 用代码实现
+
+下面的代码直接算出实际地址，不需要先问 raw。
 
 ```js
 function assetUrl(path, patch = "latest") {

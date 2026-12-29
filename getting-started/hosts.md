@@ -22,7 +22,7 @@ https://raw.communitydragon.org/latest/game/data/characters/ahri/ahri.bin.json
 
 Each patch is a folder. [Patches](patches.md) explains the names. Paths are in lower case.
 
-When raw does not have a file at the address you ask for, it looks whether Riot moved it, and whether capitals or an ending such as `.tex` are the only thing wrong. If it finds the file, you get it, and the header `Content-Location` holds the right address. This keeps old apps working. In new code, use the right address: the search takes time, and it does not find everything.
+When raw does not have a file at the address you ask for, it looks whether Riot moved it, and whether capitals or an ending such as `.tex` are the only thing wrong. If it finds the file, you get it, and the header `Content-Location` holds the right address. This keeps old apps working, and a path from a JSON file works [as it stands](asset-paths.md). For anything else, use the right address in new code: the search takes time, and it does not find everything.
 
 ## cdn
 

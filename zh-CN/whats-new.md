@@ -47,6 +47,7 @@ order: 2
 - [版本改动](league/changes.md)。从 `11.1` 起，`text` 里是描述中有变化的句子，数值已经填好。海克斯大乱斗的强化符文和每个版本新增的强化符文也在里面。野怪、小兵和防御塔现在有各种语言的名称了，例如“苍蓝雕纹魔像”，以前只有 `sru_blue`。
 - 这些改动的名称和句子还有[另外 20 种语言](league/changes.md#其他语言的名称和句子)，云顶之弈有 17 种。
 - `11.1` 之前的版本现在也有技能加成的改动。
+- [JSON 里的路径可以直接当链接用](getting-started/asset-paths.md)：在前面加上 `https://raw.communitydragon.org/latest/` 就行，不用改小写，不用换扩展名，也不用去掉任何部分。
 - 装备、召唤师技能和符文的图标也可以直接用编号打开，例如闪现是 [`v1/summoner-spells/4.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/summoner-spells/4.png)。
 
 **所有游戏**

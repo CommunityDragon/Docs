@@ -1,12 +1,28 @@
 ---
 title: Asset paths
-description: Two rules that turn a path from a JSON file into a link that works.
+description: How a path from a JSON file becomes a link that works, in one line.
 order: 3
 ---
 
 # Asset paths
 
-The files are full of paths such as `/lol-game-data/assets/ASSETS/Characters/Ahri/…`. They are written for the game, so pasted behind our address they give a 404. There are two kinds, and each has one rule.
+The files are full of paths such as `/lol-game-data/assets/ASSETS/Characters/Ahri/…`. Put `https://raw.communitydragon.org/latest/` in front of one, as it is, and you have the picture:
+
+| Path in a file | Link |
+| --- | --- |
+| `/lol-game-data/assets/ASSETS/Characters/Aatrox/Skins/Base/AatroxLoadscreen.jpg` | [`…/latest/lol-game-data/assets/ASSETS/Characters/Aatrox/Skins/Base/AatroxLoadscreen.jpg`](https://raw.communitydragon.org/latest/lol-game-data/assets/ASSETS/Characters/Aatrox/Skins/Base/AatroxLoadscreen.jpg) |
+| `ASSETS/Characters/Aatrox/HUD/Icons2D/Aatrox_Q.dds` | [`…/latest/ASSETS/Characters/Aatrox/HUD/Icons2D/Aatrox_Q.dds`](https://raw.communitydragon.org/latest/ASSETS/Characters/Aatrox/HUD/Icons2D/Aatrox_Q.dds), which gives a `.png` |
+
+```js
+const assetUrl = (path, patch = "latest") =>
+  `https://raw.communitydragon.org/${patch}/${path.replace(/^\//, "").split("/").map(encodeURIComponent).join("/")}`;
+```
+
+This works on raw, for every patch. raw looks up where the file is and names its own address in the `Content-Location` header.
+
+## The file's own address
+
+On explore and cdn, in a download list, or when you load thousands of files, use the address the file really has. There are two kinds of paths, and each has one rule.
 
 | The path | Comes from | Rule |
 | --- | --- | --- |
@@ -38,6 +54,8 @@ Keep `global/default/` even when the JSON came from another language. Pictures a
 | Link | [`…/latest/game/assets/characters/aatrox/hud/icons2d/aatrox_q.png`](https://raw.communitydragon.org/latest/game/assets/characters/aatrox/hud/icons2d/aatrox_q.png) |
 
 ## Both rules in code
+
+This gives the own address without asking raw first.
 
 ```js
 function assetUrl(path, patch = "latest") {

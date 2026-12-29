@@ -47,6 +47,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 - [What changed in a patch](league/changes.md). A `text` now has the sentences of a description that changed, with their numbers, for every patch since `11.1`. Augments of ARAM: Mayhem are in it too, and the new augments of each patch. Monsters, minions and turrets have their names in every language: `Blue Sentinel`, where there was only `sru_blue`.
 - The names and sentences of these changes in [20 more languages](league/changes.md#names-and-sentences-in-other-languages), and in 17 for Teamfight Tactics.
 - Changed ability ratios of the patches before `11.1` are in these files now.
+- [A path from a JSON file is a link](getting-started/asset-paths.md) now when you put `https://raw.communitydragon.org/latest/` in front of it. No lower case, no other ending, nothing to cut off.
 - Icons of items, summoner spells and runes also answer by their number, such as [`v1/summoner-spells/4.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/summoner-spells/4.png) for Flash.
 
 **For all games**

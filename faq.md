@@ -22,9 +22,7 @@ Using CommunityDragon is not a risk for your Riot API key. The files belong to R
 
 Most often it is one of these:
 
-- **The path has capitals.** Paths on raw are in lower case.
-- **The path comes straight from a JSON file.** Turn it into a link first. See [Asset paths](getting-started/asset-paths.md).
-- **The ending is `.tex` or `.dds`.** We convert those to `.png`.
+- **The path comes from a JSON file and has capitals, or ends in `.tex` or `.dds`.** On raw it works as it stands, right behind the patch. On explore and cdn it needs [the file's own address](getting-started/asset-paths.md).
 - **The patch folder does not exist.** There is no `16.25`, and a new patch needs some time. See [Patches](getting-started/patches.md).
 - **The file was moved or removed.** Look into the folder, or into the folder of an older patch.
 

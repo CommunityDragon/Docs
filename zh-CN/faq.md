@@ -22,9 +22,7 @@ order: 80
 
 最常见的原因有：
 
-- **路径里有大写字母**。raw 上的路径都是小写。
-- **直接使用了 JSON 文件里的路径**。要先把它转换成链接，见[资源路径](getting-started/asset-paths.md)。
-- **扩展名是 `.tex` 或 `.dds`**。我们把它们转换成了 `.png`。
+- **路径来自 JSON 文件，带有大写字母，或者以 `.tex`、`.dds` 结尾**。在 raw 上，这样的路径接在版本号后面就能直接打开；在 explore 和 cdn 上，需要用[文件自己的地址](getting-started/asset-paths.md)。
 - **版本文件夹不存在**。没有 `16.25`，而且新版本需要一些时间才会出现，见[版本、latest 和 pbe](getting-started/patches.md)。
 - **文件被移动或删除了**。请看看它所在的文件夹，或者旧版本里的同一个文件夹。
 
