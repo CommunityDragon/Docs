@@ -14,6 +14,10 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 - [Connect Claude, ChatGPT, Cursor or another assistant](assistants.md) to `https://www.communitydragon.org/mcp`, and it looks up numbers, changes, pictures and files itself.
 
+**Search**
+
+- [Search inside the files](getting-started/bulk-downloads.md#search-inside-files) of VALORANT, 2XKO and Legends of Runeterra too, on explore and from a program. Our finished files of every game are in it.
+
 **League of Legends**
 
 - [Every skin, chroma, monster and pet in 3D](league/models.md) as a `.glb` file with its animations, for every patch since `9.7`. Your page can show one with a few lines of three.js.

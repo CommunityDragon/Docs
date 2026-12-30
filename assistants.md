@@ -70,7 +70,7 @@ It can only read. These are its tools:
 | `find_files` | Finds files of a version by words in their path |
 | `list_folder` | What is in a folder |
 | `read_json` | A part of a JSON file, however big the file is |
-| `search_text` | Finds a text inside the files of League and TFT |
+| `search_text` | Finds a text inside the files of the newest version of a game |
 | `search_docs`, `read_docs` | These pages |
 
 It covers League of Legends, TFT, VALORANT, 2XKO and Legends of Runeterra, in every version and language we have. Finished entries start at [11.1 for League](league/ability-numbers.md); older patches have only their files.

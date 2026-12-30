@@ -31,6 +31,26 @@ grep 'characters/ahri/.*splash_centered' files-16.24.txt
 
 Everything in the list is in lower case.
 
+### Search inside files
+
+When you know a word that is in a file, and not its name, look for it on [explore](https://explore.communitydragon.org/lol/latest/?view=inside). The page searches every JSON, text and script file of the newest version of [League](https://explore.communitydragon.org/lol/latest/?view=inside), [Teamfight Tactics](https://explore.communitydragon.org/tft/latest/?view=inside), [VALORANT](https://explore.communitydragon.org/val/latest/?view=inside), [2XKO](https://explore.communitydragon.org/2xko/latest/?view=inside) and [Legends of Runeterra](https://explore.communitydragon.org/lor/latest/?view=inside), our finished files included.
+
+A program asks the same service:
+
+```bash
+curl 'https://explore.communitydragon.org/inside/search?patch=val-latest&q=Trapwire&path=agents%20en_us'
+```
+
+| Parameter | What it does |
+| --- | --- |
+| `q` | The text, at least 3 letters. One character is enough in Chinese |
+| `patch` | `lol-latest` (used when you leave it out), `lol-pbe`, `tft-latest`, `tft-pbe`, `val-latest`, `2xko-latest` or `lor-latest`. [This list](https://explore.communitydragon.org/inside/patches) says which version each of them is |
+| `path` | Only files with all of these words in their path |
+| `case=1` | Upper and lower case differ |
+| `after` | For more files: the `next` of the answer before |
+
+You get up to 40 files at a time, each with its `path`, how often it has the text (`count`), and its first three `lines` with the text and the JSON `keys` that lead to it. Send no more than five searches per second.
+
 ## Compare two patches
 
 The lists are sorted by byte, so `comm` can compare them:

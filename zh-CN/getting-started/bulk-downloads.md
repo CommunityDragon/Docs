@@ -31,6 +31,26 @@ grep 'characters/ahri/.*splash_centered' files-16.24.txt
 
 清单里全部是小写。
 
+### 搜索文件内容
+
+如果只记得文件里的某个词，不知道文件名，可以在 [explore](https://explore.communitydragon.cn/lol/latest/?view=inside) 上搜索。它会搜索[英雄联盟](https://explore.communitydragon.cn/lol/latest/?view=inside)、[云顶之弈](https://explore.communitydragon.cn/tft/latest/?view=inside)、[无畏契约](https://explore.communitydragon.cn/val/latest/?view=inside)、[2XKO](https://explore.communitydragon.cn/2xko/latest/?view=inside) 和[符文大地传说](https://explore.communitydragon.cn/lor/latest/?view=inside)最新版本里的所有 JSON、文本和脚本文件，也包括我们整理好的文件。
+
+程序可以直接使用同一个服务：
+
+```bash
+curl 'https://explore.communitydragon.org/inside/search?patch=val-latest&q=幽影&path=agents%20zh_cn'
+```
+
+| 参数 | 作用 |
+| --- | --- |
+| `q` | 要查找的文本，至少 3 个字母，中文 1 个字就够 |
+| `patch` | `lol-latest`（不写时的默认值）、`lol-pbe`、`tft-latest`、`tft-pbe`、`val-latest`、`2xko-latest` 或 `lor-latest`。[这个列表](https://explore.communitydragon.org/inside/patches)写明了它们各自是哪个版本 |
+| `path` | 只搜索路径里包含所有这些词的文件 |
+| `case=1` | 区分大小写 |
+| `after` | 获取更多文件：填上一次结果里的 `next` |
+
+每次最多返回 40 个文件。每个文件都有路径 `path`、出现次数 `count`，以及最先出现这段文本的三处 `lines`，并附上通往那里的 JSON 键 `keys`。每秒请不要超过五次搜索。
+
 ## 比较两个版本
 
 清单按字节排序，所以可以用 `comm` 比较：

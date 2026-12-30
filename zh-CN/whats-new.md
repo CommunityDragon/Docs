@@ -14,6 +14,10 @@ order: 2
 
 - 把 [Claude、ChatGPT、Cursor 等助手](assistants.md)接入 `https://www.communitydragon.cn/mcp`，它就能自己查询数值、版本改动、图片和文件。
 
+**搜索**
+
+- 现在也可以[搜索文件内容](getting-started/bulk-downloads.md#搜索文件内容)：无畏契约、2XKO 和符文大地传说，在 explore 上或用程序都行。每款游戏整理好的文件也在其中。
+
 **英雄联盟**
 
 - [每个皮肤、炫彩、野怪和宠物的 3D 模型](league/models.md)，带动画的 `.glb` 文件，从 `9.7` 起的每个版本都有。用几行 three.js 代码就能在网页上展示。

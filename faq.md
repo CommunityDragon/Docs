@@ -39,7 +39,7 @@ After Riot released it and we have downloaded, unpacked and converted it. How lo
 
 ## How do I find a file?
 
-Search on [explore](https://explore.communitydragon.org/), look at the [list of common folders](assets.md), or search the [list of all files](getting-started/bulk-downloads.md#find-files). When you know a word that is in the file but not its name, use [search inside files](https://explore.communitydragon.org/lol/latest/?view=inside).
+Search on [explore](https://explore.communitydragon.org/), look at the [list of common folders](assets.md), or search the [list of all files](getting-started/bulk-downloads.md#find-files). When you know a word that is in the file but not its name, use [search inside files](getting-started/bulk-downloads.md#search-inside-files).
 
 ## Why is the name of a champion different in the paths?
 

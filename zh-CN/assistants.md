@@ -71,7 +71,7 @@ VS Code：
 | `find_files` | 用路径里的词查找某个版本的文件 |
 | `list_folder` | 列出文件夹的内容 |
 | `read_json` | 读取 JSON 文件的一部分，文件再大也可以 |
-| `search_text` | 在英雄联盟和云顶之弈的文件里搜索文本 |
+| `search_text` | 在一款游戏最新版本的文件里搜索文本 |
 | `search_docs`、`read_docs` | 搜索和阅读这份文档 |
 
 它支持英雄联盟、云顶之弈、无畏契约、2XKO 和符文大地传说，包括我们收录的所有版本和语言。英雄联盟的完整条目[从 11.1 开始](league/ability-numbers.md)，更早的版本只有文件。
