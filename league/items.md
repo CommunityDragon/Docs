@@ -60,8 +60,6 @@ const { items } = await (await fetch("https://raw.communitydragon.org/latest/cdr
 const arena = items.filter((item) => item.playedIn.includes("CHERRY") && item.inStore);
 ```
 
-On some patches before 13.15, such as 13.1, `playedIn` is empty. There, the map's [bin file](../binfile.md) has the lists: in [`map11.bin.json`](https://raw.communitydragon.org/13.1/game/data/maps/shipping/map11/map11.bin.json), look for the entry with the `mModeName` `CLASSIC` and follow its `itemLists`.
-
 ## The numbers behind an item
 
 [`cdragon/items/en_us.json`](item-numbers.md) has the stats of every item as numbers, and its text with nothing missing:

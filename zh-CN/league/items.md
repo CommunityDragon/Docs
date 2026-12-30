@@ -60,8 +60,6 @@ const { items } = await (await fetch("https://raw.communitydragon.org/latest/cdr
 const arena = items.filter((item) => item.playedIn.includes("CHERRY") && item.inStore);
 ```
 
-13.15 以前的一些版本（例如 13.1）里，`playedIn` 是空的。这时可以看地图的 [bin 文件](../binfile.md)：在 [`map11.bin.json`](https://raw.communitydragon.org/13.1/game/data/maps/shipping/map11/map11.bin.json) 里找到 `mModeName` 是 `CLASSIC` 的条目，它的 `itemLists` 指向装备列表。
-
 ## 装备背后的数值
 
 [`cdragon/items/zh_cn.json`](item-numbers.md) 里，每件装备的属性都是单独的数字，说明文字里的数值也都齐全：

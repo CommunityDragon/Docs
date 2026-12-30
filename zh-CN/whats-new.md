@@ -22,6 +22,7 @@ order: 2
 
 - [每个皮肤、炫彩、野怪和宠物的 3D 模型](league/models.md)，带动画的 `.glb` 文件，从 `9.7` 起的每个版本都有。用几行 three.js 代码就能在网页上展示。
 - cdn 上也有短链接：[`/latest/champion/ahri/model`](https://cdn.communitydragon.org/latest/champion/ahri/model)，在后面加 `/skin/15` 就是对应的皮肤或炫彩。
+- `13.18` 之前的版本，[名称文件](league/names.md)里现在也有装备了，[每件装备](league/item-numbers.md#装备)的 `playedIn` 也写明了它出现在哪些模式里。
 - 每个技能的[施法时间、引导时间和弹道](league/ability-numbers.md#施法时间和弹道)：要多久、飞多快、有多宽，还有普通攻击的前摇和弹道速度。[explore 的英雄页面](https://explore.communitydragon.cn/lol/latest/?view=numbers&champion=ahri)上也能看到。
 - 每个英雄的[分路](league/ability-numbers.md#分路)、伤害类型、难度、长处和推出版本，以及[不含技能的英雄简表](https://raw.communitydragon.org/latest/cdragon/champions/summary/zh_cn.json)。
 - [不能同时拥有的装备](league/item-numbers.md#不能同时拥有的装备)、出售价格，以及装备是不是鞋子、消耗品或饰品。
