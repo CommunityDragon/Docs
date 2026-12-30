@@ -115,7 +115,7 @@ Only fighters you can play are in the list.
 | `video` | string, null | |
 
 > [!IMPORTANT]
-> The game's own list of moves is not in the files we have, only its texts and its videos. We join them where the game says the buttons of a move somewhere, where both have the same name, or where only one super, ultimate or assist is left. What we do not find is `null`, each on its own: a move without `input` can still have a `kind` or a `video`, so check every field. In `1.3.3`, 124 of 401 moves have their buttons: all of Darius's, but only two of Yasuo's.
+> The game's own list of moves is not in the files we have, only its texts and its videos. We join them where both have the same name or the same buttons. Where the game does not say the buttons of a move, they come from the [2XKO wiki](https://wiki.play2xko.com/), and only when the game has a video of exactly these buttons. What we do not find is `null`, each on its own: a move without `input` can still have a `kind` or a `video`, so check every field. In `1.3.3`, 341 of 401 moves have their buttons, and 342 their video.
 
 The videos that belong to no move are still in `videos`:
 
