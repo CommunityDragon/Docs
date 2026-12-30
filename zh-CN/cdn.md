@@ -312,6 +312,7 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 | [`fighter/{fighter}/square`](https://cdn.communitydragon.org/2xko/latest/fighter/ahri/square) | 方形头像 |
 | [`fighter/{fighter}/portrait`](https://cdn.communitydragon.org/2xko/latest/fighter/ahri/portrait) | 立绘。加上 `/grey`、`/wide`、`/screen` 或 `/talking` 可以得到其他几种 |
 | [`fighter/{fighter}/data`](https://cdn.communitydragon.org/2xko/latest/fighter/ahri/data?lang=zh_tw) | 角色和全部招式 |
+| [`fighter/{fighter}/model`](https://cdn.communitydragon.org/2xko/latest/fighter/ahri/model) | 角色的 [3D 模型](games/2xko-models.md)，带动画和全部炫彩，GLB。皮肤的模型是 `skin/{skin}/model`：[例子](https://cdn.communitydragon.org/2xko/latest/skin/snow-moon-ahri/model) |
 | [`fighters`](https://cdn.communitydragon.org/2xko/latest/fighters?lang=zh_tw) | 全部角色 |
 | [`skin/{skin}`](https://cdn.communitydragon.org/2xko/latest/skin/snow-moon-ahri) | 皮肤 |
 | [`taunt/{taunt}`](https://cdn.communitydragon.org/2xko/latest/taunt/tea-time) | 嘲讽 |
@@ -326,6 +327,8 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 | [`emote/{emote}`](https://cdn.communitydragon.org/2xko/latest/emote/peace-out) | 表情动作 |
 | [`fuse/{fuse}`](https://cdn.communitydragon.org/2xko/latest/fuse/double-down) | 引信 |
 | [`stage/{stage}`](https://cdn.communitydragon.org/2xko/latest/stage/the-stage) | 场景。加上 `/icon` 是小图 |
+| [`model/{key}`](https://cdn.communitydragon.org/2xko/latest/model/akalibase_kunai) | 角色所用道具的 3D 模型，GLB |
+| [`models`](https://cdn.communitydragon.org/2xko/latest/models) | 全部模型和它们的代号（`key`），从 `1.3.3` 开始 |
 | [`names`](https://cdn.communitydragon.org/2xko/latest/names?lang=zh_tw) | 以上所有内容的名称 |
 
 每一种都可以加上 `/data`，例如 [`skin/snow-moon-ahri/data`](https://cdn.communitydragon.org/2xko/latest/skin/snow-moon-ahri/data?lang=zh_tw)。列表是 [`skins`](https://cdn.communitydragon.org/2xko/latest/skins?lang=zh_tw)、[`taunts`](https://cdn.communitydragon.org/2xko/latest/taunts?lang=zh_tw)、[`finishers`](https://cdn.communitydragon.org/2xko/latest/finishers?lang=zh_tw)、[`stickers`](https://cdn.communitydragon.org/2xko/latest/stickers?lang=zh_tw)、[`cards`](https://cdn.communitydragon.org/2xko/latest/cards?lang=zh_tw)、[`titles`](https://cdn.communitydragon.org/2xko/latest/titles?lang=zh_tw)、[`avatar`](https://cdn.communitydragon.org/2xko/latest/avatar?lang=zh_tw)、[`emotes`](https://cdn.communitydragon.org/2xko/latest/emotes?lang=zh_tw)、[`fuses`](https://cdn.communitydragon.org/2xko/latest/fuses?lang=zh_tw) 和 [`stages`](https://cdn.communitydragon.org/2xko/latest/stages?lang=zh_tw)。

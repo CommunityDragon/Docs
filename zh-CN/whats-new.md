@@ -30,6 +30,10 @@ order: 2
 
 - [全部语音](sounds.md#无畏契约)，标明了是谁说的、什么时候说的、提到了谁，例如对方队伍里有贤者时捷风会说什么。共 14 种语言，从 `07.06` 起的每个版本都有。
 
+**2XKO**
+
+- [每个角色和皮肤的 3D 模型](games/2xko-models.md)：`.glb` 文件，包含所有炫彩和十二个动画，还有苦无、手里剑等角色使用的东西。cdn 也有[短链接](cdn.md#2xko)，例如 [`skin/arcade-ahri/model`](https://cdn.communitydragon.org/2xko/latest/skin/arcade-ahri/model)。
+
 **符文大地传说**
 
 - [宠物、牌桌、卡背、表情和头像](games/runeterra-collectibles.md)：16 种语言的名称、价格、推出日期和图片。[图片压缩包](getting-started/bulk-downloads.md#下载一类图片)里也有。

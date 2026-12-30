@@ -3218,6 +3218,77 @@ export interface TftModelsModelAnimation {
   role?: "idle" | "run" | "attack" | "death";
 }
 
+export interface TwoXkoModels {
+  game: string;
+  pin: string;
+  version: string;
+  models: TwoXkoModelsModel[];
+}
+
+/** The list. See https://www.communitydragon.org/docs/games/2xko-models#the-list */
+export interface TwoXkoModelsModel {
+  /** Its short name, `ahriarcade` */
+  key: string;
+  /** `fighter` (as it comes with the game), `skin`, or `prop` for something they use */
+  kind: "fighter" | "skin" | "prop";
+  /** In English: "Arcade Ahri" */
+  name: string;
+  /** The `id` in the file with all skins, which has the name in other languages, the rarity and the picture. A prop has that of its skin */
+  id: string;
+  /** The `id` in the file with all fighters */
+  fighter: string;
+  /** The colours in it, by the `id` they have in `colours` of the skin. The first one is what you see without choosing */
+  variants: string[];
+  /** The `.glb`, next to the list */
+  file: string;
+  /** The size of the file */
+  bytes: number;
+  /** The game's own names for the skin and its shape */
+  package: string;
+  /** The game's own names for the skin and its shape */
+  mesh: string;
+  /** How detailed it is */
+  vertices: number;
+  /** How detailed it is */
+  triangles: number;
+  /** How many bones its skeleton has */
+  bones?: number;
+  /** Its parts */
+  parts: TwoXkoModelsModelPart[];
+  /** The game's pictures in it */
+  pictures?: string[];
+  /** Fighters and skins have twelve. Props have none */
+  animations?: TwoXkoModelsModelAnimation[];
+}
+
+/** The list. See https://www.communitydragon.org/docs/games/2xko-models#the-list */
+export interface TwoXkoModelsModelPart {
+  /** The game's name for the part */
+  name: string;
+  /** The game's file with this part */
+  mesh?: string;
+  /** What it looks like */
+  material?: string;
+  /** What it looks like */
+  picture?: string;
+  /** What it looks like */
+  color?: string;
+  /** Why it is not in the file. Outlines, glows and shadows are programs in the game and have no picture */
+  leftOut?: string;
+}
+
+/** The list. See https://www.communitydragon.org/docs/games/2xko-models#the-list */
+export interface TwoXkoModelsModelAnimation {
+  /** Its name, also in the file */
+  name: string;
+  /** How long it is */
+  seconds: number;
+  /** `idle`, `walk`, `run`, `jump`, `win`, `intro`, the attacks `light`, `medium` and `heavy`, the special moves `s1` and `s2`, or `super` */
+  role: "idle" | "walk" | "run" | "jump" | "win" | "intro" | "light" | "medium" | "heavy" | "s1" | "s2" | "super";
+  /** For `s1`, `s2` and `super`: the `id` of the move in `moves` of the fighter, which has its name, buttons and video */
+  move?: string;
+}
+
 export interface TftSounds {
   /** The name of the list's file */
   id: string;
@@ -3556,6 +3627,82 @@ export interface Texts {
   version: number;
   /** Every text by its key */
   entries: Record<string, string>;
+}
+
+export interface Translations {
+  languages: string[];
+  champions?: Translation[];
+  items?: Translation[];
+  runes?: Translation[];
+  augments?: Translation[];
+  version?: string;
+  skins?: Translation[];
+  lines?: Translation[];
+  icons?: Translation[];
+  emotes?: Translation[];
+  wards?: Translation[];
+  banners?: Translation[];
+  finishers?: Translation[];
+  set?: number;
+  traits?: Translation[];
+  agents?: Translation[];
+  weapons?: Translation[];
+  themes?: Translation[];
+  cards?: Translation[];
+  titles?: Translation[];
+  borders?: Translation[];
+  sprays?: Translation[];
+  buddies?: Translation[];
+  flex?: Translation[];
+  maps?: Translation[];
+  modes?: Translation[];
+  ranks?: Translation[];
+  shields?: Translation[];
+  currencies?: Translation[];
+  fighters?: Translation[];
+  taunts?: Translation[];
+  stickers?: Translation[];
+  avatar?: Translation[];
+  stages?: Translation[];
+  fuses?: Translation[];
+  keywords?: Translation[];
+  regions?: Translation[];
+  sets?: Translation[];
+  relics?: Translation[];
+  powers?: Translation[];
+  adventures?: Translation[];
+  encounters?: Translation[];
+  guardians?: Translation[];
+  boards?: Translation[];
+  cardbacks?: Translation[];
+}
+
+/** All languages in one file. See https://www.communitydragon.org/docs/league/names#all-languages-in-one-file */
+export interface Translation {
+  /** The same as in the other files of its kind. In TFT and some others it is a string */
+  id: number | string;
+  /** Champions and augments of League: the name Riot's files use */
+  alias?: string;
+  /** The name in each language: `en_us`, `de_de`, `zh_cn`… A language the thing has no name in is left out */
+  names: Record<string, string>;
+  /** Champions of League and agents of VALORANT: the `names` and the `slot` (`P`, `Q`, `W`, `E`, `R`, and for agents also `C`, `X`, `passive`) of each ability */
+  abilities?: TranslationAbility[];
+  /** The short name in the other files of its kind */
+  key?: string;
+  /** The `names` of its ability */
+  ability?: TranslationAbility;
+  /** The id it had in League's client */
+  formerId?: string;
+  /** The first two characters in the codes of its cards */
+  code?: string;
+}
+
+/** Champions of League and agents of VALORANT: the `names` and the `slot` (`P`, `Q`, `W`, `E`, `R`, and for agents also `C`, `X`, `passive`) of each ability */
+export interface TranslationAbility {
+  /** `P`, `Q`, `W`, `E`, `R`, and for agents also `C`, `X`, `passive` */
+  slot?: "P" | "Q" | "W" | "E" | "R" | "C" | "X" | "passive";
+  /** Champions of League and agents of VALORANT: the `names` and the `slot` (`P`, `Q`, `W`, `E`, `R`, and for agents also `C`, `X`, `passive`) of each ability */
+  names: Record<string, string>;
 }
 
 /** New texts in a patch. See https://www.communitydragon.org/docs/league/tooltips#new-texts-in-a-patch */

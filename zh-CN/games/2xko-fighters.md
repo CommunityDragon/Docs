@@ -165,6 +165,8 @@ skins.filter(({ fighter }) => fighter === "ahri").map(({ name }) => name); // ["
 | `rarity` | string, null | 和皮肤相同 |
 | `picture` | string, null | 只有第一种颜色和少数其他颜色有图片 |
 
+想从各个角度查看皮肤和每种炫彩，可以用 [3D 模型](2xko-models.md)。
+
 ## 收藏品
 
 嘲讽、贴纸、玩家卡面、称号、服装、表情动作、终结特效和场景都有这些字段：

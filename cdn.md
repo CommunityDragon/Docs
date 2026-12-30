@@ -312,6 +312,7 @@ The links start with `/2xko/latest/`, and the data is from [these files](games/2
 | [`fighter/{fighter}/square`](https://cdn.communitydragon.org/2xko/latest/fighter/ahri/square) | Square icon |
 | [`fighter/{fighter}/portrait`](https://cdn.communitydragon.org/2xko/latest/fighter/ahri/portrait) | Portrait. Add `/grey`, `/wide`, `/screen` or `/talking` for the others |
 | [`fighter/{fighter}/data`](https://cdn.communitydragon.org/2xko/latest/fighter/ahri/data) | The fighter with all moves |
+| [`fighter/{fighter}/model`](https://cdn.communitydragon.org/2xko/latest/fighter/ahri/model) | [3D model](games/2xko-models.md) with animations and all colours, GLB. `skin/{skin}/model` is the one of [a skin](https://cdn.communitydragon.org/2xko/latest/skin/snow-moon-ahri/model) |
 | [`fighters`](https://cdn.communitydragon.org/2xko/latest/fighters) | All fighters |
 | [`skin/{skin}`](https://cdn.communitydragon.org/2xko/latest/skin/snow-moon-ahri) | Skin |
 | [`taunt/{taunt}`](https://cdn.communitydragon.org/2xko/latest/taunt/tea-time) | Taunt |
@@ -326,6 +327,8 @@ The links start with `/2xko/latest/`, and the data is from [these files](games/2
 | [`emote/{emote}`](https://cdn.communitydragon.org/2xko/latest/emote/peace-out) | Emote |
 | [`fuse/{fuse}`](https://cdn.communitydragon.org/2xko/latest/fuse/double-down) | Fuse |
 | [`stage/{stage}`](https://cdn.communitydragon.org/2xko/latest/stage/the-stage) | Stage. Add `/icon` for the small one |
+| [`model/{key}`](https://cdn.communitydragon.org/2xko/latest/model/akalibase_kunai) | 3D model of something the fighters use, GLB |
+| [`models`](https://cdn.communitydragon.org/2xko/latest/models) | The list of models with their keys, since `1.3.3` |
 | [`names`](https://cdn.communitydragon.org/2xko/latest/names) | The names of everything |
 
 `…/data` works for all of them, such as [`skin/snow-moon-ahri/data`](https://cdn.communitydragon.org/2xko/latest/skin/snow-moon-ahri/data). Lists are at [`skins`](https://cdn.communitydragon.org/2xko/latest/skins), [`taunts`](https://cdn.communitydragon.org/2xko/latest/taunts), [`finishers`](https://cdn.communitydragon.org/2xko/latest/finishers), [`stickers`](https://cdn.communitydragon.org/2xko/latest/stickers), [`cards`](https://cdn.communitydragon.org/2xko/latest/cards), [`titles`](https://cdn.communitydragon.org/2xko/latest/titles), [`avatar`](https://cdn.communitydragon.org/2xko/latest/avatar), [`emotes`](https://cdn.communitydragon.org/2xko/latest/emotes), [`fuses`](https://cdn.communitydragon.org/2xko/latest/fuses) and [`stages`](https://cdn.communitydragon.org/2xko/latest/stages).

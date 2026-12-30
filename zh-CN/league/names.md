@@ -62,9 +62,18 @@ trinity.names.en_us; // "Trinity Force"
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
 | `id` | number | 与同类其他文件中的相同。云顶之弈等游戏里是字符串 |
-| `alias` | string | 仅英雄有。其他游戏的文件里有 `key` 的，这里也有 `key` |
+| `alias` | string, optional | 英雄联盟的英雄和强化符文有：拳头的文件里用的名称 |
 | `names` | object | 每种语言的名称：`en_us`、`de_de`、`zh_cn`……没有名称的语言不会出现 |
-| `abilities` | object[], optional | 仅英雄有：每个技能的 `slot`（`P`、`Q`、`W`、`E`、`R`）和 `names` |
+| `abilities` | object[], optional | 英雄联盟的英雄和无畏契约的英雄有：每个技能的 `names` 和 `slot`（`P`、`Q`、`W`、`E`、`R`，无畏契约还有 `C`、`X`、`passive`） |
+
+其他游戏的一些文件还有：
+
+| 字段 | 出现在 | 含义 |
+| --- | --- | --- |
+| `key` | 云顶之弈 | 与同类其他文件中的 `key` 相同 |
+| `formerId` | 云顶之弈的装备和强化符文 | 它在英雄联盟客户端里的 id |
+| `ability` | 云顶之弈的弈子 | 技能的 `names` |
+| `code` | 符文大地传说的系列 | 其中卡牌代码的前两位 |
 
 文件开头的 `languages` 列出其中包含的语言。
 
@@ -74,7 +83,7 @@ trinity.names.en_us; // "Trinity Force"
 | 云顶之弈 | [`champions`](https://static.communitydragon.org/tft/latest/cdragon/translations/champions.json)、`traits`、`items`、`augments` |
 | 无畏契约 | [`agents`](https://static.communitydragon.org/val/latest/cdragon/translations/agents.json)、`weapons`、`skins`、`themes`、`cards`、`sprays`、`buddies`、`flex`、`titles`、`borders`、`maps`、`modes`、`ranks`、`shields`、`currencies` |
 | 2XKO | [`fighters`](https://static.communitydragon.org/2xko/latest/cdragon/translations/fighters.json)、`fuses`、`skins`、`cards`、`stickers`、`avatar`、`titles`、`taunts`、`emotes`、`finishers`、`stages` |
-| 符文大地传说 | [`cards`](https://static.communitydragon.org/lor/latest/cdragon/translations/cards.json)、`keywords`、`regions`、`sets`、`champions`、`relics`、`powers`、`items`、`runes`、`adventures`、`encounters` |
+| 符文大地传说 | [`cards`](https://static.communitydragon.org/lor/latest/cdragon/translations/cards.json)、`keywords`、`regions`、`sets`、`champions`、`relics`、`powers`、`items`、`runes`、`adventures`、`encounters`、`guardians`、`boards`、`cardbacks`、`emotes`、`icons` |
 
 ## 包含哪些内容
 

@@ -140,6 +140,7 @@ func main() {
 | [英雄联盟 3D 模型里有什么](league/models.md#模型里有什么)，以及全部角色的列表 | `lol/model`、`lol/models` | `LeagueModel`、`LeagueModels` |
 | [云顶之弈的 `rules.json`](games/tft-numbers.md#商店等级和回合) | `tft/rules` | `TftRules` |
 | [云顶之弈 3D 模型的列表](games/tft-models.md) | `tft/models` | `TftModels` |
+| [2XKO 3D 模型的列表](games/2xko-models.md) | `2xko/models` | `TwoXkoModels` |
 | [云顶之弈的声音](sounds.md#云顶之弈)：弈子、棋盘等的列表和 `index.json` | `tft/sounds`、`tft/sounds-index` | `TftSounds`、`TftSoundsIndex` |
 | [2XKO 的声音](sounds.md#2xko)：单个角色的列表和 `index.json` | `2xko/sounds`、`2xko/sounds-index` | `TwoXkoSounds`、`TwoXkoSoundsIndex` |
 | [无畏契约的语音](sounds.md#无畏契约)：单个英雄、地图等的列表和 `index.json` | `val/sounds`、`val/sounds-index` | `ValorantSounds`、`ValorantSoundsIndex` |

@@ -7,7 +7,7 @@ order: 3
 # 2XKO
 
 > [!TIP]
-> For fighters with their moves, skins and everything players collect there are small, finished files: [2XKO fighters and collectibles](2xko-fighters.md). This page is about the game's own files.
+> For fighters with their moves, skins and everything players collect there are small, finished files: [2XKO fighters and collectibles](2xko-fighters.md). Every fighter and skin is there [in 3D](2xko-models.md) too. This page is about the game's own files.
 
 Browse the files at [explore.communitydragon.org/2xko](https://explore.communitydragon.org/2xko/latest/) and load them from `static.communitydragon.org/2xko/latest/`. The game is called `lion` in its own files, so everything is in [`lion/`](https://explore.communitydragon.org/2xko/latest/lion/):
 

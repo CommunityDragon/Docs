@@ -62,9 +62,18 @@ trinity.names.zh_cn; // "三相之力"
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `id` | number | The same as in the other files of its kind. In TFT and some others it is a string |
-| `alias` | string | Only for champions. The other games have a `key` where their files have one |
+| `alias` | string, optional | Champions and augments of League: the name Riot's files use |
 | `names` | object | The name in each language: `en_us`, `de_de`, `zh_cn`… A language the thing has no name in is left out |
-| `abilities` | object[], optional | Only for champions: the `slot` (`P`, `Q`, `W`, `E`, `R`) and `names` of each ability |
+| `abilities` | object[], optional | Champions of League and agents of VALORANT: the `names` and the `slot` (`P`, `Q`, `W`, `E`, `R`, and for agents also `C`, `X`, `passive`) of each ability |
+
+Some files of the other games have more:
+
+| Field | Where | Meaning |
+| --- | --- | --- |
+| `key` | TFT | The short name in the other files of its kind |
+| `formerId` | Items and augments of TFT | The id it had in League's client |
+| `ability` | Champions of TFT | The `names` of its ability |
+| `code` | Sets of Runeterra | The first two characters in the codes of its cards |
 
 `languages` at the top of the file lists the languages in it.
 
@@ -74,7 +83,7 @@ trinity.names.zh_cn; // "三相之力"
 | Teamfight Tactics | [`champions`](https://static.communitydragon.org/tft/latest/cdragon/translations/champions.json), `traits`, `items`, `augments` |
 | VALORANT | [`agents`](https://static.communitydragon.org/val/latest/cdragon/translations/agents.json), `weapons`, `skins`, `themes`, `cards`, `sprays`, `buddies`, `flex`, `titles`, `borders`, `maps`, `modes`, `ranks`, `shields`, `currencies` |
 | 2XKO | [`fighters`](https://static.communitydragon.org/2xko/latest/cdragon/translations/fighters.json), `fuses`, `skins`, `cards`, `stickers`, `avatar`, `titles`, `taunts`, `emotes`, `finishers`, `stages` |
-| Legends of Runeterra | [`cards`](https://static.communitydragon.org/lor/latest/cdragon/translations/cards.json), `keywords`, `regions`, `sets`, `champions`, `relics`, `powers`, `items`, `runes`, `adventures`, `encounters` |
+| Legends of Runeterra | [`cards`](https://static.communitydragon.org/lor/latest/cdragon/translations/cards.json), `keywords`, `regions`, `sets`, `champions`, `relics`, `powers`, `items`, `runes`, `adventures`, `encounters`, `guardians`, `boards`, `cardbacks`, `emotes`, `icons` |
 
 ## What is in it
 

@@ -30,6 +30,10 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 - [Every voice line](sounds.md#valorant), with who says it, when, and about whom: what Jett says when Sage is on the other team, for example. In 14 languages, for every version since `07.06`.
 
+**2XKO**
+
+- [Every fighter and skin in 3D](games/2xko-models.md) as a `.glb` file, with all colours and twelve animations, and the kunai, shuriken and other things they use. cdn has [short links](cdn.md#2xko) for them, such as [`skin/arcade-ahri/model`](https://cdn.communitydragon.org/2xko/latest/skin/arcade-ahri/model).
+
 **Legends of Runeterra**
 
 - [Guardians, boards, card backs, emotes and icons](games/runeterra-collectibles.md) with names in 16 languages, prices, release dates and pictures. The [zips of pictures](getting-started/bulk-downloads.md#download-all-pictures-of-one-kind) have them too.

@@ -1,0 +1,362 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/all/translations.schema.json",
+ "title": "Translations",
+ "type": "object",
+ "properties": {
+  "languages": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "champions": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "items": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "runes": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "augments": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "version": {
+   "type": "string"
+  },
+  "skins": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "lines": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "icons": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "emotes": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "wards": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "banners": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "finishers": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "set": {
+   "type": "integer"
+  },
+  "traits": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "agents": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "weapons": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "themes": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "cards": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "titles": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "borders": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "sprays": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "buddies": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "flex": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "maps": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "modes": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "ranks": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "shields": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "currencies": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "fighters": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "taunts": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "stickers": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "avatar": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "stages": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "fuses": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "keywords": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "regions": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "sets": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "relics": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "powers": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "adventures": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "encounters": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "guardians": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "boards": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "cardbacks": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  }
+ },
+ "required": [
+  "languages"
+ ],
+ "$defs": {
+  "Translation": {
+   "description": "All languages in one file. See https://www.communitydragon.org/docs/league/names#all-languages-in-one-file",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The same as in the other files of its kind. In TFT and some others it is a string",
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "string"
+      }
+     ]
+    },
+    "alias": {
+     "description": "Champions and augments of League: the name Riot's files use",
+     "type": "string"
+    },
+    "names": {
+     "description": "The name in each language: `en_us`, `de_de`, `zh_cn`… A language the thing has no name in is left out",
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "abilities": {
+     "description": "Champions of League and agents of VALORANT: the `names` and the `slot` (`P`, `Q`, `W`, `E`, `R`, and for agents also `C`, `X`, `passive`) of each ability",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TranslationAbility"
+     }
+    },
+    "key": {
+     "description": "The short name in the other files of its kind",
+     "type": "string"
+    },
+    "ability": {
+     "description": "The `names` of its ability",
+     "$ref": "#/$defs/TranslationAbility"
+    },
+    "formerId": {
+     "description": "The id it had in League's client",
+     "type": "string"
+    },
+    "code": {
+     "description": "The first two characters in the codes of its cards",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "names"
+   ]
+  },
+  "TranslationAbility": {
+   "description": "Champions of League and agents of VALORANT: the `names` and the `slot` (`P`, `Q`, `W`, `E`, `R`, and for agents also `C`, `X`, `passive`) of each ability",
+   "type": "object",
+   "properties": {
+    "slot": {
+     "description": "`P`, `Q`, `W`, `E`, `R`, and for agents also `C`, `X`, `passive`",
+     "type": "string",
+     "enum": [
+      "P",
+      "Q",
+      "W",
+      "E",
+      "R",
+      "C",
+      "X",
+      "passive"
+     ]
+    },
+    "names": {
+     "description": "Champions of League and agents of VALORANT: the `names` and the `slot` (`P`, `Q`, `W`, `E`, `R`, and for agents also `C`, `X`, `passive`) of each ability",
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "names"
+   ]
+  }
+ }
+}

@@ -55,6 +55,16 @@ KINDS = {
     "lor": "cards keywords regions sets words names champions relics powers items runes "
            "adventures encounters guardians boards cardbacks emotes icons",
 }
+# Which of them have their names in all languages in one file: cdragon/translations/<kind>.json
+TRANSLATED = {
+    "lol": "champions items runes augments skins lines icons emotes wards banners finishers",
+    "tft": "champions traits items augments",
+    "val": "agents weapons skins themes cards titles borders sprays buddies flex maps modes "
+           "ranks shields currencies",
+    "2xko": "fighters skins taunts stickers cards titles avatar emotes finishers stages fuses",
+    "lor": "cards keywords regions sets champions relics powers items runes adventures encounters "
+           "guardians boards cardbacks emotes icons",
+}
 LANGUAGES = {"lol": ("en_us", "zh_cn"), "tft": ("en_us", "zh_cn"), "val": ("en_us", "de_de"),
              "2xko": ("en_us", "zh_tw"), "lor": ("en_us", "de_de")}
 
@@ -71,6 +81,7 @@ OTHERS = {
     "lol/models": "LeagueModels",
     "tft/rules": "TftRules",
     "tft/models": "TftModels",
+    "2xko/models": "TwoXkoModels",
     "tft/sounds": "TftSounds",
     "tft/sounds-index": "TftSoundsIndex",
     "2xko/sounds": "TwoXkoSounds",
@@ -80,6 +91,7 @@ OTHERS = {
     "tft/changes-champions": "TftChangesChampion",
     "all/versions": "Versions",
     "all/texts": "Texts",
+    "all/translations": "Translations",
     "all/text-changes": "TextChanges",
     "all/changes": "Changes",
     "all/changes-index": "ChangesIndexEntry",
@@ -155,12 +167,16 @@ for _parent in ("StarPower", "ConstellationNode", "ChampionLevel", "Rune", "Enco
     NAMES[f"Runeterra{_parent}.items"] = "RuneterraItemOnCard"
 for _game in KINDS:
     NAMES[f"VersionsGames.{_game}"] = "GameVersions"
+    for _kind in KINDS[_game].split():
+        NAMES[f"Translations.{_kind}"] = "Translation"
+NAMES["Translation.ability"] = NAMES["Translation.abilities"] = "TranslationAbility"
 NAMES["GameVersions.latest"] = NAMES["GameVersions.pbe"] = "GameVersion"
 
 # Objects whose keys are names, ids or languages.
 MAPS = {"values", "formulas", "modes", "recordings", "ValorantVoiceLine.text", "ValorantSoundsIndex.commands",
         "Texts.entries", "ChangesWords.names", "ChangesWords.texts", "TextChanges.added", "TextChanges.changed",
-        "TextChanges.removed", "ChangesIndexEntry.changed", "ChangesIndexEntry.new"}
+        "TextChanges.removed", "ChangesIndexEntry.changed", "ChangesIndexEntry.new", "Translation.names",
+        "TranslationAbility.names"}
 
 # Types without a table of their own that have the fields of another one.
 LIKE = {
@@ -223,6 +239,7 @@ def kind_of(url):
     for pattern, kind in (
             (rf"{RAW}[^/]+/cdragon/texts/changes/\w+/{language}\.json", "all/text-changes"),
             (rf"{RAW}[^/]+/cdragon/texts/\w+/{language}\.json", "all/texts"),
+            (rf"(?:{RAW}|{STATIC}\w+/)[^/]+/cdragon/translations/\w+\.json", "all/translations"),
             (rf"{RAW}latest/cdragon/history/(\w+?)s/{language}/\w+\.json", r"lol/history-\1"),
             (rf"{RAW}[^/]+/cdragon/tft/rules\.json", "tft/rules"),
             (rf"{RAW}[^/]+/cdragon/tft/(\w+)/{language}\.json", r"tft/\1"),
@@ -233,7 +250,7 @@ def kind_of(url):
             (rf"{RAW}[^/]+/cdragon/(\w+)/{language}\.json", r"lol/\1"),
             (rf"{STATIC}versions\.json", "all/versions"),
             (rf"{STATIC}tft/[^/]+/cdragon/rules\.json", "tft/rules"),
-            (rf"{STATIC}tft/[^/]+/cdragon/models/models\.json", "tft/models"),
+            (rf"{STATIC}(tft|2xko)/[^/]+/cdragon/models/models\.json", r"\1/models"),
             (rf"{STATIC}(\w+)/[^/]+/cdragon/(\w+)/{language}\.json", r"\1/\2"),
             (rf"{STATIC}(tft|2xko|val)/[^/]+/cdragon/sounds/index\.json", r"\1/sounds-index"),
             (rf"{STATIC}(tft|2xko|val)/[^/]+/cdragon/sounds/\w+\.json", r"\1/sounds"),
@@ -321,6 +338,7 @@ def addresses(live, count):
             for language in LANGUAGES[game]:
                 urls += [f"{base}{version}/cdragon/{kind}/{language}.json" for kind in kinds.split()]
         urls.append(f"{base}latest/cdragon/names/de_de.json")
+        urls += [f"{base}latest/cdragon/translations/{kind}.json" for kind in TRANSLATED[game].split()]
 
         index = live.json(f"{CHANGES}{game}/index.json")
         urls.append(f"{CHANGES}{game}/index.json")
@@ -352,7 +370,7 @@ def addresses(live, count):
         urls.append(f"{RAW}{version}/cdragon/tft/rules.json")
         urls += [f"{RAW}{version}/cdragon/tft/{kind}/{language}.json"
                  for kind in KINDS["tft"].split() for language in LANGUAGES["tft"]]
-    urls += [f"{STATIC}tft/{version}/cdragon/models/models.json" for version in ("latest", "pbe")]
+    urls += [f"{STATIC}{version}/cdragon/models/models.json" for version in ("tft/latest", "tft/pbe", "2xko/latest")]
     urls += [f"{RAW}{version}/cdragon/models/{name}" for version in ("latest", "9.7", "12.8")
              for name in ("characters.json", "103015.json", "99007.json", "99007.json?form=fire", "sru_baron/0.json")]
     # What there is to hear differs more between the lists than between versions. 1.0.1 has none.

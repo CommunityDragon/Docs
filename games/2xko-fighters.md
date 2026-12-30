@@ -165,6 +165,8 @@ The game writes them in several ways. We write all of them in this one:
 | `rarity` | string, null | As for the skin |
 | `picture` | string, null | Only the first colour and a few others have one |
 
+To see a skin from all sides and in every colour, take its [3D model](2xko-models.md).
+
 ## Collectibles
 
 Taunts, stickers, cards, titles, clothes, emotes, finishers and stages all have these fields:

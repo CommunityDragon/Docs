@@ -1,0 +1,207 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/2xko/models.schema.json",
+ "title": "TwoXkoModels",
+ "type": "object",
+ "properties": {
+  "game": {
+   "type": "string"
+  },
+  "pin": {
+   "type": "string"
+  },
+  "version": {
+   "type": "string"
+  },
+  "models": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TwoXkoModelsModel"
+   }
+  }
+ },
+ "required": [
+  "game",
+  "pin",
+  "version",
+  "models"
+ ],
+ "$defs": {
+  "TwoXkoModelsModel": {
+   "description": "The list. See https://www.communitydragon.org/docs/games/2xko-models#the-list",
+   "type": "object",
+   "properties": {
+    "key": {
+     "description": "Its short name, `ahriarcade`",
+     "type": "string"
+    },
+    "kind": {
+     "description": "`fighter` (as it comes with the game), `skin`, or `prop` for something they use",
+     "type": "string",
+     "enum": [
+      "fighter",
+      "skin",
+      "prop"
+     ]
+    },
+    "name": {
+     "description": "In English: \"Arcade Ahri\"",
+     "type": "string"
+    },
+    "id": {
+     "description": "The `id` in the file with all skins, which has the name in other languages, the rarity and the picture. A prop has that of its skin",
+     "type": "string"
+    },
+    "fighter": {
+     "description": "The `id` in the file with all fighters",
+     "type": "string"
+    },
+    "variants": {
+     "description": "The colours in it, by the `id` they have in `colours` of the skin. The first one is what you see without choosing",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "file": {
+     "description": "The `.glb`, next to the list",
+     "type": "string"
+    },
+    "bytes": {
+     "description": "The size of the file",
+     "type": "number"
+    },
+    "package": {
+     "description": "The game's own names for the skin and its shape",
+     "type": "string"
+    },
+    "mesh": {
+     "description": "The game's own names for the skin and its shape",
+     "type": "string"
+    },
+    "vertices": {
+     "description": "How detailed it is",
+     "type": "number"
+    },
+    "triangles": {
+     "description": "How detailed it is",
+     "type": "number"
+    },
+    "bones": {
+     "description": "How many bones its skeleton has",
+     "type": "number"
+    },
+    "parts": {
+     "description": "Its parts",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TwoXkoModelsModelPart"
+     }
+    },
+    "pictures": {
+     "description": "The game's pictures in it",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "animations": {
+     "description": "Fighters and skins have twelve. Props have none",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TwoXkoModelsModelAnimation"
+     }
+    }
+   },
+   "required": [
+    "key",
+    "kind",
+    "name",
+    "id",
+    "fighter",
+    "variants",
+    "file",
+    "bytes",
+    "package",
+    "mesh",
+    "vertices",
+    "triangles",
+    "parts"
+   ]
+  },
+  "TwoXkoModelsModelPart": {
+   "description": "The list. See https://www.communitydragon.org/docs/games/2xko-models#the-list",
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "The game's name for the part",
+     "type": "string"
+    },
+    "mesh": {
+     "description": "The game's file with this part",
+     "type": "string"
+    },
+    "material": {
+     "description": "What it looks like",
+     "type": "string"
+    },
+    "picture": {
+     "description": "What it looks like",
+     "type": "string"
+    },
+    "color": {
+     "description": "What it looks like",
+     "type": "string"
+    },
+    "leftOut": {
+     "description": "Why it is not in the file. Outlines, glows and shadows are programs in the game and have no picture",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "TwoXkoModelsModelAnimation": {
+   "description": "The list. See https://www.communitydragon.org/docs/games/2xko-models#the-list",
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "Its name, also in the file",
+     "type": "string"
+    },
+    "seconds": {
+     "description": "How long it is",
+     "type": "number"
+    },
+    "role": {
+     "description": "`idle`, `walk`, `run`, `jump`, `win`, `intro`, the attacks `light`, `medium` and `heavy`, the special moves `s1` and `s2`, or `super`",
+     "type": "string",
+     "enum": [
+      "idle",
+      "walk",
+      "run",
+      "jump",
+      "win",
+      "intro",
+      "light",
+      "medium",
+      "heavy",
+      "s1",
+      "s2",
+      "super"
+     ]
+    },
+    "move": {
+     "description": "For `s1`, `s2` and `super`: the `id` of the move in `moves` of the fighter, which has its name, buttons and video",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "seconds",
+    "role"
+   ]
+  }
+ }
+}
