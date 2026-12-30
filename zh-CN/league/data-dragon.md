@@ -57,10 +57,10 @@ Data Dragon 的版本号有三个数字，这里是两个：`16.24.1` 对应文�
 
 | Data Dragon | CommunityDragon |
 | --- | --- |
-| `champion.json` | [`v1/champion-summary.json`](champions.md) |
-| `champion/{Name}.json` | [`v1/champions/{id}.json`](champions.md) |
-| `item.json` | [`v1/items.json`](items.md) |
-| `runesReforged.json` | [`v1/perkstyles.json` 和 `v1/perks.json`](runes.md) |
+| `champion.json` | [`cdragon/champions/{language}.json`](ability-numbers.md)，包含基础属性和全部技能。只要名称和头像的小列表，用 [`v1/champion-summary.json`](champions.md) |
+| `champion/{Name}.json` | 数值在 [`cdragon/champions/{language}/{alias}.json`](ability-numbers.md)，皮肤和背景故事在 [`v1/champions/{id}.json`](champions.md) |
+| `item.json` | [`cdragon/items/{language}.json`](item-numbers.md#装备) |
+| `runesReforged.json` | [`cdragon/runes/{language}.json`](item-numbers.md#符文)，还包含 Data Dragon 里没有的属性碎片 |
 | `summoner.json` | [`v1/summoner-spells.json`](summoner-spells.md) |
 | `profileicon.json` | [`v1/summoner-icons.json`](cosmetics.md#召唤师图标) |
 | `map.json` | [`v1/maps.json`](queues-and-maps.md) |
@@ -77,8 +77,9 @@ Data Dragon 的文件是以名称或 id 为键的对象，这里的文件大多�
 | 英雄 `title` | 列表里的 `description`，单个英雄文件里的 `title` |
 | 英雄 `lore` | `shortBio` |
 | 英雄 `tags`（`Mage`） | `roles`（`mage`） |
-| 英雄 `stats` | 英雄的 [bin 文件](../binfile.md)。Data Dragon 16.24.1 里所有英雄的 `attackdamageperlevel` 都是 0，bin 文件和 cdn 上的相同地址里才是真实的值 |
-| 技能 `tooltip`，写作 `{{ bonusdamagett }}` | `dynamicDescription`，写作 `@BonusDamageTT@` |
+| 英雄 `stats`（`hp`、`spellblock`、`hpregen`） | 整理好的文件里的 [`stats`](ability-numbers.md#基础属性)（`health`、`magicResist`、每秒的 `healthRegen`）。Data Dragon 16.24.1 里所有英雄的 `attackdamageperlevel` 都是 0，`attackDamagePerLevel` 才是真实的值 |
+| 技能 `tooltip`，写作 `{{ bonusdamagett }}` | [整理好的文件](ability-numbers.md)里的 `description`，数值已经填好 |
+| 装备 `stats`（`FlatMovementSpeedMod`） | 整理好的文件里的 [`stats`](item-numbers.md#装备)（`moveSpeed`），装备给的属性全都有。Data Dragon 的 `stats` 里就没有明朗之靴（`3158`）的 10 点技能急速 |
 | 装备 `gold.base`、`gold.total` | `price`、`priceTotal` |
 | 装备 `into`、`tags` | `to`、`categories` |
 | 召唤师技能 `key`（`"4"`） | `id`（`4`） |

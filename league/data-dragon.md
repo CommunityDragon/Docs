@@ -57,10 +57,10 @@ Lower case, and American English is called `default` in the client data. [Langua
 
 | Data Dragon | CommunityDragon |
 | --- | --- |
-| `champion.json` | [`v1/champion-summary.json`](champions.md) |
-| `champion/{Name}.json` | [`v1/champions/{id}.json`](champions.md) |
-| `item.json` | [`v1/items.json`](items.md) |
-| `runesReforged.json` | [`v1/perkstyles.json` and `v1/perks.json`](runes.md) |
+| `champion.json` | [`cdragon/champions/{language}.json`](ability-numbers.md), with base stats and all abilities. For a small list with names and pictures: [`v1/champion-summary.json`](champions.md) |
+| `champion/{Name}.json` | [`cdragon/champions/{language}/{alias}.json`](ability-numbers.md) for the numbers, [`v1/champions/{id}.json`](champions.md) for skins and lore |
+| `item.json` | [`cdragon/items/{language}.json`](item-numbers.md#items) |
+| `runesReforged.json` | [`cdragon/runes/{language}.json`](item-numbers.md#runes), with the stat shards Data Dragon leaves out |
 | `summoner.json` | [`v1/summoner-spells.json`](summoner-spells.md) |
 | `profileicon.json` | [`v1/summoner-icons.json`](cosmetics.md#summoner-icons) |
 | `map.json` | [`v1/maps.json`](queues-and-maps.md) |
@@ -77,8 +77,9 @@ Data Dragon files are objects with the name or id as key. CommunityDragon files 
 | Champion `title` | `description` in the summary, `title` in the champion's file |
 | Champion `lore` | `shortBio` |
 | Champion `tags` (`Mage`) | `roles` (`mage`) |
-| Champion `stats` | The champion's [bin file](../binfile.md). `attackdamageperlevel` is 0 for every champion in Data Dragon 16.24.1; the bin file and Data Dragon's address on cdn have the real value |
-| Spell `tooltip` with `{{ bonusdamagett }}` | `dynamicDescription` with `@BonusDamageTT@` |
+| Champion `stats` (`hp`, `spellblock`, `hpregen`) | [`stats`](ability-numbers.md#base-stats) in the finished file (`health`, `magicResist`, `healthRegen` per second). `attackdamageperlevel` is 0 for every champion in Data Dragon 16.24.1; `attackDamagePerLevel` has the real value |
+| Spell `tooltip` with `{{ bonusdamagett }}` | `description` in the [finished file](ability-numbers.md), with the numbers in it |
+| Item `stats` (`FlatMovementSpeedMod`) | [`stats`](item-numbers.md#items) in the finished file (`moveSpeed`). It has everything the item gives: the 10 ability haste of Ionian Boots of Lucidity (`3158`) are not in Data Dragon's `stats` |
 | Item `gold.base`, `gold.total` | `price`, `priceTotal` |
 | Item `into`, `tags` | `to`, `categories` |
 | Summoner spell `key` (`"4"`) | `id` (`4`) |
