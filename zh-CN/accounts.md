@@ -10,32 +10,24 @@ order: 75
 
 ## 用密钥统计请求次数
 
-在[密钥](https://developer.communitydragon.org/keys)页面创建一个，然后加到地址后面：
+在[文件密钥](https://developer.communitydragon.org/files/keys)页面创建一个，然后加到地址后面：
 
 ```text
 https://raw.communitydragon.org/latest/content-metadata.json?key=cdk_…
 ```
 
-也可以放在请求头里，这样密钥不会出现在日志中：
+之后就能在[分析](https://developer.communitydragon.org/analytics/files)页面看到你的请求：次数、流量、请求了哪些文件、来自哪些网站和国家或地区，以及哪些文件未找到。新的请求会在两三分钟后显示，最多可以查看最近 30 天。
 
-```js
-const response = await fetch("https://raw.communitydragon.org/latest/content-metadata.json", {
-  headers: { Authorization: `Bearer ${process.env.CDRAGON_KEY}` },
-});
-```
+在我们的所有地址上，文件和 JSON 都可以加上密钥。文件夹页面不计入统计。
 
-之后就能在概览页面上看到每天、每个密钥、每个网站的请求次数。这里只统计到达我们服务器的请求。如果 Cloudflare 上还留着之前请求过的文件，就会直接从那里发送，不计入次数。
-
-密钥不会让下载变快，也不会多开放任何文件。建议每个项目用一个密钥，这样删除其中一个时不会影响其他项目。
-
-写在网页代码里的密钥，任何打开网页的人都能看到。请把它放在自己的服务器上。在浏览器里读取文件时不用加密钥，一样能用。
+密钥不会让下载变快，也不会多开放任何文件，所以被别人看到也没有关系，可以直接写在网页里。建议每个项目用一个密钥，这样就能分别查看。
 
 ## 让用户用 CommunityDragon 登录
 
 用户可以用已有的账号登录，也可以用 KOOK 注册一个。你的网站不会接触到密码。登录采用标准的 OpenID Connect，支持它的库都能用。
 
-1. 在[应用](https://developer.communitydragon.org/apps)页面创建一个应用，填写用户登录后返回的地址。它必须和代码里用的地址完全一致。
-2. 你会得到一个 client id。有服务器的应用还会得到一个 secret，请只保存在服务器上。
+1. 在[客户端](https://developer.communitydragon.org/oauth/clients)页面创建一个客户端，填写用户登录后返回的地址。它必须和代码里用的地址完全一致。
+2. 你会得到一个 client id。在服务器上运行的客户端还会得到一个 secret，请只保存在服务器上。
 3. 把它们和 `https://oauth.communitydragon.org` 这个地址一起交给你使用的库，其余的它会自己找到。
 
 以 [Auth.js](https://authjs.dev/) 为例，全部代码就是这些：
@@ -58,7 +50,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 });
 ```
 
-[指南](https://developer.communitydragon.org/guide)里还有 Node、Python 和没有服务器的网页的写法，以及可以直接复制的按钮。
+客户端的页面里还有 Node、Python 和没有服务器的网页的写法。更多内容见[开发者文档](https://developer.communitydragon.org/docs/oauth)。
 
 ### 能得到什么
 

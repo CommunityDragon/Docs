@@ -10,32 +10,24 @@ The files need no key and no account, and that stays so. An account on [account.
 
 ## Count your requests with a key
 
-Make a key under [Keys](https://developer.communitydragon.org/keys) and add it to an address:
+Make a key under [File keys](https://developer.communitydragon.org/files/keys) and add it to an address:
 
 ```text
 https://raw.communitydragon.org/latest/content-metadata.json?key=cdk_…
 ```
 
-Or send it as a header, which keeps it out of your logs:
+[Analytics](https://developer.communitydragon.org/analytics/files) then shows your requests: how many, how much data, which files, from which sites and countries, and what was not found. New requests show up after two or three minutes, and you can look back 30 days.
 
-```js
-const response = await fetch("https://raw.communitydragon.org/latest/content-metadata.json", {
-  headers: { Authorization: `Bearer ${process.env.CDRAGON_KEY}` },
-});
-```
+It works for files and JSON on all our addresses. Pages of folders are not counted.
 
-The overview page then shows how many requests you made, per day, per key and per site. It counts the requests that reach our servers. A file that Cloudflare still has from an earlier request is sent from there and is not counted.
-
-A key does not make anything faster and opens no other files. Use one per project, so that you can delete one without breaking the others.
-
-A key in the code of a web page can be read by everybody who opens the page. Keep it on your server. In a browser, leave it out: the files work without it.
+A key does not make anything faster and opens no other files, so it does not matter who sees it. You can use it in a web page. Make one for each project to see them apart.
 
 ## Let people log in with CommunityDragon
 
 People use the account they already have, or make one with Discord. Your site never sees a password. It is plain OpenID Connect, so any library for that works.
 
-1. Make an app under [Apps](https://developer.communitydragon.org/apps) and fill in the address people come back to after they log in. It has to be exactly the address your code uses.
-2. You get a client id. An app with a server also gets a secret, which stays on that server.
+1. Make a client under [Clients](https://developer.communitydragon.org/oauth/clients) and fill in the address people come back to after they log in. It has to be exactly the address your code uses.
+2. You get a client id. A client for a server also gets a secret, which stays on that server.
 3. Give both to your library, with the address `https://oauth.communitydragon.org`. It finds everything else by itself.
 
 This is all of it with [Auth.js](https://authjs.dev/):
@@ -58,7 +50,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 });
 ```
 
-The [guide](https://developer.communitydragon.org/guide) has the same for Node, Python and pages without a server, and a button you can copy.
+The page of your client has the same for Node, Python and pages without a server. More is in the [docs for developers](https://developer.communitydragon.org/docs/oauth).
 
 ### What you get
 
