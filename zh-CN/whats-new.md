@@ -21,6 +21,8 @@ order: 2
 
 **英雄联盟**
 
+- [把击杀画到小地图上](league/map-places.md)：每张地图在各种语言里的名称、小地图图片，以及把对局里的坐标换算到图片上所需的边界。很多工具对部分地图使用的边界是错的，这里也列出了[正确的边界](league/map-places.md#正确的边界)。
+- [每座防御塔、水晶、野怪营地和植物的位置](league/map-places.md#查找防御塔野怪营地和路线)，以及小兵的路线，包括召唤师峡谷、嚎哭深渊和其他地图。对局事件里被摧毁的防御塔可以[按坐标找到](league/map-places.md#哪座塔被摧毁了)。
 - [每个皮肤、炫彩、野怪和宠物的 3D 模型](league/models.md)，带动画的 `.glb` 文件，从 `9.7` 起的每个版本都有。用几行 three.js 代码就能在网页上展示。
 - cdn 上也有短链接：[`/latest/champion/ahri/model`](https://cdn.communitydragon.org/latest/champion/ahri/model)，在后面加 `/skin/15` 就是对应的皮肤或炫彩。
 - [每张地图的 3D 模型](league/maps.md)，也是 `.glb` 文件：被各种元素龙改变后的召唤师峡谷、嚎哭深渊、斗魂竞技场，还有 160 个云顶之弈棋盘。
@@ -32,6 +34,10 @@ order: 2
 
 **无畏契约**
 
+- [对局数据里的每个 id](games/valorant-match-data.md)都能查到 18 种语言的名称：英雄、武器、地图、模式、段位、幕、卡面和称号。不知道一个 id 是什么时，可以查 [`uuids.json`](games/valorant-match-data.md#不知道是什么的-id)，也可以用 cdn 上的链接 [`uuid/…`](cdn.md#无畏契约)。
+- [把击杀画到小地图上](games/valorant-match-data.md#把击杀画到小地图上)，适用于 13 张带部署区的地图，还能查出击杀发生在哪个[报点](games/valorant-match-data.md#报点)。
+- [赛季和幕](games/valorant-seasons.md)的起止时间、带全部奖励的通行证、商店里的皮肤套装、活动和任务。
+- 从 valorant-api.com 迁移：[文件和字段对照表](games/valorant-match-data.md#从-valorant-apicom-迁移)。
 - [全部语音](sounds.md#无畏契约)，标明了是谁说的、什么时候说的、提到了谁，例如对方队伍里有贤者时捷风会说什么。共 14 种语言，从 `07.06` 起的每个版本都有。
 - [全部武器皮肤、近战武器、挂饰和英雄的 3D 模型](games/valorant-models.md)，`.glb` 文件，一个皮肤的全部炫彩都在同一个文件里。cdn 上有对应的[短链接](cdn.md#无畏契约)，例如 [`skin/prime-vandal/model`](https://cdn.communitydragon.org/val/latest/skin/prime-vandal/model)。
 - 在 explore 上[查看全部模型](https://explore.communitydragon.cn/val/latest/?view=models)：可以旋转模型、切换炫彩并保存文件。[2XKO](https://explore.communitydragon.cn/2xko/latest/?view=models) 也有同样的页面。

@@ -21,6 +21,8 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 **League of Legends**
 
+- [Kills on the minimap](league/map-places.md): the name of every map in every language, its minimap and the corners to turn a position of a match into a place on the picture. For some maps the corners that many tools use are wrong, and [the right ones](league/map-places.md#the-right-corners) are there too.
+- [Where every tower, inhibitor, camp and plant stands](league/map-places.md#find-a-tower-a-camp-or-a-path), and the paths of the minions, for Summoner's Rift, the Howling Abyss and other maps. A tower in a match event [is found by its position](league/map-places.md#which-tower-fell).
 - [Every skin, chroma, monster and pet in 3D](league/models.md) as a `.glb` file with its animations, for every patch since `9.7`. Your page can show one with a few lines of three.js.
 - Short links for them on cdn: [`/latest/champion/ahri/model`](https://cdn.communitydragon.org/latest/champion/ahri/model), with `/skin/15` for a skin or chroma.
 - [Every map in 3D](league/maps.md) as a `.glb` file: Summoner's Rift as each dragon leaves it, the Howling Abyss, Arena and 160 boards of Teamfight Tactics.
@@ -32,6 +34,10 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 **VALORANT**
 
+- [Every id of a match](games/valorant-match-data.md) with its name in 18 languages: agents, weapons, maps, modes, ranks, acts, cards and titles. When you do not know what an id is of, [`uuids.json`](games/valorant-match-data.md#an-id-you-do-not-know) says it, and so does the link [`uuid/…`](cdn.md#valorant) on cdn.
+- [Kills on the minimap](games/valorant-match-data.md#kills-on-the-minimap) of the 13 maps with sites, and [the callout](games/valorant-match-data.md#callouts) a kill was at.
+- [Seasons and acts](games/valorant-seasons.md) with their dates, passes with every reward, bundles of the store, events and missions.
+- [Which file and field is which](games/valorant-match-data.md#coming-from-valorant-apicom) if your tool uses valorant-api.com.
 - [Every voice line](sounds.md#valorant), with who says it, when, and about whom: what Jett says when Sage is on the other team, for example. In 14 languages, for every version since `07.06`.
 - [Every weapon skin, knife, gun buddy and agent in 3D](games/valorant-models.md) as a `.glb` file, with all colours of a skin in one file. cdn has [short links](cdn.md#valorant) for them, such as [`skin/prime-vandal/model`](https://cdn.communitydragon.org/val/latest/skin/prime-vandal/model).
 - [All of them to look at](https://explore.communitydragon.org/val/latest/?view=models) on explore: turn a model, change its colour and save the file. [2XKO](https://explore.communitydragon.org/2xko/latest/?view=models) has the same page.
