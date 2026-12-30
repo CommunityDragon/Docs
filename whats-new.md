@@ -60,20 +60,24 @@ This page is about our own files and addresses. For what a patch changed in the 
 - [All of them to look at](https://explore.communitydragon.org/lor/latest/?view=cards&show=collection) on explore, with a page for each: its picture in full, what it costs, when it came out and what else is in its collection.
 - [Guardians and boards in 3D](games/runeterra-models.md) as `.glb` files, guardians with all their animations. [Look at them](https://explore.communitydragon.org/lor/latest/?view=models) on explore. cdn has [short links](cdn.md#guardians-boards-and-more), such as [`guardian/gloomtooth/model`](https://cdn.communitydragon.org/lor/latest/guardian/gloomtooth/model).
 
+- The [search list](games/runeterra-cards.md#names) has regions, sets and encounters too.
 - Coming from Data Dragon: which field is which for [cards](games/runeterra-cards.md#riots-own-files), and for [Teamfight Tactics](games/tft-numbers.md#coming-from-data-dragon) too.
 - [Regions](games/runeterra-cards.md#regions-sets-and-words) have their number in a deck code, in `deckNumber`. Cards that Riot only tests with no longer count as `isCollectible`.
 
 **Teamfight Tactics**
 
 - [Little Legends, arenas, booms, portals, emotes and profile icons](games/tft-collectibles.md) from TFT's own client, with pictures, names in 20 languages and a separate search list.
+- [All of them to look at](https://explore.communitydragon.org/tft/latest/?view=collection) on explore, with a page for each: its levels, its pictures and the way to its 3D model and sounds.
+- [Short links for them](cdn.md#little-legends-arenas-booms-and-more) on cdn, such as [`legend/13010`](https://cdn.communitydragon.org/tft/latest/legend/13010) with the number from a match.
+- [What a patch brought and changed of them](league/changes.md#teamfight-tactics) is in the files of the changes, since `19.1`.
 - [The names of the sets](games/tft-numbers.md) in every language, in `cdragon/sets/`. `rules.json` has the sign of each kind of round, in `roundIcons`.
 - [What unlocks a champion](games/tft-numbers.md#champions-to-unlock): the 32 of set 19 and the 40 of set 16 say what a player has to do before the shop offers them, in every language.
 
 **For all games**
 
 - [A page with every short link](https://explore.communitydragon.org/lol/latest/?view=cdn) on explore: type a name, see its pictures, sounds, 3D model and data, and copy the link to it. There is one for each game.
-- [Types](types.md) for [the big TFT file](games/tft.md#the-data-file) and for the list behind [team planner codes](games/tft.md#team-planner-codes): `TftData` and `TftTeamPlanner`.
-- [Names in all languages in one file](league/names.md#all-languages-in-one-file): champions, items, agents, cards and more, for a page that lets people switch languages.
+- [Types](types.md) for [the big TFT file](games/tft.md#the-data-file) and for the list behind [team planner codes](games/tft.md#team-planner-codes): `TftData` and `TftTeamPlanner`. Fields such as `kind` of an item suggest the words we know and take new ones too.
+- [Names in all languages in one file](league/names.md#all-languages-in-one-file), for every kind of thing we have a list of: champions, skins, League's maps, Little Legends, VALORANT's bundles and passes, cards and more. Use it for a page that lets people switch languages.
 - [All pictures of one kind in one zip](getting-started/bulk-downloads.md#download-all-pictures-of-one-kind): icons of champions, abilities, items and agents, splash arts, weapon skins, card art and more, with readable file names and a list that says what each one is.
 - The page with voice lines on explore is there for [VALORANT](https://explore.communitydragon.org/val/latest/?view=sounds), [2XKO](https://explore.communitydragon.org/2xko/latest/?view=sounds) and [Teamfight Tactics](https://explore.communitydragon.org/tft/latest/?view=sounds) too. Listen, compare two languages, and download one sound or all of them. Conversations play as a whole.
 

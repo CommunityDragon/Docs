@@ -179,7 +179,7 @@ The other fields let a program check or group them.
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `key`, `id`, `name`, `icon` | string | |
-| `kind` | string | `component`, `craftable` (made of two components), `emblem`, `radiant`, `artifact`, `support`, `consumable` or `special`. [Set 5](#earlier-sets) also has `shadow` |
+| `kind` | string | `component`, `craftable` (made of two components), `emblem`, `radiant`, `artifact`, `support`, `consumable` or `special`. A set can have kinds of its own, such as `prismatic quest item` in set 19, `temporary` in set 18 and `shadow` in [set 5](#earlier-sets) |
 | `stats` | object | What it gives, see the next table |
 | `from` | string[] | Keys of the two components |
 | `to` | string[] | Keys of what it is a part of |

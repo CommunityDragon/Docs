@@ -136,7 +136,11 @@
      "description": "The modes an augment is in",
      "type": "array",
      "items": {
-      "type": "string"
+      "type": "string",
+      "examples": [
+       "CHERRY",
+       "KIWI"
+      ]
      }
     },
     "key": {
@@ -233,7 +237,11 @@
      "description": "The modes an augment is in: `CHERRY` is Arena and `KIWI` is ARAM: Mayhem",
      "type": "array",
      "items": {
-      "type": "string"
+      "type": "string",
+      "examples": [
+       "CHERRY",
+       "KIWI"
+      ]
      }
     },
     "key": {

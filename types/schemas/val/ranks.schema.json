@@ -61,7 +61,10 @@
     },
     "table": {
      "description": "Which list of ranks this is. The ranked part of an act says the same word when its matches count like this",
-     "type": "string"
+     "type": [
+      "string",
+      "null"
+     ]
     }
    },
    "required": [

@@ -44,11 +44,17 @@
     },
     "icon": {
      "description": "Path of a picture",
-     "type": "string"
+     "type": [
+      "string",
+      "null"
+     ]
     },
     "rank": {
      "description": "From 0 for Select to 4 for Ultra",
-     "type": "number"
+     "type": [
+      "number",
+      "null"
+     ]
     },
     "colour": {
      "description": "The colour of the edition, as `#rrggbbaa`",
@@ -56,11 +62,17 @@
     },
     "juiceValue": {
      "description": "Two numbers the game keeps for each edition. It does not say what they are for",
-     "type": "number"
+     "type": [
+      "number",
+      "null"
+     ]
     },
     "juiceCost": {
      "description": "Two numbers the game keeps for each edition. It does not say what they are for",
-     "type": "number"
+     "type": [
+      "number",
+      "null"
+     ]
     }
    },
    "required": [

@@ -50,12 +50,12 @@
      "type": "string"
     },
     "moment": {
-     "description": "`intro`, `taunt`, `tag`, `assist`, `normal`, `special`, `super`, `ultimate`, `throw`, `defense`, `hit`, `movement`, `emote` or `effort`",
+     "description": "`intro`, `taunt`, `tag`, `assist`, `normal`, `special`, `super`, `ultimate`, `throw`, `defense`, `hit`, `movement`, `emote` or `effort`. A line for something only one fighter does can have its own word, such as Warwick's `bloodlust`",
      "type": [
       "string",
       "null"
      ],
-     "enum": [
+     "examples": [
       "intro",
       "taunt",
       "tag",
@@ -70,7 +70,7 @@
       "movement",
       "emote",
       "effort",
-      null
+      "bloodlust"
      ]
     },
     "mood": {

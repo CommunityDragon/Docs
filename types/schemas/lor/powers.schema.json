@@ -40,12 +40,11 @@
       "string",
       "null"
      ],
-     "enum": [
+     "examples": [
       "champion",
       "adventure",
       "foe",
-      "relic",
-      null
+      "relic"
      ]
     },
     "rarity": {

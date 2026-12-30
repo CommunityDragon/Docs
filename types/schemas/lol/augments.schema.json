@@ -62,7 +62,12 @@
      "description": "`CHERRY` (Arena), `KIWI` (ARAM: Mayhem), `KIWI_JADE` (Mayhem with the items of Classic Rift)",
      "type": "array",
      "items": {
-      "type": "string"
+      "type": "string",
+      "examples": [
+       "CHERRY",
+       "KIWI",
+       "KIWI_JADE"
+      ]
      }
     },
     "levels": {

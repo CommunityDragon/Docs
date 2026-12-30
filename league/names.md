@@ -77,13 +77,15 @@ Some files of the other games have more:
 
 `languages` at the top of the file lists the languages in it.
 
-| Game | Files in `cdragon/translations/` |
-| --- | --- |
-| League of Legends | [`champions`](https://raw.communitydragon.org/latest/cdragon/translations/champions.json), [`items`](https://raw.communitydragon.org/latest/cdragon/translations/items.json), [`runes`](https://raw.communitydragon.org/latest/cdragon/translations/runes.json), [`augments`](https://raw.communitydragon.org/latest/cdragon/translations/augments.json), [`skins`](https://raw.communitydragon.org/latest/cdragon/translations/skins.json), [`lines`](https://raw.communitydragon.org/latest/cdragon/translations/lines.json), [`icons`](https://raw.communitydragon.org/latest/cdragon/translations/icons.json), [`emotes`](https://raw.communitydragon.org/latest/cdragon/translations/emotes.json), [`wards`](https://raw.communitydragon.org/latest/cdragon/translations/wards.json), [`banners`](https://raw.communitydragon.org/latest/cdragon/translations/banners.json), [`finishers`](https://raw.communitydragon.org/latest/cdragon/translations/finishers.json) |
-| Teamfight Tactics | [`champions`](https://static.communitydragon.org/tft/latest/cdragon/translations/champions.json), `traits`, `items`, `augments` |
-| VALORANT | [`agents`](https://static.communitydragon.org/val/latest/cdragon/translations/agents.json), `weapons`, `skins`, `themes`, `cards`, `sprays`, `buddies`, `flex`, `titles`, `borders`, `maps`, `modes`, `ranks`, `shields`, `currencies` |
-| 2XKO | [`fighters`](https://static.communitydragon.org/2xko/latest/cdragon/translations/fighters.json), `fuses`, `skins`, `cards`, `stickers`, `avatar`, `titles`, `taunts`, `emotes`, `finishers`, `stages` |
-| Legends of Runeterra | [`cards`](https://static.communitydragon.org/lor/latest/cdragon/translations/cards.json), `keywords`, `regions`, `sets`, `champions`, `relics`, `powers`, `items`, `runes`, `adventures`, `encounters`, `guardians`, `boards`, `cardbacks`, `emotes`, `icons` |
+Every kind of thing in a game has its own file. The folder lists all of them, for people and for programs:
+
+| Game | Such as | All of them |
+| --- | --- | --- |
+| League of Legends | [`champions`](https://raw.communitydragon.org/latest/cdragon/translations/champions.json), [`items`](https://raw.communitydragon.org/latest/cdragon/translations/items.json), [`skins`](https://raw.communitydragon.org/latest/cdragon/translations/skins.json), [`maps`](https://raw.communitydragon.org/latest/cdragon/translations/maps.json) | [folder](https://explore.communitydragon.org/lol/latest/cdragon/translations/), [JSON](https://raw.communitydragon.org/json/latest/cdragon/translations/) |
+| Teamfight Tactics | [`champions`](https://static.communitydragon.org/tft/latest/cdragon/translations/champions.json), [`legends`](https://static.communitydragon.org/tft/latest/cdragon/translations/legends.json), [`sets`](https://static.communitydragon.org/tft/latest/cdragon/translations/sets.json) | [folder](https://explore.communitydragon.org/tft/latest/cdragon/translations/), [JSON](https://static.communitydragon.org/json/tft/latest/cdragon/translations/) |
+| VALORANT | [`agents`](https://static.communitydragon.org/val/latest/cdragon/translations/agents.json), [`weapons`](https://static.communitydragon.org/val/latest/cdragon/translations/weapons.json), [`seasons`](https://static.communitydragon.org/val/latest/cdragon/translations/seasons.json) | [folder](https://explore.communitydragon.org/val/latest/cdragon/translations/), [JSON](https://static.communitydragon.org/json/val/latest/cdragon/translations/) |
+| 2XKO | [`fighters`](https://static.communitydragon.org/2xko/latest/cdragon/translations/fighters.json), [`skins`](https://static.communitydragon.org/2xko/latest/cdragon/translations/skins.json) | [folder](https://explore.communitydragon.org/2xko/latest/cdragon/translations/), [JSON](https://static.communitydragon.org/json/2xko/latest/cdragon/translations/) |
+| Legends of Runeterra | [`cards`](https://static.communitydragon.org/lor/latest/cdragon/translations/cards.json), [`relics`](https://static.communitydragon.org/lor/latest/cdragon/translations/relics.json) | [folder](https://explore.communitydragon.org/lor/latest/cdragon/translations/), [JSON](https://static.communitydragon.org/json/lor/latest/cdragon/translations/) |
 
 ## What is in it
 

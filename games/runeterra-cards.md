@@ -301,7 +301,7 @@ Items have the same fields without `champions`. These are different:
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `id`, `name`, `description` | string | |
-| `type` | string, null | `enemy`, `strongEnemy`, `miniboss`, `boss`, `healer`, `shop`, `treasure`, `special`, `reward`, `supportChampion` or `home` |
+| `type` | string, null | `enemy`, `strongEnemy`, `miniboss`, `boss`, `healer`, `shop`, `treasure`, `special`, `events` (the special ones without a fight, such as an item chest), `reward`, `supportChampion` or `home` |
 | `rarity` | string | `common`, `rare`, `epic`, `legendary` or `special` |
 | `card` | string | The card that stands for it |
 | `choices` | object[] | What you can do: `name` and `description` |
@@ -325,7 +325,7 @@ The **enemy's deck** and the places on the map are not in the game's files. Only
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `kind` | string | `champion`, `card`, `relic`, `power`, `item`, `rune`, `keyword` or `adventure`, and `guardian`, `board`, `cardback`, `emote` or `icon` for what players [collect](runeterra-collectibles.md) |
+| `kind` | string | `champion`, `card`, `relic`, `power`, `item`, `rune`, `keyword`, `region`, `set`, `adventure` or `encounter`, and `guardian`, `board`, `cardback`, `emote` or `icon` for what players [collect](runeterra-collectibles.md) |
 | `key` | string | Its `id` in the other files |
 | `name` | string | Translated |
 | `english` | string, optional | The English name, when it is a different one |

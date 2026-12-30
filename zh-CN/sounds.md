@@ -213,7 +213,7 @@ const recording = new Blob([await answer.arrayBuffer()], { type: `audio/${type}`
 | --- | --- | --- |
 | `id` | string | 游戏内部的名称 |
 | `skin` | string, optional | [皮肤](games/2xko-fighters.md#皮肤)的 `id`。只有部分皮肤有自己的语音 |
-| `moment` | string, null, optional | 触发时机：`intro`（开场）、`taunt`（嘲讽）、`tag`（换人）、`assist`（援护）、`normal`（普通攻击）、`special`（必杀技）、`super`（超必杀技）、`ultimate`（终极技能）、`throw`（投技）、`defense`（防御）、`hit`（受击）、`movement`（移动）、`emote`（表情）或 `effort`（发力声） |
+| `moment` | string, null, optional | 触发时机：`intro`（开场）、`taunt`（嘲讽）、`tag`（换人）、`assist`（援护）、`normal`（普通攻击）、`special`（必杀技）、`super`（超必杀技）、`ultimate`（终极技能）、`throw`（投技）、`defense`（防御）、`hit`（受击）、`movement`（移动）、`emote`（表情）或 `effort`（发力声）。只属于某个角色的语音可以有自己的写法，例如沃里克的 `bloodlust` |
 | `mood` | string, optional | 嘲讽的语气：`respect`、`salty`、`insult`、`identity`、`win` 或 `lose` |
 | `input` | string, optional | 必杀技、超必杀技或终极技能的[按键](games/2xko-fighters.md#按键) |
 | `with`、`withSkin` | string, optional | 对某个角色说的台词：对方是谁，以及对方的皮肤 |

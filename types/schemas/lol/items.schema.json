@@ -114,7 +114,15 @@
      "description": "The modes that have the item: `CLASSIC` (Summoner's Rift), `SWIFTPLAY`, `ARAM`, `CHERRY` (Arena), `KIWI` (ARAM: Mayhem), `JADE` (Classic Rift) and others. Empty for items that are in the files and in no mode",
      "type": "array",
      "items": {
-      "type": "string"
+      "type": "string",
+      "examples": [
+       "CLASSIC",
+       "SWIFTPLAY",
+       "ARAM",
+       "CHERRY",
+       "KIWI",
+       "JADE"
+      ]
      }
     },
     "stats": {

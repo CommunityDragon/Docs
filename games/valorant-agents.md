@@ -269,7 +269,7 @@ The tiers have no names before `4.10`, and only English ones from there to `9.02
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `kind` | string | `agent`, `ability`, `weapon`, `skin`, `theme`, `card`, `spray`, `buddy`, `flex`, `title`, `border`, `map`, `mode`, `rank`, `tier`, `shield` or `currency` |
+| `kind` | string | `agent`, `ability`, `weapon`, `skin`, `theme`, `card`, `spray`, `buddy`, `flex`, `title`, `border`, `map`, `mode`, `rank`, `tier`, `shield`, `currency`, `pass`, `bundle`, `season` or `event` |
 | `key` | string | Its `id` in the other files. For an ability with the agent in front: `wushu/Q` |
 | `name` | string | Translated |
 | `english` | string, optional | The English name, when it is a different one |

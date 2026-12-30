@@ -27,7 +27,7 @@
    "type": "object",
    "properties": {
     "kind": {
-     "description": "`champion`, `card`, `relic`, `power`, `item`, `rune`, `keyword` or `adventure`, and `guardian`, `board`, `cardback`, `emote` or `icon` for what players collect",
+     "description": "`champion`, `card`, `relic`, `power`, `item`, `rune`, `keyword`, `region`, `set`, `adventure` or `encounter`, and `guardian`, `board`, `cardback`, `emote` or `icon` for what players collect",
      "type": "string",
      "enum": [
       "champion",
@@ -37,7 +37,10 @@
       "item",
       "rune",
       "keyword",
+      "region",
+      "set",
       "adventure",
+      "encounter",
       "guardian",
       "board",
       "cardback",
@@ -64,7 +67,7 @@
     "tier": {
      "description": "The rarity: `common`, `rare`, `epic`, `champion`, `legendary` or `special`",
      "type": "string",
-     "enum": [
+     "examples": [
       "common",
       "rare",
       "epic",

@@ -301,7 +301,7 @@ new URL(card.picture, base).href;      // 卡图
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
 | `id`, `name`, `description` | string | |
-| `type` | string, null | `enemy`、`strongEnemy`、`miniboss`、`boss`、`healer`、`shop`、`treasure`、`special`、`reward`、`supportChampion` 或 `home` |
+| `type` | string, null | `enemy`、`strongEnemy`、`miniboss`、`boss`、`healer`、`shop`、`treasure`、`special`、`events`（没有战斗的特殊遭遇，例如道具宝箱）、`reward`、`supportChampion` 或 `home` |
 | `rarity` | string | `common`、`rare`、`epic`、`legendary` 或 `special` |
 | `card` | string | 代表它的卡牌 |
 | `choices` | object[] | 可以做的选择：`name` 和 `description` |
@@ -325,7 +325,7 @@ new URL(card.picture, base).href;      // 卡图
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
-| `kind` | string | `champion`、`card`、`relic`、`power`、`item`、`rune`、`keyword` 或 `adventure`，以及[收藏内容](runeterra-collectibles.md)的 `guardian`、`board`、`cardback`、`emote` 和 `icon` |
+| `kind` | string | `champion`、`card`、`relic`、`power`、`item`、`rune`、`keyword`、`region`、`set`、`adventure` 或 `encounter`，以及[收藏内容](runeterra-collectibles.md)的 `guardian`、`board`、`cardback`、`emote` 和 `icon` |
 | `key` | string | 在其他文件里的 `id` |
 | `name` | string | 有翻译时是中文 |
 | `english` | string, optional | 与译名不同时的英文名 |

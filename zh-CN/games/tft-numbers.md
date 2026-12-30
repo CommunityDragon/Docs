@@ -178,7 +178,7 @@ for (const { name, unlock } of champions) {
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
 | `key`, `id`, `name`, `icon` | string | |
-| `kind` | string | `component`（散件）、`craftable`（两件散件合成）、`emblem`（纹章）、`radiant`（光明装备）、`artifact`、`support`、`consumable` 或 `special` |
+| `kind` | string | `component`（散件）、`craftable`（两件散件合成）、`emblem`（纹章）、`radiant`（光明装备）、`artifact`、`support`、`consumable` 或 `special`。有的赛季还有自己的种类，例如第 19 赛季的 `prismatic quest item`、第 18 赛季的 `temporary` 和第 5 赛季的 `shadow` |
 | `stats` | object | 提供的属性，见下表 |
 | `from` | string[] | 两件散件的 `key` |
 | `to` | string[] | 能合成的装备的 `key` |

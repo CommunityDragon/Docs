@@ -65,6 +65,10 @@
      "items": {
       "$ref": "#/$defs/LeagueAbilityHistory"
      }
+    },
+    "attack": {
+     "description": "The basic attack of a ranged champion",
+     "$ref": "#/$defs/LeagueChampionHistoryDataAttack"
     }
    },
    "required": [
@@ -245,6 +249,17 @@
       "type": "number"
      }
     },
+    "castTime": {
+     "description": "Seconds before the ability goes off. `0` is at once. Left out for passives and when it follows attack speed",
+     "type": "number"
+    },
+    "missiles": {
+     "description": "What the ability shoots",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueAbilityHistoryMissile"
+     }
+    },
     "shapes": {
      "description": "The same key in another form: Nidalee as a cougar, Hwei's nine spells",
      "type": "array",
@@ -259,6 +274,64 @@
     "name",
     "description",
     "ranks"
+   ]
+  },
+  "LeagueAbilityHistoryMissile": {
+   "description": "What the ability shoots",
+   "type": "object",
+   "properties": {
+    "spell": {
+     "description": "Name of the missile in the bin file",
+     "type": "string"
+    },
+    "speed": {
+     "description": "Units per second. For a missile that speeds up or slows down, the speed it starts at",
+     "type": "number"
+    },
+    "travelTime": {
+     "description": "In place of a speed: the seconds it always takes, near or far",
+     "type": "number"
+    },
+    "width": {
+     "description": "How wide it is",
+     "type": "number"
+    },
+    "movement": {
+     "description": "How it flies when that is not straight and even: `accelerating`, `slowing`, `time` (always the same time), `curve`, `circle`, `wall` (along a wall), `guided` (follows the mouse), `physics` or `variable`",
+     "type": "string",
+     "enum": [
+      "accelerating",
+      "slowing",
+      "time",
+      "curve",
+      "circle",
+      "wall",
+      "guided",
+      "physics",
+      "variable"
+     ]
+    }
+   },
+   "required": [
+    "spell"
+   ]
+  },
+  "LeagueChampionHistoryDataAttack": {
+   "description": "The basic attack of a ranged champion",
+   "type": "object",
+   "properties": {
+    "castTime": {
+     "description": "Seconds before the attack leaves. More attack speed makes it shorter",
+     "type": "number"
+    },
+    "missileSpeed": {
+     "description": "Units per second. Left out when it hits at once",
+     "type": "number"
+    }
+   },
+   "required": [
+    "castTime",
+    "missileSpeed"
    ]
   }
  }

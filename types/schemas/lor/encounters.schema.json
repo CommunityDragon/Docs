@@ -39,7 +39,7 @@
      "type": "string"
     },
     "type": {
-     "description": "`enemy`, `strongEnemy`, `miniboss`, `boss`, `healer`, `shop`, `treasure`, `special`, `reward`, `supportChampion` or `home`",
+     "description": "`enemy`, `strongEnemy`, `miniboss`, `boss`, `healer`, `shop`, `treasure`, `special`, `events` (the special ones without a fight, such as an item chest), `reward`, `supportChampion` or `home`",
      "type": [
       "string",
       "null"
@@ -53,6 +53,7 @@
       "shop",
       "treasure",
       "special",
+      "events",
       "reward",
       "supportChampion",
       "home",

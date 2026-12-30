@@ -118,6 +118,8 @@ func main() {
 
 > [!WARNING]
 > Where a field has only a few possible words, C# and Python get an `enum`, and reading a file with a word that is not in it fails. A new patch can bring such a word, for example a new kind of item. Then make the code again from the newest schema.
+>
+> Fields that got new words before, such as `kind` of TFT items, are plain text in the schemas, with the words we know in `examples`. In TypeScript your editor offers these words, and any other text is fine too.
 
 ## Which type belongs to which file
 

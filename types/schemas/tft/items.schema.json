@@ -43,9 +43,9 @@
      "type": "string"
     },
     "kind": {
-     "description": "`component`, `craftable` (made of two components), `emblem`, `radiant`, `artifact`, `support`, `consumable` or `special`. Set 5 also has `shadow`",
+     "description": "`component`, `craftable` (made of two components), `emblem`, `radiant`, `artifact`, `support`, `consumable` or `special`. A set can have kinds of its own, such as `prismatic quest item` in set 19, `temporary` in set 18 and `shadow` in set 5",
      "type": "string",
-     "enum": [
+     "examples": [
       "component",
       "craftable",
       "emblem",
@@ -54,6 +54,8 @@
       "support",
       "consumable",
       "special",
+      "prismatic quest item",
+      "temporary",
       "shadow"
      ]
     },

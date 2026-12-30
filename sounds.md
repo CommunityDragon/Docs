@@ -213,7 +213,7 @@ const recording = new Blob([await answer.arrayBuffer()], { type: `audio/${type}`
 | --- | --- | --- |
 | `id` | string | The game's name for it |
 | `skin` | string, optional | The `id` of a [skin](games/2xko-fighters.md#skins). Only some skins have a voice of their own |
-| `moment` | string, null, optional | `intro`, `taunt`, `tag`, `assist`, `normal`, `special`, `super`, `ultimate`, `throw`, `defense`, `hit`, `movement`, `emote` or `effort` |
+| `moment` | string, null, optional | `intro`, `taunt`, `tag`, `assist`, `normal`, `special`, `super`, `ultimate`, `throw`, `defense`, `hit`, `movement`, `emote` or `effort`. A line for something only one fighter does can have its own word, such as Warwick's `bloodlust` |
 | `mood` | string, optional | Of a taunt: `respect`, `salty`, `insult`, `identity`, `win` or `lose` |
 | `input` | string, optional | The [buttons](games/2xko-fighters.md#buttons) of a special, super or ultimate attack |
 | `with`, `withSkin` | string, optional | The other fighter, when the line is for one, and the skin the other wears |

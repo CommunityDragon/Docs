@@ -53,7 +53,14 @@
     },
     "rarity": {
      "description": "The game's word in lowercase, such as `standard`, `legendary`, `mythic`, `prestige` or `exalted`. A catalog entry without a rarity has `standard`",
-     "type": "string"
+     "type": "string",
+     "examples": [
+      "standard",
+      "legendary",
+      "mythic",
+      "prestige",
+      "exalted"
+     ]
     },
     "stars": {
      "description": "The level the game gives it. `null` when it gives none",

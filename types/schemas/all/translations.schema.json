@@ -267,6 +267,78 @@
    "items": {
     "$ref": "#/$defs/Translation"
    }
+  },
+  "trophies": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "arenas": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "booms": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "legends": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "portals": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "bundles": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "ceremonies": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "events": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "missions": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "passes": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "seasons": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
+  },
+  "tiers": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Translation"
+   }
   }
  },
  "required": [

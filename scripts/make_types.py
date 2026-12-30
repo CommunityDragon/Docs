@@ -56,16 +56,6 @@ KINDS = {
     "lor": "cards keywords regions sets words names champions relics powers items runes "
            "adventures encounters guardians boards cardbacks emotes icons",
 }
-# Which of them have their names in all languages in one file: cdragon/translations/<kind>.json
-TRANSLATED = {
-    "lol": "champions items runes augments skins lines icons emotes wards banners finishers",
-    "tft": "champions traits items augments",
-    "val": "agents weapons skins themes cards titles borders sprays buddies flex maps modes "
-           "ranks shields currencies",
-    "2xko": "fighters skins taunts stickers cards titles avatar emotes finishers stages fuses",
-    "lor": "cards keywords regions sets champions relics powers items runes adventures encounters "
-           "guardians boards cardbacks emotes icons",
-}
 LANGUAGES = {"lol": ("en_us", "zh_cn"), "tft": ("en_us", "zh_cn"), "val": ("en_us", "de_de"),
              "2xko": ("en_us", "zh_tw"), "lor": ("en_us", "de_de")}
 
@@ -243,6 +233,7 @@ MAPS = {"values", "formulas", "modes", "roundIcons", "recordings", "ValorantVoic
 LIKE = {
     "LeagueChampionSummary": "LeagueChampion", "LeagueAbilityShape": "LeagueAbility", "LeagueAbilityMode": "LeagueAbility",
     "LeagueAbilityHistory": "LeagueAbility", "LeagueChampionHistoryData": "LeagueChampion",
+    "LeagueAbilityHistoryMissile": "LeagueAbilityMissile", "LeagueChampionHistoryDataAttack": "LeagueAttack",
     "LeagueItemMode": "LeagueItem", "LeagueItemHistoryData": "LeagueItem",
     "LeagueRuneMode": "LeagueRune", "LeagueRuneHistoryData": "LeagueRune",
     "LeagueAugmentMode": "LeagueAugment", "LeagueAugmentHistoryData": "LeagueAugment",
@@ -275,6 +266,7 @@ SAME_FIELDS = {"games/valorant-seasons.md": "games/valorant-agents.md"}
 SAME_WORDS = {"TwoXkoName.tier": "TwoXkoSkin.rarity"}
 
 # Lists of words that can grow with any patch, although the page names all there are today.
+# Lists that already have a word the page does not name are found by themselves.
 OPEN = {"playedIn", "modes", "TftVoiceLine.moment", "ValorantVoiceLine.moment"} | {
     f"Tft{kind}.rarity" for kind in ("Legend", "Arena", "Boom", "Portal", "Emote", "Icon")}
 
@@ -397,6 +389,13 @@ class Live:
         return body and json.loads(body)
 
 
+def translations(live, game, base):
+    """The files with the names in all languages, one for each kind of thing: the server lists them."""
+    folder = "latest/cdragon/translations/"
+    listing = f"{RAW}json/{folder}" if game == "lol" else f"{STATIC}json/{game}/{folder}"
+    return [f"{base}{folder}{one['name']}" for one in live.json(listing)]
+
+
 def addresses(live, count):
     """The files to look at: several versions of each game, two languages, every kind."""
     games = live.json(STATIC + "versions.json")["games"]
@@ -423,7 +422,7 @@ def addresses(live, count):
             for language in LANGUAGES[game]:
                 urls += [f"{base}{version}/cdragon/{kind}/{language}.json" for kind in kinds.split()]
         urls.append(f"{base}latest/cdragon/names/de_de.json")
-        urls += [f"{base}latest/cdragon/translations/{kind}.json" for kind in TRANSLATED[game].split()]
+        urls += translations(live, game, base)
 
         index = live.json(f"{CHANGES}{game}/index.json")
         urls.append(f"{CHANGES}{game}/index.json")
@@ -530,6 +529,7 @@ class Shape:
         self.count = 0
         self.scalars = set()
         self.words = set()       # None when there are too many to be a list
+        self.grows = False       # the page did not name all of them once
         self.arrays = {}         # what the entries are -> Shape of an entry
         self.objects = {}        # names of types
         self.map = None          # Shape of the values, when the keys are names or ids
@@ -540,6 +540,7 @@ class Shape:
         self.scalars |= other.scalars
         both = None if self.words is None or other.words is None else self.words | other.words
         self.words = None if both is None or len(both) > 40 else both
+        self.grows |= other.grows
         self.objects.update(other.objects)
         for what, inner in other.arrays.items():
             self.arrays.setdefault(what, Shape()).merge(inner)
@@ -675,7 +676,7 @@ def words_in(text):
     """The words of a list such as `a`, `b` or `c`. Nothing when it ends with …"""
     if re.search(r"[`)]…", text):
         return []
-    return [word for word in re.findall(r"`([^`]+)`", text) if word not in ("null", "true", "false")]
+    return [word for word in dict.fromkeys(re.findall(r"`([^`]+)`", text)) if word not in ("null", "true", "false")]
 
 
 def comment(text):
@@ -878,10 +879,12 @@ class Schemas:
         return self.pages.about(name)
 
     def words(self, shape, name, field):
-        """The closed list of words the page gives for a field, when the files agree."""
+        """The list of words the page gives for a field. An `enum` when the files have no others,
+        and `examples` when a patch can bring more."""
         live = shape.words
-        if not live or field in OPEN or f"{name}.{field}" in OPEN:
-            return None
+        grows = shape.grows or field in OPEN or f"{name}.{field}" in OPEN
+        if not live and not grows:
+            return {}
         key = SAME_WORDS.get(f"{name}.{field}", f"{name}.{field}")
         lists = [words_in(self.pages.row(*key.split("."))[0]), words_in(self.pages.inline(name, field))]
         page = self.pages.page_of(name)
@@ -889,15 +892,13 @@ class Schemas:
             if field in rows and page and (self.pages.page_of(other) or " ")[0] == page[0]:
                 lists.append(words_in(rows[field][0]))
         for words in lists:
-            if len(words) < 2:
+            if len(words) < 2 or live and len(live & set(words)) < len(words) / 2 and not live <= set(words):
                 continue
-            if live <= set(words):
-                return words
-            if len(live & set(words)) >= len(words) / 2:
-                self.notes.append(f"{name}.{field} has words that are not on the page: "
-                                  f"{', '.join(sorted(live - set(words))[:8])}")
-                return None
-        return None
+            unknown = sorted((live or set()) - set(words))
+            if unknown:
+                self.notes.append(f"{name}.{field} has words that are not on the page: {', '.join(unknown[:8])}")
+            return {"examples" if grows or unknown else "enum": words}
+        return {}
 
     def schema(self, shape, name, field, inner=False):
         choices, simple = [], sorted(shape.scalars - {"null"})
@@ -910,8 +911,7 @@ class Schemas:
         for kind in simple:
             if kind == "integer" and field not in INTEGERS:
                 kind = "number"
-            words = kind == "string" and self.words(shape, name, field)
-            choices.append({"type": kind, **({"enum": words} if words else {})})
+            choices.append({"type": kind, **(self.words(shape, name, field) if kind == "string" else {})})
         arrays = {what: inner for what, inner in shape.arrays.items() if what != "nothing"}
         for entry in arrays.values():
             choices.append({"type": "array", "items": self.schema(entry, name, field, True)})
@@ -934,6 +934,8 @@ class Schemas:
 
     def schema_of_empty(self, name, field):
         """A list that no file has anything in. Another type may have the same field filled."""
+        if name == "Translations":  # each list of it has the same, whatever the things are
+            return {"$ref": "#/$defs/Translation"}
         same_game = [other for other in self.model.types if other[:4] == name[:4]]
         for other in [LIKE.get(name), *same_game]:
             shape = self.model.types.get(other, {}).get(field)
@@ -995,6 +997,9 @@ def typescript(schema, indent=""):
     for kind in [kinds] if isinstance(kinds, str) else kinds:
         if "enum" in schema and kind != "null":
             parts += [json.dumps(word, ensure_ascii=False) for word in schema["enum"] if word is not None]
+        elif "examples" in schema and kind == "string":
+            # Editors offer the words, and any other text is fine too.
+            parts += [json.dumps(word, ensure_ascii=False) for word in schema["examples"]] + ["(string & {})"]
         elif kind == "array":
             inner = typescript(schema["items"], indent)
             parts.append(f"({inner})[]" if "|" in inner else f"{inner}[]")
@@ -1158,8 +1163,9 @@ def shape_of(schema, always=True):
                 shape.map = shape_of(one["additionalProperties"])
             else:
                 shape.scalars.add(kind)
-        if "enum" in one:
-            shape.words = {word for word in one["enum"] if word}
+        if "enum" in one or "examples" in one:
+            shape.words = {word for word in one.get("enum") or one["examples"] if word}
+            shape.grows = "examples" in one
     return shape
 
 

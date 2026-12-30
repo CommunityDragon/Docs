@@ -269,7 +269,7 @@ skins.filter(({ theme }) => theme === oni.theme).length; // “般若假面”�
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
-| `kind` | string | `agent`、`ability`、`weapon`、`skin`、`theme`、`card`、`spray`、`buddy`、`flex`、`title`、`border`、`map`、`mode`、`rank`、`tier`、`shield` 或 `currency` |
+| `kind` | string | `agent`、`ability`、`weapon`、`skin`、`theme`、`card`、`spray`、`buddy`、`flex`、`title`、`border`、`map`、`mode`、`rank`、`tier`、`shield`、`currency`、`pass`、`bundle`、`season` 或 `event` |
 | `key` | string | 在其他文件里的 `id`。技能前面带英雄：`wushu/Q` |
 | `name` | string | 翻译后的名称 |
 | `english` | string, optional | 英文名，和 `name` 不同时才有 |

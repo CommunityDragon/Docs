@@ -195,7 +195,10 @@
     },
     "uuid": {
      "description": "The id in the Riot API and on valorant-api.com, in small letters. Ranks have none",
-     "type": "string"
+     "type": [
+      "string",
+      "null"
+     ]
     },
     "name": {
      "description": "Translated",

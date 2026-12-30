@@ -75,6 +75,33 @@
      "type": [
       "string",
       "null"
+     ],
+     "examples": [
+      "voice",
+      "attack",
+      "move",
+      "ability",
+      "kill",
+      "laugh",
+      "joke",
+      "taunt",
+      "dance",
+      "choose",
+      "encounter",
+      "gamestart",
+      "planning",
+      "roundstart",
+      "roundwin",
+      "roundloss",
+      "winstreak",
+      "lossstreak",
+      "twostar",
+      "threestar",
+      "trait",
+      "overtime",
+      "win",
+      "top4",
+      "loss"
      ]
     },
     "skin": {

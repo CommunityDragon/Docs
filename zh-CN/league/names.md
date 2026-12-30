@@ -77,13 +77,15 @@ trinity.names.en_us; // "Trinity Force"
 
 文件开头的 `languages` 列出其中包含的语言。
 
-| 游戏 | `cdragon/translations/` 中的文件 |
-| --- | --- |
-| 英雄联盟 | [`champions`](https://raw.communitydragon.org/latest/cdragon/translations/champions.json)、[`items`](https://raw.communitydragon.org/latest/cdragon/translations/items.json)、[`runes`](https://raw.communitydragon.org/latest/cdragon/translations/runes.json)、[`augments`](https://raw.communitydragon.org/latest/cdragon/translations/augments.json)、[`skins`](https://raw.communitydragon.org/latest/cdragon/translations/skins.json)、[`lines`](https://raw.communitydragon.org/latest/cdragon/translations/lines.json)、[`icons`](https://raw.communitydragon.org/latest/cdragon/translations/icons.json)、[`emotes`](https://raw.communitydragon.org/latest/cdragon/translations/emotes.json)、[`wards`](https://raw.communitydragon.org/latest/cdragon/translations/wards.json)、[`banners`](https://raw.communitydragon.org/latest/cdragon/translations/banners.json)、[`finishers`](https://raw.communitydragon.org/latest/cdragon/translations/finishers.json) |
-| 云顶之弈 | [`champions`](https://static.communitydragon.org/tft/latest/cdragon/translations/champions.json)、`traits`、`items`、`augments` |
-| 无畏契约 | [`agents`](https://static.communitydragon.org/val/latest/cdragon/translations/agents.json)、`weapons`、`skins`、`themes`、`cards`、`sprays`、`buddies`、`flex`、`titles`、`borders`、`maps`、`modes`、`ranks`、`shields`、`currencies` |
-| 2XKO | [`fighters`](https://static.communitydragon.org/2xko/latest/cdragon/translations/fighters.json)、`fuses`、`skins`、`cards`、`stickers`、`avatar`、`titles`、`taunts`、`emotes`、`finishers`、`stages` |
-| 符文大地传说 | [`cards`](https://static.communitydragon.org/lor/latest/cdragon/translations/cards.json)、`keywords`、`regions`、`sets`、`champions`、`relics`、`powers`、`items`、`runes`、`adventures`、`encounters`、`guardians`、`boards`、`cardbacks`、`emotes`、`icons` |
+游戏里的每一类内容都有自己的文件。文件夹里可以看到全部文件，程序可以读取 JSON 列表：
+
+| 游戏 | 例如 | 全部文件 |
+| --- | --- | --- |
+| 英雄联盟 | [`champions`](https://raw.communitydragon.org/latest/cdragon/translations/champions.json)、[`items`](https://raw.communitydragon.org/latest/cdragon/translations/items.json)、[`skins`](https://raw.communitydragon.org/latest/cdragon/translations/skins.json)、[`maps`](https://raw.communitydragon.org/latest/cdragon/translations/maps.json) | [文件夹](https://explore.communitydragon.cn/lol/latest/cdragon/translations/)、[JSON](https://raw.communitydragon.org/json/latest/cdragon/translations/) |
+| 云顶之弈 | [`champions`](https://static.communitydragon.org/tft/latest/cdragon/translations/champions.json)、[`legends`](https://static.communitydragon.org/tft/latest/cdragon/translations/legends.json)、[`sets`](https://static.communitydragon.org/tft/latest/cdragon/translations/sets.json) | [文件夹](https://explore.communitydragon.cn/tft/latest/cdragon/translations/)、[JSON](https://static.communitydragon.org/json/tft/latest/cdragon/translations/) |
+| 无畏契约 | [`agents`](https://static.communitydragon.org/val/latest/cdragon/translations/agents.json)、[`weapons`](https://static.communitydragon.org/val/latest/cdragon/translations/weapons.json)、[`seasons`](https://static.communitydragon.org/val/latest/cdragon/translations/seasons.json) | [文件夹](https://explore.communitydragon.cn/val/latest/cdragon/translations/)、[JSON](https://static.communitydragon.org/json/val/latest/cdragon/translations/) |
+| 2XKO | [`fighters`](https://static.communitydragon.org/2xko/latest/cdragon/translations/fighters.json)、[`skins`](https://static.communitydragon.org/2xko/latest/cdragon/translations/skins.json) | [文件夹](https://explore.communitydragon.cn/2xko/latest/cdragon/translations/)、[JSON](https://static.communitydragon.org/json/2xko/latest/cdragon/translations/) |
+| 符文大地传说 | [`cards`](https://static.communitydragon.org/lor/latest/cdragon/translations/cards.json)、[`relics`](https://static.communitydragon.org/lor/latest/cdragon/translations/relics.json) | [文件夹](https://explore.communitydragon.cn/lor/latest/cdragon/translations/)、[JSON](https://static.communitydragon.org/json/lor/latest/cdragon/translations/) |
 
 ## 包含哪些内容
 

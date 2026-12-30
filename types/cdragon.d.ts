@@ -331,7 +331,7 @@ export interface LeagueItem {
   /** Can be bought in at least one mode */
   inStore: boolean;
   /** The modes that have the item: `CLASSIC` (Summoner's Rift), `SWIFTPLAY`, `ARAM`, `CHERRY` (Arena), `KIWI` (ARAM: Mayhem), `JADE` (Classic Rift) and others. Empty for items that are in the files and in no mode */
-  playedIn: string[];
+  playedIn: ("CLASSIC" | "SWIFTPLAY" | "ARAM" | "CHERRY" | "KIWI" | "JADE" | (string & {}))[];
   /** What the item gives */
   stats: LeagueItemStats;
   /** The text with its numbers. Empty for items that only give stats */
@@ -503,7 +503,7 @@ export interface LeagueAugment {
   /** `damage`, `utility`, `resilience`, `speed`… */
   tags: string[];
   /** `CHERRY` (Arena), `KIWI` (ARAM: Mayhem), `KIWI_JADE` (Mayhem with the items of Classic Rift) */
-  playedIn: string[];
+  playedIn: ("CHERRY" | "KIWI" | "KIWI_JADE" | (string & {}))[];
   /** How often you can upgrade it, counted from 1 */
   levels: number;
   /** Translated */
@@ -1235,8 +1235,8 @@ export interface TftItem {
   name: string;
   /** Path of the picture */
   icon: string;
-  /** `component`, `craftable` (made of two components), `emblem`, `radiant`, `artifact`, `support`, `consumable` or `special`. Set 5 also has `shadow` */
-  kind: "component" | "craftable" | "emblem" | "radiant" | "artifact" | "support" | "consumable" | "special" | "shadow";
+  /** `component`, `craftable` (made of two components), `emblem`, `radiant`, `artifact`, `support`, `consumable` or `special`. A set can have kinds of its own, such as `prismatic quest item` in set 19, `temporary` in set 18 and `shadow` in set 5 */
+  kind: "component" | "craftable" | "emblem" | "radiant" | "artifact" | "support" | "consumable" | "special" | "prismatic quest item" | "temporary" | "shadow" | (string & {});
   /** What it gives */
   stats: TftItemStats;
   /** Keys of the two components */
@@ -1385,7 +1385,7 @@ export interface TftLegend {
   /** The game's text in this language. Missing texts and internal keys give `null` */
   description: string | null;
   /** The game's word in lowercase, such as `standard`, `legendary`, `mythic`, `prestige` or `exalted`. A catalog entry without a rarity has `standard` */
-  rarity: string;
+  rarity: "standard" | "legendary" | "mythic" | "prestige" | "exalted" | (string & {});
   /** The level the game gives it. `null` when it gives none */
   stars: number | null;
   /** The family it belongs to: `key` (short name of the family), `id` (its number) and `name` (its translated name) */
@@ -1441,7 +1441,7 @@ export interface TftArena {
   /** The game's text in this language. Missing texts and internal keys give `null` */
   description: string | null;
   /** The game's word in lowercase, such as `standard`, `legendary`, `mythic`, `prestige` or `exalted`. A catalog entry without a rarity has `standard` */
-  rarity: string;
+  rarity: "standard" | "legendary" | "mythic" | "prestige" | "exalted" | (string & {});
   /** The level the game gives it. `null` when it gives none */
   stars: number | null;
   /** Features: `key` (the game's word) and `name` (translated) */
@@ -1477,7 +1477,7 @@ export interface TftBoom {
   /** The game's text in this language. Missing texts and internal keys give `null` */
   description: string | null;
   /** The game's word in lowercase, such as `standard`, `legendary`, `mythic`, `prestige` or `exalted`. A catalog entry without a rarity has `standard` */
-  rarity: string;
+  rarity: "standard" | "legendary" | "mythic" | "prestige" | "exalted" | (string & {});
   /** The level the game gives it. `null` when it gives none */
   stars: number | null;
   /** Features: `key` (the game's word) and `name` (translated) */
@@ -1513,7 +1513,7 @@ export interface TftPortal {
   /** The game's text in this language. Missing texts and internal keys give `null` */
   description: string | null;
   /** The game's word in lowercase, such as `standard`, `legendary`, `mythic`, `prestige` or `exalted`. A catalog entry without a rarity has `standard` */
-  rarity: string;
+  rarity: "standard" | "legendary" | "mythic" | "prestige" | "exalted" | (string & {});
   /** The level the game gives it. `null` when it gives none */
   stars: number | null;
   /** Features: `key` (the game's word) and `name` (translated) */
@@ -1547,7 +1547,7 @@ export interface TftEmote {
   /** The game's text in this language. Missing texts and internal keys give `null` */
   description: string | null;
   /** The game's word in lowercase, such as `standard`, `legendary`, `mythic`, `prestige` or `exalted`. A catalog entry without a rarity has `standard` */
-  rarity: string;
+  rarity: "standard" | "legendary" | "mythic" | "prestige" | "exalted" | (string & {});
   /** The level the game gives it. `null` when it gives none */
   stars: number | null;
   /** Features: `key` (the game's word) and `name` (translated) */
@@ -1579,7 +1579,7 @@ export interface TftIcon {
   /** The game's text in this language. Missing texts and internal keys give `null` */
   description: string | null;
   /** The game's word in lowercase, such as `standard`, `legendary`, `mythic`, `prestige` or `exalted`. A catalog entry without a rarity has `standard` */
-  rarity: string;
+  rarity: "standard" | "legendary" | "mythic" | "prestige" | "exalted" | (string & {});
   /** The level the game gives it. `null` when it gives none */
   stars: number | null;
   /** Features: `key` (the game's word) and `name` (translated) */
@@ -1679,7 +1679,7 @@ export interface ValorantAgentAbility {
   /** The key players press at first: `C`, `Q`, `E` or `X`. An ability that works by itself is `passive`. Matches have other words for it */
   slot: "C" | "Q" | "E" | "X" | "passive";
   /** The id in the Riot API and on valorant-api.com, in small letters. Ranks have none */
-  uuid?: string;
+  uuid?: string | null;
   /** Translated */
   name: string;
   /** Translated */
@@ -2289,7 +2289,7 @@ export interface ValorantRank {
   /** A triangle of an act rank that points up or down. Unranked has none */
   down: string | null;
   /** Which list of ranks this is. The ranked part of an act says the same word when its matches count like this */
-  table?: string;
+  table?: string | null;
 }
 
 /** Editions of skins, shields and currencies. See https://www.communitydragon.org/docs/games/valorant-agents */
@@ -2311,15 +2311,15 @@ export interface ValorantTier {
   /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
   asset: string;
   /** Path of a picture */
-  icon: string;
+  icon: string | null;
   /** From 0 for Select to 4 for Ultra */
-  rank: number;
+  rank: number | null;
   /** The colour of the edition, as `#rrggbbaa` */
   colour: string;
   /** Two numbers the game keeps for each edition. It does not say what they are for */
-  juiceValue: number;
+  juiceValue: number | null;
   /** Two numbers the game keeps for each edition. It does not say what they are for */
-  juiceCost: number;
+  juiceCost: number | null;
 }
 
 /** Editions of skins, shields and currencies. See https://www.communitydragon.org/docs/games/valorant-agents */
@@ -2378,8 +2378,8 @@ export interface ValorantNamesFile {
 
 /** Names. See https://www.communitydragon.org/docs/games/valorant-agents#names */
 export interface ValorantName {
-  /** `agent`, `ability`, `weapon`, `skin`, `theme`, `card`, `spray`, `buddy`, `flex`, `title`, `border`, `map`, `mode`, `rank`, `tier`, `shield` or `currency` */
-  kind: "agent" | "ability" | "weapon" | "skin" | "theme" | "card" | "spray" | "buddy" | "flex" | "title" | "border" | "map" | "mode" | "rank" | "tier" | "shield" | "currency";
+  /** `agent`, `ability`, `weapon`, `skin`, `theme`, `card`, `spray`, `buddy`, `flex`, `title`, `border`, `map`, `mode`, `rank`, `tier`, `shield`, `currency`, `pass`, `bundle`, `season` or `event` */
+  kind: "agent" | "ability" | "weapon" | "skin" | "theme" | "card" | "spray" | "buddy" | "flex" | "title" | "border" | "map" | "mode" | "rank" | "tier" | "shield" | "currency" | "pass" | "bundle" | "season" | "event";
   /** Its `id` in the other files. For an ability with the agent in front: `wushu/Q` */
   key: string;
   /** Translated */
@@ -3246,8 +3246,8 @@ export interface RuneterraNamesFile {
 
 /** Names. See https://www.communitydragon.org/docs/games/runeterra-cards#names */
 export interface RuneterraName {
-  /** `champion`, `card`, `relic`, `power`, `item`, `rune`, `keyword` or `adventure`, and `guardian`, `board`, `cardback`, `emote` or `icon` for what players collect */
-  kind: "champion" | "card" | "relic" | "power" | "item" | "rune" | "keyword" | "adventure" | "guardian" | "board" | "cardback" | "emote" | "icon";
+  /** `champion`, `card`, `relic`, `power`, `item`, `rune`, `keyword`, `region`, `set`, `adventure` or `encounter`, and `guardian`, `board`, `cardback`, `emote` or `icon` for what players collect */
+  kind: "champion" | "card" | "relic" | "power" | "item" | "rune" | "keyword" | "region" | "set" | "adventure" | "encounter" | "guardian" | "board" | "cardback" | "emote" | "icon";
   /** Its `id` in the other files */
   key: string;
   /** Translated */
@@ -3257,7 +3257,7 @@ export interface RuneterraName {
   /** The title of a champion, the regions of a card, the champions of a relic or power, the boss of an adventure, or the collection of a guardian, board or card back */
   about?: string;
   /** The rarity: `common`, `rare`, `epic`, `champion`, `legendary` or `special` */
-  tier?: "common" | "rare" | "epic" | "champion" | "legendary" | "special";
+  tier?: "common" | "rare" | "epic" | "champion" | "legendary" | "special" | (string & {});
   /** Path of a picture */
   icon?: string;
 }
@@ -3449,7 +3449,7 @@ export interface RuneterraPower {
   /** Translated */
   name: string;
   /** `champion`, `adventure`, `foe` or `relic`, by the folder the game keeps it in */
-  kind: "champion" | "adventure" | "foe" | "relic" | null;
+  kind: "champion" | "adventure" | "foe" | "relic" | (string & {}) | null;
   /** `common`, `rare`, `epic`, `legendary` or `special` */
   rarity: "common" | "rare" | "epic" | "legendary" | "special";
   /** Players see it in the lists of the game */
@@ -3590,8 +3590,8 @@ export interface RuneterraEncounter {
   name: string;
   /** The text with its numbers and names, and `\n` for a new line */
   description: string;
-  /** `enemy`, `strongEnemy`, `miniboss`, `boss`, `healer`, `shop`, `treasure`, `special`, `reward`, `supportChampion` or `home` */
-  type: "enemy" | "strongEnemy" | "miniboss" | "boss" | "healer" | "shop" | "treasure" | "special" | "reward" | "supportChampion" | "home" | null;
+  /** `enemy`, `strongEnemy`, `miniboss`, `boss`, `healer`, `shop`, `treasure`, `special`, `events` (the special ones without a fight, such as an item chest), `reward`, `supportChampion` or `home` */
+  type: "enemy" | "strongEnemy" | "miniboss" | "boss" | "healer" | "shop" | "treasure" | "special" | "events" | "reward" | "supportChampion" | "home" | null;
   /** `common`, `rare`, `epic`, `legendary` or `special` */
   rarity: "common" | "rare" | "epic" | "legendary" | "special";
   /** The card that stands for it */
@@ -3679,7 +3679,7 @@ export interface RuneterraBoard {
   /** What it belongs to, in capitals as in the game: `RUINATION COLLECTION`. Emotes have none */
   collection: string | null;
   /** `common`, `rare`, `epic` or `legendary`. Icons have none */
-  rarity: "common" | "rare" | "epic" | "legendary" | null;
+  rarity: "common" | "rare" | "epic" | "legendary" | (string & {}) | null;
   /** What it costs in the store, in coins. `null` when it is not for sale there */
   price: number | null;
   /** The day it came out: `2021-11-23`. `null` for some of the oldest, and older versions of the game say it of few things or none */
@@ -3857,6 +3857,8 @@ export interface LeagueChampionHistoryData {
   stats: LeagueChampionStats;
   /** Always five: passive, Q, W, E, R */
   abilities: LeagueAbilityHistory[];
+  /** The basic attack of a ranged champion */
+  attack?: LeagueChampionHistoryDataAttack;
 }
 
 /** Always five: passive, Q, W, E, R */
@@ -3885,8 +3887,34 @@ export interface LeagueAbilityHistory {
   charges?: number[];
   /** Seconds until the next one is stored, per rank */
   recharge?: number[];
+  /** Seconds before the ability goes off. `0` is at once. Left out for passives and when it follows attack speed */
+  castTime?: number;
+  /** What the ability shoots */
+  missiles?: LeagueAbilityHistoryMissile[];
   /** The same key in another form: Nidalee as a cougar, Hwei's nine spells */
   shapes?: LeagueAbilityHistory[];
+}
+
+/** What the ability shoots */
+export interface LeagueAbilityHistoryMissile {
+  /** Name of the missile in the bin file */
+  spell: string;
+  /** Units per second. For a missile that speeds up or slows down, the speed it starts at */
+  speed?: number;
+  /** In place of a speed: the seconds it always takes, near or far */
+  travelTime?: number;
+  /** How wide it is */
+  width?: number;
+  /** How it flies when that is not straight and even: `accelerating`, `slowing`, `time` (always the same time), `curve`, `circle`, `wall` (along a wall), `guided` (follows the mouse), `physics` or `variable` */
+  movement?: "accelerating" | "slowing" | "time" | "curve" | "circle" | "wall" | "guided" | "physics" | "variable";
+}
+
+/** The basic attack of a ranged champion */
+export interface LeagueChampionHistoryDataAttack {
+  /** Seconds before the attack leaves. More attack speed makes it shorter */
+  castTime: number;
+  /** Units per second. Left out when it hits at once */
+  missileSpeed: number;
 }
 
 /** An item. See https://www.communitydragon.org/docs/league/history */
@@ -5237,7 +5265,7 @@ export interface TftVoiceLine {
   /** The game's name for it */
   id: string;
   /** Only in `voice`. Of a champion: `attack`, `move`, `ability`, `kill`, `laugh`, `joke`, `taunt`, `dance`, `choose`, `encounter` and others. Of an arena's announcer: `gamestart`, `planning`, `roundstart`, `roundwin`, `roundloss`, `winstreak`, `lossstreak`, `twostar`, `threestar`, `trait`, `overtime`, `win`, `top4`, `loss` and others */
-  moment: string | null;
+  moment: "voice" | "attack" | "move" | "ability" | "kill" | "laugh" | "joke" | "taunt" | "dance" | "choose" | "encounter" | "gamestart" | "planning" | "roundstart" | "roundwin" | "roundloss" | "winstreak" | "lossstreak" | "twostar" | "threestar" | "trait" | "overtime" | "win" | "top4" | "loss" | (string & {}) | null;
   /** Only in `voice`. The number of the League skin the voice is from */
   skin?: number;
   /** Language to recordings, each with its `file` and `seconds`. The game picks one of them */
@@ -5298,8 +5326,8 @@ export interface TwoXkoVoiceLine {
   id: string;
   /** The `id` of a skin. Only some skins have a voice of their own */
   skin?: string;
-  /** `intro`, `taunt`, `tag`, `assist`, `normal`, `special`, `super`, `ultimate`, `throw`, `defense`, `hit`, `movement`, `emote` or `effort` */
-  moment?: "intro" | "taunt" | "tag" | "assist" | "normal" | "special" | "super" | "ultimate" | "throw" | "defense" | "hit" | "movement" | "emote" | "effort" | null;
+  /** `intro`, `taunt`, `tag`, `assist`, `normal`, `special`, `super`, `ultimate`, `throw`, `defense`, `hit`, `movement`, `emote` or `effort`. A line for something only one fighter does can have its own word, such as Warwick's `bloodlust` */
+  moment?: "intro" | "taunt" | "tag" | "assist" | "normal" | "special" | "super" | "ultimate" | "throw" | "defense" | "hit" | "movement" | "emote" | "effort" | "bloodlust" | (string & {}) | null;
   /** Of a taunt: `respect`, `salty`, `insult`, `identity`, `win` or `lose` */
   mood?: "respect" | "salty" | "insult" | "identity" | "win" | "lose";
   /** The buttons of a special, super or ultimate attack */
@@ -5376,7 +5404,7 @@ export interface ValorantVoiceLine {
   /** The game's name for it */
   event?: string;
   /** `pick`, `matchstart`, `conversation`, `roundstart`, `barrier` (the barriers drop), `spike`, `countdown`, `kill`, `multikill`, `lastkill`, `roundwin`, `matchwin`, `deathmatch`, `ability`, `ultimate`, `cantuse` (an ability is not ready), `command` (what players let their agent say), `effort` (breathing, pain), `mastery`, `inspect` or `training` */
-  moment?: string;
+  moment?: "pick" | "matchstart" | "conversation" | "roundstart" | "barrier" | "spike" | "countdown" | "kill" | "multikill" | "lastkill" | "roundwin" | "matchwin" | "deathmatch" | "ability" | "ultimate" | "cantuse" | "command" | "effort" | "mastery" | "inspect" | "training" | (string & {});
   /** What exactly, such as `clutch`, `no-charges` or `need-healing` */
   detail?: string;
   /** The agent the line is about, and whether that is an `ally` or an `enemy` */
@@ -5598,6 +5626,18 @@ export interface Translations {
   guardians?: Translation[];
   boards?: Translation[];
   cardbacks?: Translation[];
+  trophies?: Translation[];
+  arenas?: Translation[];
+  booms?: Translation[];
+  legends?: Translation[];
+  portals?: Translation[];
+  bundles?: Translation[];
+  ceremonies?: Translation[];
+  events?: Translation[];
+  missions?: Translation[];
+  passes?: Translation[];
+  seasons?: Translation[];
+  tiers?: Translation[];
 }
 
 /** All languages in one file. See https://www.communitydragon.org/docs/league/names#all-languages-in-one-file */
@@ -5747,7 +5787,7 @@ export interface ChangesNewThing {
   /** For chromas, how many new ones the skin has. For cards, how many look the same */
   count?: number;
   /** The modes an augment is in */
-  modes?: string[];
+  modes?: ("CHERRY" | "KIWI" | (string & {}))[];
   /** The name of its file in `history/` */
   key?: string;
   /** What a new champion costs in gold */
@@ -5783,7 +5823,7 @@ export interface ChangesEntry {
   /** Path below the folder of the patch on raw */
   picture?: string;
   /** The modes an augment is in: `CHERRY` is Arena and `KIWI` is ARAM: Mayhem */
-  modes?: string[];
+  modes?: ("CHERRY" | "KIWI" | (string & {}))[];
   /** The name of a champion or a unit in the files, such as `MonkeyKing`. In small letters it is the name of the file in `history/`. The others have their `id` there */
   key?: string;
   /** What it belongs to, in `en` and `zh`: the weapon of a skin, the fighter of a taunt, the region of a card */

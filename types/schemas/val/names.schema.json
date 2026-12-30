@@ -27,7 +27,7 @@
    "type": "object",
    "properties": {
     "kind": {
-     "description": "`agent`, `ability`, `weapon`, `skin`, `theme`, `card`, `spray`, `buddy`, `flex`, `title`, `border`, `map`, `mode`, `rank`, `tier`, `shield` or `currency`",
+     "description": "`agent`, `ability`, `weapon`, `skin`, `theme`, `card`, `spray`, `buddy`, `flex`, `title`, `border`, `map`, `mode`, `rank`, `tier`, `shield`, `currency`, `pass`, `bundle`, `season` or `event`",
      "type": "string",
      "enum": [
       "agent",
@@ -46,7 +46,11 @@
       "rank",
       "tier",
       "shield",
-      "currency"
+      "currency",
+      "pass",
+      "bundle",
+      "season",
+      "event"
      ]
     },
     "key": {

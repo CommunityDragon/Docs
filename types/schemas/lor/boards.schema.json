@@ -48,12 +48,11 @@
       "string",
       "null"
      ],
-     "enum": [
+     "examples": [
       "common",
       "rare",
       "epic",
-      "legendary",
-      null
+      "legendary"
      ]
     },
     "price": {

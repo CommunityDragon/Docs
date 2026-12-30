@@ -64,7 +64,30 @@
     },
     "moment": {
      "description": "`pick`, `matchstart`, `conversation`, `roundstart`, `barrier` (the barriers drop), `spike`, `countdown`, `kill`, `multikill`, `lastkill`, `roundwin`, `matchwin`, `deathmatch`, `ability`, `ultimate`, `cantuse` (an ability is not ready), `command` (what players let their agent say), `effort` (breathing, pain), `mastery`, `inspect` or `training`",
-     "type": "string"
+     "type": "string",
+     "examples": [
+      "pick",
+      "matchstart",
+      "conversation",
+      "roundstart",
+      "barrier",
+      "spike",
+      "countdown",
+      "kill",
+      "multikill",
+      "lastkill",
+      "roundwin",
+      "matchwin",
+      "deathmatch",
+      "ability",
+      "ultimate",
+      "cantuse",
+      "command",
+      "effort",
+      "mastery",
+      "inspect",
+      "training"
+     ]
     },
     "detail": {
      "description": "What exactly, such as `clutch`, `no-charges` or `need-healing`",

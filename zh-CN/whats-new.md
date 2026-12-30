@@ -60,20 +60,24 @@ order: 2
 - 在 explore 上[查看全部收藏品](https://explore.communitydragon.cn/lor/latest/?view=cards&show=collection)，每一个都有自己的页面：完整图片、价格、推出日期和同系列的其他收藏品。
 - [宠物和牌桌的 3D 模型](games/runeterra-models.md)，`.glb` 文件，宠物带有全部动画，可以在 explore 上[直接查看](https://explore.communitydragon.cn/lor/latest/?view=models)。cdn 上有[短链接](cdn.md#宠物牌桌和其他收藏品)，例如 [`guardian/gloomtooth/model`](https://cdn.communitydragon.org/lor/latest/guardian/gloomtooth/model)。
 
+- [搜索列表](games/runeterra-cards.md#名称)里现在也有阵营、系列和遭遇。
 - 从 Data Dragon 迁移：[卡牌](games/runeterra-cards.md#拳头自己的文件)和[云顶之弈](games/tft-numbers.md#从-data-dragon-迁移)的字段对照表。
 - [阵营](games/runeterra-cards.md#阵营系列和词语)现在带有卡组代码里的数字 `deckNumber`。拳头仅用于测试的卡牌不再算作 `isCollectible`。
 
 **云顶之弈**
 
 - [小小英雄、棋盘、攻击特效、传送门、表情和头像](games/tft-collectibles.md)来自云顶之弈独立客户端，带有图片和 20 种语言的名称，还有单独的搜索列表。
+- 在 explore 上[查看全部收藏品](https://explore.communitydragon.cn/tft/latest/?view=collection)，每一项都有自己的页面：各个星级、图片，以及 3D 模型和声音的链接。
+- cdn 上有对应的[短链接](cdn.md#小小英雄棋盘攻击特效和其他收藏品)，例如 [`legend/13010`](https://cdn.communitydragon.org/tft/latest/legend/13010)，其中的数字来自对局数据。
+- 从 `19.1` 起，[版本改动的文件](league/changes.md#云顶之弈)里也有这些收藏品的新增和改动。
 - [各赛季的名称](games/tft-numbers.md)，每种语言都有，在 `cdragon/sets/`。`rules.json` 的 `roundIcons` 里有每种回合的图标。
 - [弈子的解锁条件](games/tft-numbers.md#需要解锁的弈子)：第 19 赛季的 32 名和第 16 赛季的 40 名弈子，现在写明了玩家要做到什么，商店里才会出现。所有语言都有。
 
 **所有游戏**
 
 - explore 上有了[短链接页面](https://explore.communitydragon.cn/lol/latest/?view=cdn)：输入名称，就能看到对应的图片、声音、3D 模型和数据，并复制短链接。每款游戏都有一个这样的页面。
-- [云顶之弈的大文件](games/tft.md#数据文件)和[阵容规划器代码](games/tft.md#阵容规划器代码)用的列表也有[类型](types.md)了：`TftData` 和 `TftTeamPlanner`。
-- [一个文件包含所有语言的名称](league/names.md#所有语言在一个文件里)：英雄、装备、皮肤、卡牌等等，适合可以切换语言的网页。
+- [云顶之弈的大文件](games/tft.md#数据文件)和[阵容规划器代码](games/tft.md#阵容规划器代码)用的列表也有[类型](types.md)了：`TftData` 和 `TftTeamPlanner`。装备的 `kind` 这类字段会提示已知的写法，也接受新的写法。
+- [一个文件包含所有语言的名称](league/names.md#所有语言在一个文件里)，我们有列表的每一种内容都有：英雄、皮肤、英雄联盟的地图、小小英雄、无畏契约的皮肤套装和通行证、卡牌等等，适合可以切换语言的网页。
 - [一个 zip 下载一类图片](getting-started/bulk-downloads.md#下载一类图片)：英雄、技能和装备图标、原画、武器皮肤、卡牌原画等等。文件名一看就懂，还附有说明每张图片的列表。
 - explore 上的语音页面现在也有[无畏契约](https://explore.communitydragon.cn/val/latest/?view=sounds)、[2XKO](https://explore.communitydragon.cn/2xko/latest/?view=sounds) 和[云顶之弈](https://explore.communitydragon.cn/tft/latest/?view=sounds)。可以试听、对比两种语言，下载一个声音或全部下载。对话会完整播放。
 
