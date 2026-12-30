@@ -1,0 +1,101 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/all/pictures.schema.json",
+ "title": "Pictures",
+ "type": "object",
+ "properties": {
+  "name": {
+   "type": "string"
+  },
+  "files": {
+   "type": "number"
+  },
+  "bytes": {
+   "type": "number"
+  },
+  "game": {
+   "type": "string"
+  },
+  "version": {
+   "type": "string"
+  },
+  "kind": {
+   "type": "string"
+  },
+  "language": {
+   "type": "string"
+  },
+  "pictures": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Picture"
+   }
+  }
+ },
+ "required": [
+  "name",
+  "files",
+  "bytes",
+  "game",
+  "version",
+  "kind",
+  "language",
+  "pictures"
+ ],
+ "$defs": {
+  "Picture": {
+   "description": "Download all pictures of one kind. See https://www.communitydragon.org/docs/getting-started/bulk-downloads#download-all-pictures-of-one-kind",
+   "type": "object",
+   "properties": {
+    "file": {
+     "description": "Name of the picture in the zip",
+     "type": "string"
+    },
+    "id": {
+     "description": "Id of the champion",
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "string"
+      }
+     ]
+    },
+    "alias": {
+     "description": "Code name of the champion",
+     "type": "string"
+    },
+    "slot": {
+     "description": "The key of the ability, such as `Q`",
+     "type": "string"
+    },
+    "name": {
+     "description": "Name in the game, in the language you asked for",
+     "type": "string"
+    },
+    "source": {
+     "description": "Where the picture is on raw, inside the version",
+     "type": "string"
+    },
+    "bytes": {
+     "description": "Size",
+     "type": "number"
+    },
+    "champion": {
+     "type": "string"
+    },
+    "key": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "file",
+    "id",
+    "name",
+    "source",
+    "bytes"
+   ]
+  }
+ }
+}

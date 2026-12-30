@@ -3705,6 +3705,48 @@ export interface TranslationAbility {
   names: Record<string, string>;
 }
 
+export interface Pictures {
+  name: string;
+  files: number;
+  bytes: number;
+  game: string;
+  version: string;
+  kind: string;
+  language: string;
+  pictures: Picture[];
+}
+
+/** Download all pictures of one kind. See https://www.communitydragon.org/docs/getting-started/bulk-downloads#download-all-pictures-of-one-kind */
+export interface Picture {
+  /** Name of the picture in the zip */
+  file: string;
+  /** Id of the champion */
+  id: number | string;
+  /** Code name of the champion */
+  alias?: string;
+  /** The key of the ability, such as `Q` */
+  slot?: string;
+  /** Name in the game, in the language you asked for */
+  name: string;
+  /** Where the picture is on raw, inside the version */
+  source: string;
+  /** Size */
+  bytes: number;
+  champion?: string;
+  key?: string;
+}
+
+export interface PictureKinds {
+  game: string;
+  pictures: PictureKind[];
+  version: string;
+}
+
+export interface PictureKind {
+  about: string;
+  kind: string;
+}
+
 /** New texts in a patch. See https://www.communitydragon.org/docs/league/tooltips#new-texts-in-a-patch */
 export interface TextChanges {
   /** The two patches that are compared */

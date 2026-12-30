@@ -116,8 +116,8 @@ The `pictures` in the list of ability icons:
 | --- | --- | --- |
 | `file` | string | Name of the picture in the zip |
 | `id` | number | Id of the champion |
-| `alias` | string | Code name of the champion |
-| `slot` | string | `P`, `Q`, `W`, `E` or `R` |
+| `alias` | string, optional | Code name of the champion |
+| `slot` | string, optional | The key of the ability, such as `Q` |
 | `name` | string | Name in the game, in the language you asked for |
 | `source` | string | Where the picture is on [raw](asset-paths.md), inside the version |
 | `bytes` | number | Size |

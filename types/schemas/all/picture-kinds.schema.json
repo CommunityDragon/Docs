@@ -1,0 +1,42 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/all/picture-kinds.schema.json",
+ "title": "PictureKinds",
+ "type": "object",
+ "properties": {
+  "game": {
+   "type": "string"
+  },
+  "pictures": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/PictureKind"
+   }
+  },
+  "version": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "game",
+  "pictures",
+  "version"
+ ],
+ "$defs": {
+  "PictureKind": {
+   "type": "object",
+   "properties": {
+    "about": {
+     "type": "string"
+    },
+    "kind": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "about",
+    "kind"
+   ]
+  }
+ }
+}

@@ -37,6 +37,7 @@ TYPES = check.ROOT / "types"
 RAW = "https://raw.communitydragon.org/"
 STATIC = "https://static.communitydragon.org/"
 CHANGES = "https://explore.communitydragon.org/changes/"
+ZIPS = "https://explore.communitydragon.org/zip/"
 SITE = "https://www.communitydragon.org/docs/"
 HOME = STATIC + "types/"
 
@@ -92,6 +93,8 @@ OTHERS = {
     "all/versions": "Versions",
     "all/texts": "Texts",
     "all/translations": "Translations",
+    "all/pictures": "Pictures",
+    "all/picture-kinds": "PictureKinds",
     "all/text-changes": "TextChanges",
     "all/changes": "Changes",
     "all/changes-index": "ChangesIndexEntry",
@@ -170,6 +173,7 @@ for _game in KINDS:
     for _kind in KINDS[_game].split():
         NAMES[f"Translations.{_kind}"] = "Translation"
 NAMES["Translation.ability"] = NAMES["Translation.abilities"] = "TranslationAbility"
+NAMES["PictureKinds.pictures"], NAMES["Pictures.pictures"] = "PictureKind", "Picture"
 NAMES["GameVersions.latest"] = NAMES["GameVersions.pbe"] = "GameVersion"
 
 # Objects whose keys are names, ids or languages.
@@ -254,6 +258,8 @@ def kind_of(url):
             (rf"{STATIC}(\w+)/[^/]+/cdragon/(\w+)/{language}\.json", r"\1/\2"),
             (rf"{STATIC}(tft|2xko|val)/[^/]+/cdragon/sounds/index\.json", r"\1/sounds-index"),
             (rf"{STATIC}(tft|2xko|val)/[^/]+/cdragon/sounds/\w+\.json", r"\1/sounds"),
+            (rf"{ZIPS}\w+/[^/]+/pictures\.json", "all/picture-kinds"),
+            (rf"{ZIPS}\w+/[^/]+/pictures/[\w-]+\.json", "all/pictures"),
             (rf"{CHANGES}lol/files/.+", "lol/changes-file"),
             (rf"{CHANGES}tft/champions\.json", "tft/changes-champions"),
             (rf"{CHANGES}\w+/index\.json", "all/changes-index"),
@@ -388,6 +394,12 @@ def addresses(live, count):
         urls.append(f"{STATIC}tft/{version}/cdragon/sounds/index.json")
         urls += [f"{STATIC}tft/{version}/cdragon/sounds/{name}.json"
                  for ids in kinds.values() for name in spread(ids, 2)]
+    for game in KINDS:
+        urls.append(f"{ZIPS}{game}/latest/pictures.json")
+        # explore answers only a few of these at once
+        urls += [f"{ZIPS}{game}/latest/pictures/{one['kind']}.json"
+                 for one in spread(live.json(urls[-1])["pictures"], 6)]
+    urls += [f"{ZIPS}lol/latest/pictures/{kind}.json" for kind in ("ability-icons", "chromas")]
     urls.append(CHANGES + "tft/champions.json")
     for path in ("game/data/characters/ahri/ahri.bin",
                  "game/assets/characters/brand/skins/base/particles/"

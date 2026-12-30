@@ -116,8 +116,8 @@ curl -O https://explore.communitydragon.org/zip/lol/latest/pictures/ability-icon
 | --- | --- | --- |
 | `file` | string | 图片在 zip 里的文件名 |
 | `id` | number | 英雄的 id |
-| `alias` | string | 英雄的代号 |
-| `slot` | string | `P`、`Q`、`W`、`E` 或 `R` |
+| `alias` | string, optional | 英雄的代号 |
+| `slot` | string, optional | 技能的按键，例如 `Q` |
 | `name` | string | 游戏里的名称，使用你指定的语言 |
 | `source` | string | 图片在 [raw](asset-paths.md) 上的位置，从版本文件夹内部开始写 |
 | `bytes` | number | 大小 |
