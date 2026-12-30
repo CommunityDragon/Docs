@@ -130,7 +130,7 @@ for (const { name, unlock } of champions) {
 | `description`, `markup` | string, null | 全部条件的[说明](#说明)，每个条件一行。阿卡丽(真实伤害)也需要解锁，但文件里没有写条件，所以她的这三个字段为 `null` |
 | `conditions` | object[], null | 逐条列出的条件，见下表 |
 | `level` | number, optional | 玩家需要达到的等级 |
-| `doubleUp` | object, optional | 双人模式的条件不同时，这里有同样的字段：迦娜需要 20 利息，而不是 25 |
+| `doubleUp` | object, optional | 双人作战的条件不同时，这里有同样的字段：迦娜需要 20 利息，而不是 25 |
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/champions/zh_cn.json champions[].unlock.conditions[] -->
 
@@ -357,7 +357,7 @@ https://raw.communitydragon.org/12.4/cdragon/tft/champions/zh_cn.json
 - 有少数数值在拳头的文件里根本没有，此时为 `null`：特殊弈子的 `role`、`stats` 中的某一项、强化符文的 `tier`。
 - 装备可能有 `attackDamageFlat`：`10` 表示增加 10 点攻击力，而 `attackDamage` 是百分比。第 5 赛季有 `kind` 为 `shadow` 的装备（暗影装备）。
 - 拳头在两个版本之间做的改动，会出现在下一个版本里。
-- 没有第 12 赛季的魔咒、第 15 赛季的强化能力，也没有双人模式和狂暴模式的不同之处。
+- 没有第 12 赛季的魔咒、第 15 赛季的强化能力，也没有双人作战和狂暴模式的不同之处。
 
 ## 从 Data Dragon 迁移
 
