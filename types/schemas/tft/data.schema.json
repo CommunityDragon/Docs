@@ -1,0 +1,532 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/tft/data.schema.json",
+ "title": "TftData",
+ "description": "The data file. See https://www.communitydragon.org/docs/games/tft#the-data-file",
+ "type": "object",
+ "properties": {
+  "setData": {
+   "description": "A list of sets, each with its own units, traits, and names of items and augments. Use this one",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TftDataSet"
+   }
+  },
+  "items": {
+   "description": "Every item, augment and consumable of every set",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TftDataItem"
+   }
+  },
+  "sets": {
+   "description": "The older form, with the set number as key. Special versions of a set are missing from it",
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/TftDataSetByNumber"
+   }
+  }
+ },
+ "required": [
+  "setData",
+  "items",
+  "sets"
+ ],
+ "$defs": {
+  "TftDataSet": {
+   "description": "A set. See https://www.communitydragon.org/docs/games/tft#get-one-set",
+   "type": "object",
+   "properties": {
+    "mutator": {
+     "description": "Internal name, such as `TFTSet18`",
+     "type": "string"
+    },
+    "number": {
+     "description": "The set number",
+     "type": "integer"
+    },
+    "name": {
+     "description": "Not a title, only `Set 19` or an internal name",
+     "type": "string"
+    },
+    "champions": {
+     "description": "Units",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TftDataChampion"
+     }
+    },
+    "traits": {
+     "description": "Traits",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TftDataTrait"
+     }
+    },
+    "items": {
+     "description": "`apiName`s. Look them up in the big `items` list",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "augments": {
+     "description": "`apiName`s. Look them up in the big `items` list",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "mutator",
+    "number",
+    "name",
+    "champions",
+    "traits",
+    "items",
+    "augments"
+   ]
+  },
+  "TftDataChampion": {
+   "description": "A unit. See https://www.communitydragon.org/docs/games/tft#units",
+   "type": "object",
+   "properties": {
+    "apiName": {
+     "description": "The same as `character_id` in the Riot API",
+     "type": "string"
+    },
+    "characterName": {
+     "description": "Name of its folder in the game files",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "cost": {
+     "description": "1 to 5 for units you can buy: its place in the shop's odds",
+     "type": "integer"
+    },
+    "price": {
+     "description": "The gold it costs, from set 18 on. Mostly the same as `cost`, but Baron Nashor, Rakan, Smeech and Sona of set 19 have a cost of 5 and a price of 7",
+     "type": "integer"
+    },
+    "traits": {
+     "description": "Translated trait names, not `apiName`s",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "role": {
+     "description": "Such as `ADCarry`",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "stats": {
+     "description": "`hp` (health at one star), `armor` (armor), `magicResist` (magic resistance), `damage` (attack damage at one star), `attackSpeed` (attacks per second), `mana` (mana its ability needs), `initialMana` (mana it starts with), `range` (how many hexes it reaches), `critChance` (`0.25` is 25%) and `critMultiplier` (`1.4` is 140% damage)",
+     "$ref": "#/$defs/TftDataChampionStats"
+    },
+    "ability": {
+     "description": "`name` (translated), `desc` (text with placeholders), `icon` (path of the picture) and `variables` (numbers for the text)",
+     "$ref": "#/$defs/TftDataChampionAbility"
+    },
+    "icon": {
+     "description": "Wide splash art",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "squareIcon": {
+     "description": "Smaller part of the splash",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "tileIcon": {
+     "description": "Square portrait",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "apiName",
+    "characterName",
+    "name",
+    "cost",
+    "traits",
+    "role",
+    "stats",
+    "ability",
+    "icon",
+    "squareIcon",
+    "tileIcon"
+   ]
+  },
+  "TftDataChampionStats": {
+   "description": "`hp` (health at one star), `armor` (armor), `magicResist` (magic resistance), `damage` (attack damage at one star), `attackSpeed` (attacks per second), `mana` (mana its ability needs), `initialMana` (mana it starts with), `range` (how many hexes it reaches), `critChance` (`0.25` is 25%) and `critMultiplier` (`1.4` is 140% damage)",
+   "type": "object",
+   "properties": {
+    "armor": {
+     "description": "armor",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "attackSpeed": {
+     "description": "attacks per second",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "critChance": {
+     "description": "`0.25` is 25%",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "critMultiplier": {
+     "description": "`1.4` is 140% damage",
+     "type": "number"
+    },
+    "damage": {
+     "description": "attack damage at one star",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "hp": {
+     "description": "health at one star",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "initialMana": {
+     "description": "mana it starts with",
+     "type": "number"
+    },
+    "magicResist": {
+     "description": "magic resistance",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "mana": {
+     "description": "mana its ability needs",
+     "type": "number"
+    },
+    "range": {
+     "description": "how many hexes it reaches",
+     "type": "number"
+    }
+   },
+   "required": [
+    "armor",
+    "attackSpeed",
+    "critChance",
+    "critMultiplier",
+    "damage",
+    "hp",
+    "initialMana",
+    "magicResist",
+    "mana",
+    "range"
+   ]
+  },
+  "TftDataChampionAbility": {
+   "description": "`name` (translated), `desc` (text with placeholders), `icon` (path of the picture) and `variables` (numbers for the text)",
+   "type": "object",
+   "properties": {
+    "desc": {
+     "description": "text with placeholders",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "icon": {
+     "description": "path of the picture",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "name": {
+     "description": "translated",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "variables": {
+     "description": "numbers for the text",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TftDataChampionAbilityVariable"
+     }
+    }
+   },
+   "required": [
+    "desc",
+    "icon",
+    "name",
+    "variables"
+   ]
+  },
+  "TftDataChampionAbilityVariable": {
+   "description": "numbers for the text",
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "value": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "type": [
+       "number",
+       "null"
+      ]
+     }
+    }
+   },
+   "required": [
+    "name",
+    "value"
+   ]
+  },
+  "TftDataTrait": {
+   "description": "A trait. See https://www.communitydragon.org/docs/games/tft#traits",
+   "type": "object",
+   "properties": {
+    "apiName": {
+     "description": "The same as `name` of a trait in the Riot API",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "desc": {
+     "description": "Text with placeholders",
+     "type": "string"
+    },
+    "icon": {
+     "description": "White icon",
+     "type": "string"
+    },
+    "effects": {
+     "description": "One entry for each level of the trait",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TftDataTraitEffect"
+     }
+    }
+   },
+   "required": [
+    "apiName",
+    "name",
+    "desc",
+    "icon",
+    "effects"
+   ]
+  },
+  "TftDataTraitEffect": {
+   "description": "A level. See https://www.communitydragon.org/docs/games/tft#traits",
+   "type": "object",
+   "properties": {
+    "minUnits": {
+     "description": "Units needed",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "maxUnits": {
+     "description": "Last number of units for this level. `25000` means no limit",
+     "type": "number"
+    },
+    "style": {
+     "description": "1 bronze, 3 silver, 4 unique, 5 gold, 6 prismatic",
+     "type": "number"
+    },
+    "variables": {
+     "description": "Numbers for the text",
+     "type": "object",
+     "additionalProperties": {
+      "type": [
+       "number",
+       "null"
+      ]
+     }
+    }
+   },
+   "required": [
+    "minUnits",
+    "maxUnits",
+    "style",
+    "variables"
+   ]
+  },
+  "TftDataItem": {
+   "description": "An item or augment. See https://www.communitydragon.org/docs/games/tft#items-and-augments",
+   "type": "object",
+   "properties": {
+    "apiName": {
+     "description": "The same as in `itemNames` and `augments` in the Riot API",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "desc": {
+     "description": "Translated",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "isAugment": {
+     "description": "`true` for augments",
+     "type": "boolean"
+    },
+    "composition": {
+     "description": "`apiName`s of the two components",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "effects": {
+     "description": "Numbers for the text",
+     "type": "object",
+     "additionalProperties": {
+      "type": [
+       "number",
+       "null"
+      ]
+     }
+    },
+    "icon": {
+     "description": "Path of the picture",
+     "type": "string"
+    },
+    "associatedTraits": {
+     "description": "Traits it belongs to or gives",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "incompatibleTraits": {
+     "description": "Traits whose units cannot hold it",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "tags": {
+     "description": "Internal labels, some of them hashed",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "unique": {
+     "description": "A unit can hold only one",
+     "type": "boolean"
+    },
+    "formerApiName": {
+     "description": "Its `apiName` from when TFT was a part of League's client",
+     "type": "string"
+    },
+    "tier": {
+     "description": "How rare an augment is: `Silver`, `Gold` or `Prismatic`",
+     "type": "string",
+     "enum": [
+      "Silver",
+      "Gold",
+      "Prismatic"
+     ]
+    },
+    "statLine": {
+     "description": "What an item gives, with the same placeholders as `desc`",
+     "type": "string"
+    },
+    "id": {
+     "description": "Always empty. Use `apiName` and `composition`",
+     "type": "null"
+    },
+    "from": {
+     "description": "Always empty. Use `apiName` and `composition`",
+     "type": "null"
+    }
+   },
+   "required": [
+    "apiName",
+    "name",
+    "desc",
+    "composition",
+    "effects",
+    "icon",
+    "associatedTraits",
+    "incompatibleTraits",
+    "unique",
+    "id",
+    "from"
+   ]
+  },
+  "TftDataSetByNumber": {
+   "description": "The older form, with the set number as key. Special versions of a set are missing from it",
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "Not a title, only `Set 19` or an internal name",
+     "type": "string"
+    },
+    "champions": {
+     "description": "Units",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TftDataChampion"
+     }
+    },
+    "traits": {
+     "description": "Traits",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TftDataTrait"
+     }
+    }
+   },
+   "required": [
+    "name",
+    "champions",
+    "traits"
+   ]
+  }
+ }
+}

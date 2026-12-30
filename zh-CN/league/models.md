@@ -91,6 +91,6 @@ mixer.clipAction(animations[0]).play();
 - `9.7` 以前的版本没有模型，raw 上没有它们的外形。
 - `latest` 每次更新都会变。页面需要保持不变时，请用版本号，例如 `16.24`。
 
-云顶之弈有[自己的模型](../games/tft-models.md)。这些文件是用哪些原始文件做成的，见[模型和特效](effects.md)。
+[地图](maps.md)也有 `.glb` 文件。云顶之弈有[自己的模型](../games/tft-models.md)。这些文件是用哪些原始文件做成的，见[模型和特效](effects.md)。
 
 [全部游戏的模型](../getting-started/3d-models.md)在同一页，还有一个能显示任意模型的完整网页。

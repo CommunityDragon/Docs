@@ -1,14 +1,75 @@
 ---
 title: Maps in 3D
-description: How to read a .mapgeo file, the 3D shape of Summoner's Rift, the Howling Abyss and every TFT arena.
+description: Summoner's Rift, the Howling Abyss, Arena and every TFT board as .glb files, and how to read Riot's own .mapgeo files.
 order: 12
 ---
 
 # Maps in 3D
 
-To look at a map you need none of this: [**3D maps**](https://explore.communitydragon.org/lol/latest/game/data/maps/mapgeometry/map11/?view=map) on explore shows all of them, with the versions each dragon makes of Summoner's Rift, the figures and the effects. Its **Download .glb** button saves the map you see for Blender and other 3D programs: with all textures in full size, the light in the vertex colors, and the turrets, monsters and animals that stand there, but without effects. This page is for tools that read the files themselves.
+Every map of League as one `.glb` file, which browsers, Blender and game engines open as it is. The pictures have their full size, the light is in the colors of the shapes, and turrets, monsters and animals stand where the map has them. Effects such as fire and flowing water are programs in the game and are not in the files.
 
-Every map has two files:
+| Address below `https://raw.communitydragon.org/` | What it is | Size |
+| --- | --- | --- |
+| [`latest/cdragon/models/maps.json`](https://raw.communitydragon.org/latest/cdragon/models/maps.json) | The list of all maps | 74 KB |
+| [`latest/cdragon/models/maps/map11/base_srx.glb`](https://raw.communitydragon.org/latest/cdragon/models/maps/map11/base_srx.glb) | Summoner's Rift of a normal match | 266 MB |
+| [`latest/cdragon/models/maps/map12/base.glb`](https://raw.communitydragon.org/latest/cdragon/models/maps/map12/base.glb) | Howling Abyss | 54 MB |
+| [`latest/cdragon/models/maps/map30/arenaa.glb`](https://raw.communitydragon.org/latest/cdragon/models/maps/map30/arenaa.glb) | One of the maps of Arena | 15 MB |
+| [`latest/cdragon/models/maps/map22/base.glb`](https://raw.communitydragon.org/latest/cdragon/models/maps/map22/base.glb) | A board of Teamfight Tactics | 10 MB |
+
+`latest`, `pbe` and all patches from `16.24` have them. To look at a map first, open [**3D maps**](https://explore.communitydragon.org/lol/latest/game/data/maps/mapgeometry/map11/?view=map) on explore. It shows the effects too, and its **Download .glb** button saves the map as you see it.
+
+> [!NOTE]
+> A map is made when somebody asks for it the first time, which takes up to ten seconds. After that it is kept. Ask for one after another: more than twelve in a minute are answered with `429`.
+
+## Choose what is in a map
+
+| Add to the address | What you get |
+| --- | --- |
+| `?layer=ocean` | Summoner's Rift as this dragon leaves it: `infernal`, `mountain`, `ocean`, `cloud`, `hextech` or `chemtech` |
+| `?pit=tunnel` | Another shape of Baron's pit: `walled`, `tunnel` or `upgraded` |
+| `?layer=arenaLater` | A TFT board as it is after the player has levelled up, if the board changes |
+| `?figures=none` | Only the map, without turrets, monsters and animals |
+
+You can use them together: `maps/map11/base_srx.glb?layer=infernal&pit=walled`. Which ones a map has is in `layers` and `pits` in the list.
+
+## The list of maps
+
+<!-- check https://raw.communitydragon.org/latest/cdragon/models/maps.json maps[] -->
+
+| Field in `maps` | Type | Meaning |
+| --- | --- | --- |
+| `map` | string | The folder: `map11` for Summoner's Rift, `map12` for ARAM, `map22` for TFT, `map30` for Arena, `map453` for Classic Rift. `sr` has three test and event versions of Summoner's Rift |
+| `version` | string | Which map of this folder, such as `base_srx` |
+| `key` | string | Both in one: `map11/base_srx` |
+| `file` | string | The address of the `.glb`, from the folder where the list is |
+| `name` | string | Its English name. A map without a name has its `version` in words |
+| `layers` | object[] | What you can choose with `?layer=`. `text` is the word for the address |
+| `pits` | object[] | The same for `?pit=` |
+| `start` | object | The `layer` and the `pit` you get without choosing, by their `bit` |
+| `camera` | object | A good place to look from: `position`, and the point to look at in `target` |
+| `mapgeo` | number | The size in bytes of Riot's file with the shape |
+
+Show one with three.js:
+
+```js
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+const folder = "https://raw.communitydragon.org/latest/cdragon/models/";
+const { maps } = await (await fetch(folder + "maps.json")).json();
+const abyss = maps.find(({ key }) => key === "map12/base");
+
+const { scene: world } = await new GLTFLoader().loadAsync(folder + abyss.file);
+scene.add(world);
+
+camera.position.set(...abyss.camera.position);
+camera.lookAt(...abyss.camera.target);
+```
+
+Up is Y and one unit is 100 of the game's, as in [the models of champions](models.md).
+
+## The files of the game
+
+The rest of this page is for tools that read Riot's own files. Every map has two files:
 
 | File | What it is |
 | --- | --- |

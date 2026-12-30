@@ -138,10 +138,12 @@ func main() {
 | [英雄联盟的单个英雄](league/ability-numbers.md) | `lol/champion` | `LeagueChampion` |
 | [英雄、装备、符文或强化符文的历史](league/history.md) | `lol/history-champion`、`history-item`、`history-rune`、`history-augment` | `LeagueChampionHistory`、`LeagueItemHistory`、`LeagueRuneHistory`、`LeagueAugmentHistory` |
 | [英雄联盟 3D 模型里有什么](league/models.md#模型里有什么)，以及全部角色的列表 | `lol/model`、`lol/models` | `LeagueModel`、`LeagueModels` |
+| [英雄联盟 3D 地图的列表](league/maps.md#地图列表) | `lol/maps-3d` | `LeagueMapModels` |
+| [云顶之弈的大文件](games/tft.md#数据文件)，以及[阵容规划器代码](games/tft.md#阵容规划器代码)用到的列表 | `tft/data`、`tft/teamplanner` | `TftData`、`TftTeamPlanner` |
 | [云顶之弈的 `rules.json`](games/tft-numbers.md#商店等级和回合) | `tft/rules` | `TftRules` |
 | [云顶之弈 3D 模型的列表](games/tft-models.md) | `tft/models` | `TftModels` |
-| [2XKO 3D 模型的列表](games/2xko-models.md) | `2xko/models` | `TwoXkoModels` |
-| [无畏契约 3D 模型的列表](games/valorant-models.md) | `val/models` | `ValorantModels` |
+| [2XKO 3D 模型的列表](games/2xko-models.md)，以及[场景](games/2xko-models.md#场景)的列表 | `2xko/models`、`2xko/maps-3d` | `TwoXkoModels`、`TwoXkoStageModels` |
+| [无畏契约 3D 模型的列表](games/valorant-models.md)，以及[地图](games/valorant-models.md#地图)的列表 | `val/models`、`val/maps-3d` | `ValorantModels`、`ValorantMapModels` |
 | [符文大地传说 3D 模型的列表](games/runeterra-models.md) | `lor/models` | `RuneterraModels` |
 | [云顶之弈的声音](sounds.md#云顶之弈)：弈子、棋盘等的列表和 `index.json` | `tft/sounds`、`tft/sounds-index` | `TftSounds`、`TftSoundsIndex` |
 | [2XKO 的声音](sounds.md#2xko)：单个角色的列表和 `index.json` | `2xko/sounds`、`2xko/sounds-index` | `TwoXkoSounds`、`TwoXkoSoundsIndex` |

@@ -80,7 +80,10 @@ OTHERS = {
     "lol/changes-file": "LeagueFileChanges",
     "lol/model": "LeagueModel",
     "lol/models": "LeagueModels",
+    "lol/maps-3d": "LeagueMapModels",
     "tft/rules": "TftRules",
+    "tft/data": "TftData",
+    "tft/teamplanner": "TftTeamPlannerUnit",
     "tft/models": "TftModels",
     "2xko/models": "TwoXkoModels",
     "val/models": "ValorantModels",
@@ -109,6 +112,9 @@ OTHERS = {
 LISTS = {"tft/changes-champions": "TftChangesChampions", "all/changes-index": "ChangesIndex",
          "all/changes-history": "ChangesHistory"}
 
+# Files that are an object with a list of these for each key.
+KEYED = {"tft/teamplanner": "TftTeamPlanner"}
+
 # Names of types that parent and field do not give: LeagueChampion + stats is LeagueChampionStats.
 NAMES = {
     "LeagueChampion.abilities": "LeagueAbility",
@@ -132,6 +138,13 @@ NAMES = {
     "RuneterraChampion.deck": "RuneterraDeckCard",
     "TwoXkoFile.avatar": "TwoXkoClothes",
     "LeagueCollectiblesFile.names": "LeagueCollectible",
+    "TftData.setData": "TftDataSet",
+    "TftData.sets": "TftDataSetByNumber",
+    "TftDataSet.champions": "TftDataChampion",
+    "TftDataSet.traits": "TftDataTrait",
+    "TftDataSetByNumber.champions": "TftDataChampion",
+    "TftDataSetByNumber.traits": "TftDataTrait",
+    "TftTeamPlannerUnit.traits": "TftTeamPlannerTrait",
     "TftSounds.voice": "TftVoiceLine",
     "TftSounds.effects": "TftSound",
     "TftSounds.music": "TftSound",
@@ -184,7 +197,7 @@ NAMES["GameVersions.latest"] = NAMES["GameVersions.pbe"] = "GameVersion"
 MAPS = {"values", "formulas", "modes", "recordings", "ValorantVoiceLine.text", "ValorantSoundsIndex.commands",
         "Texts.entries", "ChangesWords.names", "ChangesWords.texts", "TextChanges.added", "TextChanges.changed",
         "TextChanges.removed", "ChangesIndexEntry.changed", "ChangesIndexEntry.new", "Translation.names",
-        "TranslationAbility.names"}
+        "TranslationAbility.names", "TftData.sets", "TftDataItem.effects", "TftDataTraitEffect.variables"}
 
 # Types without a table of their own that have the fields of another one.
 LIKE = {
@@ -198,6 +211,7 @@ LIKE = {
     "ChangesEntry": "ChangesNewThing",
     "TwoXkoSound": "TwoXkoVoiceLine",
     "TftSound": "TftVoiceLine", "TftSounds": "TftSoundsIndexList",
+    "TftDataSetByNumber": "TftDataSet",
     "ValorantSounds": "ValorantSoundsIndexList",
 }
 for _kind in ("Taunt", "Sticker", "Card", "Clothes", "Emote", "Finisher", "Stage"):
@@ -250,10 +264,13 @@ def kind_of(url):
             (rf"(?:{RAW}|{STATIC}\w+/)[^/]+/cdragon/translations/\w+\.json", "all/translations"),
             (rf"{RAW}latest/cdragon/history/(\w+?)s/{language}/\w+\.json", r"lol/history-\1"),
             (rf"{RAW}[^/]+/cdragon/tft/rules\.json", "tft/rules"),
+            (rf"{RAW}[^/]+/cdragon/tft/teamplanner\.json", "tft/teamplanner"),
+            (rf"(?:{RAW}|{STATIC}tft/)[^/]+/cdragon/tft/{language}\.json", "tft/data"),
             (rf"{RAW}[^/]+/cdragon/tft/(\w+)/{language}\.json", r"tft/\1"),
             (rf"{RAW}[^/]+/cdragon/champions/summary/{language}\.json", "lol/summary"),
             (rf"{RAW}[^/]+/cdragon/champions/{language}/\w+\.json", "lol/champion"),
             (rf"{RAW}[^/]+/cdragon/models/characters\.json", "lol/models"),
+            (rf"{RAW}[^/]+/cdragon/models/maps\.json", "lol/maps-3d"),
             (rf"{RAW}[^/]+/cdragon/models/(?:\d+|\w+/\d+)\.json(?:\?form=\w+)?", "lol/model"),
             (rf"{RAW}[^/]+/cdragon/(\w+)/{language}\.json", r"lol/\1"),
             (rf"{STATIC}versions\.json", "all/versions"),
@@ -381,10 +398,17 @@ def addresses(live, count):
         urls.append(f"{RAW}{version}/cdragon/tft/rules.json")
         urls += [f"{RAW}{version}/cdragon/tft/{kind}/{language}.json"
                  for kind in KINDS["tft"].split() for language in LANGUAGES["tft"]]
+    # The big file is as old as 9.13. Before 13.13 it lacks so much that the types would only be question marks.
+    with_tft = [v["version"] for v in games["lol"]["versions"] if [13, 13] <= number(v["version"])]
+    urls += [f"{RAW}{version}/cdragon/tft/en_us.json" for version in spread(with_tft, 2 * count)]
+    for version in ("latest", "pbe"):
+        urls += [f"{RAW}{version}/cdragon/tft/{name}.json" for name in ("en_us", "zh_cn", "teamplanner")]
+    urls.append(f"{STATIC}tft/18.7/cdragon/tft/en_us.json")
     urls += [f"{STATIC}{version}/cdragon/models/models.json" for version in ("tft/latest", "tft/pbe", "2xko/latest", "val/latest", "lor/latest")]
     urls += [f"{STATIC}{game}/latest/cdragon/models/maps.json" for game in ("val", "2xko")]
     urls += [f"{RAW}{version}/cdragon/models/{name}" for version in ("latest", "9.7", "12.8")
              for name in ("characters.json", "103015.json", "99007.json", "99007.json?form=fire", "sru_baron/0.json")]
+    urls += [f"{RAW}{version}/cdragon/models/maps.json" for version in ("latest", "pbe")]
     # What there is to hear differs more between the lists than between versions. 1.0.1 has none.
     for version in ("latest", "0.5.1"):
         urls += [f"{STATIC}2xko/{version}/cdragon/sounds/{name}.json"
@@ -548,6 +572,8 @@ class Model:
 
     def learn_file(self, kind, value):
         root = root_type(kind)
+        if kind in KEYED:
+            value = [one for entries in value.values() for one in entries]
         for one in value if isinstance(value, list) else [value]:
             self.learn_object(root, one)
 
@@ -556,6 +582,8 @@ class Model:
         steps = re.findall(r"[^.\[\]{}]+|\[\]|\{\}", place)
         if steps[:1] == ["[]"]:  # the file is a list, and the root type is one entry of it
             steps = steps[1:]
+        if kind in KEYED:  # the same behind any of its keys
+            steps = steps[2:]
         name, shape = root_type(kind), None
         for step in steps:
             if step == "[]":
@@ -864,6 +892,9 @@ class Schemas:
             r'"#/\$defs/(\w+)"', json.dumps(self.types[name]))}
         if kind in LISTS:
             head.update(title=LISTS[kind], type="array", items={"$ref": f"#/$defs/{root}"})
+        elif kind in KEYED:
+            entries = {"type": "array", "items": {"$ref": f"#/$defs/{root}"}}
+            head.update(title=KEYED[kind], type="object", additionalProperties=entries)
         else:
             head.update(title=root, **needed[root])
             if root not in refs:
@@ -916,9 +947,11 @@ def declaration(schemas):
             out.append(lines_of(inner.get("description"), "  ")
                        + f"  {key}{mark}: {typescript(inner)};\n")
         out.append("}\n")
-    for kind, name in LISTS.items():
+    for kind, name in {**LISTS, **KEYED}.items():
         held = schemas.pages.held(kind)
-        out.append("\n" + lines_of(held and held[1], "") + f"export type {name} = {root_type(kind)}[];\n")
+        entries = f"{root_type(kind)}[]"
+        out.append("\n" + lines_of(held and held[1], "")
+                   + f"export type {name} = {f'Record<string, {entries}>' if kind in KEYED else entries};\n")
     return "".join(out)
 
 
@@ -1022,7 +1055,7 @@ def written_types():
             continue
         schema = read_schema(kind)
         types.update(schema.get("$defs", {}))
-        if kind not in LISTS:
+        if kind not in LISTS and kind not in KEYED:
             types[root_type(kind)] = schema
     for name, schema in types.items():
         model.counts[name] = 1

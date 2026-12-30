@@ -47,11 +47,15 @@ https://raw.communitydragon.org/latest/cdragon/tft/zh_cn.json
 
 把 `latest` 换成 `pbe` 就是测试服的数据。需要固定版本和它的赛季时，用 [`static.communitydragon.org/tft/19.2/cdragon/tft/zh_cn.json`](https://static.communitydragon.org/tft/19.2/cdragon/tft/zh_cn.json)。
 
-| 键 | 内容 |
-| --- | --- |
-| `setData` | 赛季列表，每个赛季有自己的弈子、羁绊，以及装备和强化符文的名称。请使用这个 |
-| `items` | 所有赛季的全部装备、强化符文和消耗品 |
-| `sets` | 旧格式，以赛季编号为键，缺少一个赛季的特殊版本 |
+<!-- check cdragon/tft/zh_cn.json . -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `setData` | object[] | 赛季列表，每个赛季有自己的弈子、羁绊，以及装备和强化符文的名称。请使用这个 |
+| `items` | object[] | 所有赛季的全部装备、强化符文和消耗品 |
+| `sets` | object | 旧格式，以赛季编号为键，缺少一个赛季的特殊版本 |
+
+在 TypeScript 里，这个文件的类型是 `TftData`，适用于 `13.13` 起的版本。[各语言的类型](../types.md)里也有 C#、Python、Go 等语言的用法。
 
 ### 取出一个赛季
 
@@ -98,8 +102,8 @@ const set18 = tft.setData.find((entry) => entry.mutator === "TFTSet18"); // 指�
 | `price` | number, optional | 购买需要的金币，从第 18 赛季开始提供。通常和 `cost` 相同，但第 19 赛季的纳什男爵、洛、史密奇和娑娜 `cost` 是 5，价格是 7 |
 | `traits` | string[] | 翻译后的羁绊名称，不是 `apiName` |
 | `role` | string, null | 例如 `ADCarry` |
-| `stats` | object | `hp`、`armor`、`damage`、`attackSpeed`、`mana`、`initialMana`、`range` 等 |
-| `ability` | object | `name`、`desc`、`icon` 和 `variables` |
+| `stats` | object | `hp`（一星时的生命值）、`armor`（护甲）、`magicResist`（魔法抗性）、`damage`（一星时的攻击力）、`attackSpeed`（每秒攻击次数）、`mana`（施放技能需要的法力值）、`initialMana`（初始法力值）、`range`（攻击距离，单位是格）、`critChance`（暴击几率，`0.25` 即 25%）和 `critMultiplier`（暴击伤害，`1.4` 即 140%） |
+| `ability` | object | `name`（翻译后的名称）、`desc`（带占位符的描述）、`icon`（图片路径）和 `variables`（描述用到的数值） |
 | `icon` | string, null | 横向原画 |
 | `squareIcon` | string, null | 原画的局部 |
 | `tileIcon` | string, null | 方形头像 |
@@ -198,7 +202,7 @@ https://raw.communitydragon.org/latest/cdragon/tft/teamplanner.json
 
 文件是一个对象，每个赛季有一个弈子列表，例如 `TFTSet19`。名称是英文的。
 
-<!-- check cdragon/tft/teamplanner.json TFTSet19[] -->
+<!-- check cdragon/tft/teamplanner.json TFTSet18[] -->
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
@@ -206,7 +210,8 @@ https://raw.communitydragon.org/latest/cdragon/tft/teamplanner.json
 | `display_name` | string | 名称 |
 | `tier` | number | 费用 |
 | `team_planner_code` | number | 在规划器里的编号 |
-| `traits` | object[] | `name`、`id` 和 `amount`，即这名弈子为该羁绊计几次数 |
+| `traits` | object[] | `name`（英文名称）、`id`（羁绊的 `apiName`）和 `amount`（这名弈子为该羁绊计几次数） |
+| `path` | string, optional | 弈子在游戏文件里的位置。第 19 赛季没有 |
 | `squareIconPath`, `squareSplashIconPath` | string | 图片。第 19 赛季是游戏路径，见[图片](#图片)；更早的赛季是[客户端](../getting-started/asset-paths.md)的路径 |
 
 代码以 `02` 开头，接着是十个位置，每个位置三位十六进制数，最后是赛季名称。每个位置写一名弈子的编号，空位写 `000`。

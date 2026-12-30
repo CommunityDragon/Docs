@@ -1,14 +1,75 @@
 ---
 title: 3D 地图
-description: 怎样读取 .mapgeo 文件：召唤师峡谷、嚎哭深渊和所有云顶之弈棋盘的 3D 形状。
+description: 召唤师峡谷、嚎哭深渊、斗魂竞技场和所有云顶之弈棋盘的 .glb 文件，以及怎样读取游戏里的 .mapgeo 文件。
 order: 12
 ---
 
 # 3D 地图
 
-只想看地图，不需要读这一页：explore 上的[**3D 地图**](https://explore.communitydragon.cn/lol/latest/game/data/maps/mapgeometry/map11/?view=map)可以查看全部地图，包括每种元素龙改变后的召唤师峡谷，以及地图上的角色和特效。点击**下载 .glb**，可以把当前显示的地图保存下来，在 Blender 等 3D 软件里打开：贴图是原始大小，光照保存在顶点颜色里，地图上的防御塔、野怪和小动物也在文件里，但不包括特效。这一页写给要自己读取这些文件的程序。
+英雄联盟的每张地图都有一个 `.glb` 文件，浏览器、Blender 和游戏引擎都能直接打开。贴图是原始大小，光照保存在顶点颜色里，防御塔、野怪和小动物都站在地图上原来的位置。火焰、流水等特效是游戏里的程序，文件里没有。
 
-每张地图有两个文件：
+| `https://raw.communitydragon.org/` 后面的地址 | 是什么 | 大小 |
+| --- | --- | --- |
+| [`latest/cdragon/models/maps.json`](https://raw.communitydragon.org/latest/cdragon/models/maps.json) | 全部地图的列表 | 74 KB |
+| [`latest/cdragon/models/maps/map11/base_srx.glb`](https://raw.communitydragon.org/latest/cdragon/models/maps/map11/base_srx.glb) | 普通对局的召唤师峡谷 | 266 MB |
+| [`latest/cdragon/models/maps/map12/base.glb`](https://raw.communitydragon.org/latest/cdragon/models/maps/map12/base.glb) | 嚎哭深渊 | 54 MB |
+| [`latest/cdragon/models/maps/map30/arenaa.glb`](https://raw.communitydragon.org/latest/cdragon/models/maps/map30/arenaa.glb) | 斗魂竞技场的其中一张地图 | 15 MB |
+| [`latest/cdragon/models/maps/map22/base.glb`](https://raw.communitydragon.org/latest/cdragon/models/maps/map22/base.glb) | 云顶之弈的一个棋盘 | 10 MB |
+
+`latest`、`pbe` 和 `16.24` 起的所有版本都有。想先看看地图，可以打开 explore 上的 [**3D 地图**](https://explore.communitydragon.cn/lol/latest/game/data/maps/mapgeometry/map11/?view=map)，那里还能看到特效，点击**下载 .glb** 会保存当前显示的样子。
+
+> [!NOTE]
+> 地图在第一次有人请求时才生成，最多要十秒，之后会保存下来。请一个接一个地下载：一分钟超过十二个请求，会得到 `429`。
+
+## 选择地图里的内容
+
+| 加在地址后面 | 得到什么 |
+| --- | --- |
+| `?layer=ocean` | 被这种元素龙改变后的召唤师峡谷：`infernal`（炼狱）、`mountain`（山脉）、`ocean`（海洋）、`cloud`（云端）、`hextech`（海克斯科技）或 `chemtech`（炼金科技） |
+| `?pit=tunnel` | 纳什男爵巢穴的另一种形状：`walled`、`tunnel` 或 `upgraded` |
+| `?layer=arenaLater` | 云顶之弈棋盘在玩家升级之后的样子，只有会变化的棋盘才有 |
+| `?figures=none` | 只有地图，不带防御塔、野怪和小动物 |
+
+几个可以一起用：`maps/map11/base_srx.glb?layer=infernal&pit=walled`。每张地图能选什么，写在列表的 `layers` 和 `pits` 里。
+
+## 地图列表
+
+<!-- check https://raw.communitydragon.org/latest/cdragon/models/maps.json maps[] -->
+
+| `maps` 里的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `map` | string | 文件夹：`map11` 是召唤师峡谷，`map12` 是极地大乱斗，`map22` 是云顶之弈，`map30` 是斗魂竞技场，`map453` 是经典召唤师峡谷，`sr` 里有三张测试或活动用的召唤师峡谷 |
+| `version` | string | 这个文件夹里的哪一张地图，例如 `base_srx` |
+| `key` | string | 两个写在一起：`map11/base_srx` |
+| `file` | string | `.glb` 的地址，从列表所在的文件夹算起 |
+| `name` | string | 英文名称。没有名称的地图，这里是写成单词的 `version` |
+| `layers` | object[] | `?layer=` 可以选的内容，`text` 就是写在地址里的词 |
+| `pits` | object[] | `?pit=` 可以选的内容，写法相同 |
+| `start` | object | 不选时得到的 `layer` 和 `pit`，用它们的 `bit` 表示 |
+| `camera` | object | 适合观看的位置 `position`，以及朝向的点 `target` |
+| `mapgeo` | number | 游戏里存放形状的文件有多大，单位是字节 |
+
+用 three.js 显示一张地图：
+
+```js
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+const folder = "https://raw.communitydragon.org/latest/cdragon/models/";
+const { maps } = await (await fetch(folder + "maps.json")).json();
+const abyss = maps.find(({ key }) => key === "map12/base");
+
+const { scene: world } = await new GLTFLoader().loadAsync(folder + abyss.file);
+scene.add(world);
+
+camera.position.set(...abyss.camera.position);
+camera.lookAt(...abyss.camera.target);
+```
+
+Y 轴朝上，一个单位等于游戏里的 100，和[英雄的模型](models.md)一样。
+
+## 游戏里的文件
+
+下面的内容写给要自己读取游戏文件的程序。每张地图有两个文件：
 
 | 文件 | 是什么 |
 | --- | --- |

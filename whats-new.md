@@ -22,6 +22,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 - [Every skin, chroma, monster and pet in 3D](league/models.md) as a `.glb` file with its animations, for every patch since `9.7`. Your page can show one with a few lines of three.js.
 - Short links for them on cdn: [`/latest/champion/ahri/model`](https://cdn.communitydragon.org/latest/champion/ahri/model), with `/skin/15` for a skin or chroma.
+- [Every map in 3D](league/maps.md) as a `.glb` file: Summoner's Rift as each dragon leaves it, the Howling Abyss, Arena and 160 boards of Teamfight Tactics.
 - [Names](league/names.md) of patches before `13.18` have their items too, and [every item](league/item-numbers.md#items) of these patches says which modes had it, in `playedIn`.
 - [Cast times, channels and missiles](league/ability-numbers.md#cast-times-and-missiles) of every ability: how long it takes, how fast it flies and how wide it is. Also the windup and missile speed of basic attacks. On [a champion's page on explore](https://explore.communitydragon.org/lol/latest/?view=numbers&champion=ahri) too.
 - [Lanes](league/ability-numbers.md#lanes), damage type, difficulty, strengths and first patch of every champion, and [a short list](https://raw.communitydragon.org/latest/cdragon/champions/summary/en_us.json) of all champions without their abilities.
@@ -47,6 +48,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 **For all games**
 
+- [Types](types.md) for [the big TFT file](games/tft.md#the-data-file) and for the list behind [team planner codes](games/tft.md#team-planner-codes): `TftData` and `TftTeamPlanner`.
 - [Names in all languages in one file](league/names.md#all-languages-in-one-file): champions, items, agents, cards and more, for a page that lets people switch languages.
 - [All pictures of one kind in one zip](getting-started/bulk-downloads.md#download-all-pictures-of-one-kind): icons of champions, abilities, items and agents, splash arts, weapon skins, card art and more, with readable file names and a list that says what each one is.
 - The page with voice lines on explore is there for [VALORANT](https://explore.communitydragon.org/val/latest/?view=sounds), [2XKO](https://explore.communitydragon.org/2xko/latest/?view=sounds) and [Teamfight Tactics](https://explore.communitydragon.org/tft/latest/?view=sounds) too. Listen, compare two languages, and download one sound or all of them. Conversations play as a whole.

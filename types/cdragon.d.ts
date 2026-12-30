@@ -3079,6 +3079,64 @@ export interface LeagueModelCharacter {
   skins: number[];
 }
 
+export interface LeagueMapModels {
+  patch: string;
+  maps: LeagueMapModelsMap[];
+}
+
+/** The list of maps. See https://www.communitydragon.org/docs/league/maps#the-list-of-maps */
+export interface LeagueMapModelsMap {
+  /** The folder: `map11` for Summoner's Rift, `map12` for ARAM, `map22` for TFT, `map30` for Arena, `map453` for Classic Rift. `sr` has three test and event versions of Summoner's Rift */
+  map: string;
+  /** Which map of this folder, such as `base_srx` */
+  version: string;
+  /** Both in one: `map11/base_srx` */
+  key: string;
+  /** The address of the `.glb`, from the folder where the list is */
+  file: string;
+  /** Its English name. A map without a name has its `version` in words */
+  name: string;
+  /** What you can choose with `?layer=`. `text` is the word for the address */
+  layers: LeagueMapModelsMapLayer[];
+  /** The same for `?pit=` */
+  pits: LeagueMapModelsMapPit[];
+  /** The `layer` and the `pit` you get without choosing, by their `bit` */
+  start: LeagueMapModelsMapStart;
+  /** A good place to look from: `position`, and the point to look at in `target` */
+  camera: LeagueMapModelsMapCamera;
+  /** The size in bytes of Riot's file with the shape */
+  mapgeo: number;
+}
+
+/** What you can choose with `?layer=`. `text` is the word for the address */
+export interface LeagueMapModelsMapLayer {
+  bit: number;
+  /** What you can choose with `?layer=`. `text` is the word for the address */
+  text: string;
+}
+
+/** The same for `?pit=` */
+export interface LeagueMapModelsMapPit {
+  bit: number;
+  text: string;
+}
+
+/** The `layer` and the `pit` you get without choosing, by their `bit` */
+export interface LeagueMapModelsMapStart {
+  /** The `layer` and the `pit` you get without choosing, by their `bit` */
+  layer: number;
+  /** The `layer` and the `pit` you get without choosing, by their `bit` */
+  pit: number;
+}
+
+/** A good place to look from: `position`, and the point to look at in `target` */
+export interface LeagueMapModelsMapCamera {
+  /** A good place to look from: `position`, and the point to look at in `target` */
+  position: number[];
+  /** A good place to look from: `position`, and the point to look at in `target` */
+  target: number[];
+}
+
 /** The shop, levels and rounds. See https://www.communitydragon.org/docs/games/tft-numbers#the-shop-levels-and-rounds */
 export interface TftRules {
   /** The number of the set */
@@ -3149,6 +3207,206 @@ export interface TftRulesStage {
   rounds: ("players" | "monsters" | "carousel" | "augment" | "encounter")[];
   /** What a lost round costs, on top of the damage for the enemy's champions */
   damage?: number;
+}
+
+/** The data file. See https://www.communitydragon.org/docs/games/tft#the-data-file */
+export interface TftData {
+  /** A list of sets, each with its own units, traits, and names of items and augments. Use this one */
+  setData: TftDataSet[];
+  /** Every item, augment and consumable of every set */
+  items: TftDataItem[];
+  /** The older form, with the set number as key. Special versions of a set are missing from it */
+  sets: Record<string, TftDataSetByNumber>;
+}
+
+/** A set. See https://www.communitydragon.org/docs/games/tft#get-one-set */
+export interface TftDataSet {
+  /** Internal name, such as `TFTSet18` */
+  mutator: string;
+  /** The set number */
+  number: number;
+  /** Not a title, only `Set 19` or an internal name */
+  name: string;
+  /** Units */
+  champions: TftDataChampion[];
+  /** Traits */
+  traits: TftDataTrait[];
+  /** `apiName`s. Look them up in the big `items` list */
+  items: string[];
+  /** `apiName`s. Look them up in the big `items` list */
+  augments: string[];
+}
+
+/** A unit. See https://www.communitydragon.org/docs/games/tft#units */
+export interface TftDataChampion {
+  /** The same as `character_id` in the Riot API */
+  apiName: string;
+  /** Name of its folder in the game files */
+  characterName: string;
+  /** Translated */
+  name: string | null;
+  /** 1 to 5 for units you can buy: its place in the shop's odds */
+  cost: number;
+  /** The gold it costs, from set 18 on. Mostly the same as `cost`, but Baron Nashor, Rakan, Smeech and Sona of set 19 have a cost of 5 and a price of 7 */
+  price?: number;
+  /** Translated trait names, not `apiName`s */
+  traits: string[];
+  /** Such as `ADCarry` */
+  role: string | null;
+  /** `hp` (health at one star), `armor` (armor), `magicResist` (magic resistance), `damage` (attack damage at one star), `attackSpeed` (attacks per second), `mana` (mana its ability needs), `initialMana` (mana it starts with), `range` (how many hexes it reaches), `critChance` (`0.25` is 25%) and `critMultiplier` (`1.4` is 140% damage) */
+  stats: TftDataChampionStats;
+  /** `name` (translated), `desc` (text with placeholders), `icon` (path of the picture) and `variables` (numbers for the text) */
+  ability: TftDataChampionAbility;
+  /** Wide splash art */
+  icon: string | null;
+  /** Smaller part of the splash */
+  squareIcon: string | null;
+  /** Square portrait */
+  tileIcon: string | null;
+}
+
+/** `hp` (health at one star), `armor` (armor), `magicResist` (magic resistance), `damage` (attack damage at one star), `attackSpeed` (attacks per second), `mana` (mana its ability needs), `initialMana` (mana it starts with), `range` (how many hexes it reaches), `critChance` (`0.25` is 25%) and `critMultiplier` (`1.4` is 140% damage) */
+export interface TftDataChampionStats {
+  /** armor */
+  armor: number | null;
+  /** attacks per second */
+  attackSpeed: number | null;
+  /** `0.25` is 25% */
+  critChance: number | null;
+  /** `1.4` is 140% damage */
+  critMultiplier: number;
+  /** attack damage at one star */
+  damage: number | null;
+  /** health at one star */
+  hp: number | null;
+  /** mana it starts with */
+  initialMana: number;
+  /** magic resistance */
+  magicResist: number | null;
+  /** mana its ability needs */
+  mana: number;
+  /** how many hexes it reaches */
+  range: number;
+}
+
+/** `name` (translated), `desc` (text with placeholders), `icon` (path of the picture) and `variables` (numbers for the text) */
+export interface TftDataChampionAbility {
+  /** text with placeholders */
+  desc: string | null;
+  /** path of the picture */
+  icon: string | null;
+  /** translated */
+  name: string | null;
+  /** numbers for the text */
+  variables: TftDataChampionAbilityVariable[];
+}
+
+/** numbers for the text */
+export interface TftDataChampionAbilityVariable {
+  name: string;
+  value: (number | null)[] | null;
+}
+
+/** A trait. See https://www.communitydragon.org/docs/games/tft#traits */
+export interface TftDataTrait {
+  /** The same as `name` of a trait in the Riot API */
+  apiName: string;
+  /** Translated */
+  name: string;
+  /** Text with placeholders */
+  desc: string;
+  /** White icon */
+  icon: string;
+  /** One entry for each level of the trait */
+  effects: TftDataTraitEffect[];
+}
+
+/** A level. See https://www.communitydragon.org/docs/games/tft#traits */
+export interface TftDataTraitEffect {
+  /** Units needed */
+  minUnits: number | null;
+  /** Last number of units for this level. `25000` means no limit */
+  maxUnits: number;
+  /** 1 bronze, 3 silver, 4 unique, 5 gold, 6 prismatic */
+  style: number;
+  /** Numbers for the text */
+  variables: Record<string, number | null>;
+}
+
+/** An item or augment. See https://www.communitydragon.org/docs/games/tft#items-and-augments */
+export interface TftDataItem {
+  /** The same as in `itemNames` and `augments` in the Riot API */
+  apiName: string;
+  /** Translated */
+  name: string | null;
+  /** Translated */
+  desc: string | null;
+  /** `true` for augments */
+  isAugment?: boolean;
+  /** `apiName`s of the two components */
+  composition: string[];
+  /** Numbers for the text */
+  effects: Record<string, number | null>;
+  /** Path of the picture */
+  icon: string;
+  /** Traits it belongs to or gives */
+  associatedTraits: string[];
+  /** Traits whose units cannot hold it */
+  incompatibleTraits: string[];
+  /** Internal labels, some of them hashed */
+  tags?: string[];
+  /** A unit can hold only one */
+  unique: boolean;
+  /** Its `apiName` from when TFT was a part of League's client */
+  formerApiName?: string;
+  /** How rare an augment is: `Silver`, `Gold` or `Prismatic` */
+  tier?: "Silver" | "Gold" | "Prismatic";
+  /** What an item gives, with the same placeholders as `desc` */
+  statLine?: string;
+  /** Always empty. Use `apiName` and `composition` */
+  id: null;
+  /** Always empty. Use `apiName` and `composition` */
+  from: null;
+}
+
+/** The older form, with the set number as key. Special versions of a set are missing from it */
+export interface TftDataSetByNumber {
+  /** Not a title, only `Set 19` or an internal name */
+  name: string;
+  /** Units */
+  champions: TftDataChampion[];
+  /** Traits */
+  traits: TftDataTrait[];
+}
+
+/** A unit in the planner. See https://www.communitydragon.org/docs/games/tft#team-planner-codes */
+export interface TftTeamPlannerUnit {
+  /** The `apiName` of the unit */
+  character_id: string;
+  /** Its name */
+  display_name: string;
+  /** Its cost */
+  tier: number;
+  /** Its number in the planner */
+  team_planner_code: number;
+  /** `name` (in English), `id` (`apiName` of the trait) and `amount` (how often the unit counts for the trait) */
+  traits: TftTeamPlannerTrait[];
+  /** Where the unit is in the game files. Missing in set 19 */
+  path?: string;
+  /** Its pictures. For set 19 they are game paths, see Pictures. The sets before have paths of the League client */
+  squareIconPath: string;
+  /** Its pictures. For set 19 they are game paths, see Pictures. The sets before have paths of the League client */
+  squareSplashIconPath: string;
+}
+
+/** `name` (in English), `id` (`apiName` of the trait) and `amount` (how often the unit counts for the trait) */
+export interface TftTeamPlannerTrait {
+  /** in English */
+  name: string;
+  /** `apiName` of the trait */
+  id: string;
+  /** how often the unit counts for the trait */
+  amount: number;
 }
 
 export interface TftModels {
@@ -4216,3 +4474,5 @@ export type ChangesIndex = ChangesIndexEntry[];
 
 /** Every patch that changed one thing, here Ahri, newest first */
 export type ChangesHistory = ChangesHistoryEntry[];
+
+export type TftTeamPlanner = Record<string, TftTeamPlannerUnit[]>;

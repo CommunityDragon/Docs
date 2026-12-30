@@ -1,0 +1,162 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lol/maps-3d.schema.json",
+ "title": "LeagueMapModels",
+ "type": "object",
+ "properties": {
+  "patch": {
+   "type": "string"
+  },
+  "maps": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LeagueMapModelsMap"
+   }
+  }
+ },
+ "required": [
+  "patch",
+  "maps"
+ ],
+ "$defs": {
+  "LeagueMapModelsMap": {
+   "description": "The list of maps. See https://www.communitydragon.org/docs/league/maps#the-list-of-maps",
+   "type": "object",
+   "properties": {
+    "map": {
+     "description": "The folder: `map11` for Summoner's Rift, `map12` for ARAM, `map22` for TFT, `map30` for Arena, `map453` for Classic Rift. `sr` has three test and event versions of Summoner's Rift",
+     "type": "string"
+    },
+    "version": {
+     "description": "Which map of this folder, such as `base_srx`",
+     "type": "string"
+    },
+    "key": {
+     "description": "Both in one: `map11/base_srx`",
+     "type": "string"
+    },
+    "file": {
+     "description": "The address of the `.glb`, from the folder where the list is",
+     "type": "string"
+    },
+    "name": {
+     "description": "Its English name. A map without a name has its `version` in words",
+     "type": "string"
+    },
+    "layers": {
+     "description": "What you can choose with `?layer=`. `text` is the word for the address",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueMapModelsMapLayer"
+     }
+    },
+    "pits": {
+     "description": "The same for `?pit=`",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueMapModelsMapPit"
+     }
+    },
+    "start": {
+     "description": "The `layer` and the `pit` you get without choosing, by their `bit`",
+     "$ref": "#/$defs/LeagueMapModelsMapStart"
+    },
+    "camera": {
+     "description": "A good place to look from: `position`, and the point to look at in `target`",
+     "$ref": "#/$defs/LeagueMapModelsMapCamera"
+    },
+    "mapgeo": {
+     "description": "The size in bytes of Riot's file with the shape",
+     "type": "number"
+    }
+   },
+   "required": [
+    "map",
+    "version",
+    "key",
+    "file",
+    "name",
+    "layers",
+    "pits",
+    "start",
+    "camera",
+    "mapgeo"
+   ]
+  },
+  "LeagueMapModelsMapLayer": {
+   "description": "What you can choose with `?layer=`. `text` is the word for the address",
+   "type": "object",
+   "properties": {
+    "bit": {
+     "type": "number"
+    },
+    "text": {
+     "description": "What you can choose with `?layer=`. `text` is the word for the address",
+     "type": "string"
+    }
+   },
+   "required": [
+    "bit",
+    "text"
+   ]
+  },
+  "LeagueMapModelsMapPit": {
+   "description": "The same for `?pit=`",
+   "type": "object",
+   "properties": {
+    "bit": {
+     "type": "number"
+    },
+    "text": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "bit",
+    "text"
+   ]
+  },
+  "LeagueMapModelsMapStart": {
+   "description": "The `layer` and the `pit` you get without choosing, by their `bit`",
+   "type": "object",
+   "properties": {
+    "layer": {
+     "description": "The `layer` and the `pit` you get without choosing, by their `bit`",
+     "type": "number"
+    },
+    "pit": {
+     "description": "The `layer` and the `pit` you get without choosing, by their `bit`",
+     "type": "number"
+    }
+   },
+   "required": [
+    "layer",
+    "pit"
+   ]
+  },
+  "LeagueMapModelsMapCamera": {
+   "description": "A good place to look from: `position`, and the point to look at in `target`",
+   "type": "object",
+   "properties": {
+    "position": {
+     "description": "A good place to look from: `position`, and the point to look at in `target`",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "target": {
+     "description": "A good place to look from: `position`, and the point to look at in `target`",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    }
+   },
+   "required": [
+    "position",
+    "target"
+   ]
+  }
+ }
+}

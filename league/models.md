@@ -91,6 +91,6 @@ mixer.clipAction(animations[0]).play();
 - Patches before `9.7` have no models. The shapes are not on raw.
 - `latest` changes with every patch. Use a number, such as `16.24`, for a page that must stay as it is.
 
-Teamfight Tactics has [its own models](../games/tft-models.md). The files these are made from are on the page about [models, animations and effects](effects.md).
+[Maps](maps.md) are `.glb` files too. Teamfight Tactics has [its own models](../games/tft-models.md). The files these are made from are on the page about [models, animations and effects](effects.md).
 
 [All games' models on one page](../getting-started/3d-models.md), with a page of code that shows any of them.

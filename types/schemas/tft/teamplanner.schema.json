@@ -1,0 +1,87 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/tft/teamplanner.schema.json",
+ "title": "TftTeamPlanner",
+ "type": "object",
+ "additionalProperties": {
+  "type": "array",
+  "items": {
+   "$ref": "#/$defs/TftTeamPlannerUnit"
+  }
+ },
+ "$defs": {
+  "TftTeamPlannerUnit": {
+   "description": "A unit in the planner. See https://www.communitydragon.org/docs/games/tft#team-planner-codes",
+   "type": "object",
+   "properties": {
+    "character_id": {
+     "description": "The `apiName` of the unit",
+     "type": "string"
+    },
+    "display_name": {
+     "description": "Its name",
+     "type": "string"
+    },
+    "tier": {
+     "description": "Its cost",
+     "type": "number"
+    },
+    "team_planner_code": {
+     "description": "Its number in the planner",
+     "type": "number"
+    },
+    "traits": {
+     "description": "`name` (in English), `id` (`apiName` of the trait) and `amount` (how often the unit counts for the trait)",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TftTeamPlannerTrait"
+     }
+    },
+    "path": {
+     "description": "Where the unit is in the game files. Missing in set 19",
+     "type": "string"
+    },
+    "squareIconPath": {
+     "description": "Its pictures. For set 19 they are game paths, see Pictures. The sets before have paths of the League client",
+     "type": "string"
+    },
+    "squareSplashIconPath": {
+     "description": "Its pictures. For set 19 they are game paths, see Pictures. The sets before have paths of the League client",
+     "type": "string"
+    }
+   },
+   "required": [
+    "character_id",
+    "display_name",
+    "tier",
+    "team_planner_code",
+    "traits",
+    "squareIconPath",
+    "squareSplashIconPath"
+   ]
+  },
+  "TftTeamPlannerTrait": {
+   "description": "`name` (in English), `id` (`apiName` of the trait) and `amount` (how often the unit counts for the trait)",
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "in English",
+     "type": "string"
+    },
+    "id": {
+     "description": "`apiName` of the trait",
+     "type": "string"
+    },
+    "amount": {
+     "description": "how often the unit counts for the trait",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "name",
+    "id",
+    "amount"
+   ]
+  }
+ }
+}

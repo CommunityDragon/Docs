@@ -47,11 +47,15 @@ https://raw.communitydragon.org/latest/cdragon/tft/en_us.json
 
 `pbe` instead of `latest` gives the test server. For one fixed version and its set, take [`static.communitydragon.org/tft/19.2/cdragon/tft/en_us.json`](https://static.communitydragon.org/tft/19.2/cdragon/tft/en_us.json).
 
-| Key | What it is |
-| --- | --- |
-| `setData` | A list of sets, each with its own units, traits, and names of items and augments. Use this one |
-| `items` | Every item, augment and consumable of every set |
-| `sets` | The older form, with the set number as key. Special versions of a set are missing from it |
+<!-- check cdragon/tft/en_us.json . -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `setData` | object[] | A list of sets, each with its own units, traits, and names of items and augments. Use this one |
+| `items` | object[] | Every item, augment and consumable of every set |
+| `sets` | object | The older form, with the set number as key. Special versions of a set are missing from it |
+
+In TypeScript the file is `TftData`, for patches since `13.13`. [Types for your language](../types.md) has it for C#, Python, Go and others too.
 
 ### Get one set
 
@@ -74,7 +78,7 @@ The filter on `units` is needed because `champions` also holds monsters, anvils 
 
 <!-- check cdragon/tft/en_us.json setData[] -->
 
-| Field | Type | Meaning |
+| Field of a set | Type | Meaning |
 | --- | --- | --- |
 | `mutator` | string | Internal name, such as `TFTSet18` |
 | `number` | number | The set number |
@@ -89,7 +93,7 @@ The title of a set, such as "Enchanted Wilds", is in [`v1/tftsets.json`](https:/
 
 <!-- check cdragon/tft/en_us.json setData[].champions[] -->
 
-| Field | Type | Meaning |
+| Field of a unit | Type | Meaning |
 | --- | --- | --- |
 | `apiName` | string | The same as `character_id` in the Riot API |
 | `characterName` | string | Name of its folder in the game files |
@@ -98,8 +102,8 @@ The title of a set, such as "Enchanted Wilds", is in [`v1/tftsets.json`](https:/
 | `price` | number, optional | The gold it costs, from set 18 on. Mostly the same as `cost`, but Baron Nashor, Rakan, Smeech and Sona of set 19 have a cost of 5 and a price of 7 |
 | `traits` | string[] | Translated trait names, not `apiName`s |
 | `role` | string, null | Such as `ADCarry` |
-| `stats` | object | `hp`, `armor`, `damage`, `attackSpeed`, `mana`, `initialMana`, `range` and more |
-| `ability` | object | `name`, `desc`, `icon` and `variables` |
+| `stats` | object | `hp` (health at one star), `armor` (armor), `magicResist` (magic resistance), `damage` (attack damage at one star), `attackSpeed` (attacks per second), `mana` (mana its ability needs), `initialMana` (mana it starts with), `range` (how many hexes it reaches), `critChance` (`0.25` is 25%) and `critMultiplier` (`1.4` is 140% damage) |
+| `ability` | object | `name` (translated), `desc` (text with placeholders), `icon` (path of the picture) and `variables` (numbers for the text) |
 | `icon` | string, null | Wide splash art |
 | `squareIcon` | string, null | Smaller part of the splash |
 | `tileIcon` | string, null | Square portrait |
@@ -110,7 +114,7 @@ The title of a set, such as "Enchanted Wilds", is in [`v1/tftsets.json`](https:/
 
 <!-- check cdragon/tft/en_us.json setData[].traits[] -->
 
-| Field | Type | Meaning |
+| Field of a trait | Type | Meaning |
 | --- | --- | --- |
 | `apiName` | string | The same as `name` of a trait in the Riot API |
 | `name` | string | Translated |
@@ -120,7 +124,7 @@ The title of a set, such as "Enchanted Wilds", is in [`v1/tftsets.json`](https:/
 
 <!-- check cdragon/tft/en_us.json setData[].traits[].effects[] -->
 
-| Field | Type | Meaning |
+| Field of a level | Type | Meaning |
 | --- | --- | --- |
 | `minUnits` | number, null | Units needed |
 | `maxUnits` | number | Last number of units for this level. `25000` means no limit |
@@ -131,7 +135,7 @@ The title of a set, such as "Enchanted Wilds", is in [`v1/tftsets.json`](https:/
 
 <!-- check cdragon/tft/en_us.json items[] -->
 
-| Field | Type | Meaning |
+| Field of an item or augment | Type | Meaning |
 | --- | --- | --- |
 | `apiName` | string | The same as in `itemNames` and `augments` in the Riot API |
 | `name`, `desc` | string, null | Translated |
@@ -198,15 +202,16 @@ https://raw.communitydragon.org/latest/cdragon/tft/teamplanner.json
 
 It is an object with a list of units for each set, such as `TFTSet19`. The names are English.
 
-<!-- check cdragon/tft/teamplanner.json TFTSet19[] -->
+<!-- check cdragon/tft/teamplanner.json TFTSet18[] -->
 
-| Field | Type | Meaning |
+| Field of a unit in the planner | Type | Meaning |
 | --- | --- | --- |
 | `character_id` | string | The `apiName` of the unit |
 | `display_name` | string | Its name |
 | `tier` | number | Its cost |
 | `team_planner_code` | number | Its number in the planner |
-| `traits` | object[] | `name`, `id` and `amount`, how often the unit counts for the trait |
+| `traits` | object[] | `name` (in English), `id` (`apiName` of the trait) and `amount` (how often the unit counts for the trait) |
+| `path` | string, optional | Where the unit is in the game files. Missing in set 19 |
 | `squareIconPath`, `squareSplashIconPath` | string | Its pictures. For set 19 they are game paths, see [Pictures](#pictures). The sets before have paths of the [League client](../getting-started/asset-paths.md) |
 
 A code is `02`, then ten places of three hexadecimal digits each, then the name of the set. A place holds the number of a unit, or `000` when it is empty.
