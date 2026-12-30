@@ -17,7 +17,7 @@ The addresses start with `https://explore.communitydragon.org/changes/lol/`:
 | [`pbe.json`](https://explore.communitydragon.org/changes/lol/pbe.json) | What the test server has that the live game does not |
 | [`history/champions/ahri.json`](https://explore.communitydragon.org/changes/lol/history/champions/ahri.json) | Every patch that changed one thing, here Ahri, newest first |
 | [`words/16.24/de_de.json`](https://explore.communitydragon.org/changes/lol/words/16.24/de_de.json) | The names and sentences of a patch in [another language](#names-and-sentences-in-other-languages) |
-| [`16.24.files.txt`](https://explore.communitydragon.org/changes/lol/16.24.files.txt) | Every file that is new, different, moved or gone |
+| [`16.24.files.txt`](https://explore.communitydragon.org/changes/lol/16.24.files.txt), [`pbe.files.txt`](https://explore.communitydragon.org/changes/lol/pbe.files.txt) | [Every file](#the-list-of-files) that is new, different, moved or gone |
 
 They are made from the files of the game, not from Riot's patch notes. So they also have changes nobody announced, and they miss changes in how something works that no number or text shows. A new patch is there within about an hour after its folder on raw is ready.
 
@@ -220,7 +220,7 @@ For all patches of one champion or item, put the language and the name of its hi
 | `- path` | Gone |
 | `> old path`, a tab, `new path` | The same file under another name |
 
-Paths are below the folder of the patch on [raw](https://raw.communitydragon.org/16.24/). A list can have more than 50,000 lines. This prints the new splash art of a patch:
+Paths are below the folder of the patch on [raw](https://raw.communitydragon.org/16.24/). A list can have more than 50,000 lines. For all files of a folder in one zip, see [Bulk downloads](../getting-started/bulk-downloads.md#download-one-folder). This prints the new splash art of a patch:
 
 ```python
 import urllib.request

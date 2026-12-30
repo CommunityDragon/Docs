@@ -6,6 +6,14 @@ order: 6
 
 # 批量下载
 
+| 想要什么 | 用什么 |
+| --- | --- |
+| 一个文件夹里的全部内容 | [一个 zip](#下载一个文件夹) |
+| 全部英雄头像、原画、装备图标等 | [每类图片一个 zip](#下载一类图片)，文件名一看就懂 |
+| 某个版本或测试服的新文件 | [`16.24.files.txt`](https://explore.communitydragon.org/changes/lol/16.24.files.txt)、[`pbe.files.txt`](https://explore.communitydragon.org/changes/lol/pbe.files.txt) |
+| 知道新版本什么时候准备好 | [`versions.json`](patches.md#怎样知道新版本已经准备好) |
+| 查找或读取某些文件 | 下面的清单 |
+
 一个版本大约有 900,000 个文件，分布在 74,000 个文件夹里。不要逐个文件夹去读，有一个文本文件列出了全部内容：
 
 | `cdragon/` 里的文件 | 16.24 的行数 | 内容 |
@@ -53,17 +61,19 @@ curl 'https://explore.communitydragon.org/inside/search?patch=val-latest&q=幽�
 
 ## 比较两个版本
 
-清单按字节排序，所以可以用 `comm` 比较：
+相邻两个版本已经比较好了：[`16.24.files.txt`](https://explore.communitydragon.org/changes/lol/16.24.files.txt) 写明哪些文件是新增、不同、移动或删除的，测试服的在 [`pbe.files.txt`](https://explore.communitydragon.org/changes/lol/pbe.files.txt) 里。每一行的含义见[文件列表](../league/changes.md#文件列表)。
+
+要比较相隔更远的版本，就取两个版本的清单。清单按字节排序，所以可以用 `comm`：
 
 ```bash
 export LC_ALL=C
-curl --compressed -o files-16.23.txt https://raw.communitydragon.org/16.23/cdragon/files.exported.txt
+curl --compressed -o files-16.20.txt https://raw.communitydragon.org/16.20/cdragon/files.exported.txt
 
-comm -13 files-16.23.txt files-16.24.txt > added.txt
-comm -23 files-16.23.txt files-16.24.txt > removed.txt
+comm -13 files-16.20.txt files-16.24.txt > added.txt
+comm -23 files-16.20.txt files-16.24.txt > removed.txt
 ```
 
-16.23 和 16.24 相比，新增了 7,647 个路径，移除了 3,036 个。名称没变但内容变了的文件不会出现在这里：没有列在 `files.links.txt` 里的，就是变化过的。
+16.20 和 16.24 相比，新增了 39,619 个路径，移除了 11,700 个。移动过的文件两边都有；名称没变但内容变了的文件，两边都没有。
 
 ## 下载一个文件夹
 

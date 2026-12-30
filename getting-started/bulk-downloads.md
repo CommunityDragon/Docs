@@ -6,6 +6,14 @@ order: 6
 
 # Bulk downloads
 
+| You want | Take |
+| --- | --- |
+| A folder with everything in it | [One zip](#download-one-folder) |
+| All champion icons, splash arts, item icons and so on | [One zip for each kind](#download-all-pictures-of-one-kind), with readable names |
+| The new files of a patch, or of the test server | [`16.24.files.txt`](https://explore.communitydragon.org/changes/lol/16.24.files.txt), [`pbe.files.txt`](https://explore.communitydragon.org/changes/lol/pbe.files.txt) |
+| To know when a new patch is ready | [`versions.json`](patches.md#know-when-a-new-version-is-ready) |
+| To find or load certain files | The lists below |
+
 A patch has about 900,000 files in 74,000 folders. Do not walk through the folders. One text file lists everything:
 
 | File in `cdragon/` | Lines at 16.24 | What it lists |
@@ -53,17 +61,19 @@ You get up to 40 files at a time, each with its `path`, how often it has the tex
 
 ## Compare two patches
 
-The lists are sorted by byte, so `comm` can compare them:
+For a patch and the one before it, this is done: [`16.24.files.txt`](https://explore.communitydragon.org/changes/lol/16.24.files.txt) says which files are new, different, moved or gone, and [`pbe.files.txt`](https://explore.communitydragon.org/changes/lol/pbe.files.txt) says it for the test server. [The list of files](../league/changes.md#the-list-of-files) explains the lines.
+
+To compare patches that are further apart, take the lists of both. They are sorted by byte, so `comm` works:
 
 ```bash
 export LC_ALL=C
-curl --compressed -o files-16.23.txt https://raw.communitydragon.org/16.23/cdragon/files.exported.txt
+curl --compressed -o files-16.20.txt https://raw.communitydragon.org/16.20/cdragon/files.exported.txt
 
-comm -13 files-16.23.txt files-16.24.txt > added.txt
-comm -23 files-16.23.txt files-16.24.txt > removed.txt
+comm -13 files-16.20.txt files-16.24.txt > added.txt
+comm -23 files-16.20.txt files-16.24.txt > removed.txt
 ```
 
-Between 16.23 and 16.24 that gives 7,647 new and 3,036 removed paths. Files that kept their name but have new contents are not in there: they are the ones that are missing from `files.links.txt`.
+Between 16.20 and 16.24 that gives 39,619 new and 11,700 removed paths. A file that moved is in both, and one that kept its name but has new contents is in neither.
 
 ## Download one folder
 

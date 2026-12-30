@@ -17,7 +17,7 @@ order: 15
 | [`pbe.json`](https://explore.communitydragon.org/changes/lol/pbe.json) | 测试服与正式服的不同之处 |
 | [`history/champions/ahri.json`](https://explore.communitydragon.org/changes/lol/history/champions/ahri.json) | 所有改动过某一项内容的版本，这里是阿狸，最新的在前 |
 | [`words/16.24/de_de.json`](https://explore.communitydragon.org/changes/lol/words/16.24/de_de.json) | 一个版本的名称和句子的[其他语言](#其他语言的名称和句子) |
-| [`16.24.files.txt`](https://explore.communitydragon.org/changes/lol/16.24.files.txt) | 所有新增、不同、移动或删除的文件 |
+| [`16.24.files.txt`](https://explore.communitydragon.org/changes/lol/16.24.files.txt)、[`pbe.files.txt`](https://explore.communitydragon.org/changes/lol/pbe.files.txt) | [所有新增、不同、移动或删除的文件](#文件列表) |
 
 这些内容来自游戏文件，而不是拳头的版本公告。所以这里也有没有公布过的改动；反过来，如果某个机制变了，但数值和描述都没有变，这里就看不到。新版本的文件夹在 raw 上准备好之后，大约一小时内就会出现在这里。
 
@@ -222,7 +222,7 @@ for (const [key, { from, to }] of Object.entries(texts)) {
 | `- 路径` | 已删除 |
 | `> 旧路径`、制表符、`新路径` | 同一个文件换了名称 |
 
-路径从 [raw](https://raw.communitydragon.cn/16.24/) 上该版本的文件夹算起。一个列表可能超过 50,000 行。下面的例子列出一个版本的新原画：
+路径从 [raw](https://raw.communitydragon.cn/16.24/) 上该版本的文件夹算起。一个列表可能超过 50,000 行。想把一个文件夹打包成 zip 下载，见[批量下载](../getting-started/bulk-downloads.md#下载一个文件夹)。下面的例子列出一个版本的新原画：
 
 ```python
 import urllib.request
