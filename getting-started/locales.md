@@ -11,13 +11,13 @@ Languages are in the address. How a language is written depends on the file:
 | Files | English | German | Example |
 | --- | --- | --- | --- |
 | Client data (`v1/*.json`) | `default` | `de_de` | [`…/global/de_de/v1/items.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/de_de/v1/items.json) |
-| `cdragon/tft`, `cdragon/arena` | `en_us` | `de_de` | [`cdragon/arena/de_de.json`](https://raw.communitydragon.org/latest/cdragon/arena/de_de.json) |
+| Our own files in `cdragon/`: `champions`, `items`, `skins`, `tft` and so on | `en_us` | `de_de` | [`cdragon/items/de_de.json`](https://raw.communitydragon.org/latest/cdragon/items/de_de.json) |
 | [Texts](../league/tooltips.md#text-tables) of the game | `en_us` | `de_de` | [`cdragon/texts/lol/de_de.json`](https://raw.communitydragon.org/latest/cdragon/texts/lol/de_de.json) |
 | cdn | nothing | `?lang=de_de` | [`…/champion/103/data?lang=de_de`](https://cdn.communitydragon.org/latest/champion/103/data?lang=de_de) |
 | TFT client, VALORANT, 2XKO | `en-us` | `de-de` | `shootergame/content/localization/game/de-de/game.json` |
 | Legends of Runeterra | `en_us` | `de_de` | `gameplaydata/localizedtext_de_de.json` |
 
-In the client data American English is **`default`**. There is no folder `global/en_us`.
+In the client data American English is **`default`**, and there is no folder `global/en_us`. In our own files it is **`en_us`**: `cdragon/items/default.json` gives a 404.
 
 ## The languages of League
 

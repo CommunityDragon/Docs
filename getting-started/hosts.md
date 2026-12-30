@@ -91,7 +91,7 @@ Pictures in `<img>` work from everywhere.
 
 ## In China
 
-Every address also has a Chinese edition on `communitydragon.cn`, with Chinese pages: `https://raw.communitydragon.cn/latest/`. The files are the same.
+Every address has a mirror for mainland China: change the ending `.org` to `.cn`, as in [`https://raw.communitydragon.cn/latest/`](https://raw.communitydragon.cn/latest/). The pages are in Chinese and the files are the same. Only cdn differs: without `?lang=`, its data and voices are in Chinese there.
 
 ## Is it down?
 
