@@ -271,8 +271,9 @@ for line in urllib.request.urlopen(request).read().decode().splitlines():
 云顶之弈没有文件列表。与英雄联盟不同的地方：
 
 - 种类有 `champions`（英雄）、`traits`（羁绊）、`items`（装备）和 `augments`（强化符文）。每一项有 `key`，没有 `id`；`history/` 里的文件名就是这个 `key`。
+- 从 `19.1` 起还有 `companions`（小小英雄）、`arenas`（棋盘）、`booms`（攻击特效）、`portals`（传送门）、`emotes`（表情）和 `icons`（头像），来自[云顶之弈自己的列表](../games/tft-collectibles.md)。小小英雄或攻击特效的各个等级合为一项，`key` 是列表里的代号去掉结尾：`ghosty_fire`。在 `new` 里，`id` 是 1 级的 `itemId`。它们不属于某个赛季，所以新赛季的第一个版本也会比较。
 - 英雄的 `parts` 里，`slot` 是 `base`（基础属性）或 `ability`（技能）。
-- `what` 还可能是 `gold`（英雄费用）、`traits`（羁绊）、`role`（定位）、`tier`（强化符文的品质）或 `units`（羁绊需要的英雄数量）。
+- `what` 还可能是 `gold`（英雄费用）、`traits`（羁绊）、`role`（定位）、`tier`（强化符文的品质）或 `units`（羁绊需要的英雄数量）。收藏品的 `what` 是 `name`（名称）、`rarity`（稀有度）、`features`（特性列表，例如自定义配乐）或 `text`。
 - `text` 里的数值已经填好。
 - [其他语言](#其他语言的名称和句子)也有同样的文件，例如 [`words/19.2/ko_kr.json`](https://explore.communitydragon.org/changes/tft/words/19.2/ko_kr.json) 和 [`words-of/ko_kr/champions/19_ahri`](https://explore.communitydragon.org/changes/tft/words-of/ko_kr/champions/19_ahri)。新增内容在那里也有 `key`。
 - 改动和新增内容各多两个字段：

@@ -33,6 +33,12 @@ ossia.stars;                      // 1
 new URL(ossia.picture, base).href; // the large picture
 ```
 
+## Look at them and link to them
+
+[TFT collection](https://explore.communitydragon.org/tft/latest/?view=collection) on explore shows all six lists, with a page for each thing: its star levels, its pictures and the way to its 3D model and sounds. Filter by family, rarity or feature, or type a name.
+
+cdn has [short links](../cdn.md#little-legends-arenas-booms-and-more) for the pictures and the data. With `companion.item_ID` from a match you have the picture at once: [`legend/13010`](https://cdn.communitydragon.org/tft/latest/legend/13010).
+
 ## Fields
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/legends/en_us.json legends[] -->

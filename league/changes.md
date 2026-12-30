@@ -269,8 +269,9 @@ The patches before `18.7` are those of League, from the time TFT was a part of i
 There is no list of files for TFT. These things are different from League:
 
 - The kinds are `champions`, `traits`, `items` and `augments`. Each entry has a `key` and no `id`, and `history/` has its file under that key.
+- Since `19.1` there are also `companions` (Little Legends), `arenas`, `booms`, `portals`, `emotes` and `icons`, from [TFT's own lists](../games/tft-collectibles.md). The levels of a Little Legend or a boom are one entry, with the `key` of the list without its end: `ghosty_fire`. In `new`, `id` is the `itemId` of the first level. They do not belong to a set, so they are compared in the first patch of a new set too.
 - A champion's parts have the `slot` `base` or `ability`.
-- `what` can also be `gold` (what a champion costs), `traits`, `role`, `tier` (of an augment) or `units` (how many champions a trait needs).
+- `what` can also be `gold` (what a champion costs), `traits`, `role`, `tier` (of an augment) or `units` (how many champions a trait needs). For what players collect it is `name`, `rarity`, `features` (a list, such as Custom Soundtrack) or `text`.
 - `text` has its numbers filled in.
 - The [other languages](#names-and-sentences-in-other-languages) have the same files here, such as [`words/19.2/ko_kr.json`](https://explore.communitydragon.org/changes/tft/words/19.2/ko_kr.json) and [`words-of/ko_kr/champions/19_ahri`](https://explore.communitydragon.org/changes/tft/words-of/ko_kr/champions/19_ahri). New things have their `key` there too.
 - A change and a new thing have two more fields each:

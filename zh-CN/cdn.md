@@ -227,6 +227,41 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 
 每个版本只有自己赛季的弈子和羁绊。需要以前赛季的内容时，请用当时的版本。
 
+### 小小英雄、棋盘、攻击特效和其他收藏品
+
+这些链接同样以 `/tft/latest/` 开头，从 `18.7` 起的每个版本都有。内容来自[云顶之弈自己的列表](games/tft-collectibles.md)。
+
+| 链接 | 内容 |
+| --- | --- |
+| [`legend/{legend}`](https://cdn.communitydragon.org/tft/latest/legend/13010) | 小小英雄，PNG |
+| [`legend/{legend}/icon`](https://cdn.communitydragon.org/tft/latest/legend/13010/icon) | 小图，PNG |
+| [`legend/{legend}/circle`](https://cdn.communitydragon.org/tft/latest/legend/13010/circle) | 圆形图片，PNG |
+| [`legend/{legend}/model`](https://cdn.communitydragon.org/tft/latest/legend/13010/model) | [3D 模型](games/tft-models.md)，GLB，从 `19.2` 开始 |
+| [`legend/{legend}/data`](https://cdn.communitydragon.org/tft/latest/legend/13010/data?lang=zh_cn) | 列表里对应的条目 |
+| [`legends`](https://cdn.communitydragon.org/tft/latest/legends?lang=zh_cn) | 全部小小英雄 |
+| [`arena/{arena}`](https://cdn.communitydragon.org/tft/latest/arena/arrowhead-arena) | 棋盘，PNG |
+| [`arena/{arena}/icon`](https://cdn.communitydragon.org/tft/latest/arena/arrowhead-arena/icon) | 小图，PNG |
+| [`arena/{arena}/model`](https://cdn.communitydragon.org/tft/latest/arena/arrowhead-arena/model) | [3D 模型](games/tft-models.md)，GLB，从 `19.2` 开始 |
+| [`arena/{arena}/data`](https://cdn.communitydragon.org/tft/latest/arena/arrowhead-arena/data?lang=zh_cn) | 对应的条目 |
+| [`arenas`](https://cdn.communitydragon.org/tft/latest/arenas?lang=zh_cn) | 全部棋盘 |
+| [`boom/{boom}`](https://cdn.communitydragon.org/tft/latest/boom/nova-bomb) | 攻击特效，PNG |
+| [`boom/{boom}/icon`](https://cdn.communitydragon.org/tft/latest/boom/nova-bomb/icon) | 小图，PNG |
+| [`boom/{boom}/data`](https://cdn.communitydragon.org/tft/latest/boom/nova-bomb/data?lang=zh_cn) | 对应的条目 |
+| [`booms`](https://cdn.communitydragon.org/tft/latest/booms?lang=zh_cn) | 全部攻击特效 |
+| [`portal/{portal}`](https://cdn.communitydragon.org/tft/latest/portal/event-horizon) | 传送门，PNG |
+| [`portal/{portal}/icon`](https://cdn.communitydragon.org/tft/latest/portal/event-horizon/icon) | 小图，PNG |
+| [`portal/{portal}/data`](https://cdn.communitydragon.org/tft/latest/portal/event-horizon/data?lang=zh_cn) | 对应的条目 |
+| [`portals`](https://cdn.communitydragon.org/tft/latest/portals?lang=zh_cn) | 全部传送门 |
+| [`emote/{emote}`](https://cdn.communitydragon.org/tft/latest/emote/joy-pengu) | 表情，PNG |
+| [`emote/{emote}/icon`](https://cdn.communitydragon.org/tft/latest/emote/joy-pengu/icon) | 小图，PNG |
+| [`emote/{emote}/data`](https://cdn.communitydragon.org/tft/latest/emote/joy-pengu/data?lang=zh_cn) | 对应的条目 |
+| [`emotes`](https://cdn.communitydragon.org/tft/latest/emotes?lang=zh_cn) | 全部表情 |
+| [`icon/{icon}`](https://cdn.communitydragon.org/tft/latest/icon/poro-king-icon) | 头像，PNG |
+| [`icon/{icon}/data`](https://cdn.communitydragon.org/tft/latest/icon/poro-king-icon/data?lang=zh_cn) | 对应的条目 |
+| [`icons`](https://cdn.communitydragon.org/tft/latest/icons?lang=zh_cn) | 全部头像 |
+
+可以使用编号、代号（`key`）或名称：[`legend/13010`](https://cdn.communitydragon.org/tft/latest/legend/13010) 里的数字就是对局数据里的 `companion.item_ID`，[`legend/fireborn-hauntling`](https://cdn.communitydragon.org/tft/latest/legend/fireborn-hauntling) 则是用英文名称。只写名称，或代号不带结尾（例如 `ghosty_fire`）时，得到小小英雄或攻击特效的 1 级。其他等级请用各自的代号：[`legend/ghosty_fire_tier2`](https://cdn.communitydragon.org/tft/latest/legend/ghosty_fire_tier2)。
+
 ### 云顶之弈的旧链接
 
 在 `16.18` 版本之前（含 `16.18`），云顶之弈是英雄联盟客户端的一部分。当时的链接以英雄联盟的版本开头，现在仍然可用：

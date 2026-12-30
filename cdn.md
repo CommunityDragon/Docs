@@ -227,6 +227,41 @@ The links start with `/tft/latest/`, and the data is from [these files](games/tf
 
 A version has the champions and traits of its own set. For those of an older set, use a version of that time.
 
+### Little Legends, arenas, booms and more
+
+These start with `/tft/latest/` too, for every version since `18.7`. What they give comes from [TFT's own lists](games/tft-collectibles.md).
+
+| Link | Gives |
+| --- | --- |
+| [`legend/{legend}`](https://cdn.communitydragon.org/tft/latest/legend/13010) | Little Legend, PNG |
+| [`legend/{legend}/icon`](https://cdn.communitydragon.org/tft/latest/legend/13010/icon) | Small picture, PNG |
+| [`legend/{legend}/circle`](https://cdn.communitydragon.org/tft/latest/legend/13010/circle) | Round picture, PNG |
+| [`legend/{legend}/model`](https://cdn.communitydragon.org/tft/latest/legend/13010/model) | [3D model](games/tft-models.md), GLB, since `19.2` |
+| [`legend/{legend}/data`](https://cdn.communitydragon.org/tft/latest/legend/13010/data) | Its entry in the list |
+| [`legends`](https://cdn.communitydragon.org/tft/latest/legends) | All Little Legends, Chibis and other tacticians |
+| [`arena/{arena}`](https://cdn.communitydragon.org/tft/latest/arena/arrowhead-arena) | Arena, PNG |
+| [`arena/{arena}/icon`](https://cdn.communitydragon.org/tft/latest/arena/arrowhead-arena/icon) | Small picture, PNG |
+| [`arena/{arena}/model`](https://cdn.communitydragon.org/tft/latest/arena/arrowhead-arena/model) | [3D model](games/tft-models.md), GLB, since `19.2` |
+| [`arena/{arena}/data`](https://cdn.communitydragon.org/tft/latest/arena/arrowhead-arena/data) | Its entry |
+| [`arenas`](https://cdn.communitydragon.org/tft/latest/arenas) | All arenas |
+| [`boom/{boom}`](https://cdn.communitydragon.org/tft/latest/boom/nova-bomb) | Boom, PNG |
+| [`boom/{boom}/icon`](https://cdn.communitydragon.org/tft/latest/boom/nova-bomb/icon) | Small picture, PNG |
+| [`boom/{boom}/data`](https://cdn.communitydragon.org/tft/latest/boom/nova-bomb/data) | Its entry |
+| [`booms`](https://cdn.communitydragon.org/tft/latest/booms) | All booms |
+| [`portal/{portal}`](https://cdn.communitydragon.org/tft/latest/portal/event-horizon) | Portal, PNG |
+| [`portal/{portal}/icon`](https://cdn.communitydragon.org/tft/latest/portal/event-horizon/icon) | Small picture, PNG |
+| [`portal/{portal}/data`](https://cdn.communitydragon.org/tft/latest/portal/event-horizon/data) | Its entry |
+| [`portals`](https://cdn.communitydragon.org/tft/latest/portals) | All portals |
+| [`emote/{emote}`](https://cdn.communitydragon.org/tft/latest/emote/joy-pengu) | Emote, PNG |
+| [`emote/{emote}/icon`](https://cdn.communitydragon.org/tft/latest/emote/joy-pengu/icon) | Small picture, PNG |
+| [`emote/{emote}/data`](https://cdn.communitydragon.org/tft/latest/emote/joy-pengu/data) | Its entry |
+| [`emotes`](https://cdn.communitydragon.org/tft/latest/emotes) | All emotes |
+| [`icon/{icon}`](https://cdn.communitydragon.org/tft/latest/icon/poro-king-icon) | Profile icon, PNG |
+| [`icon/{icon}/data`](https://cdn.communitydragon.org/tft/latest/icon/poro-king-icon/data) | Its entry |
+| [`icons`](https://cdn.communitydragon.org/tft/latest/icons) | All profile icons |
+
+Each takes the number, the key or the name: [`legend/13010`](https://cdn.communitydragon.org/tft/latest/legend/13010) is `companion.item_ID` of a match, and [`legend/fireborn-hauntling`](https://cdn.communitydragon.org/tft/latest/legend/fireborn-hauntling) the same kind of link by name. A name, or a key without its end such as `ghosty_fire`, gives the first level of a Little Legend or a boom. For another level use its own key: [`legend/ghosty_fire_tier2`](https://cdn.communitydragon.org/tft/latest/legend/ghosty_fire_tier2).
+
 ### Older TFT links
 
 TFT was part of the League client until patch `16.18`. The links from that time start with the League patch and still work:

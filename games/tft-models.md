@@ -44,7 +44,7 @@ Teamfight Tactics has a client of its own, with new models. We turn them into `.
 
 A model that could not be made has no `file`, and an `error` with the reason.
 
-For names in another language, look up `champion` in [that language's champions](tft-numbers.md#champions), and `itemId` in the client's own [`companions.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/de_de/v1/companions.json) or [`tftmapskins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/de_de/v1/tftmapskins.json).
+For names in another language, look up `champion` in [that language's champions](tft-numbers.md#champions), and the `key` of a little legend or an arena in the field `model` of [that language's lists](tft-collectibles.md).
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/models/models.json models[].parts[] -->
 

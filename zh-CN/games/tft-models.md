@@ -44,7 +44,7 @@ order: 1.6
 
 无法生成的模型没有 `file`，原因写在 `error` 里。
 
-需要其他语言的名称时，用 `champion` 在[对应语言的弈子文件](tft-numbers.md#弈子)里查，用 `itemId` 在客户端自己的 [`companions.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/companions.json) 或 [`tftmapskins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/tftmapskins.json) 里查。
+需要其他语言的名称时，用 `champion` 在[对应语言的弈子文件](tft-numbers.md#弈子)里查，小小英雄和棋盘则用 `key` 在[对应语言的列表](tft-collectibles.md)里查 `model` 字段。
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/models/models.json models[].parts[] -->
 

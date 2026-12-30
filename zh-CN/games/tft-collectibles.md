@@ -33,6 +33,12 @@ ossia.stars;                      // 1
 new URL(ossia.picture, base).href; // 大图地址
 ```
 
+## 查看和链接
+
+explore 上的[云顶之弈收藏](https://explore.communitydragon.cn/tft/latest/?view=collection)可以查看这六个列表，每一项都有自己的页面：各个星级、图片，以及 3D 模型和声音的链接。可以按种类、稀有度或特性筛选，也可以直接输入名称。
+
+cdn 上有图片和数据的[短链接](../cdn.md#小小英雄棋盘攻击特效和其他收藏品)。用对局数据里的 `companion.item_ID` 就能直接得到图片：[`legend/13010`](https://cdn.communitydragon.org/tft/latest/legend/13010)。
+
 ## 字段
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/legends/zh_cn.json legends[] -->
