@@ -41,6 +41,22 @@ elise.traits.map((key) => traits.find((trait) => trait.key === key).name); // ["
 base + elise.portrait;     // her picture
 ```
 
+You never have to read something from an id, an icon or a placeholder:
+
+```js
+const [items, augments] = await Promise.all([load("items"), load("augments")]);
+
+const infinityEdge = items.find(({ key }) => key === "infinityedge");
+infinityEdge.kind;     // "craftable"
+infinityEdge.from;     // ["component_bfsword", "component_sparringgloves"]
+infinityEdge.formerId; // "TFT_Item_InfinityEdge"
+
+augments.filter(({ tier }) => tier === "prismatic");
+champions.filter(({ copies }) => copies); // the champions the shop offers
+traits.find(({ key }) => key === "arcanist").levels.map(({ units, style }) => `${units} ${style}`);
+// ["2 bronze", "4 silver", "6 gold"]
+```
+
 Each file is an object with the number of the `set` and the list. These fields mean the same in all of them:
 
 | Field | Meaning |
@@ -70,7 +86,7 @@ Each file is an object with the number of the `set` and the list. These fields m
 | `cost` | number | Its place in the shop, from 1 to 5. The [odds](#the-shop-levels-and-rounds) and the colour of its frame go by it |
 | `price` | number | What it costs in gold. Mostly the same as `cost`, but Baron Nashor, Rakan, Smeech and Sona of set 19 have a cost of 5 and a price of 7 |
 | `sellsFor` | number[], optional | What it sells for with one, two and three stars |
-| `copies` | number, null | How many of it all players share. It can be `null`: set 18 has champions with a second form that the shop never offers, such as Elise's spider |
+| `copies` | number, null | How many of it all players share. It can be `null`: set 18 has champions with a second form that the shop never offers, such as Elise's spider. Their `id` and `cost` look like those of any other champion, so `copies` is the field to check |
 | `plannerCode` | number, optional | Its number in the [codes of the team planner](tft.md#team-planner-codes) |
 | `role` | string, null | `APCaster`, `ADTank`… |
 | `traits` | string[] | Keys of its traits |
@@ -171,6 +187,8 @@ level.odds[3 - 1];             // 0.43, so 43% of the slots have a champion that
 rules.costs[3 - 1].copies;     // 18 of each of them
 rules.stages[2 - 1].rounds[3]; // "carousel", which is round 2-4
 ```
+
+The odds change from set to set: at level 7, champions that cost 3 are in 43% of the slots in set 19 and in 40% in [set 17](https://raw.communitydragon.org/16.16/cdragon/tft/rules.json).
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json . -->
 
@@ -292,7 +310,7 @@ Also `traits`, `items`, `augments` (from set 6 on), `names` and `rules.json`. Th
 | 4.5 | Festival of Beasts | 11.2 – 11.8 | [page](https://explore.communitydragon.org/lol/11.8/?view=tftset), [file](https://raw.communitydragon.org/11.8/cdragon/tft/champions/en_us.json) |
 | 4 | Fates | 10.19 – 11.1 | [page](https://explore.communitydragon.org/lol/11.1/?view=tftset), [file](https://raw.communitydragon.org/11.1/cdragon/tft/champions/en_us.json) |
 
-There are no files of `12.24` and `13.2`, nor of sets 1 to 3 and `18.1` to `18.6`. Pictures are at `https://raw.communitydragon.org/12.4/game/` and the `icon`.
+There are no files of `12.24` and `13.2`, nor of sets 1 to 3 and `18.1` to `18.6`. Pictures are at `https://raw.communitydragon.org/12.4/` and the `icon`.
 
 Riot's files of that time say less, so some things are different:
 

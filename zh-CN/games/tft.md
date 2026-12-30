@@ -19,6 +19,24 @@ order: 1
 > [!NOTE]
 > 从第 19 赛季开始，云顶之弈离开了英雄联盟客户端，改用独立客户端。数据文件把两边合在一起：第 18、19 赛季来自独立客户端，更早的赛季来自英雄联盟。如果使用英雄联盟的版本号，例如 `16.24/cdragon/tft/`，得到的只是英雄联盟客户端里原有的内容：没有第 19 赛季，第 18 赛季也缺少大部分技能数值。
 
+## 该读哪个文件
+
+只需要一个赛季时，请用[整理好的列表](tft-numbers.md)。它们体积小，很多要从数据文件里推算的内容，在那里都有现成的字段：
+
+| 数据文件里 | 整理好的列表里 |
+| --- | --- |
+| 在 `setData`、`sets` 里找最新的赛季 | [`tft/latest/cdragon/champions/zh_cn.json`](https://static.communitydragon.org/tft/latest/cdragon/champions/zh_cn.json) 就是最新的赛季，编号在 `set` 里 |
+| 以前的赛季 | 从第 4 赛季起，[每个赛季都有文件](tft-numbers.md#以前的赛季) |
+| `apiName`，例如 `TFT17_Jinx`、`DA_19_Ahri` | `id`，另有简短的 `key`，例如 `ahri` |
+| `formerApiName` | `formerId` |
+| `composition` | `from`，能合成什么在 `to` 里 |
+| 根据图标里的 `_i`、`_ii` 判断强化符文的等级 | `tier` |
+| 根据 `TFT_Item_` 或 `tags` 判断装备的种类 | `kind` |
+| 羁绊的 `style`：1、3、5、6、4 | `style`：`bronze`、`silver`、`gold`、`prismatic`、`unique` |
+| 带 `@Name*100@` 这类占位符的 `desc`，以及 `variables` | 已填好数值的 `description`，以及 `values` |
+| `icon`、`squareIcon`、`tileIcon` | `splash`、`icon`、`portrait` |
+| 根据 `cost` 和 `traits` 判断商店里有哪些弈子 | `copies` 里有数字的就是 |
+
 ## 数据文件
 
 `cdragon/tft/{language}.json` 由 CommunityDragon 生成，每种[语言](../getting-started/locales.md)一个，每个约 12 MB；程序支持 gzip 时只需要传输约 2.5 MB。请读取一次，然后保存起来。
@@ -27,7 +45,7 @@ order: 1
 https://raw.communitydragon.org/latest/cdragon/tft/zh_cn.json
 ```
 
-把 `latest` 换成 `pbe` 就是测试服的数据。需要固定版本、只要那个赛季时，用 [`static.communitydragon.org/tft/19.2/cdragon/tft/zh_cn.json`](https://static.communitydragon.org/tft/19.2/cdragon/tft/zh_cn.json)。
+把 `latest` 换成 `pbe` 就是测试服的数据。需要固定版本和它的赛季时，用 [`static.communitydragon.org/tft/19.2/cdragon/tft/zh_cn.json`](https://static.communitydragon.org/tft/19.2/cdragon/tft/zh_cn.json)。
 
 | 键 | 内容 |
 | --- | --- |
@@ -37,7 +55,7 @@ https://raw.communitydragon.org/latest/cdragon/tft/zh_cn.json
 
 ### 取出一个赛季
 
-同一个赛季编号在 `setData` 里可能出现多次：普通版本、双人作战版本、返场版本。用 `mutator` 区分，普通版本是 `TFTSet` 加上编号。
+同一个赛季编号在 `setData` 里可能出现多次：普通版本、双人作战版本、返场版本。用 `mutator` 区分，普通版本是 `TFTSet` 加上编号。只看 `number` 是不够的：编号为 18 的前四个条目（`TFTSet18NPEGame1` 和另外三个类似的名称）里，其实是第 19 赛季的弈子。
 
 ```js
 const url = "https://raw.communitydragon.org/latest/cdragon/tft/zh_cn.json";
@@ -48,9 +66,11 @@ const set = tft.setData
   .sort((a, b) => b.number - a.number)[0];
 
 const units = set.champions.filter((unit) => unit.traits.length > 0 && unit.cost <= 5);
+
+const set18 = tft.setData.find((entry) => entry.mutator === "TFTSet18"); // 指定某个赛季
 ```
 
-`units` 需要过滤，因为 `champions` 里还有野怪、铁砧和棋盘上的其他东西。
+`units` 需要过滤，因为 `champions` 里还有野怪、铁砧和棋盘上的其他东西。过滤后仍然会有第二形态：第 18 赛季有伊莉丝和她的蜘蛛形态，费用都是 2。要去掉它们，请看[整理好的弈子文件](tft-numbers.md#弈子)里的 `copies`。
 
 <!-- check cdragon/tft/zh_cn.json setData[] -->
 
@@ -202,7 +222,19 @@ function teamCode(set, ids) {
 }
 
 teamCode("TFTSet19", ["DA_Elise19", "DA_19_Ahri"]); // "023fd3e9000000000000000000000000TFTSet19"
+
+function readTeam(code) {
+  const [, places, set] = code.match(/^02([0-9a-f]{30})(.+)$/i);
+  const units = new Map(planner[set].map((unit) => [unit.team_planner_code, unit.character_id]));
+  return places.match(/.{3}/g).map((place) => units.get(parseInt(place, 16))).filter(Boolean);
+}
+
+readTeam("023fd3e9000000000000000000000000TFTSet19"); // ["DA_Elise19", "DA_19_Ahri"]
 ```
+
+请以 `character_id` 为准，因为名称可能重复：第 19 赛季有两个阿卡丽，`3ea` 属于真实伤害，`3ec` 属于 K/DA。
+
+列表里有第 17 到 19 赛季。更早的赛季，请读取当时版本里拳头的列表：[`16.7`](https://raw.communitydragon.org/16.7/plugins/rcp-be-lol-game-data/global/default/v1/tftchampions-teamplanner.json) 里有 `TFTSet16`。
 
 拳头没有公开说明这种格式。英雄联盟客户端和云顶之弈独立客户端里的示例代码都是这样写的。
 

@@ -19,6 +19,24 @@ To see the data first, open [TFT champions and traits](https://explore.community
 > [!NOTE]
 > TFT left the League client with set 19 and has a client of its own. The data file joins both: sets 18 and 19 from the TFT client, earlier sets from League. Under a League patch number, such as `16.24/cdragon/tft/`, you get only what League had: no set 19, and set 18 without most ability numbers.
 
+## Which file to read
+
+For one set, take the [finished lists](tft-numbers.md). They are small, and have a field for much that programs work out from the data file:
+
+| In the data file | In the finished lists |
+| --- | --- |
+| `setData`, `sets`: look for the newest set | [`tft/latest/cdragon/champions/en_us.json`](https://static.communitydragon.org/tft/latest/cdragon/champions/en_us.json) is the newest set. Its number is in `set` |
+| An earlier set | [One file for each set](tft-numbers.md#earlier-sets), from set 4 on |
+| `apiName`, such as `TFT17_Jinx` or `DA_19_Ahri` | `id`, and a short `key` such as `ahri` |
+| `formerApiName` | `formerId` |
+| `composition` | `from`, and `to` for what it becomes |
+| The tier of an augment, read from `_i` and `_ii` in its icon | `tier` |
+| The kind of an item, read from `TFT_Item_` or `tags` | `kind` |
+| `style` of a trait: 1, 3, 5, 6, 4 | `style`: `bronze`, `silver`, `gold`, `prismatic`, `unique` |
+| `desc` with placeholders like `@Name*100@`, and `variables` | `description` with the numbers in it, and `values` |
+| `icon`, `squareIcon`, `tileIcon` | `splash`, `icon`, `portrait` |
+| Units the shop offers, by `cost` and `traits` | Those with a number in `copies` |
+
 ## The data file
 
 `cdragon/tft/{language}.json` is made by CommunityDragon. There is one for each [language](../getting-started/locales.md), and each is about 12 MB, or 2.5 MB when your program accepts gzip. Load it once and keep it.
@@ -27,7 +45,7 @@ To see the data first, open [TFT champions and traits](https://explore.community
 https://raw.communitydragon.org/latest/cdragon/tft/en_us.json
 ```
 
-`pbe` instead of `latest` gives the test server. For one fixed version, with its own set only, take [`static.communitydragon.org/tft/19.2/cdragon/tft/en_us.json`](https://static.communitydragon.org/tft/19.2/cdragon/tft/en_us.json).
+`pbe` instead of `latest` gives the test server. For one fixed version and its set, take [`static.communitydragon.org/tft/19.2/cdragon/tft/en_us.json`](https://static.communitydragon.org/tft/19.2/cdragon/tft/en_us.json).
 
 | Key | What it is |
 | --- | --- |
@@ -37,7 +55,7 @@ https://raw.communitydragon.org/latest/cdragon/tft/en_us.json
 
 ### Get one set
 
-One set number can appear several times in `setData`: the normal set, a Double Up version, a revival. `mutator` tells them apart, and the normal set is `TFTSet` and the number.
+One set number can appear several times in `setData`: the normal set, a Double Up version, a revival. `mutator` tells them apart, and the normal set is `TFTSet` and the number. The `number` alone is not enough: the first four entries with the number 18, `TFTSet18NPEGame1` and three like it, hold the champions of set 19.
 
 ```js
 const url = "https://raw.communitydragon.org/latest/cdragon/tft/en_us.json";
@@ -48,9 +66,11 @@ const set = tft.setData
   .sort((a, b) => b.number - a.number)[0];
 
 const units = set.champions.filter((unit) => unit.traits.length > 0 && unit.cost <= 5);
+
+const set18 = tft.setData.find((entry) => entry.mutator === "TFTSet18"); // one certain set
 ```
 
-The filter on `units` is needed because `champions` also holds monsters, anvils and other things on the board.
+The filter on `units` is needed because `champions` also holds monsters, anvils and other things on the board. Second forms are still in there: set 18 has Elise and her spider, both with a cost of 2. To leave them out, use `copies` of the [finished champions](tft-numbers.md#champions).
 
 <!-- check cdragon/tft/en_us.json setData[] -->
 
@@ -202,7 +222,19 @@ function teamCode(set, ids) {
 }
 
 teamCode("TFTSet19", ["DA_Elise19", "DA_19_Ahri"]); // "023fd3e9000000000000000000000000TFTSet19"
+
+function readTeam(code) {
+  const [, places, set] = code.match(/^02([0-9a-f]{30})(.+)$/i);
+  const units = new Map(planner[set].map((unit) => [unit.team_planner_code, unit.character_id]));
+  return places.match(/.{3}/g).map((place) => units.get(parseInt(place, 16))).filter(Boolean);
+}
+
+readTeam("023fd3e9000000000000000000000000TFTSet19"); // ["DA_Elise19", "DA_19_Ahri"]
 ```
+
+Go by `character_id`, because names can be there twice: set 19 has Akali as `3ea` (True Damage) and as `3ec` (K/DA).
+
+The list has sets 17 to 19. For the numbers of an earlier set, read Riot's list in a patch of that time: [`16.7`](https://raw.communitydragon.org/16.7/plugins/rcp-be-lol-game-data/global/default/v1/tftchampions-teamplanner.json) has `TFTSet16`.
 
 Riot has no page about this format. It is the one of the example codes in the League client and in TFT's own.
 

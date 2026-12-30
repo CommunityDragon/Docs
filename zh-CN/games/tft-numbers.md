@@ -41,6 +41,22 @@ elise.traits.map((key) => traits.find((trait) => trait.key === key).name); // ["
 base + elise.portrait;     // 头像
 ```
 
+不需要从 id、图标或占位符里推算任何内容：
+
+```js
+const [items, augments] = await Promise.all([load("items"), load("augments")]);
+
+const infinityEdge = items.find(({ key }) => key === "infinityedge");
+infinityEdge.kind;     // "craftable"，由两件散件合成
+infinityEdge.from;     // ["component_bfsword", "component_sparringgloves"]
+infinityEdge.formerId; // "TFT_Item_InfinityEdge"
+
+augments.filter(({ tier }) => tier === "prismatic"); // 棱彩强化符文
+champions.filter(({ copies }) => copies); // 商店里会出现的弈子
+traits.find(({ key }) => key === "arcanist").levels.map(({ units, style }) => `${units} ${style}`);
+// ["2 bronze", "4 silver", "6 gold"]
+```
+
 每个文件都是一个对象，包含赛季编号 `set` 和列表。这些字段在所有文件里含义相同：
 
 | 字段 | 含义 |
@@ -70,7 +86,7 @@ base + elise.portrait;     // 头像
 | `cost` | number | 在商店里的费用档位，从 1 到 5，决定[刷新概率](#商店等级和回合)和边框颜色 |
 | `price` | number | 购买需要的金币。通常和 `cost` 相同，但第 19 赛季的纳什男爵、洛、史密奇和娑娜 `cost` 是 5，价格是 7 |
 | `sellsFor` | number[], optional | 一星、二星、三星的出售价格 |
-| `copies` | number, null | 所有玩家共用的卡池里有多少张。也可能是 `null`：第 18 赛季有些弈子有第二形态，不会出现在商店里，例如伊莉丝的蜘蛛形态 |
+| `copies` | number, null | 所有玩家共用的卡池里有多少张。也可能是 `null`：第 18 赛季有些弈子有第二形态，不会出现在商店里，例如伊莉丝的蜘蛛形态。它们的 `id` 和 `cost` 看起来和普通弈子一样，所以请用 `copies` 判断 |
 | `plannerCode` | number, optional | 在[阵容规划器代码](tft.md#阵容规划器代码)里的编号 |
 | `role` | string, null | `APCaster`、`ADTank` 等 |
 | `traits` | string[] | 羁绊的 `key` |
@@ -171,6 +187,8 @@ level.odds[3 - 1];             // 0.43，即 43% 的格子是 3 费弈子
 rules.costs[3 - 1].copies;     // 每名 3 费弈子有 18 张
 rules.stages[2 - 1].rounds[3]; // "carousel"，即 2-4 回合
 ```
+
+每个赛季的概率不同：7 级时出现 3 费弈子的概率，第 19 赛季是 43%，[第 17 赛季](https://raw.communitydragon.org/16.16/cdragon/tft/rules.json)是 40%。
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json . -->
 
@@ -292,7 +310,7 @@ https://raw.communitydragon.org/12.4/cdragon/tft/champions/zh_cn.json
 | 4.5 | 瑞兽闹新春 | 11.2 – 11.8 | [页面](https://explore.communitydragon.cn/lol/11.8/?view=tftset), [文件](https://raw.communitydragon.org/11.8/cdragon/tft/champions/zh_cn.json) |
 | 4 | 命运之轮 | 10.19 – 11.1 | [页面](https://explore.communitydragon.cn/lol/11.1/?view=tftset), [文件](https://raw.communitydragon.org/11.1/cdragon/tft/champions/zh_cn.json) |
 
-没有 `12.24` 和 `13.2` 的文件，也没有第 1 至 3 赛季和 `18.1` 至 `18.6` 的文件。图片在 `https://raw.communitydragon.org/12.4/game/` 加 `icon`。
+没有 `12.24` 和 `13.2` 的文件，也没有第 1 至 3 赛季和 `18.1` 至 `18.6` 的文件。图片在 `https://raw.communitydragon.org/12.4/` 加 `icon`。
 
 拳头当时的文件内容较少，所以有些地方不同：
 
