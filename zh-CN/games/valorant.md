@@ -7,7 +7,7 @@ order: 2
 # 无畏契约
 
 > [!TIP]
-> 英雄和技能、皮肤、地图和全部收藏品有整理好的小文件：[无畏契约英雄、皮肤与收藏品](valorant-agents.md)，英雄、武器皮肤和挂饰还有 [3D 模型](valorant-models.md)。这一页介绍的是游戏自己的文件。
+> 英雄和技能、皮肤、地图和全部收藏品有整理好的小文件：[无畏契约英雄、皮肤与收藏品](valorant-agents.md)，以及[赛季、通行证和套装](valorant-seasons.md)。[无畏契约对局数据](valorant-match-data.md)介绍怎样把对局里的 id 变成名称，把击杀画到小地图上。英雄、武器皮肤和挂饰还有 [3D 模型](valorant-models.md)。这一页介绍的是游戏自己的文件。
 
 在 [explore.communitydragon.cn/val](https://explore.communitydragon.cn/val/latest/) 浏览文件，在程序里从 `static.communitydragon.org/val/latest/` 读取。几乎所有内容都在 [`shootergame/content/`](https://explore.communitydragon.cn/val/latest/shootergame/content/) 里：
 
@@ -21,7 +21,7 @@ order: 2
 | `localization/` | 全部文本 |
 | `wwiseaudio/` | 音乐、音效和语音 |
 
-这些文件里没有伤害、价格等数值。社区项目 [valorant-api.com](https://valorant-api.com/) 有武器的这些数值，还有套装、通行证和赛季。它和我们的文件配合得很好，[下文](#从-valorant-apicom-找到文件夹)有例子。
+这些文件里没有伤害、价格等数值。社区项目 [valorant-api.com](https://valorant-api.com/) 有武器的这些数值。它的 id 和我们整理好的文件相同，见[对照表](valorant-match-data.md#从-valorant-apicom-迁移)。
 
 ## 图片
 
@@ -97,7 +97,7 @@ order: 2
 
 ## 从 valorant-api.com 找到文件夹
 
-那里的条目有 `assetPath`。转成小写，去掉最后一段，就是我们这里的文件夹：
+大多数内容不需要找文件夹：[从 valorant-api.com 迁移](valorant-match-data.md#从-valorant-apicom-迁移)写明了它们在哪个整理好的文件里。如果需要游戏自己的文件，就用那里条目的 `assetPath`，或我们文件里的 `asset`。转成小写，去掉最后一段，就是我们这里的文件夹：
 
 ```js
 const { data } = await (await fetch("https://valorant-api.com/v1/agents?isPlayableCharacter=true&language=zh-CN")).json();

@@ -104,7 +104,7 @@ camera.position.set(x, y + 1.6, z);
 | `file` | string | The `.glb`, next to the list |
 | `bytes` | number | The size of the file, 6 to 54 MB |
 | `camera` | object | A good first view: `position` and `target`, both `[x, y, z]` |
-| `places` | object[], optional | The callouts, "A Site" or "Mid Bottom", each with its `name` in English and its `position` on the ground |
+| `places` | object[], optional | The callouts, "A Site" or "Mid Bottom", each with its `name` in English and its `position` on the ground. In all languages, and in the units of a match, they are in [`callouts`](valorant-match-data.md#callouts) |
 | `parts` | object[] | The `name` of each part of the map. In the file it is a node with that name, so you can hide the scenery in the distance |
 | `vertices`, `triangles` | number | How detailed it is |
 | `package`, `mesh` | string | The game's own names for it |

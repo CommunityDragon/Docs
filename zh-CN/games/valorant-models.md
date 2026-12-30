@@ -104,7 +104,7 @@ camera.position.set(x, y + 1.6, z);
 | `file` | string | `.glb` 文件，和列表在同一个文件夹 |
 | `bytes` | number | 文件大小，6 到 54 MB |
 | `camera` | object | 适合一开始用的视角：`position` 和 `target`，都是 `[x, y, z]` |
-| `places` | object[], optional | 地图报点，例如 "A Site" 或 "Mid Bottom"，每个都有英文 `name` 和地面上的 `position` |
+| `places` | object[], optional | 地图报点，例如 "A Site" 或 "Mid Bottom"，每个都有英文 `name` 和地面上的 `position`。所有语言的名称和对局使用的坐标在 [`callouts`](valorant-match-data.md#报点) 里 |
 | `parts` | object[] | 地图每一部分的 `name`。文件里有同名的节点，可以用来隐藏远处的景物 |
 | `vertices`, `triangles` | number | 精细程度 |
 | `package`, `mesh` | string | 在游戏里的名称 |

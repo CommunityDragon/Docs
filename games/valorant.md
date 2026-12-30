@@ -7,7 +7,7 @@ order: 2
 # VALORANT
 
 > [!TIP]
-> For agents with their abilities, skins, maps and everything players collect there are small, finished files: [VALORANT agents, skins and collectibles](valorant-agents.md). Agents, weapon skins and gun buddies have [3D models](valorant-models.md) too. This page is about the game's own files.
+> For agents with their abilities, skins, maps and everything players collect there are small, finished files: [VALORANT agents, skins and collectibles](valorant-agents.md) and [seasons, passes and bundles](valorant-seasons.md). [VALORANT match data](valorant-match-data.md) turns the ids of a match into names, and puts kills on the minimap. Agents, weapon skins and gun buddies have [3D models](valorant-models.md) too. This page is about the game's own files.
 
 Browse the files at [explore.communitydragon.org/val](https://explore.communitydragon.org/val/latest/) and load them from `static.communitydragon.org/val/latest/`. Nearly everything is in [`shootergame/content/`](https://explore.communitydragon.org/val/latest/shootergame/content/):
 
@@ -21,7 +21,7 @@ Browse the files at [explore.communitydragon.org/val](https://explore.communityd
 | `localization/` | All texts |
 | `wwiseaudio/` | Music, effects and voices |
 
-Numbers such as damage or prices are not in these files. The community project [valorant-api.com](https://valorant-api.com/) has them for weapons, and also bundles, battle passes and seasons. It goes well with our files, as [shown below](#from-valorant-apicom-to-a-folder).
+Numbers such as damage or prices are not in these files. The community project [valorant-api.com](https://valorant-api.com/) has them for weapons. Its ids are the same as in our finished files: [what is what](valorant-match-data.md#coming-from-valorant-apicom).
 
 ## Pictures
 
@@ -91,7 +91,7 @@ In [`equippables/guns/`](https://explore.communitydragon.org/val/latest/shooterg
 
 ## From valorant-api.com to a folder
 
-Entries there have an `assetPath`. Write it in lower case and drop the last part, and you have our folder:
+For most things you need no folder: [Coming from valorant-api.com](valorant-match-data.md#coming-from-valorant-apicom) says which finished file has them. For the game's own files, take the `assetPath` of an entry there, or the `asset` in our files. Write it in lower case and drop the last part, and you have our folder:
 
 ```js
 const { data } = await (await fetch("https://valorant-api.com/v1/agents?isPlayableCharacter=true")).json();

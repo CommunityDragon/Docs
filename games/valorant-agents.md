@@ -10,6 +10,8 @@ In the [game's own files](valorant.md) the texts are in one place and the pictur
 
 They are in `cdragon/` of every version from `1.07` on. [VALORANT agents](https://explore.communitydragon.org/val/latest/?view=agents) on explore shows what is in them.
 
+You have ids from a match and want names and pictures? [VALORANT match data](valorant-match-data.md) says which file each id is in, and how to put kills on the minimap. It also says what is what when you come from valorant-api.com.
+
 For one picture or entry by its name there are [short links](../cdn.md#valorant): [`cdn.communitydragon.org/val/latest/agent/gekko/square`](https://cdn.communitydragon.org/val/latest/agent/gekko/square).
 
 | File in [`val/latest/`](https://explore.communitydragon.org/val/latest/) | What it holds |
@@ -23,11 +25,14 @@ For one picture or entry by its name there are [short links](../cdn.md#valorant)
 | [`cdragon/maps/{language}.json`](https://static.communitydragon.org/val/latest/cdragon/maps/en_us.json), [`modes`](https://static.communitydragon.org/val/latest/cdragon/modes/en_us.json) | Maps and game modes |
 | [`cdragon/ranks/{language}.json`](https://static.communitydragon.org/val/latest/cdragon/ranks/en_us.json) | Ranks, from Unranked to Radiant |
 | [`cdragon/tiers/{language}.json`](https://static.communitydragon.org/val/latest/cdragon/tiers/en_us.json), [`shields`](https://static.communitydragon.org/val/latest/cdragon/shields/en_us.json), [`currencies`](https://static.communitydragon.org/val/latest/cdragon/currencies/en_us.json) | Editions of skins, shields and currencies |
+| [`cdragon/seasons/{language}.json`](https://static.communitydragon.org/val/latest/cdragon/seasons/en_us.json), [`passes`](https://static.communitydragon.org/val/latest/cdragon/passes/en_us.json), [`bundles`](https://static.communitydragon.org/val/latest/cdragon/bundles/en_us.json), [`events`](https://static.communitydragon.org/val/latest/cdragon/events/en_us.json), [`missions`](https://static.communitydragon.org/val/latest/cdragon/missions/en_us.json) | [Seasons, passes and bundles](valorant-seasons.md) have a page of their own |
+| [`cdragon/ceremonies/{language}.json`](https://static.communitydragon.org/val/latest/cdragon/ceremonies/en_us.json) | The words at the end of a round, such as "FLAWLESS" |
+| [`cdragon/uuids.json`](https://static.communitydragon.org/val/latest/cdragon/uuids.json) | [What an id is of](valorant-match-data.md#an-id-you-do-not-know) |
 | [`cdragon/names/{language}.json`](https://static.communitydragon.org/val/latest/cdragon/names/en_us.json) | Only the names of everything, for a search box |
 | [`cdragon/translations/{kind}.json`](https://static.communitydragon.org/val/latest/cdragon/translations/agents.json) | The names of one kind [in all languages at once](../league/names.md#all-languages-in-one-file) |
 | [`cdragon/sounds/{agent}.json`](https://static.communitydragon.org/val/latest/cdragon/sounds/wushu.json) | What an agent says, in every language. [Sounds](../sounds.md#valorant) describes these files |
 
-**Damage, prices and other numbers are not in them**, because they are not in the game's files that we have. Bundles, battle passes and seasons are not in them either.
+**Damage, prices and other numbers are not in them**, because they are not in the game's files that we have. What skins cost in the shop and what is in a bundle is only known to the game's servers.
 
 `latest` is the newest version, and `13.11.00.6022148` stays as it is.
 
@@ -59,14 +64,17 @@ These fields mean the same in all of them:
 | --- | --- |
 | `version` | The version of the game that the file is from |
 | `id` | The game's own name for it, in small letters and the same in every language. The files name each other by it |
+| `uuid` | The id in the Riot API and on [valorant-api.com](https://valorant-api.com/), in small letters. Ranks have none |
 | `name`, `description` | Translated |
-| `asset` | The place in the game. It is the `assetPath` of [valorant-api.com](https://valorant-api.com/), but write both in lower case before you compare them |
+| `asset` | The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them |
 | `picture`, `icon` | Path of a [picture](#pictures) |
 
 An `id` almost never changes from one version to the next. Many are code names: `wushu` is Jett. The [list of code names](valorant.md#code-names) has all of them.
 
 > [!NOTE]
 > We have pictures only from `11.02` on. In older versions the fields for pictures are `null`.
+>
+> `uuid` and the other new fields came on 30 December 2026. The newest versions got them first, and the older ones follow one after another.
 
 ## Languages
 
@@ -78,19 +86,25 @@ There are 18, written [as in League](../getting-started/locales.md): `ar_ae`, `d
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `id`, `name`, `asset` | string | |
+| `id`, `uuid`, `name`, `asset` | string | |
 | `description` | string | Who they are |
-| `role` | object | `id` (`duelist`, `initiator`, `sentinel` or `controller`), `name`, `description` and `icon` |
+| `role` | object | `id` (`duelist`, `initiator`, `sentinel` or `controller`), `uuid`, `name`, `description` and `icon` |
 | `portraits` | object | Paths of four pictures: `full`, `icon`, `minimap` and `killfeed` |
+| `background` | string[] | Four colours for the background of the portrait, as `#rrggbbaa` |
+| `tags` | string[] | Words for how they play. Only few agents have any |
+| `isFree` | boolean | One of the five that every player has from the start |
+| `released` | string, null | When they came: `2026-10-13T00:00:00Z`. The game says it only for those since `10.00` |
 | `abilities` | object[] | Four or five, see the next table |
 
 <!-- check https://static.communitydragon.org/val/latest/cdragon/agents/en_us.json agents[].abilities[] -->
 
 | Field of an ability | Type | Meaning |
 | --- | --- | --- |
-| `slot` | string | The key players press at first: `C`, `Q`, `E` or `X`. An ability that works by itself is `passive` |
-| `name`, `description` | string | |
+| `slot` | string | The key players press at first: `C`, `Q`, `E` or `X`. An ability that works by itself is `passive`. [Matches have other words for it](valorant-match-data.md#abilities) |
+| `uuid`, `name`, `description` | string | |
 | `picture` | string, null | A white drawing. Most passive ones have none |
+
+In versions before `13.01` abilities have no `uuid`.
 
 ## Weapons
 
@@ -100,7 +114,7 @@ They are in the order of the shop.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `id`, `name`, `asset` | string | |
+| `id`, `uuid`, `name`, `asset` | string | A match has the `uuid` in capitals |
 | `class` | object | `id` (`sidearm`, `smg`, `shotgun`, `rifle`, `sniper`, `heavy` or `melee`) and `name` |
 | `skin` | string | The id of the skin it comes with |
 | `picture` | string | The weapon in colour |
@@ -112,9 +126,10 @@ They are in the order of the shop.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `id`, `name`, `asset` | string | |
+| `id`, `uuid`, `name`, `asset` | string | |
 | `weapon` | string | The id of the weapon |
-| `theme` | string, null | The id of the skin line in `themes`. `null` for the skins the weapons come with |
+| `theme` | string | The id of the skin line in `themes` |
+| `tier` | string, null | The edition, such as `premium` or `exclusive`: an id in [`tiers`](#tiers-shields-and-currencies). `null` for the skins the weapons come with |
 | `isStandard` | boolean | The one a weapon comes with |
 | `picture` | string | |
 | `levels` | object[] | What you can upgrade, see the next table |
@@ -126,23 +141,22 @@ Every skin has at least one level and one colour. The first of each is the skin 
 
 | Field of a level | Type | Meaning |
 | --- | --- | --- |
-| `id`, `name`, `asset` | string | |
+| `id`, `uuid`, `name`, `asset` | string | |
 | `level` | number | Counted from 1 |
 | `description` | string | What is new. The game says it for very few |
 | `picture` | string, null | `null` for most levels after the first, which only add an effect |
+| `video` | object, null | The `uuid` and the `asset` of the game's video of it. We do not have the video |
 
 <!-- check https://static.communitydragon.org/val/latest/cdragon/skins/en_us.json skins[].colours[] -->
 
 | Field of a colour | Type | Meaning |
 | --- | --- | --- |
-| `id`, `name`, `asset` | string | |
+| `id`, `uuid`, `name`, `asset` | string | |
 | `colour` | string | What stands in brackets in the name, such as "Variant 1 Kumo" |
 | `isStandard` | boolean | The skin as it is |
 | `picture` | string, null | |
 | `swatch` | string, null | A small picture to choose the colour with. A skin with only one colour has none |
-
-> [!IMPORTANT]
-> Which edition a skin has, such as Premium or Exclusive, is not in the files we have. `tiers` is only the list of editions.
+| `video` | object, null | As in a level |
 
 ## Themes
 
@@ -150,14 +164,14 @@ Every skin has at least one level and one colour. The first of each is the skin 
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `id`, `name`, `asset` | string | |
+| `id`, `uuid`, `name`, `asset` | string | |
 | `skins` | string[] | Ids of the skins |
 | `picture` | string, null | The picture of the bundle in the store |
 | `symbol` | string, null | A sign the store shows for it. Many themes share one |
 
 ## Collectibles
 
-Cards, titles, borders, sprays, buddies and flex items have `id`, `name` and `asset`. These are the other fields:
+Cards, titles, borders, sprays, buddies and flex items have `id`, `uuid`, `name` and `asset`. These are the other fields:
 
 | File | Field | Meaning |
 | --- | --- | --- |
@@ -165,6 +179,9 @@ Cards, titles, borders, sprays, buddies and flex items have `id`, `name` and `as
 | `titles` | `text` | What stands below the player's name. The `name` is the one in the collection: "Fortune Title" |
 | `borders` | `level`, `picture` | The account level from which a player has it. They have no name before `7.06` |
 | `sprays`, `buddies`, `flex` | `picture` | |
+| `sprays`, `buddies` | `levels` | What a player owns is a level, with its own `id` and `uuid`. Each has one today |
+| `sprays`, `buddies`, `cards` | `theme` | The id in `themes`. `null` for most |
+| `sprays` | `type` | `contextual` for a spray that looks different before and after a round, otherwise `null` |
 
 One card and one spray (`playercard_cnyear3` and `spray_cnyear3`) have a picture but no name in the game, so their `name` is `""`.
 
@@ -174,21 +191,37 @@ One card and one spray (`playercard_cnyear3` and `spray_cnyear3`) have a picture
 
 | Field of a map | Type | Meaning |
 | --- | --- | --- |
-| `id`, `name`, `asset` | string | |
+| `id`, `uuid`, `name`, `asset` | string | |
+| `path` | string | `mapId` in a match: `/Game/Maps/Ascent/Ascent` |
 | `coordinates` | string | As on the loading screen. Empty for the small maps |
 | `picture` | string, null | The loading screen |
 | `background` | string, null | The picture behind the lobby |
 | `preview` | string, null | A narrow picture for lists |
 | `minimap` | string, null | The map from above |
+| `scale`, `offset` | object, null | `x` and `y`, to [put kills on the minimap](valorant-match-data.md#kills-on-the-minimap). Only the 13 maps with sites have them |
+| `callouts` | object[] | The [names of the places](valorant-match-data.md#callouts), see the next table |
 
 All maps are in the list, those of Team Deathmatch and Skirmish too.
+
+<!-- check https://static.communitydragon.org/val/latest/cdragon/maps/en_us.json maps[].callouts[] -->
+
+| Field of a callout | Type | Meaning |
+| --- | --- | --- |
+| `name` | string | "Site" |
+| `area` | object | The part of the map it is in: `id` and `name`, such as "A" or "Mid" |
+| `place` | object | `x`, `y` and `z` as in a match |
+
+Their order is different in every language. For metres and a 3D model of the map, see [Maps in 3D](valorant-models.md#maps).
 
 <!-- check https://static.communitydragon.org/val/latest/cdragon/modes/en_us.json modes[] -->
 
 | Field of a mode | Type | Meaning |
 | --- | --- | --- |
-| `id`, `name`, `asset` | string | |
+| `id`, `uuid`, `name`, `asset` | string | |
+| `path` | string | `gameMode` in a match |
 | `description` | string | |
+| `duration` | string | How long a match takes: "30-40 MINS". Empty for the training modes |
+| `roundsPerHalf` | number, null | Only few modes say it |
 | `icon`, `picture` | string, null | |
 
 Modes that were only there for a while stay in the list as long as the game has them.
@@ -204,20 +237,24 @@ Modes that were only there for a while stay in the list as long as the game has 
 | `number` | number | The number the game counts with, from 0 for Unranked to 27 for Radiant. 1 and 2 are not used |
 | `picture` | string | |
 | `up`, `down` | string, null | A triangle of an act rank that points up or down. Unranked has none |
+| `table` | string | Which list of ranks this is. The [ranked part of an act](valorant-seasons.md#seasons-and-acts) says the same word when its matches count like this |
 
-Before `5.00` there was no Ascendant, and Radiant was 24.
+Before `5.00` there was no Ascendant, and Radiant was 24. [Ranks of old matches](valorant-match-data.md#ranks-of-old-matches)
 
 ## Tiers, shields and currencies
 
-All have `id`, `name` and `asset`. These are the other fields:
+All have `id`, `uuid`, `name` and `asset`. These are the other fields:
 
 | File | Field | Meaning |
 | --- | --- | --- |
 | `tiers`, `shields` | `icon` | |
+| `tiers` | `rank` | From 0 for Select to 4 for Ultra |
+| `tiers` | `colour` | The colour of the edition, as `#rrggbbaa` |
+| `tiers` | `juiceValue`, `juiceCost` | Two numbers the game keeps for each edition. It does not say what they are for |
 | `shields` | `description` | What it does |
 | `currencies` | `picture` | |
 
-The tiers have names in `9.03` and since `10.04`. In the other versions that list is empty.
+The tiers have no names before `4.10`, and only English ones from there to `9.02`.
 
 ## Names
 
