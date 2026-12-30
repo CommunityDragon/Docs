@@ -29,6 +29,8 @@ https://cdn.communitydragon.org/{patch}/{link}
 
 On the day of a patch its folder can be a few hours late. Until then the number of that patch gives you `latest`, so new matches have pictures too.
 
+[`names`](https://cdn.communitydragon.org/latest/names) has the [names of everything](league/names.md) in League, for a search box or a menu.
+
 ## Champions
 
 `{champion}` is the id, the alias or the English name, in any case: `62`, `MonkeyKing` and `wukong` are the same champion.
@@ -123,7 +125,7 @@ These are the ids and words in the [match data of the Riot API](league/riot-api.
 | [`tactician/{tactician}`](https://cdn.communitydragon.org/latest/tactician/13011) | Little Legend of a TFT match, PNG |
 | [`tactician/{tactician}/data`](https://cdn.communitydragon.org/latest/tactician/13011/data) | The entry from [`companions.json`](league/cosmetics.md#little-legends-and-chibis) |
 
-Lists are at [`augments`](https://cdn.communitydragon.org/latest/augments), [`maps`](https://cdn.communitydragon.org/latest/maps), [`queues`](https://cdn.communitydragon.org/latest/queues) and [`tacticians`](https://cdn.communitydragon.org/latest/tacticians).
+Lists are at [`augments`](https://cdn.communitydragon.org/latest/augments), [`maps`](https://cdn.communitydragon.org/latest/maps), [`modes`](https://cdn.communitydragon.org/latest/modes), [`queues`](https://cdn.communitydragon.org/latest/queues) and [`tacticians`](https://cdn.communitydragon.org/latest/tacticians).
 
 `{objective}` is Riot's word, such as `BARON_NASHOR` or `riftHerald`, or one of these names:
 
@@ -140,7 +142,7 @@ The icons are there since `10.18`, the portraits since `12.22` and the team colo
 
 | Link | Gives |
 | --- | --- |
-| [`rank/{rank}`](https://cdn.communitydragon.org/latest/rank/gold) | Emblem of a rank, PNG. `{rank}` is `IRON` to `CHALLENGER`, or `unranked` |
+| [`rank/{rank}`](https://cdn.communitydragon.org/latest/rank/gold) | Emblem of a rank, PNG. `{rank}` is `IRON` to `CHALLENGER`, or `unranked`. The emblems have a wide empty border, that of `unranked` has none |
 | [`rank/{rank}/crest`](https://cdn.communitydragon.org/latest/rank/gold/crest) | The small crest, SVG |
 | [`mastery/{level}`](https://cdn.communitydragon.org/latest/mastery/10) | Crest of a champion mastery level, PNG. A level above the last crest has the last crest |
 | [`challenge/{challenge}/level/{level}`](https://cdn.communitydragon.org/latest/challenge/101104/level/gold) | Token of a challenge, PNG. `{level}` is `IRON` to `CHALLENGER`; many challenges skip some |
@@ -164,7 +166,7 @@ Ranks are there since `12.1`.
 | [`honor/emblem/{honor}/locked`](https://cdn.communitydragon.org/latest/honor/emblem/1/locked) | The locked emblem |
 | [`honor/emblem/generic`](https://cdn.communitydragon.org/latest/honor/emblem/generic) | Placeholder |
 
-The older links without `emblem`, such as `honor/3`, still work.
+The older links without `emblem`, such as `honor/3`, still work. [`profile-icons`](https://cdn.communitydragon.org/latest/profile-icons) and [`wards`](https://cdn.communitydragon.org/latest/wards) are the lists with all ids and names.
 
 ## Data Dragon's addresses
 

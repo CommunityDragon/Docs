@@ -29,6 +29,8 @@ https://cdn.communitydragon.org/{patch}/{link}
 
 版本更新当天，新版本的文件夹可能会晚几个小时。在那之前，新版本号得到的是 `latest`，所以刚打完的对局也有图片。
 
+[`names`](https://cdn.communitydragon.org/latest/names?lang=zh_cn) 里有英雄联盟[所有内容的名称](league/names.md)，适合做搜索框或菜单。
+
 ## 英雄
 
 `{champion}` 可以是 id、别名或英文名，不区分大小写：`62`、`MonkeyKing` 和 `wukong` 都是孙悟空。
@@ -123,7 +125,7 @@ https://cdn.communitydragon.org/{patch}/{link}
 | [`tactician/{tactician}`](https://cdn.communitydragon.org/latest/tactician/13011) | 云顶之弈对局里的小小英雄，PNG |
 | [`tactician/{tactician}/data`](https://cdn.communitydragon.org/latest/tactician/13011/data?lang=zh_cn) | [`companions.json`](league/cosmetics.md#小小英雄) 里对应的条目 |
 
-列表是 [`augments`](https://cdn.communitydragon.org/latest/augments?lang=zh_cn)、[`maps`](https://cdn.communitydragon.org/latest/maps?lang=zh_cn)、[`queues`](https://cdn.communitydragon.org/latest/queues?lang=zh_cn) 和 [`tacticians`](https://cdn.communitydragon.org/latest/tacticians?lang=zh_cn)。
+列表是 [`augments`](https://cdn.communitydragon.org/latest/augments?lang=zh_cn)、[`maps`](https://cdn.communitydragon.org/latest/maps?lang=zh_cn)、[`modes`](https://cdn.communitydragon.org/latest/modes?lang=zh_cn)、[`queues`](https://cdn.communitydragon.org/latest/queues?lang=zh_cn) 和 [`tacticians`](https://cdn.communitydragon.org/latest/tacticians?lang=zh_cn)。
 
 `{objective}` 可以是拳头的代号，例如 `BARON_NASHOR` 或 `riftHerald`，也可以是中文名（例如“纳什男爵”）或下面的英文名：
 
@@ -140,7 +142,7 @@ https://cdn.communitydragon.org/{patch}/{link}
 
 | 链接 | 内容 |
 | --- | --- |
-| [`rank/{rank}`](https://cdn.communitydragon.org/latest/rank/gold) | 段位徽章，PNG。`{rank}` 是 `IRON` 到 `CHALLENGER`，或 `unranked` |
+| [`rank/{rank}`](https://cdn.communitydragon.org/latest/rank/gold) | 段位徽章，PNG。`{rank}` 是 `IRON` 到 `CHALLENGER`，或 `unranked`。徽章四周有很宽的空白，`unranked` 的没有 |
 | [`rank/{rank}/crest`](https://cdn.communitydragon.org/latest/rank/gold/crest) | 段位的小图标，SVG |
 | [`mastery/{level}`](https://cdn.communitydragon.org/latest/mastery/10) | 英雄成就等级的徽章，PNG。等级超过最高的徽章时，得到的是最高的那个 |
 | [`challenge/{challenge}/level/{level}`](https://cdn.communitydragon.org/latest/challenge/101104/level/gold) | 挑战的徽章，PNG。`{level}` 是 `IRON` 到 `CHALLENGER`，很多挑战没有其中的某些等级 |
@@ -164,7 +166,7 @@ https://cdn.communitydragon.org/{patch}/{link}
 | [`honor/emblem/{honor}/locked`](https://cdn.communitydragon.org/latest/honor/emblem/1/locked) | 未解锁的徽章 |
 | [`honor/emblem/generic`](https://cdn.communitydragon.org/latest/honor/emblem/generic) | 占位图 |
 
-不带 `emblem` 的旧链接（例如 `honor/3`）仍然可用。
+不带 `emblem` 的旧链接（例如 `honor/3`）仍然可用。[`profile-icons`](https://cdn.communitydragon.org/latest/profile-icons?lang=zh_cn) 和 [`wards`](https://cdn.communitydragon.org/latest/wards?lang=zh_cn) 是包含全部 id 和名称的列表。
 
 ## Data Dragon 的地址
 

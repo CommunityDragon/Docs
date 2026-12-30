@@ -178,7 +178,14 @@
      ]
     },
     "input": {
-     "description": "The buttons",
+     "description": "The buttons, such as `down+S1`",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "notation": {
+     "description": "The same as players write it, such as `2S1`",
      "type": [
       "string",
       "null"
@@ -227,6 +234,13 @@
    "properties": {
     "input": {
      "description": "The buttons it shows",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "notation": {
+     "description": "The same as players write it",
      "type": [
       "string",
       "null"

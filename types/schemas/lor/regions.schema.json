@@ -38,6 +38,20 @@
      "description": "`PZ`",
      "type": "string"
     },
+    "deckNumber": {
+     "description": "The number of the region in a deck code: 4 for `PZ`. Regions that have no cards in decks have none",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "deckVersion": {
+     "description": "The first version of deck codes that has the region",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
     "color": {
      "description": "`#e57021`",
      "type": [

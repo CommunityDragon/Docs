@@ -978,6 +978,8 @@ export interface TftChampion {
   sellsFor?: number[];
   /** How many of it all players share. It can be `null`: set 18 has champions with a second form that the shop never offers, such as Elise's spider. Their `id` and `cost` look like those of any other champion, so `copies` is the field to check */
   copies: number | null;
+  /** What a player has to do before the shop offers it. `null` for champions that are there from the start */
+  unlock?: TftChampionUnlock | null;
   /** Its number in the codes of the team planner */
   plannerCode?: number;
   /** `APCaster`, `ADTank`… */
@@ -994,6 +996,72 @@ export interface TftChampion {
   stats: TftChampionStats;
   /** Its ability: `name`, `icon` and the text */
   ability: TftChampionAbility;
+}
+
+/** Champions to unlock. See https://www.communitydragon.org/docs/games/tft-numbers#champions-to-unlock */
+export interface TftChampionUnlock {
+  /** All of it as one text, one line for each condition. True Damage Akali has to be unlocked too, but the files do not say how: these three are `null` for her */
+  description: string | null;
+  /** All of it as one text, one line for each condition. True Damage Akali has to be unlocked too, but the files do not say how: these three are `null` for her */
+  markup: string | null;
+  /** The conditions one by one */
+  conditions: TftChampionUnlockCondition[] | null;
+  /** The level a player must have */
+  level?: number;
+  /** The same fields for Double Up, where it is different there: Janna needs 20 interest, not 25 */
+  doubleUp?: TftChampionUnlockDoubleUp;
+}
+
+/** Champions to unlock. See https://www.communitydragon.org/docs/games/tft-numbers#champions-to-unlock */
+export interface TftChampionUnlockCondition {
+  /** Its own text */
+  description: string;
+  /** Its own text */
+  markup: string;
+  /** The numbers in that text by their names */
+  values: Record<string, number[]>;
+  /** The number the game counts to. It can be another one than in the text: for "2-star Ziggs with 1 item" it is one Ziggs */
+  required: number;
+  /** Keys of what it is about */
+  champions?: string[];
+  /** Keys of what it is about */
+  traits?: string[];
+  /** Keys of what it is about */
+  items?: string[];
+  /** How many stars the champion needs */
+  stars?: number;
+  /** It has to happen before this `stage` and `round` */
+  before?: TftChampionUnlockConditionBefore;
+  /** Keys of champions that lock this one when a player unlocks them first */
+  blockedBy?: string[];
+}
+
+/** It has to happen before this `stage` and `round` */
+export interface TftChampionUnlockConditionBefore {
+  /** It has to happen before this `stage` and `round` */
+  stage: number;
+  /** It has to happen before this `stage` and `round` */
+  round: number;
+}
+
+/** The same fields for Double Up, where it is different there: Janna needs 20 interest, not 25 */
+export interface TftChampionUnlockDoubleUp {
+  /** The text with its numbers. `90/135/200` are the numbers of one, two and three stars */
+  description: string;
+  /** The same with the game's own tags, for colours, and a tag around every number */
+  markup: string;
+  conditions: TftChampionUnlockDoubleUpCondition[];
+}
+
+export interface TftChampionUnlockDoubleUpCondition {
+  /** The text with its numbers. `90/135/200` are the numbers of one, two and three stars */
+  description: string;
+  /** The same with the game's own tags, for colours, and a tag around every number */
+  markup: string;
+  /** Every number by the name the game has for it: a list with one number, or one for each star */
+  values: Record<string, number[]>;
+  required: number;
+  champions: string[];
 }
 
 /** Champions. See https://www.communitydragon.org/docs/games/tft-numbers#champions */
@@ -1759,8 +1827,10 @@ export interface TwoXkoFighterMove {
   name: string;
   /** `normal`, `special`, `super`, `ultimate`, `assist` or `superAssist` */
   kind: "normal" | "special" | "super" | "ultimate" | "assist" | "superAssist" | null;
-  /** The buttons */
+  /** The buttons, such as `down+S1` */
   input: string | null;
+  /** The same as players write it, such as `2S1` */
+  notation?: string | null;
   /** How many bars of the super meter it costs, when the game says so */
   bars: number | null;
   /** Translated */
@@ -1775,6 +1845,8 @@ export interface TwoXkoFighterMove {
 export interface TwoXkoFighterVideo {
   /** The buttons it shows */
   input: string | null;
+  /** The same as players write it */
+  notation?: string | null;
   /** What the makers call it, such as `jS2` */
   label: string;
   /** The `id` of the move, when we know it */
@@ -2227,6 +2299,10 @@ export interface RuneterraRegion {
   name: string;
   /** `PZ` */
   abbreviation: string;
+  /** The number of the region in a deck code: 4 for `PZ`. Regions that have no cards in decks have none */
+  deckNumber?: number | null;
+  /** The first version of deck codes that has the region */
+  deckVersion?: number | null;
   /** `#e57021` */
   color: string | null;
   /** Players see it in the lists of the game */

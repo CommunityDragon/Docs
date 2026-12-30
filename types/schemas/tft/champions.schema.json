@@ -60,6 +60,17 @@
       "null"
      ]
     },
+    "unlock": {
+     "description": "What a player has to do before the shop offers it. `null` for champions that are there from the start",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/TftChampionUnlock"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
     "plannerCode": {
      "description": "Its number in the codes of the team planner",
      "type": "number"
@@ -115,6 +126,201 @@
     "splash",
     "stats",
     "ability"
+   ]
+  },
+  "TftChampionUnlock": {
+   "description": "Champions to unlock. See https://www.communitydragon.org/docs/games/tft-numbers#champions-to-unlock",
+   "type": "object",
+   "properties": {
+    "description": {
+     "description": "All of it as one text, one line for each condition. True Damage Akali has to be unlocked too, but the files do not say how: these three are `null` for her",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "markup": {
+     "description": "All of it as one text, one line for each condition. True Damage Akali has to be unlocked too, but the files do not say how: these three are `null` for her",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "conditions": {
+     "description": "The conditions one by one",
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "$ref": "#/$defs/TftChampionUnlockCondition"
+     }
+    },
+    "level": {
+     "description": "The level a player must have",
+     "type": "integer"
+    },
+    "doubleUp": {
+     "description": "The same fields for Double Up, where it is different there: Janna needs 20 interest, not 25",
+     "$ref": "#/$defs/TftChampionUnlockDoubleUp"
+    }
+   },
+   "required": [
+    "description",
+    "markup",
+    "conditions"
+   ]
+  },
+  "TftChampionUnlockCondition": {
+   "description": "Champions to unlock. See https://www.communitydragon.org/docs/games/tft-numbers#champions-to-unlock",
+   "type": "object",
+   "properties": {
+    "description": {
+     "description": "Its own text",
+     "type": "string"
+    },
+    "markup": {
+     "description": "Its own text",
+     "type": "string"
+    },
+    "values": {
+     "description": "The numbers in that text by their names",
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "required": {
+     "description": "The number the game counts to. It can be another one than in the text: for \"2-star Ziggs with 1 item\" it is one Ziggs",
+     "type": "number"
+    },
+    "champions": {
+     "description": "Keys of what it is about",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "traits": {
+     "description": "Keys of what it is about",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "items": {
+     "description": "Keys of what it is about",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "stars": {
+     "description": "How many stars the champion needs",
+     "type": "number"
+    },
+    "before": {
+     "description": "It has to happen before this `stage` and `round`",
+     "$ref": "#/$defs/TftChampionUnlockConditionBefore"
+    },
+    "blockedBy": {
+     "description": "Keys of champions that lock this one when a player unlocks them first",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "description",
+    "markup",
+    "values",
+    "required"
+   ]
+  },
+  "TftChampionUnlockConditionBefore": {
+   "description": "It has to happen before this `stage` and `round`",
+   "type": "object",
+   "properties": {
+    "stage": {
+     "description": "It has to happen before this `stage` and `round`",
+     "type": "integer"
+    },
+    "round": {
+     "description": "It has to happen before this `stage` and `round`",
+     "type": "number"
+    }
+   },
+   "required": [
+    "stage",
+    "round"
+   ]
+  },
+  "TftChampionUnlockDoubleUp": {
+   "description": "The same fields for Double Up, where it is different there: Janna needs 20 interest, not 25",
+   "type": "object",
+   "properties": {
+    "description": {
+     "description": "The text with its numbers. `90/135/200` are the numbers of one, two and three stars",
+     "type": "string"
+    },
+    "markup": {
+     "description": "The same with the game's own tags, for colours, and a tag around every number",
+     "type": "string"
+    },
+    "conditions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TftChampionUnlockDoubleUpCondition"
+     }
+    }
+   },
+   "required": [
+    "description",
+    "markup",
+    "conditions"
+   ]
+  },
+  "TftChampionUnlockDoubleUpCondition": {
+   "type": "object",
+   "properties": {
+    "description": {
+     "description": "The text with its numbers. `90/135/200` are the numbers of one, two and three stars",
+     "type": "string"
+    },
+    "markup": {
+     "description": "The same with the game's own tags, for colours, and a tag around every number",
+     "type": "string"
+    },
+    "values": {
+     "description": "Every number by the name the game has for it: a list with one number, or one for each star",
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "required": {
+     "type": "number"
+    },
+    "champions": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "description",
+    "markup",
+    "values",
+    "required",
+    "champions"
    ]
   },
   "TftChampionStats": {
