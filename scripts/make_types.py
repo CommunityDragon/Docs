@@ -47,7 +47,7 @@ PREFIX = {"lol": "League", "tft": "Tft", "val": "Valorant", "2xko": "TwoXko", "l
 
 # The lists of each game: cdragon/<kind>/<language>.json
 KINDS = {
-    "lol": "champions items runes augments names maps skins lines icons emotes wards banners trophies "
+    "lol": "champions items runes augments names maps units skins lines icons emotes wards banners trophies "
            "finishers collectibles",
     "tft": "champions traits items augments names sets legends arenas booms portals emotes icons collectibles",
     "val": "agents weapons skins themes cards titles borders sprays buddies flex maps modes "
@@ -131,6 +131,7 @@ NAMES = {
     "LeagueMapVersion.bounds": "LeagueMapBounds",
     "LeagueMapVersion.minimaps": "LeagueMinimap",
     "LeagueMapPlaces.places": "LeagueMapPlace",
+    "LeagueUnit.variants": "LeagueUnitStats",
     "LeagueMapPlace.monsters": "LeagueCampMonster",
     "LeagueMapPlace.spawns": "LeagueMapSpawn",
     "LeagueMapAreas.areas": "LeagueMapGrid",
@@ -226,6 +227,7 @@ MAPS = {"values", "formulas", "modes", "roundIcons", "recordings", "ValorantVoic
         "TextChanges.added", "TextChanges.changed", "TextChanges.removed", "ChangesIndexEntry.changed",
         "ChangesIndexEntry.new", "Translation.names",
         "TranslationAbility.names", "LeagueMapsFile.monsters", "LeagueMap.layers", "LeagueMapPlaces.places",
+        "LeagueUnitsFile.maps", "LeagueUnit.variants",
         "LeagueMapAreas.areas", "LeagueMapAreas.layers", "LeagueMapAreas.overlays", "LeagueMapLayer.key",
         "ValorantUuids.uuids", "TftData.sets", "TftDataItem.effects", "TftDataTraitEffect.variables"}
 

@@ -1,0 +1,307 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lol/units.schema.json",
+ "title": "LeagueUnitsFile",
+ "description": "Every unit of the patch. See https://www.communitydragon.org/docs/league/units",
+ "type": "object",
+ "properties": {
+  "version": {
+   "type": "string"
+  },
+  "units": {
+   "description": "Every unit of the patch",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LeagueUnit"
+   }
+  },
+  "maps": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "units",
+  "maps"
+ ],
+ "$defs": {
+  "LeagueUnit": {
+   "description": "Units. See https://www.communitydragon.org/docs/league/units#units",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The same in every patch. It is also the name of its folder in `game/data/characters/`",
+     "type": "string"
+    },
+    "key": {
+     "description": "The same name in the game's own spelling, `SRU_Gromp`",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated. Units without a text in the game have their `key` in words",
+     "type": "string"
+    },
+    "englishName": {
+     "description": "Only there when it differs from `name`",
+     "type": "string"
+    },
+    "kind": {
+     "description": "`monster`, `minion`, `turret`, `structure`, `plant`, `ward`, `pet`, `champion` (another form of one) or `other`",
+     "type": "string",
+     "enum": [
+      "monster",
+      "minion",
+      "turret",
+      "structure",
+      "plant",
+      "ward",
+      "pet",
+      "champion",
+      "other"
+     ]
+    },
+    "tags": {
+     "description": "The game's own words for it, such as `Monster_Large`",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "maps": {
+     "description": "The maps it is on. Empty when no map lists it",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "mode": {
+     "description": "For a copy that only one mode uses: the mode",
+     "type": "string"
+    },
+    "camps": {
+     "description": "Where it stands",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueUnitCamp"
+     }
+    },
+    "stats": {
+     "description": "Its numbers",
+     "$ref": "#/$defs/LeagueUnitStats"
+    },
+    "variants": {
+     "description": "Other sets of the same numbers, by the game's name for them: `swiftplay` and `urf` are modes, `sr_outer` and `sr_inhibitor` are the turrets of a lane",
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/LeagueUnitStats"
+     }
+    },
+    "square": {
+     "description": "Paths of its portraits in the patch folder",
+     "type": "string"
+    },
+    "circle": {
+     "description": "Paths of its portraits in the patch folder",
+     "type": "string"
+    },
+    "minimapIcon": {
+     "description": "Path of its icon on the minimap",
+     "type": "string"
+    },
+    "model": {
+     "description": "Path of its 3D model",
+     "type": "string"
+    },
+    "localGoldSplitWithLastHitter": {
+     "description": "`true` when the one who kills it also gets a share of the gold for champions nearby",
+     "type": "boolean"
+    },
+    "flags": {
+     "description": "The game's own switches for it, as one number",
+     "type": "number"
+    }
+   },
+   "required": [
+    "id",
+    "key",
+    "name",
+    "kind",
+    "tags",
+    "maps",
+    "stats"
+   ]
+  },
+  "LeagueUnitCamp": {
+   "description": "Camps. See https://www.communitydragon.org/docs/league/units#camps",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The same as in Places on the map",
+     "type": "string"
+    },
+    "map": {
+     "type": "number"
+    },
+    "version": {
+     "description": "Which version of the map",
+     "type": "string"
+    },
+    "position": {
+     "description": "`[x, z]`, as in match data",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "name": {
+     "description": "The game's own names, in English",
+     "type": "string"
+    },
+    "icon": {
+     "description": "The game's own names, in English",
+     "type": "string"
+    },
+    "level": {
+     "description": "The level it starts at",
+     "type": "integer"
+    },
+    "stop": {
+     "description": "Seconds into the match after which it does not come back",
+     "type": "number"
+    }
+   },
+   "required": [
+    "id",
+    "map",
+    "version",
+    "position",
+    "name",
+    "icon"
+   ]
+  },
+  "LeagueUnitStats": {
+   "description": "Stats. See https://www.communitydragon.org/docs/league/units#stats",
+   "type": "object",
+   "properties": {
+    "healthPerLevel": {
+     "type": "number"
+    },
+    "healthRegenPerLevel": {
+     "type": "number"
+    },
+    "attackDamagePerLevel": {
+     "type": "number"
+    },
+    "armorPerLevel": {
+     "type": "number"
+    },
+    "magicResistPerLevel": {
+     "type": "number"
+    },
+    "attackSpeedPerLevel": {
+     "type": "number"
+    },
+    "manaPerLevel": {
+     "type": "number"
+    },
+    "manaRegenPerLevel": {
+     "type": "number"
+    },
+    "health": {
+     "type": "number"
+    },
+    "mana": {
+     "type": "number"
+    },
+    "healthRegen": {
+     "description": "Per second. The game shows five times as much",
+     "type": "number"
+    },
+    "manaRegen": {
+     "description": "Per second. The game shows five times as much",
+     "type": "number"
+    },
+    "attackDamage": {
+     "type": "number"
+    },
+    "armor": {
+     "type": "number"
+    },
+    "magicResist": {
+     "type": "number"
+    },
+    "attackSpeed": {
+     "description": "Attacks per second",
+     "type": "number"
+    },
+    "attackSpeedRatio": {
+     "description": "What bonus attack speed counts from",
+     "type": "number"
+    },
+    "critDamage": {
+     "description": "2 is 200 %",
+     "type": "number"
+    },
+    "attackRange": {
+     "description": "In game units",
+     "type": "number"
+    },
+    "moveSpeed": {
+     "description": "In game units",
+     "type": "number"
+    },
+    "goldGiven": {
+     "description": "For the one who kills it",
+     "type": "number"
+    },
+    "goldGivenNearby": {
+     "description": "Gold for champions nearby, and how near",
+     "type": "number"
+    },
+    "goldRadius": {
+     "description": "Gold for champions nearby, and how near",
+     "type": "number"
+    },
+    "globalGoldGiven": {
+     "description": "For everyone in the team",
+     "type": "number"
+    },
+    "experienceGiven": {
+     "description": "For champions nearby and for everyone in the team",
+     "type": "number"
+    },
+    "globalExperienceGiven": {
+     "description": "For champions nearby and for everyone in the team",
+     "type": "number"
+    },
+    "experienceRadius": {
+     "description": "How near they have to be",
+     "type": "number"
+    },
+    "minionScore": {
+     "description": "What it adds to the creep score",
+     "type": "number"
+    },
+    "gameplayRadius": {
+     "description": "How large it is for abilities, for the mouse and for others in its way, and how far it sees",
+     "type": "number"
+    },
+    "selectionRadius": {
+     "description": "How large it is for abilities, for the mouse and for others in its way, and how far it sees",
+     "type": "number"
+    },
+    "collisionRadius": {
+     "description": "How large it is for abilities, for the mouse and for others in its way, and how far it sees",
+     "type": "number"
+    },
+    "sightRadius": {
+     "description": "How large it is for abilities, for the mouse and for others in its way, and how far it sees",
+     "type": "number"
+    }
+   }
+  }
+ }
+}

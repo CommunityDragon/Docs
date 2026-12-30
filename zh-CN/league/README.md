@@ -37,6 +37,7 @@ order: 30
 | [`v1/queues.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/queues.json)、[`v1/maps.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/maps.json) | 队列和地图 | [队列和地图](queues-and-maps.md) |
 | [`v1/summoner-icons.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/summoner-icons.json) 等 | 图标、表情、守卫皮肤、旗帜 | [其他外观内容](cosmetics.md) |
 | [`game/data/characters/{name}/skins/`](https://raw.communitydragon.cn/latest/game/data/characters/ahri/skins/) | 皮肤的模型、动画和特效 | [模型和特效](effects.md) |
+| [`cdragon/units/zh_cn.json`](https://raw.communitydragon.org/latest/cdragon/units/zh_cn.json) | 野怪、小兵、防御塔和宠物的生命值、攻击力、金币和位置 | [野怪、小兵和防御塔](units.md) |
 | [`cdragon/maps/zh_cn.json`](https://raw.communitydragon.org/latest/cdragon/maps/zh_cn.json) | 小地图图片和边界，以及防御塔、野怪营地和植物的位置 | [地图上的位置](map-places.md) |
 | [`game/data/maps/mapgeometry/`](https://raw.communitydragon.cn/latest/game/data/maps/mapgeometry/) | 3D 地图 | [3D 地图](maps.md) |
 

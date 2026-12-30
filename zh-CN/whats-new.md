@@ -14,6 +14,11 @@ order: 2
 
 - 支持 Brotli 的程序（例如浏览器）[下载 JSON 文件](getting-started/caching.md#减少下载量)时，下载量只有昨天的一半到三分之一。文件内容没有变化。
 
+**英雄联盟**
+
+- [野怪、小兵和防御塔](league/units.md)：地图上除英雄以外所有单位的生命值、攻击力、金币、经验、图片、营地和 3D 模型，8.2 以来的每个版本都有。[explore](https://explore.communitydragon.cn/lol/latest/?view=numbers&show=units) 上还能看到每个版本改了什么。
+- 每个单位都有[短链接](league/units.md#单个单位)，例如 [`/latest/unit/baron/data`](https://cdn.communitydragon.org/latest/unit/baron/data)。
+
 ## 2026 年 12 月 30 日
 
 **AI 助手**

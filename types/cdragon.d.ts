@@ -617,6 +617,126 @@ export interface LeagueMinimap {
   size: number[] | null;
 }
 
+/** Every unit of the patch. See https://www.communitydragon.org/docs/league/units */
+export interface LeagueUnitsFile {
+  version: string;
+  /** Every unit of the patch */
+  units: LeagueUnit[];
+  maps: Record<string, string>;
+}
+
+/** Units. See https://www.communitydragon.org/docs/league/units#units */
+export interface LeagueUnit {
+  /** The same in every patch. It is also the name of its folder in `game/data/characters/` */
+  id: string;
+  /** The same name in the game's own spelling, `SRU_Gromp` */
+  key: string;
+  /** Translated. Units without a text in the game have their `key` in words */
+  name: string;
+  /** Only there when it differs from `name` */
+  englishName?: string;
+  /** `monster`, `minion`, `turret`, `structure`, `plant`, `ward`, `pet`, `champion` (another form of one) or `other` */
+  kind: "monster" | "minion" | "turret" | "structure" | "plant" | "ward" | "pet" | "champion" | "other";
+  /** The game's own words for it, such as `Monster_Large` */
+  tags: string[];
+  /** The maps it is on. Empty when no map lists it */
+  maps: number[];
+  /** For a copy that only one mode uses: the mode */
+  mode?: string;
+  /** Where it stands */
+  camps?: LeagueUnitCamp[];
+  /** Its numbers */
+  stats: LeagueUnitStats;
+  /** Other sets of the same numbers, by the game's name for them: `swiftplay` and `urf` are modes, `sr_outer` and `sr_inhibitor` are the turrets of a lane */
+  variants?: Record<string, LeagueUnitStats>;
+  /** Paths of its portraits in the patch folder */
+  square?: string;
+  /** Paths of its portraits in the patch folder */
+  circle?: string;
+  /** Path of its icon on the minimap */
+  minimapIcon?: string;
+  /** Path of its 3D model */
+  model?: string;
+  /** `true` when the one who kills it also gets a share of the gold for champions nearby */
+  localGoldSplitWithLastHitter?: boolean;
+  /** The game's own switches for it, as one number */
+  flags?: number;
+}
+
+/** Camps. See https://www.communitydragon.org/docs/league/units#camps */
+export interface LeagueUnitCamp {
+  /** The same as in Places on the map */
+  id: string;
+  map: number;
+  /** Which version of the map */
+  version: string;
+  /** `[x, z]`, as in match data */
+  position: number[];
+  /** The game's own names, in English */
+  name: string;
+  /** The game's own names, in English */
+  icon: string;
+  /** The level it starts at */
+  level?: number;
+  /** Seconds into the match after which it does not come back */
+  stop?: number;
+}
+
+/** Stats. See https://www.communitydragon.org/docs/league/units#stats */
+export interface LeagueUnitStats {
+  healthPerLevel?: number;
+  healthRegenPerLevel?: number;
+  attackDamagePerLevel?: number;
+  armorPerLevel?: number;
+  magicResistPerLevel?: number;
+  attackSpeedPerLevel?: number;
+  manaPerLevel?: number;
+  manaRegenPerLevel?: number;
+  health?: number;
+  mana?: number;
+  /** Per second. The game shows five times as much */
+  healthRegen?: number;
+  /** Per second. The game shows five times as much */
+  manaRegen?: number;
+  attackDamage?: number;
+  armor?: number;
+  magicResist?: number;
+  /** Attacks per second */
+  attackSpeed?: number;
+  /** What bonus attack speed counts from */
+  attackSpeedRatio?: number;
+  /** 2 is 200 % */
+  critDamage?: number;
+  /** In game units */
+  attackRange?: number;
+  /** In game units */
+  moveSpeed?: number;
+  /** For the one who kills it */
+  goldGiven?: number;
+  /** Gold for champions nearby, and how near */
+  goldGivenNearby?: number;
+  /** Gold for champions nearby, and how near */
+  goldRadius?: number;
+  /** For everyone in the team */
+  globalGoldGiven?: number;
+  /** For champions nearby and for everyone in the team */
+  experienceGiven?: number;
+  /** For champions nearby and for everyone in the team */
+  globalExperienceGiven?: number;
+  /** How near they have to be */
+  experienceRadius?: number;
+  /** What it adds to the creep score */
+  minionScore?: number;
+  /** How large it is for abilities, for the mouse and for others in its way, and how far it sees */
+  gameplayRadius?: number;
+  /** How large it is for abilities, for the mouse and for others in its way, and how far it sees */
+  selectionRadius?: number;
+  /** How large it is for abilities, for the mouse and for others in its way, and how far it sees */
+  collisionRadius?: number;
+  /** How large it is for abilities, for the mouse and for others in its way, and how far it sees */
+  sightRadius?: number;
+}
+
 /** Skins with their chromas and pictures. See https://www.communitydragon.org/docs/league/collection */
 export interface LeagueSkinsFile {
   /** The patch that the file is from: `16.24`, also in `latest`. In `pbe` it is `pbe` */
