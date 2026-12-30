@@ -10,12 +10,12 @@ Augments are the upgrades of Arena and ARAM: Mayhem. (For TFT's augments, see [T
 
 | File | What it holds |
 | --- | --- |
-| [`v1/cherry-augments.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json) | Every augment of every mode: name, rarity, icon. No descriptions |
 | [`cdragon/augments/{language}.json`](https://raw.communitydragon.org/latest/cdragon/augments/en_us.json) | The augments of Arena **and** Mayhem with finished texts, numbers, rarity and icons. For every patch since `13.14` |
+| [`v1/cherry-augments.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/cherry-augments.json) | Every augment of every mode, also those that are switched off: name, rarity, icon. No descriptions |
 | [`cdragon/arena/{language}.json`](https://raw.communitydragon.org/latest/cdragon/arena/en_us.json) | The Arena augments with description, tooltip and numbers |
 | [`v1/augment-lists.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/augment-lists.json) | Which augments of the shared pool each mode uses |
 
-To put names and icons next to `playerAugment1` and so on from the Riot API, the first file is all you need. To tell people what an augment does, take the second one: [its fields](item-numbers.md#augments).
+Start with the first one. It has everything about an augment, and `playedIn` says which mode has it. [Its fields](item-numbers.md#augments) are described with those of items and runes.
 
 ```js
 const url = "https://raw.communitydragon.org/latest/cdragon/augments/en_us.json";
@@ -25,6 +25,19 @@ const mayhem = augments.filter((augment) => augment.playedIn.includes("KIWI"));
 augments.find((augment) => augment.alias === "Typhoon").description;
 // "Your Attacks fire a bolt at an additional target dealing 20/50% damage and applying On-Hit effects."
 ```
+
+| In the other files | In `cdragon/augments` |
+| --- | --- |
+| `nameTRA` | `name` |
+| `augmentNameId`, `apiName` | `alias` |
+| `rarity`: `kGold`, or 0, 1, 2 and 4 | `rarity`: `silver`, `gold`, `prismatic` or `eventchoice` |
+| `augmentSmallIconPath`, `iconSmall` | `icon`. Put `https://raw.communitydragon.org/latest/` in front |
+| `augmentLargeIconPath`, `iconLarge` | `iconLarge`, the same way |
+| `augment-lists.json` | `playedIn`: `KIWI` for Mayhem, `CHERRY` for Arena |
+| `tooltip` with `dataValues` | `description`, with the numbers in it. `values` has them alone |
+| `@f1@` in a text | The same. `live` lists these numbers, which only a running match knows |
+
+If the `playerAugment1` of a match is not in there, Riot has switched that augment off since. Read the file of the match's own patch, or take the name from `cherry-augments.json`.
 
 ## cherry-augments.json
 
@@ -94,26 +107,11 @@ fill(augments.find((a) => a.apiName === "Typhoon"));
 
 ## ARAM: Mayhem
 
-The code name of Mayhem is "kiwi". [`cdragon/augments`](item-numbers.md#augments) has its augments with everything filled in. For an older patch, start with the pool in `augment-lists.json`: 244 paths at 16.24, each ending in the internal name.
+The code name of Mayhem is "kiwi". Its augments are those with `KIWI` in `playedIn`, 242 at 16.24. The finished files say so since 16.2. In the patches before that, the names, rarity and icons of Mayhem's augments are in `cherry-augments.json`, without the mode.
 
-```js
-const base = "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/";
-const read = async (name) => (await fetch(base + name)).json();
-const [lists, all] = await Promise.all([read("augment-lists.json"), read("cherry-augments.json")]);
+Do not pick them by the `ARAM_` in their name. Many do not have it, and some that have it are not in the mode.
 
-const pool = lists.find((list) => list.modeName === "KIWI").augmentList;
-const names = new Set(pool.map((path) => path.split("/").pop()));
-const mayhem = all.filter((augment) => names.has(augment.augmentNameId));
-```
-
-For the descriptions and numbers you need [`game/maps/modespecificdata/kiwi.bin.json`](https://raw.communitydragon.org/latest/game/maps/modespecificdata/kiwi.bin.json) (about 13 MB, a [bin file](../binfile.md)). Most entries have a path of the pool as key. Five have only a [hashed key](../hashes.md), so compare `AugmentNameId` with the last part of the path instead:
-
-```js
-const kiwi = await (await fetch("https://raw.communitydragon.org/latest/game/maps/modespecificdata/kiwi.bin.json")).json();
-const details = Object.values(kiwi).filter((entry) => names.has(entry.AugmentNameId));
-```
-
-Such an entry has:
+To work with Riot's own data, read [`game/maps/modespecificdata/kiwi.bin.json`](https://raw.communitydragon.org/latest/game/maps/modespecificdata/kiwi.bin.json) (about 13 MB, a [bin file](../binfile.md)). The entries with an `AugmentNameId` are augments:
 
 | Field | Meaning |
 | --- | --- |
@@ -122,5 +120,3 @@ Such an entry has:
 | `RootSpell` | Path of the entry with the numbers, in `mSpell.DataValues` |
 | `rarity` | 1 gold, 2 prismatic, missing for silver |
 | `Enabled` | `false` for the few that are switched off |
-
-Do not pick Mayhem augments by the `ARAM_` in their name. Many do not have it, and some that have it are not in the mode.

@@ -10,6 +10,7 @@ In the files, runes are called perks and rune trees are called styles.
 
 | File | What it holds |
 | --- | --- |
+| [`cdragon/runes/{language}.json`](https://raw.communitydragon.org/latest/cdragon/runes/en_us.json) | The [finished file](item-numbers.md#runes): every rune and stat shard with its tree, row, text and numbers. For every patch since 11.1 |
 | [`v1/perks.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/perks.json) | A list of every rune and every stat shard: name, text, icon |
 | [`v1/perkstyles.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/perkstyles.json) | The five trees, and which rune is in which row |
 
@@ -69,7 +70,21 @@ Every tree has the same seven rows in `slots`:
 
 ## Stat shards
 
-Data Dragon has no shards. Here they are ordinary entries of `perks.json`:
+Data Dragon's `runesReforged.json` has no stat shards. Match data calls them `statPerks`, file names say `statmods`, and in the [finished file](item-numbers.md#runes) they are the entries whose `row` is `shard`:
+
+```js
+const { gameVersion, participants } = match.info; // a match of match-v5
+const patch = gameVersion.split(".").slice(0, 2).join("."); // "16.24"
+const { runes } = await (await fetch(`https://raw.communitydragon.org/${patch}/cdragon/runes/en_us.json`)).json();
+
+runes.filter((rune) => rune.row === "shard").length; // 7 at 16.24
+
+const { offense, flex, defense } = participants[0].perks.statPerks; // 5008, 5008, 5011
+[offense, flex, defense].map((id) => runes.find((rune) => rune.id === id).description);
+// ["+9 Adaptive Force", "+9 Adaptive Force", "+65 Health"]
+```
+
+Take the patch of the match, because the numbers and the choices change. In `perks.json` the shards are ordinary entries:
 
 | Id | Name | Row |
 | --- | --- | --- |
@@ -114,4 +129,4 @@ The lines do not always use the variables in order, so replace by number.
 
 ## The numbers behind a rune
 
-`longDesc` is enough for people. If you need the values themselves, [`cdragon/runes/en_us.json`](item-numbers.md#runes) has them, with what is different in ARAM and other modes. For older patches they are in [`game/perks.cdtb.bin.json`](https://raw.communitydragon.org/latest/game/perks.cdtb.bin.json): find the entry whose `mPerkId` is your id and read `mEffectAmount` in its script data. [Bin files](../binfile.md) explains the format.
+`longDesc` is enough for people. If you need the values themselves, [`cdragon/runes/en_us.json`](item-numbers.md#runes) has them, with what is different in ARAM and other modes. They come from [`game/perks.cdtb.bin.json`](https://raw.communitydragon.org/latest/game/perks.cdtb.bin.json). To read that yourself, find the entry whose `mPerkId` is your id and read `mEffectAmount` in its script data. [Bin files](../binfile.md) explains the format.

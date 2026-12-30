@@ -10,12 +10,12 @@ order: 7
 
 | 文件 | 内容 |
 | --- | --- |
-| [`v1/cherry-augments.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/cherry-augments.json) | 所有模式的全部强化符文：名称、稀有度、图标。没有描述 |
 | [`cdragon/augments/{language}.json`](https://raw.communitydragon.org/latest/cdragon/augments/zh_cn.json) | 斗魂竞技场**和**海克斯大乱斗的强化符文，带数值的完整说明、稀有度和图标。从 `13.14` 起的每个版本都有 |
+| [`v1/cherry-augments.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/cherry-augments.json) | 所有模式的全部强化符文，包括已经关闭的：名称、稀有度、图标。没有描述 |
 | [`cdragon/arena/{language}.json`](https://raw.communitydragon.org/latest/cdragon/arena/zh_cn.json) | 斗魂竞技场的强化符文，带描述和数值 |
 | [`v1/augment-lists.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/augment-lists.json) | 各个模式使用公用强化符文里的哪些 |
 
-如果只是给 Riot API 里的 `playerAugment1` 等字段配上名称和图标，第一个文件就够了。想说明强化符文的效果，请用第二个：[它的字段](item-numbers.md#强化符文)。
+先看第一个文件。强化符文的所有信息都在里面，`playedIn` 写明它属于哪个模式。[它的字段](item-numbers.md#强化符文)和装备、符文写在同一页。
 
 ```js
 const url = "https://raw.communitydragon.org/latest/cdragon/augments/zh_cn.json";
@@ -24,6 +24,19 @@ const { augments } = await (await fetch(url)).json();
 const mayhem = augments.filter((augment) => augment.playedIn.includes("KIWI"));
 augments.find((augment) => augment.alias === "Typhoon").description; // 带数值的说明
 ```
+
+| 其他文件里 | `cdragon/augments` 里 |
+| --- | --- |
+| `nameTRA` | `name` |
+| `augmentNameId`、`apiName` | `alias` |
+| `rarity`：`kGold`，或者 0、1、2、4 | `rarity`：`silver`、`gold`、`prismatic` 或 `eventchoice` |
+| `augmentSmallIconPath`、`iconSmall` | `icon`，在前面加上 `https://raw.communitydragon.org/latest/` |
+| `augmentLargeIconPath`、`iconLarge` | `iconLarge`，用法相同 |
+| `augment-lists.json` | `playedIn`：`KIWI` 是海克斯大乱斗，`CHERRY` 是斗魂竞技场 |
+| 要用 `dataValues` 填写的 `tooltip` | `description`，数值已经填好。单独的数值在 `values` 里 |
+| 文本里的 `@f1@` | 保持原样，并列在 `live` 里：这类数字只有在对局中才有 |
+
+如果对局里的 `playerAugment1` 在这里找不到，说明拳头后来关闭了这个强化符文。请读取对局所在版本的文件，或者从 `cherry-augments.json` 里取名称。
 
 ## cherry-augments.json
 
@@ -93,26 +106,11 @@ fill(augments.find((a) => a.apiName === "Typhoon"));
 
 ## 海克斯大乱斗
 
-海克斯大乱斗的内部代号是“kiwi”。[`cdragon/augments`](item-numbers.md#强化符文) 里有它的强化符文，数值都已经填好。旧版本请从 `augment-lists.json` 里的强化符文池开始：16.24 有 244 个路径，每个路径的最后一段是内部名称。
+海克斯大乱斗的内部代号是“kiwi”。`playedIn` 里有 `KIWI` 的就是它的强化符文，16.24 有 242 个。整理好的文件从 16.2 开始写明这一点。更早的版本里，它们的名称、稀有度和图标在 `cherry-augments.json` 里，但没有写明模式。
 
-```js
-const base = "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/";
-const read = async (name) => (await fetch(base + name)).json();
-const [lists, all] = await Promise.all([read("augment-lists.json"), read("cherry-augments.json")]);
+不要根据名称里的 `ARAM_` 来挑选：很多没有这个前缀，有这个前缀的也不一定在这个模式里。
 
-const pool = lists.find((list) => list.modeName === "KIWI").augmentList;
-const names = new Set(pool.map((path) => path.split("/").pop()));
-const mayhem = all.filter((augment) => names.has(augment.augmentNameId));
-```
-
-描述和数值在 [`game/maps/modespecificdata/kiwi.bin.json`](https://raw.communitydragon.org/latest/game/maps/modespecificdata/kiwi.bin.json) 里（约 13 MB，是 [bin 文件](../binfile.md)）。大多数条目的键就是池子里的路径。有五个条目只有[哈希值](../hashes.md)作为键，所以请用 `AugmentNameId` 和路径的最后一段比较：
-
-```js
-const kiwi = await (await fetch("https://raw.communitydragon.org/latest/game/maps/modespecificdata/kiwi.bin.json")).json();
-const details = Object.values(kiwi).filter((entry) => names.has(entry.AugmentNameId));
-```
-
-这样的条目里有：
+想读取拳头的原始数据，请看 [`game/maps/modespecificdata/kiwi.bin.json`](https://raw.communitydragon.org/latest/game/maps/modespecificdata/kiwi.bin.json)（约 13 MB，是 [bin 文件](../binfile.md)）。有 `AugmentNameId` 的条目就是强化符文：
 
 | 字段 | 含义 |
 | --- | --- |
@@ -121,5 +119,3 @@ const details = Object.values(kiwi).filter((entry) => names.has(entry.AugmentNam
 | `RootSpell` | 数值所在条目的路径，数值在 `mSpell.DataValues` 里 |
 | `rarity` | 1 黄金，2 棱彩，白银没有这个字段 |
 | `Enabled` | 少数被关闭的强化符文为 `false` |
-
-不要根据名称里的 `ARAM_` 来挑选海克斯大乱斗的强化符文：很多没有这个前缀，有这个前缀的也不一定在这个模式里。

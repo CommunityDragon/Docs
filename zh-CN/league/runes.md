@@ -10,6 +10,7 @@ order: 5
 
 | 文件 | 内容 |
 | --- | --- |
+| [`cdragon/runes/{language}.json`](https://raw.communitydragon.org/latest/cdragon/runes/zh_cn.json) | [整理好的文件](item-numbers.md#符文)：每个符文和属性碎片所在的符文系、所在行、说明和数值。从 11.1 起的每个版本都有 |
 | [`v1/perks.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/perks.json) | 所有符文和属性碎片的列表：名称、文本、图标 |
 | [`v1/perkstyles.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/perkstyles.json) | 五个符文系，以及每个符文在哪一行 |
 
@@ -69,7 +70,21 @@ order: 5
 
 ## 属性碎片
 
-Data Dragon 里没有属性碎片。在这里，它们就是 `perks.json` 里的普通条目：
+Data Dragon 的 `runesReforged.json` 里没有属性碎片。对局数据里它们叫 `statPerks`，文件名里写作 `statmods`。在[整理好的文件](item-numbers.md#符文)里，`row` 是 `shard` 的条目就是属性碎片：
+
+```js
+const { gameVersion, participants } = match.info; // match-v5 的一场对局
+const patch = gameVersion.split(".").slice(0, 2).join("."); // "16.24"
+const { runes } = await (await fetch(`https://raw.communitydragon.org/${patch}/cdragon/runes/zh_cn.json`)).json();
+
+runes.filter((rune) => rune.row === "shard").length; // 16.24 有 7 个
+
+const { offense, flex, defense } = participants[0].perks.statPerks; // 5008、5008、5011
+[offense, flex, defense].map((id) => runes.find((rune) => rune.id === id).description);
+// ["+9 适应之力", "+9 适应之力", "+65生命值"]
+```
+
+请读取对局所在版本的文件，因为数值和可选的碎片会变。在 `perks.json` 里，它们就是普通条目：
 
 | id | 名称 | 所在行 |
 | --- | --- | --- |
@@ -114,4 +129,4 @@ function matchLines(rune, selection) {
 
 ## 符文背后的数值
 
-只是给人看的话，`longDesc` 就够了。如果需要数值本身，[`cdragon/runes/zh_cn.json`](item-numbers.md#符文) 里有，还包括极地大乱斗等模式里的不同之处。旧版本的数值在 [`game/perks.cdtb.bin.json`](https://raw.communitydragon.org/latest/game/perks.cdtb.bin.json) 里：找到 `mPerkId` 等于目标 id 的条目，读取它脚本数据里的 `mEffectAmount`。格式说明见 [bin 文件](../binfile.md)。
+只是给人看的话，`longDesc` 就够了。如果需要数值本身，[`cdragon/runes/zh_cn.json`](item-numbers.md#符文) 里有，还包括极地大乱斗等模式里的不同之处。这些数值来自 [`game/perks.cdtb.bin.json`](https://raw.communitydragon.org/latest/game/perks.cdtb.bin.json)。想自己读取时，找到 `mPerkId` 等于目标 id 的条目，读取它脚本数据里的 `mEffectAmount`。格式说明见 [bin 文件](../binfile.md)。
