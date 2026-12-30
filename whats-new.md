@@ -65,6 +65,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 **Teamfight Tactics**
 
+- [Little Legends, arenas, booms, portals, emotes and profile icons](games/tft-collectibles.md) from TFT's own client, with pictures, names in 20 languages and a separate search list.
 - [The names of the sets](games/tft-numbers.md) in every language, in `cdragon/sets/`. `rules.json` has the sign of each kind of round, in `roundIcons`.
 - [What unlocks a champion](games/tft-numbers.md#champions-to-unlock): the 32 of set 19 and the 40 of set 16 say what a player has to do before the shop offers them, in every language.
 

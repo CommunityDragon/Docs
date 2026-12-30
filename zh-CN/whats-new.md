@@ -65,6 +65,7 @@ order: 2
 
 **云顶之弈**
 
+- [小小英雄、棋盘、攻击特效、传送门、表情和头像](games/tft-collectibles.md)来自云顶之弈独立客户端，带有图片和 20 种语言的名称，还有单独的搜索列表。
 - [各赛季的名称](games/tft-numbers.md)，每种语言都有，在 `cdragon/sets/`。`rules.json` 的 `roundIcons` 里有每种回合的图标。
 - [弈子的解锁条件](games/tft-numbers.md#需要解锁的弈子)：第 19 赛季的 32 名和第 16 赛季的 40 名弈子，现在写明了玩家要做到什么，商店里才会出现。所有语言都有。
 

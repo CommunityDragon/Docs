@@ -1,0 +1,118 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/tft/icons.schema.json",
+ "title": "TftIconsFile",
+ "description": "Profile icons. See https://www.communitydragon.org/docs/games/tft-collectibles",
+ "type": "object",
+ "properties": {
+  "version": {
+   "type": "string"
+  },
+  "icons": {
+   "description": "Profile icons",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TftIcon"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "icons"
+ ],
+ "$defs": {
+  "TftIcon": {
+   "type": "object",
+   "properties": {
+    "key": {
+     "description": "Short name for links, the same in every language. Use the kind with it",
+     "type": "string"
+    },
+    "id": {
+     "description": "Riot's `ContentId`, also called `contentId` in League's lists",
+     "type": "string"
+    },
+    "itemId": {
+     "description": "The number within this kind. An icon can have number `0`",
+     "type": "number"
+    },
+    "name": {
+     "description": "The game's text in this language. Missing texts and internal keys give `null`",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "description": {
+     "description": "The game's text in this language. Missing texts and internal keys give `null`",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "rarity": {
+     "description": "The game's word in lowercase, such as `standard`, `legendary`, `mythic`, `prestige` or `exalted`. A catalog entry without a rarity has `standard`",
+     "type": "string"
+    },
+    "stars": {
+     "description": "The level the game gives it. `null` when it gives none",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "tags": {
+     "description": "Features: `key` (the game's word) and `name` (translated)",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TftCollectibleTag"
+     }
+    },
+    "picture": {
+     "description": "Large and small square pictures. When there is only one, both paths lead to it",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "icon": {
+     "description": "Large and small square pictures. When there is only one, both paths lead to it",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "key",
+    "id",
+    "itemId",
+    "name",
+    "description",
+    "rarity",
+    "stars",
+    "tags",
+    "picture",
+    "icon"
+   ]
+  },
+  "TftCollectibleTag": {
+   "description": "Features: `key` (the game's word) and `name` (translated)",
+   "type": "object",
+   "properties": {
+    "key": {
+     "description": "the game's word",
+     "type": "string"
+    },
+    "name": {
+     "description": "translated",
+     "type": "string"
+    }
+   },
+   "required": [
+    "key",
+    "name"
+   ]
+  }
+ }
+}

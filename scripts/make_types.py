@@ -49,7 +49,7 @@ PREFIX = {"lol": "League", "tft": "Tft", "val": "Valorant", "2xko": "TwoXko", "l
 KINDS = {
     "lol": "champions items runes augments names maps skins lines icons emotes wards banners trophies "
            "finishers collectibles",
-    "tft": "champions traits items augments names sets",
+    "tft": "champions traits items augments names sets legends arenas booms portals emotes icons collectibles",
     "val": "agents weapons skins themes cards titles borders sprays buddies flex maps modes "
            "ranks tiers shields currencies names seasons passes bundles events missions ceremonies",
     "2xko": "fighters skins taunts stickers cards titles avatar emotes finishers stages fuses names",
@@ -159,6 +159,8 @@ NAMES = {
     "RuneterraChampion.deck": "RuneterraDeckCard",
     "TwoXkoFile.avatar": "TwoXkoClothes",
     "LeagueCollectiblesFile.names": "LeagueCollectible",
+    "TftCollectiblesFile.names": "TftCollectible",
+    "TftLegend.species": "TftCollectibleGroup",
     "TftData.setData": "TftDataSet",
     "TftData.sets": "TftDataSetByNumber",
     "TftDataSet.champions": "TftDataChampion",
@@ -206,6 +208,8 @@ for _parent in ("League{}.formulas", "League{}Mode.formulas"):
         NAMES[_parent.format(_kind)] = "LeagueFormula"
 for _parent in ("StarPower", "ConstellationNode", "ChampionLevel", "Rune", "EncounterBattle"):
     NAMES[f"Runeterra{_parent}.items"] = "RuneterraItemOnCard"
+for _kind in ("Legend", "Arena", "Boom", "Portal", "Emote", "Icon"):
+    NAMES[f"Tft{_kind}.group"], NAMES[f"Tft{_kind}.tags"] = "TftCollectibleGroup", "TftCollectibleTag"
 for _button in ("Primary", "Secondary"):
     NAMES[f"ValorantWeaponStats{_button}.damage"] = "ValorantWeaponDamage"
     NAMES[f"ValorantWeaponStats{_button}.spread"] = "ValorantWeaponSpread"
@@ -257,6 +261,8 @@ for _kind in ("Taunt", "Sticker", "Card", "Clothes", "Emote", "Finisher", "Stage
     LIKE["TwoXko" + _kind] = "TwoXkoTitle"
 for _kind in ("Board", "Cardback", "Emote", "Icon"):
     LIKE["Runeterra" + _kind] = "RuneterraGuardian"
+for _kind in ("Arena", "Boom", "Portal", "Emote", "Icon"):
+    LIKE["Tft" + _kind] = "TftLegend"
 for _kind in ("Item", "Rune", "Augment"):
     LIKE[f"League{_kind}History"] = "LeagueChampionHistory"
 for _kind in ("Champion", "Item", "Rune"):
@@ -269,7 +275,8 @@ SAME_FIELDS = {"games/valorant-seasons.md": "games/valorant-agents.md"}
 SAME_WORDS = {"TwoXkoName.tier": "TwoXkoSkin.rarity"}
 
 # Lists of words that can grow with any patch, although the page names all there are today.
-OPEN = {"playedIn", "modes", "TftVoiceLine.moment", "ValorantVoiceLine.moment"}
+OPEN = {"playedIn", "modes", "TftVoiceLine.moment", "ValorantVoiceLine.moment"} | {
+    f"Tft{kind}.rarity" for kind in ("Legend", "Arena", "Boom", "Portal", "Emote", "Icon")}
 
 # Numbers that count or name something. The others can get a fraction with any patch,
 # even when they have none today.
@@ -447,7 +454,7 @@ def addresses(live, count):
     for version in spread(with_sets, 2 * count):
         urls.append(f"{RAW}{version}/cdragon/tft/rules.json")
         urls += [f"{RAW}{version}/cdragon/tft/{kind}/{language}.json"
-                 for kind in KINDS["tft"].split() for language in LANGUAGES["tft"]]
+                 for kind in "champions traits items augments names sets".split() for language in LANGUAGES["tft"]]
     # The big file is as old as 9.13. Before 13.13 it lacks so much that the types would only be question marks.
     with_tft = [v["version"] for v in games["lol"]["versions"] if [13, 13] <= number(v["version"])]
     urls += [f"{RAW}{version}/cdragon/tft/en_us.json" for version in spread(with_tft, 2 * count)]
@@ -737,7 +744,7 @@ class Pages:
                     self.common.setdefault(page, {}).setdefault(field, row[-1])
 
     def game(self, page):
-        return {"games/tft-numbers.md": "tft", "games/valorant-agents.md": "val",
+        return {"games/tft-numbers.md": "tft", "games/tft-collectibles.md": "tft", "games/valorant-agents.md": "val",
                 "games/valorant-match-data.md": "val", "games/valorant-seasons.md": "val",
                 "games/valorant-numbers.md": "val",
                 "games/2xko-fighters.md": "2xko", "games/runeterra-cards.md": "lor",
@@ -927,9 +934,10 @@ class Schemas:
 
     def schema_of_empty(self, name, field):
         """A list that no file has anything in. Another type may have the same field filled."""
-        for other, fields in self.model.types.items():
-            shape = fields.get(field)
-            if other[:4] == name[:4] and shape and set(shape.arrays) - {"nothing"}:
+        same_game = [other for other in self.model.types if other[:4] == name[:4]]
+        for other in [LIKE.get(name), *same_game]:
+            shape = self.model.types.get(other, {}).get(field)
+            if shape and set(shape.arrays) - {"nothing"}:
                 return self.schema(next(s for w, s in shape.arrays.items() if w != "nothing"),
                                    other, field, True)
         self.notes.append(f"{name}.{field} is an empty list in every file")

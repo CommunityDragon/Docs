@@ -1365,6 +1365,253 @@ export interface TftSet {
   name: string;
 }
 
+/** Little Legends, Chibis and all other tacticians. Each star level has its own entry. See https://www.communitydragon.org/docs/games/tft-collectibles */
+export interface TftLegendsFile {
+  version: string;
+  /** Little Legends, Chibis and all other tacticians. Each star level has its own entry */
+  legends: TftLegend[];
+}
+
+/** A legend. See https://www.communitydragon.org/docs/games/tft-collectibles#fields */
+export interface TftLegend {
+  /** Short name for links, the same in every language. Use the kind with it */
+  key: string;
+  /** Riot's `ContentId`, also called `contentId` in League's lists */
+  id: string;
+  /** The number within this kind. An icon can have number `0` */
+  itemId: number;
+  /** The game's text in this language. Missing texts and internal keys give `null` */
+  name: string | null;
+  /** The game's text in this language. Missing texts and internal keys give `null` */
+  description: string | null;
+  /** The game's word in lowercase, such as `standard`, `legendary`, `mythic`, `prestige` or `exalted`. A catalog entry without a rarity has `standard` */
+  rarity: string;
+  /** The level the game gives it. `null` when it gives none */
+  stars: number | null;
+  /** The family it belongs to: `key` (short name of the family), `id` (its number) and `name` (its translated name) */
+  species: TftCollectibleGroup | null;
+  /** Features: `key` (the game's word) and `name` (translated) */
+  tags: TftCollectibleTag[];
+  /** Large and small square pictures. When there is only one, both paths lead to it */
+  picture: string | null;
+  /** Large and small square pictures. When there is only one, both paths lead to it */
+  icon: string | null;
+  /** Round picture */
+  circleIcon: string | null;
+  /** Picture on the pass */
+  rewardIcon: string | null;
+  /** Look up this key in `models.json`. It is `null` until the model is available for this build */
+  model: string | null;
+}
+
+/** The family it belongs to: `key` (short name of the family), `id` (its number) and `name` (its translated name) */
+export interface TftCollectibleGroup {
+  /** short name of the family */
+  key: string;
+  /** its number */
+  id: number;
+  /** its translated name */
+  name: string;
+}
+
+/** Features: `key` (the game's word) and `name` (translated) */
+export interface TftCollectibleTag {
+  /** the game's word */
+  key: string;
+  /** translated */
+  name: string;
+}
+
+/** Arenas. See https://www.communitydragon.org/docs/games/tft-collectibles */
+export interface TftArenasFile {
+  version: string;
+  /** Arenas */
+  arenas: TftArena[];
+}
+
+export interface TftArena {
+  /** Short name for links, the same in every language. Use the kind with it */
+  key: string;
+  /** Riot's `ContentId`, also called `contentId` in League's lists */
+  id: string;
+  /** The number within this kind. An icon can have number `0` */
+  itemId: number;
+  /** The game's text in this language. Missing texts and internal keys give `null` */
+  name: string | null;
+  /** The game's text in this language. Missing texts and internal keys give `null` */
+  description: string | null;
+  /** The game's word in lowercase, such as `standard`, `legendary`, `mythic`, `prestige` or `exalted`. A catalog entry without a rarity has `standard` */
+  rarity: string;
+  /** The level the game gives it. `null` when it gives none */
+  stars: number | null;
+  /** Features: `key` (the game's word) and `name` (translated) */
+  tags: TftCollectibleTag[];
+  /** Large and small square pictures. When there is only one, both paths lead to it */
+  picture: string | null;
+  /** Large and small square pictures. When there is only one, both paths lead to it */
+  icon: string | null;
+  /** Picture on the pass */
+  rewardIcon: string | null;
+  /** Look up this key in `models.json`. It is `null` until the model is available for this build */
+  model: string | null;
+  /** The group of an arena, boom or portal, with the same fields as `species`. It is missing or `null` when there is none */
+  group: TftCollectibleGroup;
+}
+
+/** Booms, the effects when a player deals damage. See https://www.communitydragon.org/docs/games/tft-collectibles */
+export interface TftBoomsFile {
+  version: string;
+  /** Booms, the effects when a player deals damage */
+  booms: TftBoom[];
+}
+
+export interface TftBoom {
+  /** Short name for links, the same in every language. Use the kind with it */
+  key: string;
+  /** Riot's `ContentId`, also called `contentId` in League's lists */
+  id: string;
+  /** The number within this kind. An icon can have number `0` */
+  itemId: number;
+  /** The game's text in this language. Missing texts and internal keys give `null` */
+  name: string | null;
+  /** The game's text in this language. Missing texts and internal keys give `null` */
+  description: string | null;
+  /** The game's word in lowercase, such as `standard`, `legendary`, `mythic`, `prestige` or `exalted`. A catalog entry without a rarity has `standard` */
+  rarity: string;
+  /** The level the game gives it. `null` when it gives none */
+  stars: number | null;
+  /** Features: `key` (the game's word) and `name` (translated) */
+  tags: TftCollectibleTag[];
+  /** Large and small square pictures. When there is only one, both paths lead to it */
+  picture: string | null;
+  /** Large and small square pictures. When there is only one, both paths lead to it */
+  icon: string | null;
+  /** Picture on the pass */
+  rewardIcon: string | null;
+  /** Look up this key in `models.json`. It is `null` until the model is available for this build */
+  model: string | null;
+  /** The group of an arena, boom or portal, with the same fields as `species`. It is missing or `null` when there is none */
+  group: TftCollectibleGroup;
+}
+
+/** Portals, the way players travel to another board. See https://www.communitydragon.org/docs/games/tft-collectibles */
+export interface TftPortalsFile {
+  version: string;
+  /** Portals, the way players travel to another board */
+  portals: TftPortal[];
+}
+
+export interface TftPortal {
+  /** Short name for links, the same in every language. Use the kind with it */
+  key: string;
+  /** Riot's `ContentId`, also called `contentId` in League's lists */
+  id: string;
+  /** The number within this kind. An icon can have number `0` */
+  itemId: number;
+  /** The game's text in this language. Missing texts and internal keys give `null` */
+  name: string | null;
+  /** The game's text in this language. Missing texts and internal keys give `null` */
+  description: string | null;
+  /** The game's word in lowercase, such as `standard`, `legendary`, `mythic`, `prestige` or `exalted`. A catalog entry without a rarity has `standard` */
+  rarity: string;
+  /** The level the game gives it. `null` when it gives none */
+  stars: number | null;
+  /** Features: `key` (the game's word) and `name` (translated) */
+  tags: TftCollectibleTag[];
+  /** Large and small square pictures. When there is only one, both paths lead to it */
+  picture: string | null;
+  /** Large and small square pictures. When there is only one, both paths lead to it */
+  icon: string | null;
+  /** Picture on the pass */
+  rewardIcon: string | null;
+  /** The group of an arena, boom or portal, with the same fields as `species`. It is missing or `null` when there is none */
+  group: TftCollectibleGroup;
+}
+
+/** Emotes. See https://www.communitydragon.org/docs/games/tft-collectibles */
+export interface TftEmotesFile {
+  version: string;
+  /** Emotes */
+  emotes: TftEmote[];
+}
+
+export interface TftEmote {
+  /** Short name for links, the same in every language. Use the kind with it */
+  key: string;
+  /** Riot's `ContentId`, also called `contentId` in League's lists */
+  id: string;
+  /** The number within this kind. An icon can have number `0` */
+  itemId: number;
+  /** The game's text in this language. Missing texts and internal keys give `null` */
+  name: string | null;
+  /** The game's text in this language. Missing texts and internal keys give `null` */
+  description: string | null;
+  /** The game's word in lowercase, such as `standard`, `legendary`, `mythic`, `prestige` or `exalted`. A catalog entry without a rarity has `standard` */
+  rarity: string;
+  /** The level the game gives it. `null` when it gives none */
+  stars: number | null;
+  /** Features: `key` (the game's word) and `name` (translated) */
+  tags: TftCollectibleTag[];
+  /** Large and small square pictures. When there is only one, both paths lead to it */
+  picture: string | null;
+  /** Large and small square pictures. When there is only one, both paths lead to it */
+  icon: string | null;
+  /** Picture on the pass */
+  rewardIcon: string | null;
+}
+
+/** Profile icons. See https://www.communitydragon.org/docs/games/tft-collectibles */
+export interface TftIconsFile {
+  version: string;
+  /** Profile icons */
+  icons: TftIcon[];
+}
+
+export interface TftIcon {
+  /** Short name for links, the same in every language. Use the kind with it */
+  key: string;
+  /** Riot's `ContentId`, also called `contentId` in League's lists */
+  id: string;
+  /** The number within this kind. An icon can have number `0` */
+  itemId: number;
+  /** The game's text in this language. Missing texts and internal keys give `null` */
+  name: string | null;
+  /** The game's text in this language. Missing texts and internal keys give `null` */
+  description: string | null;
+  /** The game's word in lowercase, such as `standard`, `legendary`, `mythic`, `prestige` or `exalted`. A catalog entry without a rarity has `standard` */
+  rarity: string;
+  /** The level the game gives it. `null` when it gives none */
+  stars: number | null;
+  /** Features: `key` (the game's word) and `name` (translated) */
+  tags: TftCollectibleTag[];
+  /** Large and small square pictures. When there is only one, both paths lead to it */
+  picture: string | null;
+  /** Large and small square pictures. When there is only one, both paths lead to it */
+  icon: string | null;
+}
+
+/** The names of all six kinds for a search box. See https://www.communitydragon.org/docs/games/tft-collectibles */
+export interface TftCollectiblesFile {
+  version: string;
+  names: TftCollectible[];
+}
+
+/** A name. See https://www.communitydragon.org/docs/games/tft-collectibles#search */
+export interface TftCollectible {
+  /** `legend`, `arena`, `boom`, `portal`, `emote` or `icon` */
+  kind: "legend" | "arena" | "boom" | "portal" | "emote" | "icon";
+  /** Its key in the file of its kind */
+  key: string;
+  /** Translated */
+  name: string;
+  /** The English name, where it is another one */
+  english?: string;
+  /** The level of a legend or boom */
+  stars?: number;
+  /** Path of the small picture */
+  icon: string | null;
+}
+
 /** Agents with their role, portraits and abilities. See https://www.communitydragon.org/docs/games/valorant-agents */
 export interface ValorantAgentsFile {
   /** The version of the game that the file is from */

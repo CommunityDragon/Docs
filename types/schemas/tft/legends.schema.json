@@ -1,0 +1,178 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/tft/legends.schema.json",
+ "title": "TftLegendsFile",
+ "description": "Little Legends, Chibis and all other tacticians. Each star level has its own entry. See https://www.communitydragon.org/docs/games/tft-collectibles",
+ "type": "object",
+ "properties": {
+  "version": {
+   "type": "string"
+  },
+  "legends": {
+   "description": "Little Legends, Chibis and all other tacticians. Each star level has its own entry",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TftLegend"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "legends"
+ ],
+ "$defs": {
+  "TftLegend": {
+   "description": "A legend. See https://www.communitydragon.org/docs/games/tft-collectibles#fields",
+   "type": "object",
+   "properties": {
+    "key": {
+     "description": "Short name for links, the same in every language. Use the kind with it",
+     "type": "string"
+    },
+    "id": {
+     "description": "Riot's `ContentId`, also called `contentId` in League's lists",
+     "type": "string"
+    },
+    "itemId": {
+     "description": "The number within this kind. An icon can have number `0`",
+     "type": "number"
+    },
+    "name": {
+     "description": "The game's text in this language. Missing texts and internal keys give `null`",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "description": {
+     "description": "The game's text in this language. Missing texts and internal keys give `null`",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "rarity": {
+     "description": "The game's word in lowercase, such as `standard`, `legendary`, `mythic`, `prestige` or `exalted`. A catalog entry without a rarity has `standard`",
+     "type": "string"
+    },
+    "stars": {
+     "description": "The level the game gives it. `null` when it gives none",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "species": {
+     "description": "The family it belongs to: `key` (short name of the family), `id` (its number) and `name` (its translated name)",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/TftCollectibleGroup"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "tags": {
+     "description": "Features: `key` (the game's word) and `name` (translated)",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TftCollectibleTag"
+     }
+    },
+    "picture": {
+     "description": "Large and small square pictures. When there is only one, both paths lead to it",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "icon": {
+     "description": "Large and small square pictures. When there is only one, both paths lead to it",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "circleIcon": {
+     "description": "Round picture",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "rewardIcon": {
+     "description": "Picture on the pass",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "model": {
+     "description": "Look up this key in `models.json`. It is `null` until the model is available for this build",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "key",
+    "id",
+    "itemId",
+    "name",
+    "description",
+    "rarity",
+    "stars",
+    "species",
+    "tags",
+    "picture",
+    "icon",
+    "circleIcon",
+    "rewardIcon",
+    "model"
+   ]
+  },
+  "TftCollectibleGroup": {
+   "description": "The family it belongs to: `key` (short name of the family), `id` (its number) and `name` (its translated name)",
+   "type": "object",
+   "properties": {
+    "key": {
+     "description": "short name of the family",
+     "type": "string"
+    },
+    "id": {
+     "description": "its number",
+     "type": "integer"
+    },
+    "name": {
+     "description": "its translated name",
+     "type": "string"
+    }
+   },
+   "required": [
+    "key",
+    "id",
+    "name"
+   ]
+  },
+  "TftCollectibleTag": {
+   "description": "Features: `key` (the game's word) and `name` (translated)",
+   "type": "object",
+   "properties": {
+    "key": {
+     "description": "the game's word",
+     "type": "string"
+    },
+    "name": {
+     "description": "translated",
+     "type": "string"
+    }
+   },
+   "required": [
+    "key",
+    "name"
+   ]
+  }
+ }
+}

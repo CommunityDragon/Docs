@@ -1,0 +1,71 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/tft/collectibles.schema.json",
+ "title": "TftCollectiblesFile",
+ "description": "The names of all six kinds for a search box. See https://www.communitydragon.org/docs/games/tft-collectibles",
+ "type": "object",
+ "properties": {
+  "version": {
+   "type": "string"
+  },
+  "names": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TftCollectible"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "names"
+ ],
+ "$defs": {
+  "TftCollectible": {
+   "description": "A name. See https://www.communitydragon.org/docs/games/tft-collectibles#search",
+   "type": "object",
+   "properties": {
+    "kind": {
+     "description": "`legend`, `arena`, `boom`, `portal`, `emote` or `icon`",
+     "type": "string",
+     "enum": [
+      "legend",
+      "arena",
+      "boom",
+      "portal",
+      "emote",
+      "icon"
+     ]
+    },
+    "key": {
+     "description": "Its key in the file of its kind",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "english": {
+     "description": "The English name, where it is another one",
+     "type": "string"
+    },
+    "stars": {
+     "description": "The level of a legend or boom",
+     "type": "number"
+    },
+    "icon": {
+     "description": "Path of the small picture",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "kind",
+    "key",
+    "name",
+    "icon"
+   ]
+  }
+ }
+}
