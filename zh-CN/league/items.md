@@ -6,7 +6,7 @@ order: 4
 
 # 装备
 
-[`v1/items.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/items.json) 是一个列表，包含所有模式的全部装备，16.24 有 863 件。要名称、价格、合成路线和图标，这个文件就够了。
+[`v1/items.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/items.json) 是一个列表，包含所有模式的全部装备，16.24 有 863 件。要名称、价格、合成路线和图标，这个文件就够了。需要数字形式的属性，或者某个模式的装备，请用 [`cdragon/items/zh_cn.json`](item-numbers.md#装备)。
 
 <!-- check v1/items.json [] -->
 
@@ -20,7 +20,7 @@ order: 4
 | `from` | number[] | 配件的 id，同一个 id 可能出现两次 |
 | `to` | number[] | 可以合成的装备 id |
 | `categories` | string[] | `Health`、`SpellDamage`、`Boots`、`AbilityHaste` 等 |
-| `iconPath` | string | 图标的[资源路径](../getting-started/asset-paths.md) |
+| `iconPath` | string | 图标的[资源路径](../getting-started/asset-paths.md)，在前面加上 `https://raw.communitydragon.org/latest` 就是图片 |
 | `inStore` | boolean | 至少在一个模式里可以购买 |
 | `displayInItemSets` | boolean | 在客户端的装备配置编辑器里可以选 |
 | `active` | boolean | 有主动效果 |
@@ -53,28 +53,26 @@ order: 4
 
 拿到什么 id，就查什么 id，不要去掉前缀：有些副本的名称和短 id 对应的装备并不相同。
 
-想得到某个模式的装备列表，请用 [`cdragon/items/zh_cn.json`](https://raw.communitydragon.org/latest/cdragon/items/zh_cn.json)，按 [`playedIn`](item-numbers.md#装备) 和 `inStore` 过滤。旧版本的答案在地图的 [bin 文件](../binfile.md)里：[`map11.bin.json`](https://raw.communitydragon.org/latest/game/data/maps/shipping/map11/map11.bin.json) 里有条目 `Maps/Shipping/Map11/Modes/CLASSIC`，它的 `itemLists` 指向由 `Items/{id}` 组成的列表。
+想得到某个模式的装备列表，请用 [`cdragon/items/zh_cn.json`](https://raw.communitydragon.org/latest/cdragon/items/zh_cn.json)，按 [`playedIn`](item-numbers.md#装备) 和 `inStore` 过滤：
 
-```python
-import requests
-
-GAME = "https://raw.communitydragon.org/latest/game/data/maps/shipping/"
-
-def items_of(map_file, mode):
-    data = requests.get(GAME + map_file, timeout=60).json()   # 10 到 20 MB，请保存结果
-    lists = data[mode]["itemLists"]
-    return {int(path.split("/")[1]) for key in lists for path in data[key]["mItems"]}
-
-rift = items_of("map11/map11.bin.json", "Maps/Shipping/Map11/Modes/CLASSIC")
-aram = items_of("map12/map12.bin.json", "Maps/Shipping/Map12/Modes/ARAM")
-arena = items_of("map30/map30.bin.json", "Maps/Shipping/Map30/Modes/CHERRY")
+```js
+const { items } = await (await fetch("https://raw.communitydragon.org/latest/cdragon/items/zh_cn.json")).json();
+const arena = items.filter((item) => item.playedIn.includes("CHERRY") && item.inStore);
 ```
+
+13.15 以前的一些版本（例如 13.1）里，`playedIn` 是空的。这时可以看地图的 [bin 文件](../binfile.md)：在 [`map11.bin.json`](https://raw.communitydragon.org/13.1/game/data/maps/shipping/map11/map11.bin.json) 里找到 `mModeName` 是 `CLASSIC` 的条目，它的 `itemLists` 指向装备列表。
 
 ## 装备背后的数值
 
-`items.json` 只在说明文字里有数字，而且有些没有写出来：冷却时间显示成 `(0s)`，三相之力也不说伤害是多少。[`cdragon/items/zh_cn.json`](item-numbers.md) 里全都有，装备属性也是单独的数字。
+[`cdragon/items/zh_cn.json`](item-numbers.md) 里，每件装备的属性都是单独的数字，说明文字里的数值也都齐全：
 
-旧版本，或者想自己计算时，数值在 [`game/items.cdtb.bin.json`](https://raw.communitydragon.org/latest/game/items.cdtb.bin.json)（约 16 MB）里，每件装备的键是 `Items/{id}`：
+```js
+items.find((item) => item.id === 3158).stats; // 明朗之靴：{ abilityHaste: 10, moveSpeed: 45 }
+```
+
+`items.json` 只在说明文字里有数字，而且有些没有写出来：冷却时间显示成 `(0s)`，三相之力也不说伤害是多少。
+
+想自己计算时，数值在 [`game/items.cdtb.bin.json`](https://raw.communitydragon.org/latest/game/items.cdtb.bin.json)（约 16 MB）里，11.1 到 13.14 是 `game/global/items/items.bin.json`。每件装备的键是 `Items/{id}`：
 
 | `Items/3053`（斯特拉克的挑战护手）里的字段 | 含义 | 16.24 的值 |
 | --- | --- | --- |

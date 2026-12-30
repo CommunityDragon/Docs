@@ -10,6 +10,7 @@ order: 2
 | --- | --- |
 | [`v1/champion-summary.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/champion-summary.json) | 每个英雄一个简短条目：id、名称、定位、头像。约 60 KB |
 | [`v1/champions/{id}.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/champions/103.json) | 单个英雄的全部内容：皮肤、技能、语音。`103` 是阿狸 |
+| [`cdragon/champions/zh_cn.json`](https://raw.communitydragon.org/latest/cdragon/champions/zh_cn.json) | [整理好的文件](ability-numbers.md)：基础属性，以及每个技能的伤害、冷却时间和消耗 |
 
 先读列表文件。它的 `id`、`name`、`alias`、`roles` 和头像与单个英雄的文件相同，所以做一个选英雄的界面，只要这一个请求就够了。
 
@@ -18,16 +19,20 @@ order: 2
 
 ## 哪些条目是英雄
 
-16.24 的列表有 262 个条目，其中 173 个是大家熟悉的英雄。保留 id 大于 0 且小于 60000 的条目：
+16.24 的列表有 262 个条目，其中 173 个是大家熟悉的英雄。其余条目的名称和它们重复，所以要先过滤，再按名称查找。保留 id 大于 0 且小于 60000 的条目：
 
 ```js
 const base = "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/";
 const summary = await (await fetch(base + "champion-summary.json")).json();
 const champions = summary.filter((c) => c.id > 0 && c.id < 60000);
+
+"https://raw.communitydragon.org/latest" + champions[0].squarePortraitPath; // 第一个英雄的头像
 ```
 
+[`cdragon/champions/zh_cn.json`](ability-numbers.md) 里只有这 173 个，而且 `name` 就是阿狸。
+
 - id `-1` 是名为“无”的占位条目，它的[图标](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/-1.png)适合用来表示空的禁用位。
-- 从 60001 开始的 id 是“经典召唤师峡谷”模式（内部代号 `jade`）的英雄。它们和普通英雄同名，id 是普通英雄的 id 加 60000：`60103` 也是阿狸。所以不要按名称过滤。
+- 从 60001 开始的 id 是“经典召唤师峡谷”模式（内部代号 `jade`）的英雄。它们和普通英雄同名，id 是普通英雄的 id 加 60000：`60103` 也是阿狸。
 
 ## champion-summary.json
 
@@ -40,7 +45,7 @@ const champions = summary.filter((c) => c.id > 0 && c.id < 60000);
 | `description` | string | 英文里是称号，中文里是英雄的名字 |
 | `alias` | string | 内部名称，所有语言都一样。孙悟空是 `MonkeyKing` |
 | `contentId` | string | 拳头的内部 id |
-| `squarePortraitPath` | string | 方形头像的[资源路径](../getting-started/asset-paths.md) |
+| `squarePortraitPath` | string | 方形头像的[资源路径](../getting-started/asset-paths.md)，在前面加上 `https://raw.communitydragon.org/latest` 就是图片 |
 | `roles` | string[] | 一到两个定位：`assassin` 刺客、`fighter` 战士、`mage` 法师、`marksman` 射手、`support` 辅助、`tank` 坦克 |
 
 ### 用 id、名称还是别名
@@ -74,6 +79,8 @@ const champions = summary.filter((c) => c.id > 0 && c.id < 60000);
 
 ## 技能
 
+这个文件里没有伤害数值和加成。[带数值的技能描述](ability-numbers.md)里有同样的文本，数值都已经填好，冷却时间和消耗也只列出实际有的等级。
+
 `spells` 里的每个条目有下面这些字段。`passive` 只有名称、描述和三个路径。
 
 <!-- check v1/champions/103.json spells[] -->
@@ -93,7 +100,7 @@ const champions = summary.filter((c) => c.id > 0 && c.id < 60000);
 | `coefficients`, `effectAmounts`, `ammo` | object | 旧的数值字段，大多是 0 |
 | `maxLevel` | number | 总是 0 |
 
-普通技能有五级，大多数终极技能有三级，所以六个数里最后几个可以忽略。这个文件里没有伤害数值和加成：[带数值的技能描述](ability-numbers.md)里有同样的文本，数值都已经填好。
+普通技能有五级，大多数终极技能有三级，所以六个数里最后几个可以忽略。
 
 演示视频不在 raw 上。在 `abilityVideoPath` 前面加上 `https://d28xe8vt774jo5.cloudfront.net/` 就能打开：[阿狸的 Q](https://d28xe8vt774jo5.cloudfront.net/champion-abilities/0103/ability_0103_Q1.webm)。这是拳头自己的服务器。
 
@@ -104,7 +111,9 @@ const champions = summary.filter((c) => c.id > 0 && c.id < 60000);
 | 方形头像 | [`global/default/v1/champion-icons/{id}.png`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/103.png) |
 | 选用时的中文语音 | [`global/zh_cn/v1/champion-choose-vo/{id}.ogg`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/champion-choose-vo/103.ogg) |
 | 禁用时的中文语音 | [`global/zh_cn/v1/champion-ban-vo/{id}.ogg`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/champion-ban-vo/103.ogg) |
+| 其他语言的语音 | 在[短链接](../cdn.md#选英雄时的声音)后面加上 `lang`：[选用阿狸的韩语语音](https://cdn.communitydragon.org/latest/champion/ahri/champ-select/sounds/choose?lang=ko_kr)、[禁用阿狸的葡萄牙语语音](https://cdn.communitydragon.org/latest/champion/ahri/champ-select/sounds/ban?lang=pt_br) |
 | 选用时的音效 | [`global/default/v1/champion-sfx-audios/{id}.ogg`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-sfx-audios/103.ogg) |
+| 带站立动画的 3D 模型 | [`cdragon/models/{皮肤 id}.glb`](models.md)，也可以用名称：[`champion/ahri/model`](https://cdn.communitydragon.org/latest/champion/ahri/model) |
 
 > [!NOTE]
 > 原画已经不在 `v1/champion-splashes/` 里了。旧教程还在用这个地址，raw 也会[从新位置找到图片](../getting-started/hosts.md#raw)，但现在每个英雄的文件夹里只剩一个 `metadata.json`。新代码请从 `skins[]` 里读取路径，或者用 [cdn 短链接](../cdn.md)。

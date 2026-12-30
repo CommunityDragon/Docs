@@ -6,7 +6,7 @@ order: 4
 
 # Items
 
-[`v1/items.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/items.json) is a list with every item of every mode, 863 at 16.24. It is enough for names, prices, recipes and icons.
+[`v1/items.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/items.json) is a list with every item of every mode, 863 at 16.24. It is enough for names, prices, recipes and icons. For the stats as numbers and the items of one mode, take [`cdragon/items/en_us.json`](item-numbers.md#items).
 
 <!-- check v1/items.json [] -->
 
@@ -20,7 +20,7 @@ order: 4
 | `from` | number[] | Ids of the parts. The same id can appear twice |
 | `to` | number[] | Ids of the items it builds into |
 | `categories` | string[] | `Health`, `SpellDamage`, `Boots`, `AbilityHaste`… |
-| `iconPath` | string | [Asset path](../getting-started/asset-paths.md) of the icon |
+| `iconPath` | string | [Asset path](../getting-started/asset-paths.md) of the icon: put `https://raw.communitydragon.org/latest` in front of it |
 | `inStore` | boolean | Can be bought in at least one mode |
 | `displayInItemSets` | boolean | Offered in the client's item set editor |
 | `active` | boolean | Has an active effect |
@@ -53,28 +53,26 @@ Modes have their own copies of items, with their own prices and numbers. At 16.2
 
 Always look up the exact id you were given. Do not cut off the prefix: some copies have another name than the item with the short id.
 
-For the items of one mode, use [`cdragon/items/en_us.json`](https://raw.communitydragon.org/latest/cdragon/items/en_us.json) and filter on [`playedIn`](item-numbers.md#items) and `inStore`. For an older patch, look in the map's [bin file](../binfile.md): [`map11.bin.json`](https://raw.communitydragon.org/latest/game/data/maps/shipping/map11/map11.bin.json) has the entry `Maps/Shipping/Map11/Modes/CLASSIC`, whose `itemLists` point to lists of `Items/{id}`.
+For the items of one mode, use [`cdragon/items/en_us.json`](https://raw.communitydragon.org/latest/cdragon/items/en_us.json) and filter on [`playedIn`](item-numbers.md#items) and `inStore`:
 
-```python
-import requests
-
-GAME = "https://raw.communitydragon.org/latest/game/data/maps/shipping/"
-
-def items_of(map_file, mode):
-    data = requests.get(GAME + map_file, timeout=60).json()   # 10 to 20 MB: keep the result
-    lists = data[mode]["itemLists"]
-    return {int(path.split("/")[1]) for key in lists for path in data[key]["mItems"]}
-
-rift = items_of("map11/map11.bin.json", "Maps/Shipping/Map11/Modes/CLASSIC")
-aram = items_of("map12/map12.bin.json", "Maps/Shipping/Map12/Modes/ARAM")
-arena = items_of("map30/map30.bin.json", "Maps/Shipping/Map30/Modes/CHERRY")
+```js
+const { items } = await (await fetch("https://raw.communitydragon.org/latest/cdragon/items/en_us.json")).json();
+const arena = items.filter((item) => item.playedIn.includes("CHERRY") && item.inStore);
 ```
+
+On some patches before 13.15, such as 13.1, `playedIn` is empty. There, the map's [bin file](../binfile.md) has the lists: in [`map11.bin.json`](https://raw.communitydragon.org/13.1/game/data/maps/shipping/map11/map11.bin.json), look for the entry with the `mModeName` `CLASSIC` and follow its `itemLists`.
 
 ## The numbers behind an item
 
-`items.json` has numbers only inside its text, and some are missing there: a cooldown reads `(0s)`, and Trinity Force does not say how much damage it deals. [`cdragon/items/en_us.json`](item-numbers.md) has all of them, and the stats of an item as numbers.
+[`cdragon/items/en_us.json`](item-numbers.md) has the stats of every item as numbers, and its text with nothing missing:
 
-For an older patch, or to work them out yourself, use [`game/items.cdtb.bin.json`](https://raw.communitydragon.org/latest/game/items.cdtb.bin.json) (about 16 MB). Its key for an item is `Items/{id}`:
+```js
+items.find((item) => item.id === 3158).stats; // Ionian Boots of Lucidity: { abilityHaste: 10, moveSpeed: 45 }
+```
+
+In `items.json` the numbers are only inside the text, and some are missing: a cooldown reads `(0s)`, and Trinity Force does not say how much damage it deals.
+
+To work them out yourself, use [`game/items.cdtb.bin.json`](https://raw.communitydragon.org/latest/game/items.cdtb.bin.json) (about 16 MB). From 11.1 to 13.14 it is `game/global/items/items.bin.json`. Its key for an item is `Items/{id}`:
 
 | In `Items/3053` (Sterak's Gage) | Meaning | At 16.24 |
 | --- | --- | --- |
