@@ -10,6 +10,10 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 ## 30 December 2026
 
+**AI assistants**
+
+- [Connect Claude, ChatGPT, Cursor or another assistant](assistants.md) to `https://www.communitydragon.org/mcp`, and it looks up numbers, changes, pictures and files itself.
+
 **League of Legends**
 
 - [Every skin, chroma, monster and pet in 3D](league/models.md) as a `.glb` file with its animations, for every patch since `9.7`. Your page can show one with a few lines of three.js.

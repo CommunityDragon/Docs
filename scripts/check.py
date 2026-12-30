@@ -40,6 +40,8 @@ TYPES = {"number", "string", "boolean", "object", "array", "null",
 
 # Sites that answer scripts with an error although the page works in a browser.
 SKIP = ("https://discord.gg/", "https://kook.vip/")
+# addresses a program sends something to: opening them is refused with 405
+POSTED = ("https://www.communitydragon.org/mcp", "https://www.communitydragon.cn/mcp")
 # Only the start of an address. There is no page at the address itself.
 PREFIXES = {
     "https://explore.communitydragon.org/changes/lol/",
@@ -258,7 +260,7 @@ def check_links():
 
     with ThreadPoolExecutor(AT_ONCE) as pool:
         for (url, page), status in zip(where.items(), pool.map(status_of, where)):
-            if status != 200:
+            if status != (405 if url in POSTED else 200):
                 problem(page, f"{status} {url}")
 
 
