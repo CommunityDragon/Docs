@@ -33,7 +33,7 @@ const items = `${url}plugins/rcp-be-lol-game-data/global/zh_cn/v1/items.json`;
 每隔几分钟或一小时检查一次都可以，数字变了就重新读取文件。
 
 > [!WARNING]
-> 不要自己推算下一个文件夹的名字。`16.24` 之后是 `17.1`，不是 `16.25`；而且文件准备好之后文件夹才会出现，在那之前访问会得到 404。
+> 不要自己推算下一个文件夹的名字。`16.24` 之后是 `17.1`，不是 `16.25`；而且文件准备好之后文件夹才会出现。在那之前，raw 会返回 404，[cdn 短链接](../cdn.md)则会返回 `latest` 的内容。
 
 ## 怎样知道新版本已经准备好
 
@@ -52,7 +52,9 @@ const items = `${url}plugins/rcp-be-lol-game-data/global/zh_cn/v1/items.json`;
 | `name` | string | 游戏的名称 |
 | `latest` | object | 正式服，见下一个表格 |
 | `pbe` | object, null | 测试服，字段和正式服一样。没有测试服的游戏是 `null` |
-| `versions` | object[] | 所有有文件夹的版本，最新的在前：`version`（例如 `16.24`）和 `date`（发布的日期，不知道时是 `null`） |
+| `versions` | object[] | 所有有文件夹的版本，最新的在前：`version`（例如 `16.24`）和 `date`（文件来到这里的日期，不知道时是 `null`） |
+
+英雄联盟从 `9.21` 起，`date` 大多就是版本发布的日期；更早的版本是后来补上的，日期都在 2019 年。
 
 <!-- check https://static.communitydragon.org/versions.json games{}.latest -->
 
@@ -114,6 +116,8 @@ def sort_key(folder):
 最新的那个可能会变。拳头在同一个版本里修复问题时，我们会用新文件重新生成这个文件夹。等下一个版本出来以后，它就不再变化。
 
 浏览器和我们的服务器会把数字文件夹里的文件缓存最长一年，所以修复之后的一段时间里，你可能拿到的还是旧文件。如果一定要最新的构建，请用 `latest`。
+
+所以“没有文件”和“文件是旧的”是两回事。新版本返回 404，说明它还没有准备好：请等到 [`versions.json`](#怎样知道新版本已经准备好) 里出现这个版本；`cdragon/` 里的文件要等到 `finished` 有了时间。文件能打开但内容是旧的，说明拿到的是[缓存的副本](caching.md#文件会缓存多久)。
 
 ## 其他游戏
 

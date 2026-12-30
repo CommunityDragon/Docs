@@ -33,7 +33,7 @@ const items = `${url}plugins/rcp-be-lol-game-data/global/default/v1/items.json`;
 Check again every few minutes or every hour, as you like. When the number changes, load the new files.
 
 > [!WARNING]
-> Do not work out the next folder yourself. After `16.24` comes `17.1` and not `16.25`, and a folder exists only once its files are ready. Until then it gives a 404.
+> Do not work out the next folder yourself. After `16.24` comes `17.1` and not `16.25`, and a folder exists only once its files are ready. Until then it gives a 404 on raw, while the [short links on cdn](../cdn.md) give you `latest`.
 
 ## Know when a new version is ready
 
@@ -52,7 +52,9 @@ Check again every few minutes or every hour, as you like. When the number change
 | `name` | string | The name of the game |
 | `latest` | object | The live game, see the next table |
 | `pbe` | object, null | The test server, with the same fields. `null` for games without one |
-| `versions` | object[] | All versions with a folder, newest first: `version` (such as `16.24`) and `date` (the day it came out, `null` when we do not know it) |
+| `versions` | object[] | All versions with a folder, newest first: `version` (such as `16.24`) and `date` (the day its files came here, `null` when we do not know it) |
+
+For League since `9.21`, `date` is mostly the day the patch came out. The patches before that were added later and have a day in 2019.
 
 <!-- check https://static.communitydragon.org/versions.json games{}.latest -->
 
@@ -114,6 +116,8 @@ They look like `2026-12-28T05:00:03Z done`.
 The newest one can. When Riot fixes something within a patch, the folder is made again with the new files. Once the next patch is out, a folder stays as it is.
 
 Browsers and our own servers keep files of numbered folders for up to a year, so after such a fix you may still get the older copy for a while. If you need to be sure to have the newest build, use `latest`.
+
+So a missing file and an old file are two different things. When a new patch gives a 404, it is not ready: wait until [`versions.json`](#know-when-a-new-version-is-ready) names it, and for the files in `cdragon/` until `finished` has a time. When a file is there and has old contents, it is a [kept copy](caching.md#how-long-files-are-kept).
 
 ## Other games
 
