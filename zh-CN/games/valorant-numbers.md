@@ -15,9 +15,9 @@ order: 2.4
 | 不到 20 米 | 156 | 39 | 33 | 3 |
 | 20 米及以上 | 140 | 35 | 29 | 4 |
 
-在[武器列表](https://explore.communitydragon.cn/val/latest/cdragon/weapons/zh_cn.json)里找到幻影（`carbine`），看它的 `stats.primary.damage`。距离用米表示。在 `from` 不超过目标距离的条目里，取最后一项。`to` 为 `null` 表示这一档没有距离上限。
+在[武器列表](https://static.communitydragon.org/val/latest/cdragon/weapons/zh_cn.json)里找到幻影（`carbine`），看它的 `stats.primary.damage`。距离用米表示。在 `from` 不超过目标距离的条目里，取最后一项。`to` 为 `null` 表示这一档没有距离上限。
 
-把 [rules.json](https://explore.communitydragon.cn/val/latest/cdragon/rules.json) 里的生命值 `health`（100）和重型护甲的护甲值 `amount`（50）相加，除以每枪的伤害，向上取整，就是第几枪会被击败。再减一，就是能扛住的枪数。这里假设每枪都直接命中，没有穿墙，期间也没有回血。
+把 [rules.json](https://static.communitydragon.org/val/latest/cdragon/rules.json) 里的生命值 `health`（100）和重型护甲的护甲值 `amount`（50）相加，除以每枪的伤害，向上取整，就是第几枪会被击败。再减一，就是能扛住的枪数。这里假设每枪都直接命中，没有穿墙，期间也没有回血。
 
 ### JavaScript
 
@@ -60,7 +60,7 @@ for hit in gun["stats"]["primary"]["damage"]:
 
 ## 技能
 
-幽影的烟能持续多久？用完要等多久才能再放？在[英雄列表](https://explore.communitydragon.cn/val/latest/cdragon/agents/zh_cn.json)里找到幽影（`wraith`），再找他的 E 技能。沿用上面 JavaScript 示例里的 `load`。
+幽影的烟能持续多久？用完要等多久才能再放？在[英雄列表](https://static.communitydragon.org/val/latest/cdragon/agents/zh_cn.json)里找到幽影（`wraith`），再找他的 E 技能。沿用上面 JavaScript 示例里的 `load`。
 
 ```js
 const { agents } = await load("agents/zh_cn.json");
@@ -77,7 +77,7 @@ console.log(smoke.cooldown);               // 40
 
 ## 对局规则
 
-所有语言共用一份 [rules.json](https://explore.communitydragon.cn/val/latest/cdragon/rules.json)。例如，`spike.fuse` 是爆能器从部署完成到爆炸的时间，共 45 秒。看 `spike.defuse` 就知道，从头开始拆除要留出 7 秒。
+所有语言共用一份 [rules.json](https://static.communitydragon.org/val/latest/cdragon/rules.json)。例如，`spike.fuse` 是爆能器从部署完成到爆炸的时间，共 45 秒。看 `spike.defuse` 就知道，从头开始拆除要留出 7 秒。
 
 最外层是标准模式的规则。要查其他模式，按 `id` 在 `modes` 里找到它，只替换里面列出的字段。比如爆能快攻（`spikerush`）的 `rounds.time` 是 80 秒，`rounds` 里没提到的字段沿用标准模式的值。
 
@@ -85,7 +85,7 @@ console.log(smoke.cooldown);               // 40
 
 ## 每个版本改了什么
 
-把地址里的 `latest` 换成完整版本号，就能查当时的数值。在 [13.10](https://explore.communitydragon.cn/val/13.10.00.5893614/cdragon/weapons/zh_cn.json)，悍狼的射速是每秒 6.5 发。到了 [13.11](https://explore.communitydragon.cn/val/13.11.00.6022148/cdragon/weapons/zh_cn.json)，射速提高到每秒 7 发，穿透力也从中（`medium`）升到高（`high`）。
+把地址里的 `latest` 换成完整版本号，就能查当时的数值。在 [13.10](https://static.communitydragon.org/val/13.10.00.5893614/cdragon/weapons/zh_cn.json)，悍狼的射速是每秒 6.5 发。到了 [13.11](https://static.communitydragon.org/val/13.11.00.6022148/cdragon/weapons/zh_cn.json)，射速提高到每秒 7 发，穿透力也从中（`medium`）升到高（`high`）。
 
 最早可以查到 `1.07`。旧版本的数值正按从新到旧的顺序补齐。全部补齐后，历史文件会放在 `latest` 里，其他版本没有。
 
