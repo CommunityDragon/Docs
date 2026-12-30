@@ -1,0 +1,36 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/tft/sets.schema.json",
+ "title": "TftSetsFile",
+ "description": "What the sets of the TFT client are called, the newest first: `Prismatic Tour` for `19`. See https://www.communitydragon.org/docs/games/tft-numbers",
+ "type": "object",
+ "properties": {
+  "sets": {
+   "description": "What the sets of the TFT client are called, the newest first: `Prismatic Tour` for `19`",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TftSet"
+   }
+  }
+ },
+ "required": [
+  "sets"
+ ],
+ "$defs": {
+  "TftSet": {
+   "type": "object",
+   "properties": {
+    "set": {
+     "type": "integer"
+    },
+    "name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "set",
+    "name"
+   ]
+  }
+ }
+}

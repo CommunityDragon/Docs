@@ -1354,6 +1354,17 @@ export interface TftName {
   icon: string;
 }
 
+/** What the sets of the TFT client are called, the newest first: `Prismatic Tour` for `19`. See https://www.communitydragon.org/docs/games/tft-numbers */
+export interface TftSetsFile {
+  /** What the sets of the TFT client are called, the newest first: `Prismatic Tour` for `19` */
+  sets: TftSet[];
+}
+
+export interface TftSet {
+  set: number;
+  name: string;
+}
+
 /** Agents with their role, portraits and abilities. See https://www.communitydragon.org/docs/games/valorant-agents */
 export interface ValorantAgentsFile {
   /** The version of the game that the file is from */
@@ -3971,6 +3982,8 @@ export interface TftRules {
   income: TftRulesIncome;
   /** The rounds of each stage */
   stages: TftRulesStage[];
+  /** For each kind of round the path of the sign that the game shows while it runs */
+  roundIcons?: Record<string, string>;
 }
 
 /** The shop, levels and rounds. See https://www.communitydragon.org/docs/games/tft-numbers#the-shop-levels-and-rounds */
@@ -4023,7 +4036,7 @@ export interface TftRulesIncome {
 export interface TftRulesStage {
   /** Counted from 1 */
   stage: number;
-  /** What each round is: `players`, `monsters`, `carousel`, `augment` (choosing one) or `encounter` */
+  /** What each round is: `players`, `monsters`, `carousel`, `augment` (choosing one) or `encounter`. A new set can bring a kind of its own, with the game's word for it */
   rounds: ("players" | "monsters" | "carousel" | "augment" | "encounter")[];
   /** What a lost round costs, on top of the damage for the enemy's champions */
   damage?: number;

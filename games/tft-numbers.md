@@ -24,6 +24,7 @@ For one picture or entry by its name there are [short links](../cdn.md#teamfight
 | [`cdragon/augments/{language}.json`](https://static.communitydragon.org/tft/latest/cdragon/augments/en_us.json) | Augments with their tier |
 | [`cdragon/names/{language}.json`](https://static.communitydragon.org/tft/latest/cdragon/names/en_us.json) | Only the names of all of them, for a search box |
 | [`cdragon/translations/{kind}.json`](https://static.communitydragon.org/tft/latest/cdragon/translations/champions.json) | The names of one kind [in all languages at once](../league/names.md#all-languages-in-one-file) |
+| [`cdragon/sets/{language}.json`](https://static.communitydragon.org/tft/latest/cdragon/sets/en_us.json) | What the sets of the TFT client are called, the newest first: `Prismatic Tour` for `19` |
 | [`cdragon/rules.json`](https://static.communitydragon.org/tft/latest/cdragon/rules.json) | The odds of the shop, copies of a champion, levels, income and rounds. It has no texts, so there is one for all languages |
 
 `latest` is the set people play now, `pbe` the one on the test server, and `19.2` stays as it is. The languages are the 20 that TFT itself has. They are written [as in League](../getting-started/locales.md), but there is no Greek, Romanian or Indonesian, and `zh_sg` is Chinese for Singapore.
@@ -237,6 +238,7 @@ The odds change from set to set: at level 7, champions that cost 3 are in 43% of
 | `costs` | object[] | How many champions there are of each cost, see below |
 | `income` | object | Gold for each round, see below |
 | `stages` | object[] | The rounds of each stage, see below |
+| `roundIcons` | object, optional | For each kind of round the path of the sign that the game shows while it runs |
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json player -->
 
@@ -270,7 +272,7 @@ The odds change from set to set: at level 7, champions that cost 3 are in 43% of
 | Field of a stage | Type | Meaning |
 | --- | --- | --- |
 | `stage` | number | Counted from 1 |
-| `rounds` | string[] | What each round is: `players`, `monsters`, `carousel`, `augment` (choosing one) or `encounter` |
+| `rounds` | string[] | What each round is: `players`, `monsters`, `carousel`, `augment` (choosing one) or `encounter`. A new set can bring a kind of its own, with the game's word for it |
 | `damage` | number, optional | What a lost round costs, on top of the damage for the enemy's champions |
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json income -->
@@ -351,7 +353,8 @@ There are no files of `12.24` and `13.2`, nor of sets 1 to 3 and `18.1` to `18.6
 
 Riot's files of that time say less, so some things are different:
 
-- `rules.json` has no `player`, no `experience`, `sellsFor` or `damage`, and no `rounds` in `income`. It starts with `10.22`.
+- There is no `sets`.
+- `rules.json` has no `player`, no `experience`, `sellsFor`, `damage` or `roundIcons`, and no `rounds` in `income`. It starts with `10.22`.
 - Set 16 (`15.24` to `16.7`) has 40 champions with an `unlock`. In `16.8` to `16.15` only Zed has one: an augment brings him, so his `unlock` has a `stage` and a `round` and the condition has the key of the `augment`.
 - `copies` starts with `11.4`. For sets 15 and 16 look at each champion: not all of one cost had as many.
 - There is no `price` and no `plannerCode`.

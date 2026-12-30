@@ -24,6 +24,7 @@ order: 1.5
 | [`cdragon/augments/{语言}.json`](https://static.communitydragon.org/tft/latest/cdragon/augments/zh_cn.json) | 强化符文，带等级 |
 | [`cdragon/names/{语言}.json`](https://static.communitydragon.org/tft/latest/cdragon/names/zh_cn.json) | 只有以上所有内容的名称，适合搜索框 |
 | [`cdragon/translations/{类别}.json`](https://static.communitydragon.org/tft/latest/cdragon/translations/champions.json) | 某一类的名称，[所有语言在一个文件里](../league/names.md#所有语言在一个文件里) |
+| [`cdragon/sets/{语言}.json`](https://static.communitydragon.org/tft/latest/cdragon/sets/zh_cn.json) | 云顶之弈客户端里各赛季的名称，最新的在最前面：`19` 是 `棱彩音乐盛典` |
 | [`cdragon/rules.json`](https://static.communitydragon.org/tft/latest/cdragon/rules.json) | 商店概率、卡池数量、等级、金币收入和回合。里面没有文字，所以所有语言共用一个文件 |
 
 `latest` 是正式服当前的赛季，`pbe` 是测试服的赛季，`19.2` 这样的版本不会再变。语言是云顶之弈自带的 20 种，写法[和英雄联盟一样](../getting-started/locales.md)，但没有希腊语、罗马尼亚语和印尼语，另有新加坡中文 `zh_sg`。
@@ -236,6 +237,7 @@ rules.stages[2 - 1].rounds[3]; // "carousel"，即 2-4 回合
 | `costs` | object[] | 每个费用的弈子有多少张，见下文 |
 | `income` | object | 每回合的金币，见下文 |
 | `stages` | object[] | 每个阶段的回合，见下文 |
+| `roundIcons` | object, optional | 每种回合进行时游戏里显示的图标的路径 |
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json player -->
 
@@ -269,7 +271,7 @@ rules.stages[2 - 1].rounds[3]; // "carousel"，即 2-4 回合
 | 每个阶段的字段 | 类型 | 含义 |
 | --- | --- | --- |
 | `stage` | number | 从 1 开始 |
-| `rounds` | string[] | 每个回合是什么：`players`（玩家对战）、`monsters`（野怪）、`carousel`（选秀）、`augment`（选择强化符文）或 `encounter`（奇遇） |
+| `rounds` | string[] | 每个回合是什么：`players`（玩家对战）、`monsters`（野怪）、`carousel`（选秀）、`augment`（选择强化符文）或 `encounter`（奇遇）。新赛季可能带来新的回合，这时用的是游戏自己的叫法 |
 | `damage` | number, optional | 战败时的基础伤害，对方存活弈子造成的伤害另算 |
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/rules.json income -->
@@ -350,7 +352,8 @@ https://raw.communitydragon.org/12.4/cdragon/tft/champions/zh_cn.json
 
 拳头当时的文件内容较少，所以有些地方不同：
 
-- `rules.json` 没有 `player`、`experience`、`sellsFor` 和 `damage`，`income` 里没有 `rounds`。从 `10.22` 开始才有这个文件。
+- 没有 `sets`。
+- `rules.json` 没有 `player`、`experience`、`sellsFor`、`damage` 和 `roundIcons`，`income` 里没有 `rounds`。从 `10.22` 开始才有这个文件。
 - 第 16 赛季（`15.24` 至 `16.7`）有 40 名弈子带 `unlock`。`16.8` 至 `16.15` 只有劫：他由一个强化符文带来，所以他的 `unlock` 有 `stage` 和 `round`，条件里有这个强化符文的 `key`，字段名是 `augment`。
 - `copies` 从 `11.4` 开始才有。第 15 和 16 赛季请看每名弈子自己的数值，因为同一费用的弈子张数不完全相同。
 - 没有 `price` 和 `plannerCode`。

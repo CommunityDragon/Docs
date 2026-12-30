@@ -49,7 +49,7 @@ PREFIX = {"lol": "League", "tft": "Tft", "val": "Valorant", "2xko": "TwoXko", "l
 KINDS = {
     "lol": "champions items runes augments names maps skins lines icons emotes wards banners trophies "
            "finishers collectibles",
-    "tft": "champions traits items augments names",
+    "tft": "champions traits items augments names sets",
     "val": "agents weapons skins themes cards titles borders sprays buddies flex maps modes "
            "ranks tiers shields currencies names seasons passes bundles events missions ceremonies",
     "2xko": "fighters skins taunts stickers cards titles avatar emotes finishers stages fuses names",
@@ -227,9 +227,10 @@ NAMES["PictureKinds.pictures"], NAMES["Pictures.pictures"] = "PictureKind", "Pic
 NAMES["GameVersions.latest"] = NAMES["GameVersions.pbe"] = "GameVersion"
 
 # Objects whose keys are names, ids or languages.
-MAPS = {"values", "formulas", "modes", "recordings", "ValorantVoiceLine.text", "ValorantSoundsIndex.commands",
-        "Texts.entries", "ChangesWords.names", "ChangesWords.texts", "TextChanges.added", "TextChanges.changed",
-        "TextChanges.removed", "ChangesIndexEntry.changed", "ChangesIndexEntry.new", "Translation.names",
+MAPS = {"values", "formulas", "modes", "roundIcons", "recordings", "ValorantVoiceLine.text",
+        "ValorantSoundsIndex.commands", "Texts.entries", "ChangesWords.names", "ChangesWords.texts",
+        "TextChanges.added", "TextChanges.changed", "TextChanges.removed", "ChangesIndexEntry.changed",
+        "ChangesIndexEntry.new", "Translation.names",
         "TranslationAbility.names", "LeagueMapsFile.monsters", "LeagueMap.layers", "LeagueMapPlaces.places",
         "LeagueMapAreas.areas", "LeagueMapAreas.layers", "LeagueMapAreas.overlays", "LeagueMapLayer.key",
         "ValorantUuids.uuids", "TftData.sets", "TftDataItem.effects", "TftDataTraitEffect.variables"}

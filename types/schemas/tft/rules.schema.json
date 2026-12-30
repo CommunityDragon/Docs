@@ -37,6 +37,13 @@
    "items": {
     "$ref": "#/$defs/TftRulesStage"
    }
+  },
+  "roundIcons": {
+   "description": "For each kind of round the path of the sign that the game shows while it runs",
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
   }
  },
  "required": [
@@ -178,7 +185,7 @@
      "type": "integer"
     },
     "rounds": {
-     "description": "What each round is: `players`, `monsters`, `carousel`, `augment` (choosing one) or `encounter`",
+     "description": "What each round is: `players`, `monsters`, `carousel`, `augment` (choosing one) or `encounter`. A new set can bring a kind of its own, with the game's word for it",
      "type": "array",
      "items": {
       "type": "string",
