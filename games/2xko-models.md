@@ -83,6 +83,8 @@ For one model you do not need the list: cdn has [short links](../cdn.md#2xko) su
 
 All 16 stages are there too, in a list of their own: [`maps.json`](https://static.communitydragon.org/2xko/latest/cdragon/models/maps.json). Their files are next to it: [`tav_tavern.glb`](https://static.communitydragon.org/2xko/latest/cdragon/models/tav_tavern.glb).
 
+On explore you can [look round a stage or walk into it](https://explore.communitydragon.org/2xko/latest/?view=map&map=tav_tavern). An address with `&map=` and a `key` of the list opens one stage.
+
 ```js
 const folder = "https://static.communitydragon.org/2xko/latest/cdragon/models/";
 const { models } = await (await fetch(folder + "maps.json")).json();

@@ -34,11 +34,12 @@ order: 2
 - [全部武器皮肤、近战武器、挂饰和英雄的 3D 模型](games/valorant-models.md)，`.glb` 文件，一个皮肤的全部炫彩都在同一个文件里。cdn 上有对应的[短链接](cdn.md#无畏契约)，例如 [`skin/prime-vandal/model`](https://cdn.communitydragon.org/val/latest/skin/prime-vandal/model)。
 - 在 explore 上[查看全部模型](https://explore.communitydragon.cn/val/latest/?view=models)：可以旋转模型、切换炫彩并保存文件。[2XKO](https://explore.communitydragon.cn/2xko/latest/?view=models) 也有同样的页面。
 - [全部 27 张地图的 3D 模型](games/valorant-models.md#地图)：`.glb` 文件，单位是米，带有每个报点的位置。[短链接](cdn.md#无畏契约)是 [`map/ascent/model`](https://cdn.communitydragon.org/val/latest/map/ascent/model)。
+- 在 explore 上[走进这些地图](https://explore.communitydragon.cn/val/latest/?view=map&map=ascent)：从空中俯瞰地图，跳到某个报点，以玩家的视角环顾四周。复制出来的地址会显示同一个位置。
 
 **2XKO**
 
 - [每个角色和皮肤的 3D 模型](games/2xko-models.md)：`.glb` 文件，包含所有炫彩和十二个动画，还有苦无、手里剑等角色使用的东西。cdn 也有[短链接](cdn.md#2xko)，例如 [`skin/arcade-ahri/model`](https://cdn.communitydragon.org/2xko/latest/skin/arcade-ahri/model)。
-- [全部 16 个场景的 3D 模型](games/2xko-models.md#场景)：`.glb` 文件，带有对战时的视角。短链接是 [`stage/the-stage/model`](https://cdn.communitydragon.org/2xko/latest/stage/the-stage/model)。
+- [全部 16 个场景的 3D 模型](games/2xko-models.md#场景)：`.glb` 文件，带有对战时的视角。短链接是 [`stage/the-stage/model`](https://cdn.communitydragon.org/2xko/latest/stage/the-stage/model)。在 explore 上可以[环视这些场景](https://explore.communitydragon.cn/2xko/latest/?view=map)。
 
 **符文大地传说**
 

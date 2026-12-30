@@ -34,11 +34,12 @@ This page is about our own files and addresses. For what a patch changed in the 
 - [Every weapon skin, knife, gun buddy and agent in 3D](games/valorant-models.md) as a `.glb` file, with all colours of a skin in one file. cdn has [short links](cdn.md#valorant) for them, such as [`skin/prime-vandal/model`](https://cdn.communitydragon.org/val/latest/skin/prime-vandal/model).
 - [All of them to look at](https://explore.communitydragon.org/val/latest/?view=models) on explore: turn a model, change its colour and save the file. [2XKO](https://explore.communitydragon.org/2xko/latest/?view=models) has the same page.
 - [All 27 maps in 3D](games/valorant-models.md#maps) as `.glb` files, in metres, with the place of every callout. The [short link](cdn.md#valorant) is [`map/ascent/model`](https://cdn.communitydragon.org/val/latest/map/ascent/model).
+- [Walk through them](https://explore.communitydragon.org/val/latest/?view=map&map=ascent) on explore: look at a map from above, jump to a callout and look around at the height of a player. A copied address shows the same spot.
 
 **2XKO**
 
 - [Every fighter and skin in 3D](games/2xko-models.md) as a `.glb` file, with all colours and twelve animations, and the kunai, shuriken and other things they use. cdn has [short links](cdn.md#2xko) for them, such as [`skin/arcade-ahri/model`](https://cdn.communitydragon.org/2xko/latest/skin/arcade-ahri/model).
-- [All 16 stages in 3D](games/2xko-models.md#stages) as `.glb` files, with the camera of a fight. The short link is [`stage/the-stage/model`](https://cdn.communitydragon.org/2xko/latest/stage/the-stage/model).
+- [All 16 stages in 3D](games/2xko-models.md#stages) as `.glb` files, with the camera of a fight. The short link is [`stage/the-stage/model`](https://cdn.communitydragon.org/2xko/latest/stage/the-stage/model). [Look round them](https://explore.communitydragon.org/2xko/latest/?view=map) on explore.
 
 **Legends of Runeterra**
 

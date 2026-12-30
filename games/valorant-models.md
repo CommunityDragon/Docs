@@ -76,6 +76,8 @@ A skin that gets another shape when you upgrade it has a model for each shape: `
 
 All 27 maps are there too: the standard ones, those of Team Deathmatch and Skirmish, The Range and Basic Training. They have a list of their own, [`maps.json`](https://static.communitydragon.org/val/latest/cdragon/models/maps.json), and their files are next to it: [`ascent.glb`](https://static.communitydragon.org/val/latest/cdragon/models/ascent.glb).
 
+On explore you can [fly over a map or walk through it](https://explore.communitydragon.org/val/latest/?view=map&map=ascent), from callout to callout. An address with `&map=` and a `key` of the list opens one map, and a copied address shows the same spot.
+
 ```js
 const folder = "https://static.communitydragon.org/val/latest/cdragon/models/";
 const { models } = await (await fetch(folder + "maps.json")).json();
