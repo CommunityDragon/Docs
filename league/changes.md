@@ -220,7 +220,7 @@ For all patches of one champion or item, put the language and the name of its hi
 | `- path` | Gone |
 | `> old path`, a tab, `new path` | The same file under another name |
 
-Paths are below the folder of the patch on [raw](https://raw.communitydragon.org/16.24/). A list can have more than 50,000 lines. For all files of a folder in one zip, see [Bulk downloads](../getting-started/bulk-downloads.md#download-one-folder). This prints the new splash art of a patch:
+Paths are below the folder of the patch on [raw](https://raw.communitydragon.org/16.24/). A list can have more than 50,000 lines. [`pbe.files.txt`](https://explore.communitydragon.org/changes/lol/pbe.files.txt) compares the test server with the live game in the same way, so its `~` lines show what the next patch may change. For all files of a folder in one zip, see [Bulk downloads](../getting-started/bulk-downloads.md#download-one-folder). This prints the new splash art of a patch:
 
 ```python
 import urllib.request

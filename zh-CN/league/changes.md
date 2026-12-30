@@ -222,7 +222,7 @@ for (const [key, { from, to }] of Object.entries(texts)) {
 | `- 路径` | 已删除 |
 | `> 旧路径`、制表符、`新路径` | 同一个文件换了名称 |
 
-路径从 [raw](https://raw.communitydragon.cn/16.24/) 上该版本的文件夹算起。一个列表可能超过 50,000 行。想把一个文件夹打包成 zip 下载，见[批量下载](../getting-started/bulk-downloads.md#下载一个文件夹)。下面的例子列出一个版本的新原画：
+路径从 [raw](https://raw.communitydragon.cn/16.24/) 上该版本的文件夹算起。一个列表可能超过 50,000 行。[`pbe.files.txt`](https://explore.communitydragon.org/changes/lol/pbe.files.txt) 用同样的方式把测试服与正式服对比，所以其中的 `~` 行就是下个版本可能改动的文件。想把一个文件夹打包成 zip 下载，见[批量下载](../getting-started/bulk-downloads.md#下载一个文件夹)。下面的例子列出一个版本的新原画：
 
 ```python
 import urllib.request

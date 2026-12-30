@@ -17,6 +17,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 **Search**
 
 - [Search inside the files](getting-started/bulk-downloads.md#search-inside-files) of VALORANT, 2XKO and Legends of Runeterra too, on explore and from a program. Our finished files of every game are in it.
+- Folder pages and [their lists as JSON](getting-started/bulk-downloads.md) open in well under a second for old patches too. Some took over ten.
 
 **League of Legends**
 
@@ -24,6 +25,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 - Short links for them on cdn: [`/latest/champion/ahri/model`](https://cdn.communitydragon.org/latest/champion/ahri/model), with `/skin/15` for a skin or chroma.
 - [Every map in 3D](league/maps.md) as a `.glb` file: Summoner's Rift as each dragon leaves it, the Howling Abyss, Arena and 160 boards of Teamfight Tactics.
 - [Names](league/names.md) of patches before `13.18` have their items too, and [every item](league/item-numbers.md#items) of these patches says which modes had it, in `playedIn`.
+- [The list of files](league/changes.md#the-list-of-files) of the test server now has the files that are different from the live game too, not only new and removed ones.
 - [Cast times, channels and missiles](league/ability-numbers.md#cast-times-and-missiles) of every ability: how long it takes, how fast it flies and how wide it is. Also the windup and missile speed of basic attacks. On [a champion's page on explore](https://explore.communitydragon.org/lol/latest/?view=numbers&champion=ahri) too.
 - [Lanes](league/ability-numbers.md#lanes), damage type, difficulty, strengths and first patch of every champion, and [a short list](https://raw.communitydragon.org/latest/cdragon/champions/summary/en_us.json) of all champions without their abilities.
 - [Items that do not go together](league/item-numbers.md#items-that-do-not-go-together), sell prices, and whether an item is boots, a consumable or a trinket.
@@ -40,12 +42,16 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 - [Every fighter and skin in 3D](games/2xko-models.md) as a `.glb` file, with all colours and twelve animations, and the kunai, shuriken and other things they use. cdn has [short links](cdn.md#2xko) for them, such as [`skin/arcade-ahri/model`](https://cdn.communitydragon.org/2xko/latest/skin/arcade-ahri/model).
 - [All 16 stages in 3D](games/2xko-models.md#stages) as `.glb` files, with the camera of a fight. The short link is [`stage/the-stage/model`](https://cdn.communitydragon.org/2xko/latest/stage/the-stage/model). [Look round them](https://explore.communitydragon.org/2xko/latest/?view=map) on explore.
+- [Moves](games/2xko-fighters.md#moves): 341 of 401 have their buttons and their video now, before it was 124. `notation` has the buttons the way players write them, such as `2S1` and `j.S2`.
 
 **Legends of Runeterra**
 
 - [Guardians, boards, card backs, emotes and icons](games/runeterra-collectibles.md) with names in 16 languages, prices, release dates and pictures. The [zips of pictures](getting-started/bulk-downloads.md#download-all-pictures-of-one-kind) have them too, and cdn has [short links](cdn.md#guardians-boards-and-more): [`guardian/gloomtooth`](https://cdn.communitydragon.org/lor/latest/guardian/gloomtooth).
 - [All of them to look at](https://explore.communitydragon.org/lor/latest/?view=cards&show=collection) on explore, with a page for each: its picture in full, what it costs, when it came out and what else is in its collection.
 - [Guardians and boards in 3D](games/runeterra-models.md) as `.glb` files, guardians with all their animations. [Look at them](https://explore.communitydragon.org/lor/latest/?view=models) on explore. cdn has [short links](cdn.md#guardians-boards-and-more), such as [`guardian/gloomtooth/model`](https://cdn.communitydragon.org/lor/latest/guardian/gloomtooth/model).
+
+- Coming from Data Dragon: which field is which for [cards](games/runeterra-cards.md#riots-own-files), and for [Teamfight Tactics](games/tft-numbers.md#coming-from-data-dragon) too.
+- [Regions](games/runeterra-cards.md#regions-sets-and-words) have their number in a deck code, in `deckNumber`. Cards that Riot only tests with no longer count as `isCollectible`.
 
 **For all games**
 

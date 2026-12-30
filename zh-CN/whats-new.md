@@ -17,6 +17,7 @@ order: 2
 **搜索**
 
 - 现在也可以[搜索文件内容](getting-started/bulk-downloads.md#搜索文件内容)：无畏契约、2XKO 和符文大地传说，在 explore 上或用程序都行。每款游戏整理好的文件也在其中。
+- 旧版本的文件夹页面及其 [JSON 列表](getting-started/bulk-downloads.md)现在不到一秒就能打开，以前有的要等十多秒。
 
 **英雄联盟**
 
@@ -24,6 +25,7 @@ order: 2
 - cdn 上也有短链接：[`/latest/champion/ahri/model`](https://cdn.communitydragon.org/latest/champion/ahri/model)，在后面加 `/skin/15` 就是对应的皮肤或炫彩。
 - [每张地图的 3D 模型](league/maps.md)，也是 `.glb` 文件：被各种元素龙改变后的召唤师峡谷、嚎哭深渊、斗魂竞技场，还有 160 个云顶之弈棋盘。
 - `13.18` 之前的版本，[名称文件](league/names.md)里现在也有装备了，[每件装备](league/item-numbers.md#装备)的 `playedIn` 也写明了它出现在哪些模式里。
+- 测试服的[文件列表](league/changes.md#文件列表)现在也包含与正式服内容不同的文件，不再只有新增和删除的文件。
 - 每个技能的[施法时间、引导时间和弹道](league/ability-numbers.md#施法时间和弹道)：要多久、飞多快、有多宽，还有普通攻击的前摇和弹道速度。[explore 的英雄页面](https://explore.communitydragon.cn/lol/latest/?view=numbers&champion=ahri)上也能看到。
 - 每个英雄的[分路](league/ability-numbers.md#分路)、伤害类型、难度、长处和推出版本，以及[不含技能的英雄简表](https://raw.communitydragon.org/latest/cdragon/champions/summary/zh_cn.json)。
 - [不能同时拥有的装备](league/item-numbers.md#不能同时拥有的装备)、出售价格，以及装备是不是鞋子、消耗品或饰品。
@@ -40,12 +42,16 @@ order: 2
 
 - [每个角色和皮肤的 3D 模型](games/2xko-models.md)：`.glb` 文件，包含所有炫彩和十二个动画，还有苦无、手里剑等角色使用的东西。cdn 也有[短链接](cdn.md#2xko)，例如 [`skin/arcade-ahri/model`](https://cdn.communitydragon.org/2xko/latest/skin/arcade-ahri/model)。
 - [全部 16 个场景的 3D 模型](games/2xko-models.md#场景)：`.glb` 文件，带有对战时的视角。短链接是 [`stage/the-stage/model`](https://cdn.communitydragon.org/2xko/latest/stage/the-stage/model)。在 explore 上可以[环视这些场景](https://explore.communitydragon.cn/2xko/latest/?view=map)。
+- [招式](games/2xko-fighters.md#招式)：401 个招式中现在有 341 个带按键和视频，以前只有 124 个。`notation` 是玩家写法的按键，例如 `2S1` 和 `j.S2`。
 
 **符文大地传说**
 
 - [宠物、牌桌、卡背、表情和头像](games/runeterra-collectibles.md)：16 种语言的名称、价格、推出日期和图片。[图片压缩包](getting-started/bulk-downloads.md#下载一类图片)里也有，cdn 上还有[短链接](cdn.md#宠物牌桌和其他收藏品)：[`guardian/gloomtooth`](https://cdn.communitydragon.org/lor/latest/guardian/gloomtooth)。
 - 在 explore 上[查看全部收藏品](https://explore.communitydragon.cn/lor/latest/?view=cards&show=collection)，每一个都有自己的页面：完整图片、价格、推出日期和同系列的其他收藏品。
 - [宠物和牌桌的 3D 模型](games/runeterra-models.md)，`.glb` 文件，宠物带有全部动画，可以在 explore 上[直接查看](https://explore.communitydragon.cn/lor/latest/?view=models)。cdn 上有[短链接](cdn.md#宠物牌桌和其他收藏品)，例如 [`guardian/gloomtooth/model`](https://cdn.communitydragon.org/lor/latest/guardian/gloomtooth/model)。
+
+- 从 Data Dragon 迁移：[卡牌](games/runeterra-cards.md#拳头自己的文件)和[云顶之弈](games/tft-numbers.md#从-data-dragon-迁移)的字段对照表。
+- [阵营](games/runeterra-cards.md#阵营系列和词语)现在带有卡组代码里的数字 `deckNumber`。拳头仅用于测试的卡牌不再算作 `isCollectible`。
 
 **所有游戏**
 
