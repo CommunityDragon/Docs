@@ -1,0 +1,132 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lor/guardians.schema.json",
+ "title": "RuneterraGuardiansFile",
+ "description": "Guardians, the companions beside the board. See https://www.communitydragon.org/docs/games/runeterra-collectibles",
+ "type": "object",
+ "properties": {
+  "version": {
+   "type": "string"
+  },
+  "guardians": {
+   "description": "Guardians, the companions beside the board",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/RuneterraGuardian"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "guardians"
+ ],
+ "$defs": {
+  "RuneterraGuardian": {
+   "description": "A guardian. See https://www.communitydragon.org/docs/games/runeterra-collectibles#what-all-of-them-have",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The same in every language and version",
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "description": {
+     "type": "string"
+    },
+    "collection": {
+     "description": "What it belongs to, in capitals as in the game: `RUINATION COLLECTION`. Emotes have none",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "rarity": {
+     "description": "`common`, `rare`, `epic` or `legendary`. Icons have none",
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "common",
+      "rare",
+      "epic",
+      "legendary",
+      null
+     ]
+    },
+    "price": {
+     "description": "What it costs in the store, in coins. `null` when it is not for sale there",
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "released": {
+     "description": "The day it came out: `2021-11-23`. `null` for some of the oldest, and older versions of the game say it of few things or none",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "isLegacy": {
+     "description": "Only there for a time, such as during an event",
+     "type": "boolean"
+    },
+    "isFree": {
+     "description": "Everybody has it from the start",
+     "type": "boolean"
+    },
+    "isCollectible": {
+     "description": "`false` for what no player can own",
+     "type": "boolean"
+    },
+    "picture": {
+     "description": "Path of its picture",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "portrait": {
+     "description": "The guardian in front of its background",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "background": {
+     "description": "The background alone",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "pictures": {
+     "description": "What it looks like in a match",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "description",
+    "collection",
+    "rarity",
+    "price",
+    "released",
+    "isLegacy",
+    "isFree",
+    "isCollectible",
+    "picture",
+    "portrait",
+    "background",
+    "pictures"
+   ]
+  }
+ }
+}

@@ -311,7 +311,7 @@
      }
     },
     "castTime": {
-     "description": "Seconds before the ability goes off. `0` is at once. Left out when it follows attack speed",
+     "description": "Seconds before the ability goes off. `0` is at once. Left out for passives and when it follows attack speed",
      "type": "number"
     },
     "channel": {
@@ -637,7 +637,7 @@
      }
     },
     "castTime": {
-     "description": "Seconds before the ability goes off. `0` is at once. Left out when it follows attack speed",
+     "description": "Seconds before the ability goes off. `0` is at once. Left out for passives and when it follows attack speed",
      "type": "number"
     },
     "channel": {

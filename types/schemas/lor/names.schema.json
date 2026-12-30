@@ -27,7 +27,7 @@
    "type": "object",
    "properties": {
     "kind": {
-     "description": "`champion`, `card`, `relic`, `power`, `item`, `rune`, `keyword` or `adventure`",
+     "description": "`champion`, `card`, `relic`, `power`, `item`, `rune`, `keyword` or `adventure`, and `guardian`, `board`, `cardback`, `emote` or `icon` for what players collect",
      "type": "string",
      "enum": [
       "champion",
@@ -37,7 +37,12 @@
       "item",
       "rune",
       "keyword",
-      "adventure"
+      "adventure",
+      "guardian",
+      "board",
+      "cardback",
+      "emote",
+      "icon"
      ]
     },
     "key": {
@@ -53,7 +58,7 @@
      "type": "string"
     },
     "about": {
-     "description": "The title of a champion, the regions of a card, the champions of a relic or power, or the boss of an adventure",
+     "description": "The title of a champion, the regions of a card, the champions of a relic or power, the boss of an adventure, or the collection of a guardian, board or card back",
      "type": "string"
     },
     "tier": {

@@ -124,7 +124,7 @@ export interface LeagueAbility {
   charges?: number[];
   /** Seconds until the next one is stored, per rank */
   recharge?: number[];
-  /** Seconds before the ability goes off. `0` is at once. Left out when it follows attack speed */
+  /** Seconds before the ability goes off. `0` is at once. Left out for passives and when it follows attack speed */
   castTime?: number;
   /** Seconds the champion channels or charges at most, per rank */
   channel?: number[];
@@ -240,7 +240,7 @@ export interface LeagueAbilityShape {
   charges?: number[];
   /** Seconds until the next one is stored, per rank */
   recharge?: number[];
-  /** Seconds before the ability goes off. `0` is at once. Left out when it follows attack speed */
+  /** Seconds before the ability goes off. `0` is at once. Left out for passives and when it follows attack speed */
   castTime?: number;
   /** Seconds the champion channels or charges at most, per rank */
   channel?: number[];
@@ -2287,15 +2287,15 @@ export interface RuneterraNamesFile {
 
 /** Names. See https://www.communitydragon.org/docs/games/runeterra-cards#names */
 export interface RuneterraName {
-  /** `champion`, `card`, `relic`, `power`, `item`, `rune`, `keyword` or `adventure` */
-  kind: "champion" | "card" | "relic" | "power" | "item" | "rune" | "keyword" | "adventure";
+  /** `champion`, `card`, `relic`, `power`, `item`, `rune`, `keyword` or `adventure`, and `guardian`, `board`, `cardback`, `emote` or `icon` for what players collect */
+  kind: "champion" | "card" | "relic" | "power" | "item" | "rune" | "keyword" | "adventure" | "guardian" | "board" | "cardback" | "emote" | "icon";
   /** Its `id` in the other files */
   key: string;
   /** Translated */
   name: string;
   /** The English name, when it is a different one */
   english?: string;
-  /** The title of a champion, the regions of a card, the champions of a relic or power, or the boss of an adventure */
+  /** The title of a champion, the regions of a card, the champions of a relic or power, the boss of an adventure, or the collection of a guardian, board or card back */
   about?: string;
   /** The rarity: `common`, `rare`, `epic`, `champion`, `legendary` or `special` */
   tier?: "common" | "rare" | "epic" | "champion" | "legendary" | "special";
@@ -2665,6 +2665,171 @@ export interface RuneterraEncounterBattle {
   powers: string[];
   /** Items on the enemy's cards: `card` and `item` */
   items: RuneterraItemOnCard[];
+}
+
+/** Guardians, the companions beside the board. See https://www.communitydragon.org/docs/games/runeterra-collectibles */
+export interface RuneterraGuardiansFile {
+  version: string;
+  /** Guardians, the companions beside the board */
+  guardians: RuneterraGuardian[];
+}
+
+/** A guardian. See https://www.communitydragon.org/docs/games/runeterra-collectibles#what-all-of-them-have */
+export interface RuneterraGuardian {
+  /** The same in every language and version */
+  id: string;
+  name: string;
+  description: string;
+  /** What it belongs to, in capitals as in the game: `RUINATION COLLECTION`. Emotes have none */
+  collection: string | null;
+  /** `common`, `rare`, `epic` or `legendary`. Icons have none */
+  rarity: "common" | "rare" | "epic" | "legendary" | null;
+  /** What it costs in the store, in coins. `null` when it is not for sale there */
+  price: number | null;
+  /** The day it came out: `2021-11-23`. `null` for some of the oldest, and older versions of the game say it of few things or none */
+  released: string | null;
+  /** Only there for a time, such as during an event */
+  isLegacy: boolean;
+  /** Everybody has it from the start */
+  isFree: boolean;
+  /** `false` for what no player can own */
+  isCollectible: boolean;
+  /** Path of its picture */
+  picture: string | null;
+  /** The guardian in front of its background */
+  portrait: string | null;
+  /** The background alone */
+  background: string | null;
+  /** What it looks like in a match */
+  pictures: string[];
+}
+
+/** Boards. See https://www.communitydragon.org/docs/games/runeterra-collectibles */
+export interface RuneterraBoardsFile {
+  version: string;
+  /** Boards */
+  boards: RuneterraBoard[];
+}
+
+/** A board. See https://www.communitydragon.org/docs/games/runeterra-collectibles#boards-and-icons */
+export interface RuneterraBoard {
+  /** The same in every language and version */
+  id: string;
+  name: string;
+  description: string;
+  /** What it belongs to, in capitals as in the game: `RUINATION COLLECTION`. Emotes have none */
+  collection: string | null;
+  /** `common`, `rare`, `epic` or `legendary`. Icons have none */
+  rarity: "common" | "rare" | "epic" | "legendary" | null;
+  /** What it costs in the store, in coins. `null` when it is not for sale there */
+  price: number | null;
+  /** The day it came out: `2021-11-23`. `null` for some of the oldest, and older versions of the game say it of few things or none */
+  released: string | null;
+  /** Only there for a time, such as during an event */
+  isLegacy: boolean;
+  /** Everybody has it from the start */
+  isFree: boolean;
+  /** `false` for what no player can own */
+  isCollectible: boolean;
+  /** Path of its picture */
+  picture: string | null;
+  /** The large picture that shows while a match loads */
+  background: string | null;
+  /** What the board looks like in a match */
+  pictures: string[];
+}
+
+/** Card backs. See https://www.communitydragon.org/docs/games/runeterra-collectibles */
+export interface RuneterraCardbacksFile {
+  version: string;
+  /** Card backs */
+  cardbacks: RuneterraCardback[];
+}
+
+export interface RuneterraCardback {
+  /** The same in every language and version */
+  id: string;
+  name: string;
+  description: string;
+  /** What it belongs to, in capitals as in the game: `RUINATION COLLECTION`. Emotes have none */
+  collection: string | null;
+  /** `common`, `rare`, `epic` or `legendary`. Icons have none */
+  rarity: "common" | "rare" | "epic" | "legendary" | null;
+  /** What it costs in the store, in coins. `null` when it is not for sale there */
+  price: number | null;
+  /** The day it came out: `2021-11-23`. `null` for some of the oldest, and older versions of the game say it of few things or none */
+  released: string | null;
+  /** Only there for a time, such as during an event */
+  isLegacy: boolean;
+  /** Everybody has it from the start */
+  isFree: boolean;
+  /** `false` for what no player can own */
+  isCollectible: boolean;
+  /** Path of its picture */
+  picture: string | null;
+}
+
+/** Emotes. See https://www.communitydragon.org/docs/games/runeterra-collectibles */
+export interface RuneterraEmotesFile {
+  version: string;
+  /** Emotes */
+  emotes: RuneterraEmote[];
+}
+
+export interface RuneterraEmote {
+  /** The same in every language and version */
+  id: string;
+  name: string;
+  description: string;
+  /** What it belongs to, in capitals as in the game: `RUINATION COLLECTION`. Emotes have none */
+  collection: string | null;
+  /** `common`, `rare`, `epic` or `legendary`. Icons have none */
+  rarity: "common" | "rare" | "epic" | "legendary" | null;
+  /** What it costs in the store, in coins. `null` when it is not for sale there */
+  price: number | null;
+  /** The day it came out: `2021-11-23`. `null` for some of the oldest, and older versions of the game say it of few things or none */
+  released: string | null;
+  /** Only there for a time, such as during an event */
+  isLegacy: boolean;
+  /** Everybody has it from the start */
+  isFree: boolean;
+  /** `false` for what no player can own */
+  isCollectible: boolean;
+  /** Path of its picture */
+  picture: string | null;
+}
+
+/** Profile icons, also those for ranks. See https://www.communitydragon.org/docs/games/runeterra-collectibles */
+export interface RuneterraIconsFile {
+  version: string;
+  /** Profile icons, also those for ranks */
+  icons: RuneterraIcon[];
+}
+
+/** An icon. See https://www.communitydragon.org/docs/games/runeterra-collectibles#boards-and-icons */
+export interface RuneterraIcon {
+  /** The same in every language and version */
+  id: string;
+  name: string;
+  description: string;
+  /** What it belongs to, in capitals as in the game: `RUINATION COLLECTION`. Emotes have none */
+  collection: string | null;
+  /** `common`, `rare`, `epic` or `legendary`. Icons have none */
+  rarity: string | null;
+  /** What it costs in the store, in coins. `null` when it is not for sale there */
+  price: number | null;
+  /** The day it came out: `2021-11-23`. `null` for some of the oldest, and older versions of the game say it of few things or none */
+  released: string | null;
+  /** Only there for a time, such as during an event */
+  isLegacy: boolean;
+  /** Everybody has it from the start */
+  isFree: boolean;
+  /** `false` for what no player can own */
+  isCollectible: boolean;
+  /** Path of its picture */
+  picture: string | null;
+  /** The `id` of its region */
+  region: string | null;
 }
 
 /** All champions without their abilities, about 140 KB: names, lanes, roles and base stats. See https://www.communitydragon.org/docs/league/ability-numbers */

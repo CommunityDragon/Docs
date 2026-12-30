@@ -53,7 +53,7 @@ KINDS = {
            "ranks tiers shields currencies names",
     "2xko": "fighters skins taunts stickers cards titles avatar emotes finishers stages fuses names",
     "lor": "cards keywords regions sets words names champions relics powers items runes "
-           "adventures encounters",
+           "adventures encounters guardians boards cardbacks emotes icons",
 }
 LANGUAGES = {"lol": ("en_us", "zh_cn"), "tft": ("en_us", "zh_cn"), "val": ("en_us", "de_de"),
              "2xko": ("en_us", "zh_tw"), "lor": ("en_us", "de_de")}
@@ -178,6 +178,8 @@ LIKE = {
 }
 for _kind in ("Taunt", "Sticker", "Card", "Clothes", "Emote", "Finisher", "Stage"):
     LIKE["TwoXko" + _kind] = "TwoXkoTitle"
+for _kind in ("Board", "Cardback", "Emote", "Icon"):
+    LIKE["Runeterra" + _kind] = "RuneterraGuardian"
 for _kind in ("Item", "Rune", "Augment"):
     LIKE[f"League{_kind}History"] = "LeagueChampionHistory"
 for _kind in ("Champion", "Item", "Rune"):
@@ -611,7 +613,8 @@ class Pages:
 
     def game(self, page):
         return {"games/tft-numbers.md": "tft", "games/valorant-agents.md": "val",
-                "games/2xko-fighters.md": "2xko", "games/runeterra-cards.md": "lor"}.get(page, "lol")
+                "games/2xko-fighters.md": "2xko", "games/runeterra-cards.md": "lor",
+                "games/runeterra-collectibles.md": "lor"}.get(page, "lol")
 
     def kind_of_row(self, page, file):
         file = file.replace("{language}", "en_us").replace("{alias}", "ahri").replace("{id}", "1")

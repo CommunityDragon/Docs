@@ -1,0 +1,109 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lor/icons.schema.json",
+ "title": "RuneterraIconsFile",
+ "description": "Profile icons, also those for ranks. See https://www.communitydragon.org/docs/games/runeterra-collectibles",
+ "type": "object",
+ "properties": {
+  "version": {
+   "type": "string"
+  },
+  "icons": {
+   "description": "Profile icons, also those for ranks",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/RuneterraIcon"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "icons"
+ ],
+ "$defs": {
+  "RuneterraIcon": {
+   "description": "An icon. See https://www.communitydragon.org/docs/games/runeterra-collectibles#boards-and-icons",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The same in every language and version",
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "description": {
+     "type": "string"
+    },
+    "collection": {
+     "description": "What it belongs to, in capitals as in the game: `RUINATION COLLECTION`. Emotes have none",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "rarity": {
+     "description": "`common`, `rare`, `epic` or `legendary`. Icons have none",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "price": {
+     "description": "What it costs in the store, in coins. `null` when it is not for sale there",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "released": {
+     "description": "The day it came out: `2021-11-23`. `null` for some of the oldest, and older versions of the game say it of few things or none",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "isLegacy": {
+     "description": "Only there for a time, such as during an event",
+     "type": "boolean"
+    },
+    "isFree": {
+     "description": "Everybody has it from the start",
+     "type": "boolean"
+    },
+    "isCollectible": {
+     "description": "`false` for what no player can own",
+     "type": "boolean"
+    },
+    "picture": {
+     "description": "Path of its picture",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "region": {
+     "description": "The `id` of its region",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "description",
+    "collection",
+    "rarity",
+    "price",
+    "released",
+    "isLegacy",
+    "isFree",
+    "isCollectible",
+    "picture",
+    "region"
+   ]
+  }
+ }
+}
