@@ -101,7 +101,15 @@ https://cdn.communitydragon.org/latest/profile-icon/588
 
 ## 挑战
 
-`challenges.json` 是一个对象，包含 `challenges` 和 `titles`。`challenges` 的键就是 Riot API 挑战接口使用的 id。
+`challenges.json` 是一个对象，包含 `challenges` 和 `titles`。`challenges` 的键就是 Riot API 挑战接口使用的 id。`titles` 是玩家通过挑战获得的头衔。如果达到某一级可以获得头衔，那一级的 `rewards` 里会有类别为 `TITLE` 的奖励：
+
+```js
+const url = "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/challenges.json";
+const { challenges, titles } = await (await fetch(url)).json();
+
+const [reward] = challenges["101104"].thresholds.GOLD.rewards; // 挑战“回血不如回温泉”
+titles[reward.id].name; // "仁心仁术"
+```
 
 <!-- check v1/challenges.json challenges{} -->
 
@@ -113,7 +121,7 @@ https://cdn.communitydragon.org/latest/profile-icon/588
 | `queueIds` | number[] | 计入哪些[队列](queues-and-maps.md)，为空表示不限 |
 | `seasons` | number[] | 所属赛季 |
 | `endTimestamp` | number | 结束时间，0 表示不会结束 |
-| `thresholds` | object | 从 `IRON` 到 `CHALLENGER` 每一级需要的点数 |
+| `thresholds` | object | 从 `IRON` 到 `CHALLENGER`，每一级需要的点数（`value`）和奖励（`rewards`） |
 | `levelToIconPath` | object | 每一级徽章的[资源路径](../getting-started/asset-paths.md) |
 | `leaderboard` | boolean | 有排行榜 |
 | `reverseDirection` | boolean | 数值越低越好 |
@@ -124,7 +132,7 @@ https://cdn.communitydragon.org/latest/profile-icon/588
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
-| `itemId` | number | 请用它作为键 |
+| `itemId` | number | 请用它作为键。在[对局数据](riot-api.md#每个字段对应的短链接)里是 `companion.item_ID`。只要图片的话，用 cdn 的 [`tactician/13011`](https://cdn.communitydragon.org/latest/tactician/13011) |
 | `contentId` | string | 拳头的内部 id |
 | `name`, `description`, `speciesName` | string | 有翻译 |
 | `speciesId` | number | 同一个小小英雄的所有配色共用 |

@@ -35,7 +35,7 @@ order: 13
 - 装备是 `0` 表示空格子，强化符文是 `0` 也表示空位。
 - 禁用是 `-1` 表示没有禁用，`champion-summary.json` 里有对应的条目。
 - 拳头的文档说明，11.4 之前的 `championId` 可能有误。这时请用 `championName` 和 `alias` 比较，忽略大小写。
-- `cherry-augments.json` 从 13.19 开始才有。
+- `cherry-augments.json` 从 13.19 开始才有。[`cdragon/augments`](augments.md) 从 13.14 起就有斗魂竞技场的强化符文，还带有完整说明。
 
 ## 每个字段对应的短链接
 
@@ -147,7 +147,8 @@ function describe(patch, player) {
 | champion-v3（周免英雄） | `freeChampionIds` | `champion-summary.json` |
 | spectator-v5 | `spell1Id`、`spell2Id` | `summoner-spells.json` |
 | spectator-v5 | `perks.perkIds`、`perks.perkStyle`、`perks.perkSubStyle` | `perks.json`、`perkstyles.json` |
-| lol-challenges-v1 | `challengeId` | [`challenges.json`](cosmetics.md#挑战) |
-| tft-match-v1 | `character_id`、羁绊的 `name`、`itemNames` | [云顶之弈文件里的 `apiName`](../games/tft.md) |
+| lol-challenges-v1 | `challengeId` | [`challenges.json`](cosmetics.md#挑战)，也包含玩家获得的头衔 |
+| tft-match-v1 | `character_id`、羁绊的 `name`、`itemNames` | [整理好的云顶之弈列表](../games/tft-numbers.md)里的 `id`，或者[大文件](../games/tft.md)里的 `apiName` |
+| tft-match-v1 | `companion.item_ID` | [`companions.json`](cosmetics.md#小小英雄) 里的 `itemId` |
 
 CommunityDragon 没有玩家数据：没有对局、段位，也没有玩家名称。这些要从 Riot API 获取。

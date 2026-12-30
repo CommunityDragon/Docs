@@ -30,7 +30,7 @@ Special values:
 - An item of `0` is an empty slot. An augment of `0` is an empty slot too.
 - A ban of `-1` is no ban. `champion-summary.json` has an entry for it.
 - Before patch 11.4, Riot's docs say, `championId` can be wrong. Use `championName` there and compare it with `alias`, without looking at case.
-- `cherry-augments.json` exists since 13.19.
+- `cherry-augments.json` exists since 13.19. [`cdragon/augments`](augments.md) has Arena's augments since 13.14, with their texts.
 
 ## Short links for every field
 
@@ -140,7 +140,8 @@ Load each patch once and keep it. A match history over three patches is then 15 
 | champion-v3 (rotation) | `freeChampionIds` | `champion-summary.json` |
 | spectator-v5 | `spell1Id`, `spell2Id` | `summoner-spells.json` |
 | spectator-v5 | `perks.perkIds`, `perks.perkStyle`, `perks.perkSubStyle` | `perks.json`, `perkstyles.json` |
-| lol-challenges-v1 | `challengeId` | [`challenges.json`](cosmetics.md#challenges) |
-| tft-match-v1 | `character_id`, trait `name`, `itemNames` | [`apiName` in the TFT file](../games/tft.md) |
+| lol-challenges-v1 | `challengeId` | [`challenges.json`](cosmetics.md#challenges), with the titles players earn |
+| tft-match-v1 | `character_id`, trait `name`, `itemNames` | `id` in [TFT's finished lists](../games/tft-numbers.md), `apiName` in the [big TFT file](../games/tft.md) |
+| tft-match-v1 | `companion.item_ID` | `itemId` in [`companions.json`](cosmetics.md#little-legends-and-chibis) |
 
 CommunityDragon has no player data: no matches, ranks or names of players. That is what the Riot API is for.

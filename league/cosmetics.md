@@ -101,7 +101,15 @@ The `id` alone is not unique. Use `id` and `idSecondary` together.
 
 ## Challenges
 
-`challenges.json` is an object with `challenges` and `titles`. The keys of `challenges` are the ids the Riot API's challenges endpoints use.
+`challenges.json` is an object with `challenges` and `titles`. The keys of `challenges` are the ids the Riot API's challenges endpoints use. `titles` has the achievement titles players earn with them. A level that gives one names it in `rewards`, with the category `TITLE`:
+
+```js
+const url = "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/challenges.json";
+const { challenges, titles } = await (await fetch(url)).json();
+
+const [reward] = challenges["101104"].thresholds.GOLD.rewards; // the challenge Bad Medicine
+titles[reward.id].name; // "Angel of Mercy"
+```
 
 <!-- check v1/challenges.json challenges{} -->
 
@@ -113,7 +121,7 @@ The `id` alone is not unique. Use `id` and `idSecondary` together.
 | `queueIds` | number[] | [Queues](queues-and-maps.md) that count. Empty means no limit |
 | `seasons` | number[] | Seasons it belongs to |
 | `endTimestamp` | number | When it ends, 0 for never |
-| `thresholds` | object | Points needed for each level, `IRON` to `CHALLENGER` |
+| `thresholds` | object | For each level, `IRON` to `CHALLENGER`, the points needed (`value`) and the `rewards` |
 | `levelToIconPath` | object | [Asset path](../getting-started/asset-paths.md) of the token for each level |
 | `leaderboard` | boolean | Has a leaderboard |
 | `reverseDirection` | boolean | Lower is better |
@@ -124,7 +132,7 @@ The `id` alone is not unique. Use `id` and `idSecondary` together.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `itemId` | number | The id to use as key |
+| `itemId` | number | The id to use as key. In [match data](riot-api.md#short-links-for-every-field) it is `companion.item_ID`. For only the picture: [`tactician/13011`](https://cdn.communitydragon.org/latest/tactician/13011) on cdn |
 | `contentId` | string | Riot's internal id |
 | `name`, `description`, `speciesName` | string | Translated |
 | `speciesId` | number | Same for all colours of one legend |
