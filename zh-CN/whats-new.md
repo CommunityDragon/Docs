@@ -39,6 +39,7 @@ order: 2
 - [对局数据里的每个 id](games/valorant-match-data.md)都能查到 18 种语言的名称：英雄、武器、地图、模式、段位、幕、卡面和称号。不知道一个 id 是什么时，可以查 [`uuids.json`](games/valorant-match-data.md#不知道是什么的-id)，也可以用 cdn 上的链接 [`uuid/…`](cdn.md#无畏契约)。
 - [把击杀画到小地图上](games/valorant-match-data.md#把击杀画到小地图上)，适用于 13 张带部署区的地图，还能查出击杀发生在哪个[报点](games/valorant-match-data.md#报点)。
 - [赛季和幕](games/valorant-seasons.md)的起止时间、带全部奖励的通行证、商店里的皮肤套装、活动和任务。
+- 在 explore 上查看[通行证](https://explore.communitydragon.cn/val/latest/?view=agents&show=passes)、[皮肤套装](https://explore.communitydragon.cn/val/latest/?view=agents&show=bundles)、[赛季](https://explore.communitydragon.cn/val/latest/?view=agents&show=seasons)和[活动](https://explore.communitydragon.cn/val/latest/?view=agents&show=events)，包括全部奖励和图片。把一个 id 粘贴到那里的搜索框，就能查到它是什么。
 - 从 valorant-api.com 迁移：[文件和字段对照表](games/valorant-match-data.md#从-valorant-apicom-迁移)。
 - [全部语音](sounds.md#无畏契约)，标明了是谁说的、什么时候说的、提到了谁，例如对方队伍里有贤者时捷风会说什么。共 14 种语言，从 `07.06` 起的每个版本都有。
 - [全部武器皮肤、近战武器、挂饰和英雄的 3D 模型](games/valorant-models.md)，`.glb` 文件，一个皮肤的全部炫彩都在同一个文件里。cdn 上有对应的[短链接](cdn.md#无畏契约)，例如 [`skin/prime-vandal/model`](https://cdn.communitydragon.org/val/latest/skin/prime-vandal/model)。
