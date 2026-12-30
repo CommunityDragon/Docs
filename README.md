@@ -39,7 +39,6 @@ That is the list of League champions of the newest patch. [Getting started](gett
 | Work out numbers from the game files yourself | [Bin files](binfile.md) and [tooltips](league/tooltips.md) |
 | Have types for TypeScript, C#, Python, Go or another language | [Types for your language](types.md) |
 | Download many files | [Bulk downloads](getting-started/bulk-downloads.md) |
-| Count your requests, or let people log in to your site with their CommunityDragon account | [Keys and logins](accounts.md) |
 | Find a tool someone already wrote | [Tools](tools.md) |
 | Let Claude, ChatGPT, Cursor or another AI assistant look things up | [AI assistants](assistants.md) |
 | Let an AI tool read these pages | [llms.txt](https://www.communitydragon.org/llms.txt). Every page is also there as Markdown, with `.md` behind its address |
