@@ -14,10 +14,7 @@ Match data says where things happened as `x` and `y`. These files turn that into
 | [`cdragon/maps/places.json`](https://raw.communitydragon.org/latest/cdragon/maps/places.json) | 431 KB | Towers, camps, plants, paths and more, with their positions. One file for all languages |
 | [`cdragon/maps/areas.json`](https://raw.communitydragon.org/latest/cdragon/maps/areas.json) | 3 MB, 110 KB as it is sent | Which part of the map each spot belongs to: a lane, the river, a jungle, a pit. One file for all languages |
 
-They are in the folder of the patch: `https://raw.communitydragon.org/16.24/cdragon/maps/en_us.json`. For a match, take [the patch it was played on](riot-api.md#use-the-patch-of-the-match).
-
-> [!NOTE]
-> The files are new since 30 December 2026. `latest`, `pbe` and the newest patches got them first. The older patches follow in the next days, back to `8.16`. Until a patch has them, use `latest`: the corners of Summoner's Rift and ARAM are the same since `9.7`. [What each patch has](#what-each-patch-has)
+They are in the folder of the patch: `https://raw.communitydragon.org/16.24/cdragon/maps/en_us.json`. For a match, take [the patch it was played on](riot-api.md#use-the-patch-of-the-match). Every patch since `8.16` has them, and the table at the end says [what each patch has](#what-each-patch-has).
 
 ## Put kills on the minimap
 

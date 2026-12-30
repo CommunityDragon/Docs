@@ -14,10 +14,7 @@ order: 8.5
 | [`cdragon/maps/places.json`](https://raw.communitydragon.org/latest/cdragon/maps/places.json) | 431 KB | 防御塔、野怪营地、植物、路线等的位置，所有语言共用一个文件 |
 | [`cdragon/maps/areas.json`](https://raw.communitydragon.org/latest/cdragon/maps/areas.json) | 3 MB，传输时 110 KB | 每个位置属于地图的哪个部分：兵线、河道、野区还是龙坑。所有语言共用一个文件 |
 
-它们在版本文件夹里：`https://raw.communitydragon.org/16.24/cdragon/maps/zh_cn.json`。读取对局时，请用[对局所在的版本](riot-api.md#使用对局所在的版本)。
-
-> [!NOTE]
-> 这些文件从 2026 年 12 月 30 日开始提供。`latest`、`pbe` 和最新的几个版本最先有，更早的版本（最早到 `8.16`）会在接下来的几天里陆续补上。还没有补上的版本可以先用 `latest`：召唤师峡谷和极地大乱斗的边界从 `9.7` 起都一样。[每个版本有什么](#每个版本有什么)
+它们在版本文件夹里：`https://raw.communitydragon.org/16.24/cdragon/maps/zh_cn.json`。读取对局时，请用[对局所在的版本](riot-api.md#使用对局所在的版本)。`8.16` 起的每个版本都有这些文件，文末的表格列出了[每个版本有什么](#每个版本有什么)。
 
 ## 把击杀画到小地图上
 
