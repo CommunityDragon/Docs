@@ -30,6 +30,10 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 - [Every voice line](sounds.md#valorant), with who says it, when, and about whom: what Jett says when Sage is on the other team, for example. In 14 languages, for every version since `07.06`.
 
+**Legends of Runeterra**
+
+- [Guardians, boards, card backs, emotes and icons](games/runeterra-collectibles.md) with names in 16 languages, prices, release dates and pictures. The [zips of pictures](getting-started/bulk-downloads.md#download-all-pictures-of-one-kind) have them too.
+
 **For all games**
 
 - [Names in all languages in one file](league/names.md#all-languages-in-one-file): champions, items, agents, cards and more, for a page that lets people switch languages.

@@ -101,7 +101,7 @@ curl -O https://explore.communitydragon.org/zip/lol/latest/pictures/ability-icon
 | [`tft`](https://explore.communitydragon.org/zip/tft/latest/pictures.json) | `champion-icons`、`champion-portraits`、`champion-splashes`、`ability-icons`、`trait-icons`、`item-icons`、`augment-icons` |
 | [`val`](https://explore.communitydragon.org/zip/val/latest/pictures.json) | `agent-icons`、`agent-portraits`、`ability-icons`、`weapons`、`weapon-skins`、`weapon-skin-colours`、`buddies`、`cards`、`cards-wide`、`cards-small`、`sprays`、`maps`、`minimaps`、`ranks` |
 | [`2xko`](https://explore.communitydragon.org/zip/2xko/latest/pictures.json) | `fighter-icons`、`fighter-portraits`、`skins`、`stages` |
-| [`lor`](https://explore.communitydragon.org/zip/lor/latest/pictures.json) | `card-art`、`card-art-others`、`champions`、`relics`、`regions`、`keywords` |
+| [`lor`](https://explore.communitydragon.org/zip/lor/latest/pictures.json) | `card-art`、`card-art-others`、`champions`、`relics`、`regions`、`keywords`、`guardian-icons`、`guardian-portraits`、`board-icons`、`board-backgrounds`、`card-backs`、`emotes`、`profile-icons` |
 
 - 表格里的链接是给程序用的同一份列表，每个种类都附有一句说明。
 - 把 `.zip` 换成 `.json`，可以先看大小和完整的列表，不会下载图片。再加上 `?only=size` 就只返回大小。

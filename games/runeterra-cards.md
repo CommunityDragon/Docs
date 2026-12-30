@@ -25,7 +25,7 @@ For one picture or entry by its name there are [short links](../cdn.md#legends-o
 | [`cdragon/names/{language}.json`](https://static.communitydragon.org/lor/latest/cdragon/names/en_us.json) | Only the names of everything, for a search box |
 | [`cdragon/translations/{kind}.json`](https://static.communitydragon.org/lor/latest/cdragon/translations/cards.json) | The names of one kind [in all languages at once](../league/names.md#all-languages-in-one-file) |
 
-These are about The Path of Champions:
+Guardians, boards, card backs, emotes and icons have [their own page](runeterra-collectibles.md). These files are about The Path of Champions:
 
 | File in [`lor/latest/`](https://explore.communitydragon.org/lor/latest/) | What it holds |
 | --- | --- |
@@ -323,11 +323,11 @@ The **enemy's deck** and the places on the map are not in the game's files. Only
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `kind` | string | `champion`, `card`, `relic`, `power`, `item`, `rune`, `keyword` or `adventure` |
+| `kind` | string | `champion`, `card`, `relic`, `power`, `item`, `rune`, `keyword` or `adventure`, and `guardian`, `board`, `cardback`, `emote` or `icon` for what players [collect](runeterra-collectibles.md) |
 | `key` | string | Its `id` in the other files |
 | `name` | string | Translated |
 | `english` | string, optional | The English name, when it is a different one |
-| `about` | string, optional | The title of a champion, the regions of a card, the champions of a relic or power, or the boss of an adventure |
+| `about` | string, optional | The title of a champion, the regions of a card, the champions of a relic or power, the boss of an adventure, or the collection of a guardian, board or card back |
 | `tier` | string, optional | The rarity: `common`, `rare`, `epic`, `champion`, `legendary` or `special` |
 | `icon` | string, optional | |
 

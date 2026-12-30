@@ -65,4 +65,4 @@ games.val.versions.map((entry) => entry.version);
 | 文本表 | `.json` |
 | 声音 | `.ogg`，有时放在 `.zip` 里，见[声音](../sounds.md) |
 
-云顶之弈还有带全部数值的[弈子、羁绊、装备和强化符文列表](tft-numbers.md)，符文大地传说有[卡牌和英雄之路的列表](runeterra-cards.md)，无畏契约有[英雄、皮肤、地图和全部收藏品的列表](valorant-agents.md)，2XKO 有[角色和全部收藏品的列表](2xko-fighters.md)。其余内容是图片、文本和声音，放在命名有规律的文件夹里。每款游戏的规律写在它自己的页面里。
+云顶之弈还有带全部数值的[弈子、羁绊、装备和强化符文列表](tft-numbers.md)，符文大地传说有[卡牌和英雄之路的列表](runeterra-cards.md)以及[宠物、牌桌和卡背的列表](runeterra-collectibles.md)，无畏契约有[英雄、皮肤、地图和全部收藏品的列表](valorant-agents.md)，2XKO 有[角色和全部收藏品的列表](2xko-fighters.md)。其余内容是图片、文本和声音，放在命名有规律的文件夹里。每款游戏的规律写在它自己的页面里。

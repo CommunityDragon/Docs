@@ -101,7 +101,7 @@ The files in it have readable names, such as `ahri_q.png`. A `list.json` beside 
 | [`tft`](https://explore.communitydragon.org/zip/tft/latest/pictures.json) | `champion-icons`, `champion-portraits`, `champion-splashes`, `ability-icons`, `trait-icons`, `item-icons`, `augment-icons` |
 | [`val`](https://explore.communitydragon.org/zip/val/latest/pictures.json) | `agent-icons`, `agent-portraits`, `ability-icons`, `weapons`, `weapon-skins`, `weapon-skin-colours`, `buddies`, `cards`, `cards-wide`, `cards-small`, `sprays`, `maps`, `minimaps`, `ranks` |
 | [`2xko`](https://explore.communitydragon.org/zip/2xko/latest/pictures.json) | `fighter-icons`, `fighter-portraits`, `skins`, `stages` |
-| [`lor`](https://explore.communitydragon.org/zip/lor/latest/pictures.json) | `card-art`, `card-art-others`, `champions`, `relics`, `regions`, `keywords` |
+| [`lor`](https://explore.communitydragon.org/zip/lor/latest/pictures.json) | `card-art`, `card-art-others`, `champions`, `relics`, `regions`, `keywords`, `guardian-icons`, `guardian-portraits`, `board-icons`, `board-backgrounds`, `card-backs`, `emotes`, `profile-icons` |
 
 - The links in the table are the same lists for programs, with a sentence about each kind.
 - With `.json` instead of `.zip` you get the size and the whole list, and download nothing yet. `?only=size` leaves out the list.

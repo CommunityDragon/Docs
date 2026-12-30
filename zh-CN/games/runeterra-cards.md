@@ -25,7 +25,7 @@ order: 4.5
 | [`cdragon/names/{语言}.json`](https://static.communitydragon.org/lor/latest/cdragon/names/zh_cn.json) | 只有所有内容的名称，适合搜索框 |
 | [`cdragon/translations/{类别}.json`](https://static.communitydragon.org/lor/latest/cdragon/translations/cards.json) | 某一类的名称，[所有语言在一个文件里](../league/names.md#所有语言在一个文件里) |
 
-下面这些文件是英雄之路（The Path of Champions）的内容：
+宠物、牌桌、卡背、表情和头像在[另一页](runeterra-collectibles.md)。下面这些文件是英雄之路（The Path of Champions）的内容：
 
 | [`lor/latest/`](https://explore.communitydragon.cn/lor/latest/) 里的文件 | 内容 |
 | --- | --- |
@@ -323,11 +323,11 @@ new URL(card.picture, base).href;      // 卡图
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
-| `kind` | string | `champion`、`card`、`relic`、`power`、`item`、`rune`、`keyword` 或 `adventure` |
+| `kind` | string | `champion`、`card`、`relic`、`power`、`item`、`rune`、`keyword` 或 `adventure`，以及[收藏内容](runeterra-collectibles.md)的 `guardian`、`board`、`cardback`、`emote` 和 `icon` |
 | `key` | string | 在其他文件里的 `id` |
 | `name` | string | 有翻译时是中文 |
 | `english` | string, optional | 与译名不同时的英文名 |
-| `about` | string, optional | 英雄的称号、卡牌的阵营、圣物或能力所属的英雄，或冒险的首领 |
+| `about` | string, optional | 英雄的称号、卡牌的阵营、圣物或能力所属的英雄、冒险的首领，或者宠物、牌桌和卡背所属的收藏系列 |
 | `tier` | string, optional | 稀有度：`common`、`rare`、`epic`、`champion`、`legendary` 或 `special` |
 | `icon` | string, optional | |
 
