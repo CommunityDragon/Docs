@@ -77,7 +77,7 @@ curl -O https://explore.communitydragon.org/zip/lol/latest/game/assets/items/ico
 
 ## 下载一类图片
 
-一个 zip 里就有全部英雄的图标，另一个里有无畏契约的全部武器皮肤。不需要知道路径，也不需要自己写程序：
+一个 zip 里就有全部英雄的图标，另一个里有无畏契约的全部武器皮肤。在 explore 上点击**图片**按钮就能下载，例如[英雄联盟](https://explore.communitydragon.cn/lol/latest/?view=skins)、[云顶之弈](https://explore.communitydragon.cn/tft/latest/?view=tftset)、[无畏契约](https://explore.communitydragon.cn/val/latest/?view=agents)、[2XKO](https://explore.communitydragon.cn/2xko/latest/?view=fighters) 和[符文大地传说](https://explore.communitydragon.cn/lor/latest/?view=cards)。程序只需要一个地址：
 
 ```bash
 curl -O https://explore.communitydragon.org/zip/lol/latest/pictures/ability-icons.zip
@@ -94,7 +94,7 @@ curl -O https://explore.communitydragon.org/zip/lol/latest/pictures/ability-icon
 | [`lor`](https://explore.communitydragon.org/zip/lor/latest/pictures.json) | `card-art`、`card-art-others`、`champions`、`relics`、`regions`、`keywords` |
 
 - 表格里的链接是给程序用的同一份列表，每个种类都附有一句说明。
-- 把 `.zip` 换成 `.json`，可以先看大小和完整的列表，不会下载图片。
+- 把 `.zip` 换成 `.json`，可以先看大小和完整的列表，不会下载图片。再加上 `?only=size` 就只返回大小。
 - 加上 `?lang=zh_cn`，列表里的名称就是中文。
 - `latest` 可以换成具体的版本，比如 `14.10`。
 - 最大的是英雄联盟的原画（391 MB）和符文大地传说的卡牌原画（1.6 GB）。
