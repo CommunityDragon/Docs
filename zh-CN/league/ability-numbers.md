@@ -131,7 +131,7 @@ const mid = champions.filter(({ positions = [] }) =>
 | `costText` | string, optional | “55/65/75/85/95 法力” |
 | `charges` | number[], optional | 每级最多储存几次 |
 | `recharge` | number[], optional | 每级充能一次需要的秒数 |
-| `castTime` | number, optional | 施法时间，单位是秒。`0` 表示立即释放。随攻击速度变化时不出现 |
+| `castTime` | number, optional | 施法时间，单位是秒。`0` 表示立即释放。被动技能，以及随攻击速度变化的技能没有这一项 |
 | `channel` | number[], optional | 每级最多引导或蓄力几秒 |
 | `missiles` | object[], optional | 技能射出的弹道，见[下文](#施法时间和弹道) |
 | `levelUp` | object[], optional | 升级技能时游戏列出的内容：`name`（“伤害”）和 `text`（“35/60/85/110/135”） |

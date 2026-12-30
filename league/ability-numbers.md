@@ -130,7 +130,7 @@ Stats do not grow in even steps. At level `n` the champion has `base + perLevel 
 | `costText` | string, optional | "55/65/75/85/95 Mana" |
 | `charges` | number[], optional | How many can be stored, per rank |
 | `recharge` | number[], optional | Seconds until the next one is stored, per rank |
-| `castTime` | number, optional | Seconds before the ability goes off. `0` is at once. Left out when it follows attack speed |
+| `castTime` | number, optional | Seconds before the ability goes off. `0` is at once. Left out for passives and when it follows attack speed |
 | `channel` | number[], optional | Seconds the champion channels or charges at most, per rank |
 | `missiles` | object[], optional | What the ability shoots, see [below](#cast-times-and-missiles) |
 | `levelUp` | object[], optional | What the game lists when you can learn the next rank: `name` ("Damage") and `text` ("35/60/85/110/135") |
