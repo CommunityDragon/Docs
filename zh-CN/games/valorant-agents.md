@@ -32,7 +32,7 @@ order: 2.5
 | [`cdragon/translations/{类别}.json`](https://static.communitydragon.org/val/latest/cdragon/translations/agents.json) | 某一类的名称，[所有语言在一个文件里](../league/names.md#所有语言在一个文件里) |
 | [`cdragon/sounds/{英雄}.json`](https://static.communitydragon.org/val/latest/cdragon/sounds/wushu.json) | 一名英雄的全部语音，包含各种语言，说明见[声音](../sounds.md#无畏契约) |
 
-**里面没有伤害、价格等数值**，因为我们能得到的游戏文件里没有。皮肤在商店里的价格和套装里有什么，只有游戏的服务器知道。
+各个距离的伤害、价格、冷却时间和历次版本改动，见[无畏契约武器和技能数值](valorant-numbers.md)。皮肤在商店里的价格和套装里有什么，只有游戏的服务器知道。
 
 `latest` 是最新版本，`13.11.00.6022148` 这样的版本不会再变。
 
@@ -56,7 +56,7 @@ oni.colours.map(({ name }) => name); // ["般若假面 幻影", "般若假面 �
 skins.filter(({ theme }) => theme === oni.theme).length; // “般若假面”系列有多少款皮肤
 ```
 
-每个文件都是一个对象，包含版本号 `version` 和列表。每个版本、每种语言都有全部字段，游戏里没有的内容是 `[]`、`""` 或 `null`。
+每个文件都是一个对象，包含版本号 `version` 和列表。游戏里没有的内容是 `[]`、`""` 或 `null`。
 
 这些字段在所有文件里含义相同：
 
@@ -74,7 +74,7 @@ skins.filter(({ theme }) => theme === oni.theme).length; // “般若假面”�
 > [!NOTE]
 > 从 `11.02` 起的版本才有图片。更早的版本里，图片字段是 `null`。
 >
-> `uuid` 和其他新字段是 2026 年 12 月 30 日加入的。最新的几个版本最先有，更早的版本会一个接一个补上。
+> `uuid`、武器和技能数值等新字段是 2026 年 12 月 30 日加入的。旧版本正在陆续补齐，所以有些文件里还没有这些字段。
 
 ## 语言
 
@@ -103,6 +103,13 @@ skins.filter(({ theme }) => theme === oni.theme).length; // “般若假面”�
 | `slot` | string | 默认按键：`C`、`Q`、`E` 或 `X`。被动技能是 `passive`。[对局里用的是别的词](valorant-match-data.md#技能) |
 | `uuid`、`name`、`description` | string | |
 | `picture` | string, null | 白色图标。大多数被动技能没有 |
+| `price` | number, null, optional | 购买一次的价格，免费技能为 0 |
+| `charges` | number, null, optional | 最多能存几次 |
+| `free` | number, null, optional | 每回合开始时免费获得的次数 |
+| `cooldown` | number, null, optional | 使用后几秒恢复一次 |
+| `kills` | number, null, optional | 击杀几人能恢复一次 |
+| `points` | number, null, optional | 使用终极技能所需的点数 |
+| `numbers` | object[], optional | [持续时间、伤害、范围等数值](valorant-numbers.md#技能数值)，每项都带单位 |
 
 `13.01` 之前的版本里，技能没有 `uuid`。
 
@@ -119,6 +126,8 @@ skins.filter(({ theme }) => theme === oni.theme).length; // “般若假面”�
 | `skin` | string | 武器自带皮肤的 `id` |
 | `picture` | string | 武器的彩色图片 |
 | `icon` | string | 白色小图标 |
+| `price` | number, optional | 对局里购买武器的价格 |
+| `stats` | object, optional | [不同距离的伤害、射速、换弹时间和散布](valorant-numbers.md#武器) |
 
 ## 皮肤
 

@@ -32,7 +32,7 @@ For one picture or entry by its name there are [short links](../cdn.md#valorant)
 | [`cdragon/translations/{kind}.json`](https://static.communitydragon.org/val/latest/cdragon/translations/agents.json) | The names of one kind [in all languages at once](../league/names.md#all-languages-in-one-file) |
 | [`cdragon/sounds/{agent}.json`](https://static.communitydragon.org/val/latest/cdragon/sounds/wushu.json) | What an agent says, in every language. [Sounds](../sounds.md#valorant) describes these files |
 
-**Damage, prices and other numbers are not in them**, because they are not in the game's files that we have. What skins cost in the shop and what is in a bundle is only known to the game's servers.
+For damage by distance, prices, cooldowns and what each patch changed, see [VALORANT weapon and ability numbers](valorant-numbers.md). What skins cost in the shop and what is in a bundle is only known to the game's servers.
 
 `latest` is the newest version, and `13.11.00.6022148` stays as it is.
 
@@ -56,7 +56,7 @@ oni.colours.map(({ name }) => name); // ["Oni Phantom", "Oni Phantom Level 4 (Va
 skins.filter(({ theme }) => theme === oni.theme).length; // how many Oni skins there are
 ```
 
-Each file is an object with the `version` and the list. Every field is in every version and every language. What the game does not have is `[]`, `""` or `null`.
+Each file is an object with the `version` and the list. What the game does not have is `[]`, `""` or `null`.
 
 These fields mean the same in all of them:
 
@@ -74,7 +74,7 @@ An `id` almost never changes from one version to the next. Many are code names: 
 > [!NOTE]
 > We have pictures only from `11.02` on. In older versions the fields for pictures are `null`.
 >
-> `uuid` and the other new fields came on 30 December 2026. The newest versions got them first, and the older ones follow one after another.
+> We added `uuid`, weapon and ability numbers and other fields on 30 December 2026. The newest versions got them first. Some older versions still lack them.
 
 ## Languages
 
@@ -103,6 +103,13 @@ There are 18, written [as in League](../getting-started/locales.md): `ar_ae`, `d
 | `slot` | string | The key players press at first: `C`, `Q`, `E` or `X`. An ability that works by itself is `passive`. [Matches have other words for it](valorant-match-data.md#abilities) |
 | `uuid`, `name`, `description` | string | |
 | `picture` | string, null | A white drawing. Most passive ones have none |
+| `price` | number, null, optional | Credits for one charge, 0 for an ability you get for free |
+| `charges` | number, null, optional | The most charges you can hold |
+| `free` | number, null, optional | Charges you get free at the start of each round |
+| `cooldown` | number, null, optional | Seconds until a used charge comes back |
+| `kills` | number, null, optional | Kills needed to get a charge back |
+| `points` | number, null, optional | Points needed for the ultimate |
+| `numbers` | object[], optional | [Duration, damage, range and other numbers](valorant-numbers.md#ability-numbers), each with its unit |
 
 In versions before `13.01` abilities have no `uuid`.
 
@@ -119,6 +126,8 @@ They are in the order of the shop.
 | `skin` | string | The id of the skin it comes with |
 | `picture` | string | The weapon in colour |
 | `icon` | string | A small white picture |
+| `price` | number, optional | Credits to buy the weapon in a match |
+| `stats` | object, optional | [Damage by distance, fire rate, reload time and spread](valorant-numbers.md#weapons) |
 
 ## Skins
 
