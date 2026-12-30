@@ -71,7 +71,7 @@
      ]
     },
     "versions": {
-     "description": "All versions with a folder, newest first: `version` (such as `16.24`) and `date` (the day it came out, `null` when we do not know it)",
+     "description": "All versions with a folder, newest first: `version` (such as `16.24`) and `date` (the day its files came here, `null` when we do not know it)",
      "type": "array",
      "items": {
       "$ref": "#/$defs/GameVersionDate"
@@ -122,7 +122,7 @@
    ]
   },
   "GameVersionDate": {
-   "description": "All versions with a folder, newest first: `version` (such as `16.24`) and `date` (the day it came out, `null` when we do not know it)",
+   "description": "All versions with a folder, newest first: `version` (such as `16.24`) and `date` (the day its files came here, `null` when we do not know it)",
    "type": "object",
    "properties": {
     "version": {
@@ -130,7 +130,7 @@
      "type": "string"
     },
     "date": {
-     "description": "the day it came out, `null` when we do not know it",
+     "description": "the day its files came here, `null` when we do not know it",
      "type": [
       "string",
       "null"

@@ -874,7 +874,7 @@ export interface TftChampion {
   price?: number;
   /** What it sells for with one, two and three stars */
   sellsFor?: number[];
-  /** How many of it all players share. It can be `null`: set 18 has champions with a second form that the shop never offers, such as Elise's spider */
+  /** How many of it all players share. It can be `null`: set 18 has champions with a second form that the shop never offers, such as Elise's spider. Their `id` and `cost` look like those of any other champion, so `copies` is the field to check */
   copies: number | null;
   /** Its number in the codes of the team planner */
   plannerCode?: number;
@@ -3215,7 +3215,7 @@ export interface GameVersions {
   latest: GameVersion;
   /** The test server, with the same fields. `null` for games without one */
   pbe: GameVersion | null;
-  /** All versions with a folder, newest first: `version` (such as `16.24`) and `date` (the day it came out, `null` when we do not know it) */
+  /** All versions with a folder, newest first: `version` (such as `16.24`) and `date` (the day its files came here, `null` when we do not know it) */
   versions: GameVersionDate[];
 }
 
@@ -3233,11 +3233,11 @@ export interface GameVersion {
   finished: string | null;
 }
 
-/** All versions with a folder, newest first: `version` (such as `16.24`) and `date` (the day it came out, `null` when we do not know it) */
+/** All versions with a folder, newest first: `version` (such as `16.24`) and `date` (the day its files came here, `null` when we do not know it) */
 export interface GameVersionDate {
   /** such as `16.24` */
   version: string;
-  /** the day it came out, `null` when we do not know it */
+  /** the day its files came here, `null` when we do not know it */
   date: string | null;
 }
 

@@ -54,7 +54,7 @@
      }
     },
     "copies": {
-     "description": "How many of it all players share. It can be `null`: set 18 has champions with a second form that the shop never offers, such as Elise's spider",
+     "description": "How many of it all players share. It can be `null`: set 18 has champions with a second form that the shop never offers, such as Elise's spider. Their `id` and `cost` look like those of any other champion, so `copies` is the field to check",
      "type": [
       "integer",
       "null"
