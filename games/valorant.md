@@ -21,7 +21,7 @@ Browse the files at [explore.communitydragon.org/val](https://explore.communityd
 | `localization/` | All texts |
 | `wwiseaudio/` | Music, effects and voices |
 
-Numbers such as damage or prices are not in these files. The community project [valorant-api.com](https://valorant-api.com/) has them for weapons. Its ids are the same as in our finished files: [what is what](valorant-match-data.md#coming-from-valorant-apicom).
+For damage by distance, prices, cooldowns and the rules of a round, see [VALORANT weapon and ability numbers](valorant-numbers.md). You can also look up [what each patch changed](valorant-numbers.md#what-changed-in-a-patch).
 
 ## Pictures
 

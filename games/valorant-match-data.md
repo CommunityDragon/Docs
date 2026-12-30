@@ -29,6 +29,8 @@ Each file is at `cdragon/{file}/{language}.json`, for example [`cdragon/agents/e
 > [!IMPORTANT]
 > The ids of weapons and shields are in capitals in a match and in small letters in our files. Write every id in small letters before you look it up.
 
+Once you have the weapon, `stats.primary.damage` gives its damage by distance. Use the shield's `id` to find its `amount` and `price` in `rules.json`. [How many hits can you survive?](valorant-numbers.md)
+
 The same `uuid` is in the other answers of the Riot API: the `id` of an act in val-content-v1 and the `actId` in val-ranked-v1 are in `seasons`.
 
 ## Names in any language
@@ -107,6 +109,8 @@ A kill with an ability has a word in `damageItem`, and `stats.abilityCasts` coun
 
 The `damageType` beside it says `Ability`, `Weapon`, `Bomb`, `Melee` or `Fall`.
 
+With the agent and the `slot`, you can look up [what the ability costs and how long it lasts](valorant-numbers.md#abilities).
+
 ### Ceremonies
 
 | `roundCeremony` | `id` in `ceremonies` |
@@ -175,7 +179,7 @@ A match has no height, so on a map with two floors the nearest name can be the o
 | There | Here, in `cdragon/` |
 | --- | --- |
 | `/v1/agents` | [`agents`](valorant-agents.md#agents) |
-| `/v1/weapons` | [`weapons`](valorant-agents.md#weapons), and their skins in `skins` |
+| `/v1/weapons` | [`weapons`](valorant-agents.md#weapons) with [`price` and `stats`](valorant-numbers.md#weapons), and their skins in `skins` |
 | `/v1/weapons/skins`, `skinlevels`, `skinchromas` | [`skins`](valorant-agents.md#skins) with `levels` and `colours` |
 | `/v1/buddies`, `/v1/sprays` and their `levels` | [`buddies`, `sprays`](valorant-agents.md#collectibles) with `levels` |
 | `/v1/playercards`, `/v1/playertitles`, `/v1/levelborders`, `/v1/flex` | [`cards`, `titles`, `borders`, `flex`](valorant-agents.md#collectibles) |
@@ -190,7 +194,7 @@ A match has no height, so on a map with two floors the nearest name can be the o
 | `/v1/events` | [`events`](valorant-seasons.md#events) |
 | `/v1/missions`, `/v1/objectives` | [`missions`](valorant-seasons.md#missions), with the objectives in `goals` |
 | `/v1/ceremonies` | [`ceremonies`](#ceremonies) |
-| `/v1/gear`, `/v1/currencies` | [`shields`, `currencies`](valorant-agents.md#tiers-shields-and-currencies) |
+| `/v1/gear`, `/v1/currencies` | [`shields`, `currencies`](valorant-agents.md#tiers-shields-and-currencies), and [shield prices and amounts](valorant-numbers.md#match-rules) in `rules.json` |
 | `/v1/gamemodes/queues`, `/v1/gamemodes/equippables` | No list. Their ids are in [`uuids.json`](#an-id-you-do-not-know) |
 | `/v1/version` | [`versions.json`](../getting-started/patches.md#know-when-a-new-version-is-ready) |
 
@@ -212,6 +216,6 @@ What only one of them has:
 
 | | |
 | --- | --- |
-| Only there | Damage and other numbers of guns, what guns and shields cost in a match, the colours of the ranks, queues, moving sprays as `.gif`, videos of skins |
+| Only there | The colours of the ranks, queues, moving sprays as `.gif`, videos of skins |
 | Only here | Every version since `1.07`, [voice lines](../sounds.md#valorant), [3D models](valorant-models.md), what an id is of in one file, and [the game's own files](valorant.md) |
 | Neither | What a skin costs in the shop, and what is in a bundle. Only the game's servers know that |

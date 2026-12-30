@@ -32,6 +32,8 @@ Riot API 返回的对局里全是 id：`e370fa57-4757-3604-3648-499e1f642d3f` �
 > [!IMPORTANT]
 > 武器和护甲的 id 在对局里是大写，在我们的文件里是小写。查找之前，请先把 id 都转成小写。
 
+找到武器后，`stats.primary.damage` 就是它在不同距离的伤害。再用护甲的 `id` 到 `rules.json` 里查护甲值 `amount` 和价格 `price`，就能算出[穿着护甲能扛几枪](valorant-numbers.md)。
+
 Riot API 的其他接口用的也是同样的 `uuid`：val-content-v1 里每一幕的 `id` 和 val-ranked-v1 的 `actId` 都在 `seasons` 里。
 
 ## 任意语言的名称
@@ -109,6 +111,8 @@ uuids["0041b790-4728-aa5e-aec2-99a1ee729072"]; // { kind: "agents", id: "iris", 
 
 旁边的 `damageType` 是 `Ability`（技能）、`Weapon`（武器）、`Bomb`（爆能器）、`Melee`（近战）或 `Fall`（坠落）。
 
+有了英雄和 `slot`，就能查[技能的价格和持续时间](valorant-numbers.md#技能)。
+
 ### 回合结束时的称号
 
 | `roundCeremony` | `ceremonies` 里的 `id` | 名称 |
@@ -177,7 +181,7 @@ const { area, name } = nearest(kill.victimLocation);
 | 那里 | 这里的 `cdragon/` |
 | --- | --- |
 | `/v1/agents` | [`agents`](valorant-agents.md#英雄) |
-| `/v1/weapons` | [`weapons`](valorant-agents.md#武器)，皮肤在 `skins` |
+| `/v1/weapons` | [`weapons`](valorant-agents.md#武器)，带[价格和武器数值](valorant-numbers.md#武器)，皮肤在 `skins` |
 | `/v1/weapons/skins`、`skinlevels`、`skinchromas` | [`skins`](valorant-agents.md#皮肤)，里面有 `levels` 和 `colours` |
 | `/v1/buddies`、`/v1/sprays` 和它们的 `levels` | [`buddies`、`sprays`](valorant-agents.md#收藏品)，里面有 `levels` |
 | `/v1/playercards`、`/v1/playertitles`、`/v1/levelborders`、`/v1/flex` | [`cards`、`titles`、`borders`、`flex`](valorant-agents.md#收藏品) |
@@ -192,7 +196,7 @@ const { area, name } = nearest(kill.victimLocation);
 | `/v1/events` | [`events`](valorant-seasons.md#活动) |
 | `/v1/missions`、`/v1/objectives` | [`missions`](valorant-seasons.md#任务)，目标在 `goals` |
 | `/v1/ceremonies` | [`ceremonies`](#回合结束时的称号) |
-| `/v1/gear`、`/v1/currencies` | [`shields`、`currencies`](valorant-agents.md#品质护甲和货币) |
+| `/v1/gear`、`/v1/currencies` | [`shields`、`currencies`](valorant-agents.md#品质护甲和货币)，[护甲价格和护甲值](valorant-numbers.md#规则文件)在 `rules.json` 里 |
 | `/v1/gamemodes/queues`、`/v1/gamemodes/equippables` | 没有列表，id 在 [`uuids.json`](#不知道是什么的-id) 里 |
 | `/v1/version` | [`versions.json`](../getting-started/patches.md#怎样知道新版本已经准备好) |
 
@@ -214,6 +218,6 @@ const { area, name } = nearest(kill.victimLocation);
 
 | | |
 | --- | --- |
-| 只有那里有 | 枪械的伤害等数值，枪械和护甲在对局里的价格，段位的颜色，队列，`.gif` 动态喷漆，皮肤视频 |
+| 只有那里有 | 段位的颜色，队列，`.gif` 动态喷漆，皮肤视频 |
 | 只有这里有 | 从 `1.07` 起的每个版本，[语音](../sounds.md#无畏契约)，[3D 模型](valorant-models.md)，一个文件查出任何 id 是什么，以及[游戏自己的文件](valorant.md) |
 | 两边都没有 | 皮肤在商店里的价格，以及套装里有什么。只有游戏的服务器知道 |

@@ -21,7 +21,7 @@ order: 2
 | `localization/` | 全部文本 |
 | `wwiseaudio/` | 音乐、音效和语音 |
 
-这些文件里没有伤害、价格等数值。社区项目 [valorant-api.com](https://valorant-api.com/) 有武器的这些数值。它的 id 和我们整理好的文件相同，见[对照表](valorant-match-data.md#从-valorant-apicom-迁移)。
+各个距离的伤害、价格、冷却时间和对局规则，见[无畏契约武器和技能数值](valorant-numbers.md)。你还可以查[每个版本改了什么](valorant-numbers.md#每个版本改了什么)。
 
 ## 图片
 

@@ -35,6 +35,7 @@ order: 2
 
 **无畏契约**
 
+- [武器在不同距离的伤害](games/valorant-numbers.md)、价格、技能次数和冷却时间，还有[对局规则](games/valorant-numbers.md#对局规则)。可以算出穿着护甲能扛几枪，也可以查[每个版本改了什么](games/valorant-numbers.md#每个版本改了什么)。
 - [对局数据里的每个 id](games/valorant-match-data.md)都能查到 18 种语言的名称：英雄、武器、地图、模式、段位、幕、卡面和称号。不知道一个 id 是什么时，可以查 [`uuids.json`](games/valorant-match-data.md#不知道是什么的-id)，也可以用 cdn 上的链接 [`uuid/…`](cdn.md#无畏契约)。
 - [把击杀画到小地图上](games/valorant-match-data.md#把击杀画到小地图上)，适用于 13 张带部署区的地图，还能查出击杀发生在哪个[报点](games/valorant-match-data.md#报点)。
 - [赛季和幕](games/valorant-seasons.md)的起止时间、带全部奖励的通行证、商店里的皮肤套装、活动和任务。
