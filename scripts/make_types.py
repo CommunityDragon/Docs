@@ -74,6 +74,8 @@ OTHERS = {
     "tft/sounds-index": "TftSoundsIndex",
     "2xko/sounds": "TwoXkoSounds",
     "2xko/sounds-index": "TwoXkoSoundsIndex",
+    "val/sounds": "ValorantSounds",
+    "val/sounds-index": "ValorantSoundsIndex",
     "tft/changes-champions": "TftChangesChampion",
     "all/versions": "Versions",
     "all/texts": "Texts",
@@ -115,6 +117,8 @@ NAMES = {
     "TwoXkoSound.recordings": "TwoXkoRecording",
     "LeagueModel.animations": "LeagueAnimation",
     "LeagueModels.characters": "LeagueModelCharacter",
+    "ValorantSounds.voice": "ValorantVoiceLine",
+    "ValorantVoiceLine.recordings": "ValorantRecording",
     "Versions.games": "VersionsGames",
     "Changes.files": "ChangesFileCounts",
     "ChangesIndexEntry.files": "ChangesFileCounts",
@@ -146,7 +150,8 @@ for _game in KINDS:
 NAMES["GameVersions.latest"] = NAMES["GameVersions.pbe"] = "GameVersion"
 
 # Objects whose keys are names, ids or languages.
-MAPS = {"values", "formulas", "modes", "recordings", "Texts.entries", "ChangesWords.names", "ChangesWords.texts", "TextChanges.added", "TextChanges.changed",
+MAPS = {"values", "formulas", "modes", "recordings", "ValorantVoiceLine.text", "ValorantSoundsIndex.commands",
+        "Texts.entries", "ChangesWords.names", "ChangesWords.texts", "TextChanges.added", "TextChanges.changed",
         "TextChanges.removed", "ChangesIndexEntry.changed", "ChangesIndexEntry.new"}
 
 # Types without a table of their own that have the fields of another one.
@@ -161,6 +166,7 @@ LIKE = {
     "ChangesEntry": "ChangesNewThing",
     "TwoXkoSound": "TwoXkoVoiceLine",
     "TftSound": "TftVoiceLine", "TftSounds": "TftSoundsIndexList",
+    "ValorantSounds": "ValorantSoundsIndexList",
 }
 for _kind in ("Taunt", "Sticker", "Card", "Clothes", "Emote", "Finisher", "Stage"):
     LIKE["TwoXko" + _kind] = "TwoXkoTitle"
@@ -173,7 +179,7 @@ for _kind in ("Champion", "Item", "Rune"):
 SAME_WORDS = {"TwoXkoName.tier": "TwoXkoSkin.rarity"}
 
 # Lists of words that can grow with any patch, although the page names all there are today.
-OPEN = {"playedIn", "modes", "TftVoiceLine.moment"}
+OPEN = {"playedIn", "modes", "TftVoiceLine.moment", "ValorantVoiceLine.moment"}
 
 # Numbers that count or name something. The others can get a fraction with any patch,
 # even when they have none today.
@@ -218,8 +224,8 @@ def kind_of(url):
             (rf"{STATIC}tft/[^/]+/cdragon/rules\.json", "tft/rules"),
             (rf"{STATIC}tft/[^/]+/cdragon/models/models\.json", "tft/models"),
             (rf"{STATIC}(\w+)/[^/]+/cdragon/(\w+)/{language}\.json", r"\1/\2"),
-            (rf"{STATIC}(tft|2xko)/[^/]+/cdragon/sounds/index\.json", r"\1/sounds-index"),
-            (rf"{STATIC}(tft|2xko)/[^/]+/cdragon/sounds/\w+\.json", r"\1/sounds"),
+            (rf"{STATIC}(tft|2xko|val)/[^/]+/cdragon/sounds/index\.json", r"\1/sounds-index"),
+            (rf"{STATIC}(tft|2xko|val)/[^/]+/cdragon/sounds/\w+\.json", r"\1/sounds"),
             (rf"{CHANGES}lol/files/.+", "lol/changes-file"),
             (rf"{CHANGES}tft/champions\.json", "tft/changes-champions"),
             (rf"{CHANGES}\w+/index\.json", "all/changes-index"),
@@ -340,6 +346,9 @@ def addresses(live, count):
     for version in ("latest", "0.5.1"):
         urls += [f"{STATIC}2xko/{version}/cdragon/sounds/{name}.json"
                  for name in ("index", "ahri", "blitzcrank", "announcer", "music", "others")]
+    for version in ("latest", "10.09.00.3470802", "07.06.00.983570"):
+        urls += [f"{STATIC}val/{version}/cdragon/sounds/{name}.json"
+                 for name in ("index", "breach", "vampire", "announcer", "map_juliett", "protocol", "training", "others")]
     for version in ("19.2", "18.7", "pbe"):
         lists = live.json(f"{STATIC}tft/{version}/cdragon/sounds/index.json")
         kinds = {}

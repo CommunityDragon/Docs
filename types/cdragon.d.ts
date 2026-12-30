@@ -3050,6 +3050,119 @@ export interface TwoXkoSoundsIndexList {
   music?: number;
 }
 
+export interface ValorantSounds {
+  /** The name of the list's file */
+  id: string;
+  /** `agent`, `announcer`, `map`, `weapon`, `training` or `others` */
+  kind: "agent" | "announcer" | "map" | "weapon" | "training" | "others";
+  /** The `id` of the agent, map or skin line that speaks */
+  agent?: string;
+  /** The `id` of the agent, map or skin line that speaks */
+  map?: string;
+  /** The `id` of the agent, map or skin line that speaks */
+  theme?: string;
+  /** How many lines the list has. In the list itself, the lines */
+  voice: ValorantVoiceLine[];
+  version: string;
+}
+
+/** Voice lines. See https://www.communitydragon.org/docs/sounds#voice-lines */
+export interface ValorantVoiceLine {
+  /** The same in every version */
+  id: string;
+  /** The game's name for it */
+  event?: string;
+  /** `pick`, `matchstart`, `conversation`, `roundstart`, `barrier` (the barriers drop), `spike`, `countdown`, `kill`, `multikill`, `lastkill`, `roundwin`, `matchwin`, `deathmatch`, `ability`, `ultimate`, `cantuse` (an ability is not ready), `command` (what players let their agent say), `effort` (breathing, pain), `mastery`, `inspect` or `training` */
+  moment?: string;
+  /** What exactly, such as `clutch`, `no-charges` or `need-healing` */
+  detail?: string;
+  /** The agent the line is about, and whether that is an `ally` or an `enemy` */
+  agent?: string;
+  /** The agent the line is about, and whether that is an `ally` or an `enemy` */
+  side?: "ally" | "enemy";
+  /** `attackers` or `defenders` */
+  team?: "attackers" | "defenders";
+  /** The map it is about */
+  map?: string;
+  /** `a`, `b`, `c`, `mid`, `attackers` or `defenders` */
+  place?: "a" | "b" | "c" | "mid" | "attackers" | "defenders";
+  /** The key of the ability: `C`, `Q`, `E`, `X` or `passive` */
+  slot?: "C" | "Q" | "E" | "X" | "passive";
+  /** The weapon it is about */
+  weapon?: string;
+  /** The episode it was added in, when the game says so */
+  episode?: number;
+  /** The other agent of a conversation */
+  with?: string;
+  /** `first` or `second`: who opens the conversation */
+  speaks?: "first" | "second";
+  /** The `id` of the other half of the conversation, in the list of the other agent */
+  reply?: string;
+  /** Language to words. Only the training and the quotes of `mastery` have them. The game does not have the words of the other lines */
+  text?: Record<string, string>;
+  /** Language to recordings, each with its `file`. The game picks one of them */
+  recordings: Record<string, ValorantRecording[]>;
+  voice?: string;
+  form?: string;
+  speaker?: string;
+}
+
+/** Voice lines. See https://www.communitydragon.org/docs/sounds#voice-lines */
+export interface ValorantRecording {
+  /** The `.ogg` file, or the zip, from the address of the version on */
+  file: string;
+  /** Only for a zip: where the recording is in it, in bytes. Ask for that part as in 2XKO */
+  start?: number;
+  /** Only for a zip: where the recording is in it, in bytes. Ask for that part as in 2XKO */
+  size?: number;
+  /** Only for a zip: `ogg` */
+  type?: "ogg" | "wav";
+}
+
+export interface ValorantSoundsIndex {
+  version: string;
+  languages: string[];
+  commands: Record<string, ValorantSoundsIndexCommand>;
+  lists: ValorantSoundsIndexList[];
+}
+
+export interface ValorantSoundsIndexCommand {
+  ar_ae: string;
+  de_de: string;
+  en_us: string;
+  es_es?: string;
+  es_mx?: string;
+  fr_fr: string;
+  id_id: string;
+  it_it?: string;
+  ja_jp: string;
+  ko_kr: string;
+  pl_pl: string;
+  pt_br: string;
+  ru_ru: string;
+  th_th: string;
+  tr_tr: string;
+  vi_vn: string;
+  zh_cn: string;
+  zh_tw: string;
+}
+
+/** Voice lines. See https://www.communitydragon.org/docs/sounds#voice-lines */
+export interface ValorantSoundsIndexList {
+  /** The name of the list's file */
+  id: string;
+  /** `agent`, `announcer`, `map`, `weapon`, `training` or `others` */
+  kind: "agent" | "announcer" | "map" | "weapon" | "training" | "others";
+  /** The `id` of the agent, map or skin line that speaks */
+  agent?: string;
+  /** The `id` of the agent, map or skin line that speaks */
+  map?: string;
+  /** The `id` of the agent, map or skin line that speaks */
+  theme?: string;
+  /** How many lines the list has. In the list itself, the lines */
+  voice: number;
+}
+
 /** Teamfight Tactics. See https://www.communitydragon.org/docs/league/changes#teamfight-tactics */
 export interface TftChangesChampion {
   /** The champion's name in the files, with its set: `aphelios19` */

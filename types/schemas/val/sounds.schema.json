@@ -1,0 +1,206 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/val/sounds.schema.json",
+ "title": "ValorantSounds",
+ "type": "object",
+ "properties": {
+  "id": {
+   "description": "The name of the list's file",
+   "type": "string"
+  },
+  "kind": {
+   "description": "`agent`, `announcer`, `map`, `weapon`, `training` or `others`",
+   "type": "string",
+   "enum": [
+    "agent",
+    "announcer",
+    "map",
+    "weapon",
+    "training",
+    "others"
+   ]
+  },
+  "agent": {
+   "description": "The `id` of the agent, map or skin line that speaks",
+   "type": "string"
+  },
+  "map": {
+   "description": "The `id` of the agent, map or skin line that speaks",
+   "type": "string"
+  },
+  "theme": {
+   "description": "The `id` of the agent, map or skin line that speaks",
+   "type": "string"
+  },
+  "voice": {
+   "description": "How many lines the list has. In the list itself, the lines",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/ValorantVoiceLine"
+   }
+  },
+  "version": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "id",
+  "kind",
+  "voice",
+  "version"
+ ],
+ "$defs": {
+  "ValorantVoiceLine": {
+   "description": "Voice lines. See https://www.communitydragon.org/docs/sounds#voice-lines",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The same in every version",
+     "type": "string"
+    },
+    "event": {
+     "description": "The game's name for it",
+     "type": "string"
+    },
+    "moment": {
+     "description": "`pick`, `matchstart`, `conversation`, `roundstart`, `barrier` (the barriers drop), `spike`, `countdown`, `kill`, `multikill`, `lastkill`, `roundwin`, `matchwin`, `deathmatch`, `ability`, `ultimate`, `cantuse` (an ability is not ready), `command` (what players let their agent say), `effort` (breathing, pain), `mastery`, `inspect` or `training`",
+     "type": "string"
+    },
+    "detail": {
+     "description": "What exactly, such as `clutch`, `no-charges` or `need-healing`",
+     "type": "string"
+    },
+    "agent": {
+     "description": "The agent the line is about, and whether that is an `ally` or an `enemy`",
+     "type": "string"
+    },
+    "side": {
+     "description": "The agent the line is about, and whether that is an `ally` or an `enemy`",
+     "type": "string",
+     "enum": [
+      "ally",
+      "enemy"
+     ]
+    },
+    "team": {
+     "description": "`attackers` or `defenders`",
+     "type": "string",
+     "enum": [
+      "attackers",
+      "defenders"
+     ]
+    },
+    "map": {
+     "description": "The map it is about",
+     "type": "string"
+    },
+    "place": {
+     "description": "`a`, `b`, `c`, `mid`, `attackers` or `defenders`",
+     "type": "string",
+     "enum": [
+      "a",
+      "b",
+      "c",
+      "mid",
+      "attackers",
+      "defenders"
+     ]
+    },
+    "slot": {
+     "description": "The key of the ability: `C`, `Q`, `E`, `X` or `passive`",
+     "type": "string",
+     "enum": [
+      "C",
+      "Q",
+      "E",
+      "X",
+      "passive"
+     ]
+    },
+    "weapon": {
+     "description": "The weapon it is about",
+     "type": "string"
+    },
+    "episode": {
+     "description": "The episode it was added in, when the game says so",
+     "type": "number"
+    },
+    "with": {
+     "description": "The other agent of a conversation",
+     "type": "string"
+    },
+    "speaks": {
+     "description": "`first` or `second`: who opens the conversation",
+     "type": "string",
+     "enum": [
+      "first",
+      "second"
+     ]
+    },
+    "reply": {
+     "description": "The `id` of the other half of the conversation, in the list of the other agent",
+     "type": "string"
+    },
+    "text": {
+     "description": "Language to words. Only the training and the quotes of `mastery` have them. The game does not have the words of the other lines",
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "recordings": {
+     "description": "Language to recordings, each with its `file`. The game picks one of them",
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/ValorantRecording"
+      }
+     }
+    },
+    "voice": {
+     "type": "string"
+    },
+    "form": {
+     "type": "string"
+    },
+    "speaker": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "recordings"
+   ]
+  },
+  "ValorantRecording": {
+   "description": "Voice lines. See https://www.communitydragon.org/docs/sounds#voice-lines",
+   "type": "object",
+   "properties": {
+    "file": {
+     "description": "The `.ogg` file, or the zip, from the address of the version on",
+     "type": "string"
+    },
+    "start": {
+     "description": "Only for a zip: where the recording is in it, in bytes. Ask for that part as in 2XKO",
+     "type": "number"
+    },
+    "size": {
+     "description": "Only for a zip: where the recording is in it, in bytes. Ask for that part as in 2XKO",
+     "type": "number"
+    },
+    "type": {
+     "description": "Only for a zip: `ogg`",
+     "type": "string",
+     "enum": [
+      "ogg",
+      "wav"
+     ]
+    }
+   },
+   "required": [
+    "file"
+   ]
+  }
+ }
+}

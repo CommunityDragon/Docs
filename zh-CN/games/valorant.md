@@ -130,4 +130,4 @@ texts.Wraith_Strings.Ability1_Description; // "【装备】<whitebold>暗魇</>�
 
 ## 声音
 
-语音、音乐和音效是 `wwiseaudio/` 里的 `.ogg` 文件，文件名是数字。怎样找到需要的声音，见[声音](../sounds.md#无畏契约)。
+语音、音乐和音效是 `wwiseaudio/` 里的 `.ogg` 文件，文件名是数字。每句语音是谁在什么时候说的、提到了谁，都写在[语音列表](../sounds.md#无畏契约)里。

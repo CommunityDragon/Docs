@@ -68,7 +68,7 @@ new Audio(`${sounds}/${event.sounds[0].file}`).play();
 
 ## 云顶之弈
 
-独立客户端的每个声音都有两份：`.binka` 是原始文件，浏览器和大多数播放器都打不开；`.ogg` 才是需要的那一份。两份的文件名相同，把任何地址里的 `.binka` 换成 `.ogg` 就可以：
+独立客户端的每个声音都有两份：`.binka` 是原始文件，浏览器和大多数播放器都打不开；`.ogg` 才是需要的那一份，在 [explore](https://explore.communitydragon.cn/tft/latest/?view=sounds) 上可以全部试听。两份的文件名相同，把任何地址里的 `.binka` 换成 `.ogg` 就可以：
 
 `https://static.communitydragon.org/tft/latest/tft/plugins/gamefeatures/arena_hexbattle/content/audio/soundwaves/`[`a_announcer_tft_hexbattle_onmerge3star01.ogg`](https://static.communitydragon.org/tft/latest/tft/plugins/gamefeatures/arena_hexbattle/content/audio/soundwaves/a_announcer_tft_hexbattle_onmerge3star01.ogg)
 
@@ -112,7 +112,75 @@ const { file } = line.recordings.zh_cn[0];
 
 ## 无畏契约
 
-所有声音都在 [`shootergame/content/wwiseaudio/`](https://explore.communitydragon.cn/val/latest/shootergame/content/wwiseaudio/) 里：
+每个声音都有两份：`.wem` 是原始文件，`.ogg` 才是需要的那一份。文件名是数字，同一句语音在不同语言里的数字也不同。语音有我们整理的列表，说明每个数字是哪一句。在 [explore 的英雄语音页面](https://explore.communitydragon.cn/val/latest/?view=sounds)可以直接试听。
+
+### 语音
+
+[`cdragon/sounds/`](https://explore.communitydragon.cn/val/latest/cdragon/sounds/) 里每个英雄有一个列表，例如捷风是 [`wushu.json`](https://static.communitydragon.org/val/latest/cdragon/sounds/wushu.json)，播报员、地图、会说话的武器和训练也有各自的列表。[`index.json`](https://static.communitydragon.org/val/latest/cdragon/sounds/index.json) 是全部列表的目录。从 `07.06` 起的每个版本都有。
+
+回合开始时，如果对方队伍里有贤者，捷风会说什么：
+
+```js
+const base = "https://static.communitydragon.org/val/latest/";
+const jett = await (await fetch(`${base}cdragon/sounds/wushu.json`)).json();
+const line = jett.voice.find(
+  ({ moment, agent, side }) => moment === "roundstart" && agent === "thorne" && side === "enemy",
+);
+const { file } = line.recordings.zh_cn[0];
+// 在浏览器里：new Audio(base + file).play()
+```
+
+`index.json` 里 `lists` 的每一项：
+
+<!-- check https://static.communitydragon.org/val/latest/cdragon/sounds/index.json lists[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id` | string | 列表的文件名 |
+| `kind` | string | `agent`（英雄）、`announcer`（播报员）、`map`（地图）、`weapon`（武器）、`training`（训练）或 `others`（其他） |
+| `agent`、`map`、`theme` | string, optional | 说话的[英雄、地图或皮肤系列](games/valorant-agents.md)的 `id` |
+| `voice` | number | 列表里有多少句语音。在列表文件里则是语音本身 |
+
+`voice` 里的每一句语音，只有 `id` 和 `recordings` 是一定有的：
+
+<!-- check https://static.communitydragon.org/val/latest/cdragon/sounds/breach.json voice[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id` | string | 在每个版本里都相同 |
+| `event` | string, optional | 游戏内部的名称 |
+| `moment` | string, optional | 触发时机：`pick`（选用）、`matchstart`（比赛开始）、`conversation`（对话）、`roundstart`（回合开始）、`barrier`（屏障消失）、`spike`（爆能器）、`countdown`（倒计时）、`kill`（击杀）、`multikill`（多杀）、`lastkill`（最后一次击杀）、`roundwin`（回合胜利）、`matchwin`（比赛胜利）、`deathmatch`（乱斗模式）、`ability`（技能）、`ultimate`（终极技能）、`cantuse`（技能未就绪）、`command`（玩家发出的无线电指令）、`effort`（喘息、受伤等声音）、`mastery`（英雄精通）、`inspect`（查看武器）或 `training`（训练） |
+| `detail` | string, optional | 具体内容，例如 `clutch`（力克千钧）、`no-charges`（无次数）或 `need-healing`（需要治疗） |
+| `agent`、`side` | string, optional | 台词提到的英雄，以及对方是 `ally`（友方）还是 `enemy`（敌方） |
+| `team` | string, optional | `attackers`（攻方）或 `defenders`（守方） |
+| `map` | string, optional | 台词提到的地图 |
+| `place` | string, optional | `a`、`b`、`c`、`mid`、`attackers` 或 `defenders` |
+| `slot` | string, optional | [技能](games/valorant-agents.md#英雄)的按键：`C`、`Q`、`E`、`X` 或 `passive` |
+| `weapon` | string, optional | 台词提到的武器 |
+| `episode` | number, optional | 在第几季加入，游戏文件写明时才有 |
+| `with` | string, optional | 对话里的另一名英雄 |
+| `speaks` | string, optional | `first` 或 `second`：谁先开口 |
+| `reply` | string, optional | 对话另一半的 `id`，在另一名英雄的列表里 |
+| `text` | object, optional | 每种语言的台词文本。只有训练和 `mastery` 的语录有，其他语音在游戏里没有文本 |
+| `recordings` | object | 语言对应的录音，每段录音有 `file`。游戏会选择其中一段播放 |
+
+有几个列表多一个字段：`training` 里的 `speaker` 是说话的英雄，`protocol` 里的 `voice` 是 `female` 或 `male`；`form` 为 `ultimate` 时，表示英雄只在终极技能期间说这句话。
+
+语音有 14 种语言，包括中文。在所有语言里都一样的声音，例如盖可的小伙伴发出的叫声，语言的位置写的是 `all`。这些指令的名称在 `index.json` 的 `commands` 里，有 18 种语言，例如 `need-healing` 在英文里是 “Need Healing!”。
+
+大约每 200 段录音里有一段只在 zip 里：
+
+<!-- check https://static.communitydragon.org/val/latest/cdragon/sounds/breach.json voice[].recordings{}[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `file` | string | `.ogg` 文件或 zip 的路径，从版本地址开始 |
+| `start`、`size` | number, optional | 只有 zip 才有：录音在 zip 里的位置和大小，单位是字节。请求方法和 [2XKO](#2xko) 一样 |
+| `type` | string, optional | 只有 zip 才有：`ogg` |
+
+### 音乐和音效
+
+音乐和音效没有列表，只能在 explore 上试听来寻找。它们在 [`shootergame/content/wwiseaudio/`](https://explore.communitydragon.cn/val/latest/shootergame/content/wwiseaudio/) 里：
 
 | 文件夹或文件 | 内容 |
 | --- | --- |
@@ -122,11 +190,9 @@ const { file } = line.recordings.zh_cn[0];
 | `sb_….zip` | 更多音乐和音效 |
 | `event/` | 不含声音的 `.bnk` 文件，记录每个动作使用哪些声音 |
 
-`media/` 里的每个声音都有两份：`.wem` 是原始文件，`.ogg` 才是需要的那一份。文件名是数字，拳头没有提供数字和内容的对照表，所以只能在 explore 上试听来寻找。同一句语音在不同语言里的数字也不同。
-
 ## 2XKO
 
-[`cdragon/sounds/`](https://explore.communitydragon.cn/2xko/latest/cdragon/sounds/) 列出了游戏里的全部声音，包括触发时机、皮肤和每段录音的位置。[`index.json`](https://static.communitydragon.org/2xko/latest/cdragon/sounds/index.json) 是目录：每个角色一个文件，例如 [`ahri.json`](https://static.communitydragon.org/2xko/latest/cdragon/sounds/ahri.json)，另外还有 `announcer`、`music`、`menus`、`stages`、`finishers`、`avatars` 和 `others`。
+[`cdragon/sounds/`](https://explore.communitydragon.cn/2xko/latest/cdragon/sounds/) 列出了游戏里的全部声音，包括触发时机、皮肤和每段录音的位置，在 [explore](https://explore.communitydragon.cn/2xko/latest/?view=sounds) 上可以直接试听，对话会完整播放。[`index.json`](https://static.communitydragon.org/2xko/latest/cdragon/sounds/index.json) 是目录：每个角色一个文件，例如 [`ahri.json`](https://static.communitydragon.org/2xko/latest/cdragon/sounds/ahri.json)，另外还有 `announcer`、`music`、`menus`、`stages`、`finishers`、`avatars` 和 `others`。
 
 录音在游戏的 zip 文件里，每个事件一个 zip。不需要下载整个 zip，只请求录音所在的那一段就可以：
 
@@ -177,4 +243,4 @@ const recording = new Blob([await answer.arrayBuffer()], { type: `audio/${type}`
 | `stage0/`、`stage1/` | 音乐和音效 |
 | `english(us)_stage1/`、`japanese(japan)_stage1/` 等十二个 | 每个文件夹一种语言的语音，没有中文 |
 
-全部是使用 Opus 编码的 `.ogg` 文件，文件名是数字。和无畏契约一样，没有对照表，同一句语音在不同语言里的数字也不同。
+全部是使用 Opus 编码的 `.ogg` 文件，文件名是数字，没有数字和内容的对照表，同一句语音在不同语言里的数字也不同。

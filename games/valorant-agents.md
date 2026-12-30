@@ -24,6 +24,7 @@ For one picture or entry by its name there are [short links](../cdn.md#valorant)
 | [`cdragon/ranks/{language}.json`](https://static.communitydragon.org/val/latest/cdragon/ranks/en_us.json) | Ranks, from Unranked to Radiant |
 | [`cdragon/tiers/{language}.json`](https://static.communitydragon.org/val/latest/cdragon/tiers/en_us.json), [`shields`](https://static.communitydragon.org/val/latest/cdragon/shields/en_us.json), [`currencies`](https://static.communitydragon.org/val/latest/cdragon/currencies/en_us.json) | Editions of skins, shields and currencies |
 | [`cdragon/names/{language}.json`](https://static.communitydragon.org/val/latest/cdragon/names/en_us.json) | Only the names of everything, for a search box |
+| [`cdragon/sounds/{agent}.json`](https://static.communitydragon.org/val/latest/cdragon/sounds/wushu.json) | What an agent says, in every language. [Sounds](../sounds.md#valorant) describes these files |
 
 **Damage, prices and other numbers are not in them**, because they are not in the game's files that we have. Bundles, battle passes and seasons are not in them either.
 

@@ -142,6 +142,7 @@ These files have another form:
 | [The list of TFT's 3D models](games/tft-models.md) | `tft/models` | `TftModels` |
 | [TFT's sounds](sounds.md#teamfight-tactics) of a champion, an arena and so on, and their `index.json` | `tft/sounds`, `tft/sounds-index` | `TftSounds`, `TftSoundsIndex` |
 | [2XKO's sounds](sounds.md#2xko) of a fighter, and their `index.json` | `2xko/sounds`, `2xko/sounds-index` | `TwoXkoSounds`, `TwoXkoSoundsIndex` |
+| [VALORANT's voice lines](sounds.md#valorant) of an agent, a map and so on, and their `index.json` | `val/sounds`, `val/sounds-index` | `ValorantSounds`, `ValorantSoundsIndex` |
 | [What changed in a patch](league/changes.md), for all games | `all/changes` | `Changes` |
 | Its `index.json` | `all/changes-index` | `ChangesIndex` |
 | Its files in `history/` | `all/changes-history` | `ChangesHistory` |

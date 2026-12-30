@@ -23,6 +23,14 @@ This page is about our own files and addresses. For what a patch changed in the 
 - [Every skin, chroma, monster and pet in 3D](league/models.md) as a `.glb` file with its animations, for every patch since `9.7`. Your page can show one with a few lines of three.js.
 - Short links for them on cdn: [`/latest/champion/ahri/model`](https://cdn.communitydragon.org/latest/champion/ahri/model), with `/skin/15` for a skin or chroma.
 
+**VALORANT**
+
+- [Every voice line](sounds.md#valorant), with who says it, when, and about whom: what Jett says when Sage is on the other team, for example. In 14 languages, for every version since `07.06`.
+
+**For all games**
+
+- The page with voice lines on explore is there for [VALORANT](https://explore.communitydragon.org/val/latest/?view=sounds), [2XKO](https://explore.communitydragon.org/2xko/latest/?view=sounds) and [Teamfight Tactics](https://explore.communitydragon.org/tft/latest/?view=sounds) too. Listen, compare two languages, and download one sound or all of them. Conversations play as a whole.
+
 ## 29 December 2026
 
 **Data Dragon**

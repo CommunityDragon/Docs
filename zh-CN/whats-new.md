@@ -23,6 +23,14 @@ order: 2
 - [每个皮肤、炫彩、野怪和宠物的 3D 模型](league/models.md)，带动画的 `.glb` 文件，从 `9.7` 起的每个版本都有。用几行 three.js 代码就能在网页上展示。
 - cdn 上也有短链接：[`/latest/champion/ahri/model`](https://cdn.communitydragon.org/latest/champion/ahri/model)，在后面加 `/skin/15` 就是对应的皮肤或炫彩。
 
+**无畏契约**
+
+- [全部语音](sounds.md#无畏契约)，标明了是谁说的、什么时候说的、提到了谁，例如对方队伍里有贤者时捷风会说什么。共 14 种语言，从 `07.06` 起的每个版本都有。
+
+**所有游戏**
+
+- explore 上的语音页面现在也有[无畏契约](https://explore.communitydragon.cn/val/latest/?view=sounds)、[2XKO](https://explore.communitydragon.cn/2xko/latest/?view=sounds) 和[云顶之弈](https://explore.communitydragon.cn/tft/latest/?view=sounds)。可以试听、对比两种语言，下载一个声音或全部下载。对话会完整播放。
+
 ## 2026 年 12 月 29 日
 
 **Data Dragon**

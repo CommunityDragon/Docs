@@ -39,7 +39,7 @@ Open a folder, search by name, look at pictures, listen to sounds and read JSON 
 | Page | What it does |
 | --- | --- |
 | [Search inside files](https://explore.communitydragon.org/lol/latest/?view=inside) | Finds a word in all JSON, text and script files of `latest` or `pbe`, for League and [for TFT](https://explore.communitydragon.org/tft/latest/?view=inside) |
-| [Voice lines](https://explore.communitydragon.org/lol/latest/?view=sounds) | Plays the [voices and effects](../sounds.md#voices-and-effects-in-the-game) of every League champion and skin |
+| [Voice lines](https://explore.communitydragon.org/lol/latest/?view=sounds) | Plays the [voices and effects](../sounds.md#voices-and-effects-in-the-game) of every League champion and skin. Also for [VALORANT](https://explore.communitydragon.org/val/latest/?view=sounds), [2XKO](https://explore.communitydragon.org/2xko/latest/?view=sounds) and [TFT](https://explore.communitydragon.org/tft/latest/?view=sounds) |
 | [3D viewer](https://explore.communitydragon.org/lol/latest/game/data/characters/ahri/?view=model) | Shows a League champion in 3D, with skins and animations, and saves the model as `.glb` |
 | [TFT in 3D](https://explore.communitydragon.org/tft/latest/?view=models) | Shows TFT's champions, monsters, little legends and arenas in 3D, with their animations, and saves each as `.glb` |
 | [3D maps](https://explore.communitydragon.org/lol/latest/game/data/maps/mapgeometry/map11/?view=map) | Flies over Summoner's Rift with every dragon's version, the Howling Abyss and all TFT arenas, and saves a map as `.glb` |

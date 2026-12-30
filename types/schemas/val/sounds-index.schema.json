@@ -1,0 +1,156 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/val/sounds-index.schema.json",
+ "title": "ValorantSoundsIndex",
+ "type": "object",
+ "properties": {
+  "version": {
+   "type": "string"
+  },
+  "languages": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "commands": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/ValorantSoundsIndexCommand"
+   }
+  },
+  "lists": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/ValorantSoundsIndexList"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "languages",
+  "commands",
+  "lists"
+ ],
+ "$defs": {
+  "ValorantSoundsIndexCommand": {
+   "type": "object",
+   "properties": {
+    "ar_ae": {
+     "type": "string"
+    },
+    "de_de": {
+     "type": "string"
+    },
+    "en_us": {
+     "type": "string"
+    },
+    "es_es": {
+     "type": "string"
+    },
+    "es_mx": {
+     "type": "string"
+    },
+    "fr_fr": {
+     "type": "string"
+    },
+    "id_id": {
+     "type": "string"
+    },
+    "it_it": {
+     "type": "string"
+    },
+    "ja_jp": {
+     "type": "string"
+    },
+    "ko_kr": {
+     "type": "string"
+    },
+    "pl_pl": {
+     "type": "string"
+    },
+    "pt_br": {
+     "type": "string"
+    },
+    "ru_ru": {
+     "type": "string"
+    },
+    "th_th": {
+     "type": "string"
+    },
+    "tr_tr": {
+     "type": "string"
+    },
+    "vi_vn": {
+     "type": "string"
+    },
+    "zh_cn": {
+     "type": "string"
+    },
+    "zh_tw": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "ar_ae",
+    "de_de",
+    "en_us",
+    "fr_fr",
+    "id_id",
+    "ja_jp",
+    "ko_kr",
+    "pl_pl",
+    "pt_br",
+    "ru_ru",
+    "th_th",
+    "tr_tr",
+    "vi_vn",
+    "zh_cn",
+    "zh_tw"
+   ]
+  },
+  "ValorantSoundsIndexList": {
+   "description": "Voice lines. See https://www.communitydragon.org/docs/sounds#voice-lines",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The name of the list's file",
+     "type": "string"
+    },
+    "kind": {
+     "description": "`agent`, `announcer`, `map`, `weapon`, `training` or `others`",
+     "type": "string",
+     "enum": [
+      "agent",
+      "announcer",
+      "map",
+      "weapon",
+      "training",
+      "others"
+     ]
+    },
+    "agent": {
+     "description": "The `id` of the agent, map or skin line that speaks",
+     "type": "string"
+    },
+    "map": {
+     "description": "The `id` of the agent, map or skin line that speaks",
+     "type": "string"
+    },
+    "theme": {
+     "description": "The `id` of the agent, map or skin line that speaks",
+     "type": "string"
+    },
+    "voice": {
+     "description": "How many lines the list has. In the list itself, the lines",
+     "type": "number"
+    }
+   },
+   "required": [
+    "id",
+    "kind",
+    "voice"
+   ]
+  }
+ }
+}

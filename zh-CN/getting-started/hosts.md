@@ -39,7 +39,7 @@ cdn 会在 raw 或 static 上找到对应的文件再发给你，所以即使拳
 | 页面 | 用途 |
 | --- | --- |
 | [搜索文件内容](https://explore.communitydragon.cn/lol/latest/?view=inside) | 在 `latest` 或 `pbe` 的所有 JSON、文本和脚本文件里查找一个词，支持英雄联盟和[云顶之弈](https://explore.communitydragon.cn/tft/latest/?view=inside) |
-| [英雄语音](https://explore.communitydragon.cn/lol/latest/?view=sounds) | 播放英雄联盟每位英雄、每款皮肤的[语音和音效](../sounds.md#对局里的语音和音效) |
+| [英雄语音](https://explore.communitydragon.cn/lol/latest/?view=sounds) | 播放英雄联盟每位英雄、每款皮肤的[语音和音效](../sounds.md#对局里的语音和音效)，也支持[无畏契约](https://explore.communitydragon.cn/val/latest/?view=sounds)、[2XKO](https://explore.communitydragon.cn/2xko/latest/?view=sounds)和[云顶之弈](https://explore.communitydragon.cn/tft/latest/?view=sounds) |
 | [3D 查看器](https://explore.communitydragon.cn/lol/latest/game/data/characters/ahri/?view=model) | 查看英雄联盟英雄的 3D 模型、皮肤和动画，还能把模型保存为 `.glb` |
 | [云顶之弈 3D 模型](https://explore.communitydragon.cn/tft/latest/?view=models) | 查看云顶之弈的弈子、野怪、小小英雄和竞技场的 3D 模型和动画，还能把模型保存为 `.glb` |
 | [3D 地图](https://explore.communitydragon.cn/lol/latest/game/data/maps/mapgeometry/map11/?view=map) | 在 3D 里飞越召唤师峡谷（包括每种元素龙改变后的样子）、嚎哭深渊和所有云顶之弈棋盘，还能把地图保存为 `.glb` |

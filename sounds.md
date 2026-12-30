@@ -68,7 +68,7 @@ new Audio(`${sounds}/${event.sounds[0].file}`).play();
 
 ## Teamfight Tactics
 
-Every sound of TFT's client is there twice: as `.binka`, the original, which browsers and most players cannot open, and as `.ogg`, the one you want. The names are the same, so change `.binka` to `.ogg` in any address:
+Every sound of TFT's client is there twice: as `.binka`, the original, which browsers and most players cannot open, and as `.ogg`, the one you want. [Voice lines on explore](https://explore.communitydragon.org/tft/latest/?view=sounds) plays them all. The names are the same, so change `.binka` to `.ogg` in any address:
 
 `https://static.communitydragon.org/tft/latest/tft/plugins/gamefeatures/arena_hexbattle/content/audio/soundwaves/`[`a_announcer_tft_hexbattle_onmerge3star01.ogg`](https://static.communitydragon.org/tft/latest/tft/plugins/gamefeatures/arena_hexbattle/content/audio/soundwaves/a_announcer_tft_hexbattle_onmerge3star01.ogg)
 
@@ -112,7 +112,75 @@ The `.bk2` videos are Bink 2 files. They do not play in a browser. The [RAD Vide
 
 ## VALORANT
 
-All sounds are in [`shootergame/content/wwiseaudio/`](https://explore.communitydragon.org/val/latest/shootergame/content/wwiseaudio/):
+Every sound is there twice: as `.wem`, the original, and as `.ogg`, the one you want. The names are numbers, and a voice line has a different number in every language. For the voices, our lists say which number is what. [Voice lines on explore](https://explore.communitydragon.org/val/latest/?view=sounds) plays them.
+
+### Voice lines
+
+[`cdragon/sounds/`](https://explore.communitydragon.org/val/latest/cdragon/sounds/) has a list for every agent, such as [`wushu.json`](https://static.communitydragon.org/val/latest/cdragon/sounds/wushu.json) for Jett, and more for the announcers, maps, talking weapons and the training. [`index.json`](https://static.communitydragon.org/val/latest/cdragon/sounds/index.json) names them all. They are there for every version since `07.06`.
+
+What Jett says at the start of a round when there is a Sage on the other team:
+
+```js
+const base = "https://static.communitydragon.org/val/latest/";
+const jett = await (await fetch(`${base}cdragon/sounds/wushu.json`)).json();
+const line = jett.voice.find(
+  ({ moment, agent, side }) => moment === "roundstart" && agent === "thorne" && side === "enemy",
+);
+const { file } = line.recordings.en_us[0];
+// in a browser: new Audio(base + file).play()
+```
+
+An entry of `lists` in `index.json`:
+
+<!-- check https://static.communitydragon.org/val/latest/cdragon/sounds/index.json lists[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | string | The name of the list's file |
+| `kind` | string | `agent`, `announcer`, `map`, `weapon`, `training` or `others` |
+| `agent`, `map`, `theme` | string, optional | The `id` of the [agent, map or skin line](games/valorant-agents.md) that speaks |
+| `voice` | number | How many lines the list has. In the list itself, the lines |
+
+A line in `voice`. Only `id` and `recordings` are always there:
+
+<!-- check https://static.communitydragon.org/val/latest/cdragon/sounds/breach.json voice[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | string | The same in every version |
+| `event` | string, optional | The game's name for it |
+| `moment` | string, optional | `pick`, `matchstart`, `conversation`, `roundstart`, `barrier` (the barriers drop), `spike`, `countdown`, `kill`, `multikill`, `lastkill`, `roundwin`, `matchwin`, `deathmatch`, `ability`, `ultimate`, `cantuse` (an ability is not ready), `command` (what players let their agent say), `effort` (breathing, pain), `mastery`, `inspect` or `training` |
+| `detail` | string, optional | What exactly, such as `clutch`, `no-charges` or `need-healing` |
+| `agent`, `side` | string, optional | The agent the line is about, and whether that is an `ally` or an `enemy` |
+| `team` | string, optional | `attackers` or `defenders` |
+| `map` | string, optional | The map it is about |
+| `place` | string, optional | `a`, `b`, `c`, `mid`, `attackers` or `defenders` |
+| `slot` | string, optional | The key of the [ability](games/valorant-agents.md#agents): `C`, `Q`, `E`, `X` or `passive` |
+| `weapon` | string, optional | The weapon it is about |
+| `episode` | number, optional | The episode it was added in, when the game says so |
+| `with` | string, optional | The other agent of a conversation |
+| `speaks` | string, optional | `first` or `second`: who opens the conversation |
+| `reply` | string, optional | The `id` of the other half of the conversation, in the list of the other agent |
+| `text` | object, optional | Language to words. Only the training and the quotes of `mastery` have them. The game does not have the words of the other lines |
+| `recordings` | object | Language to recordings, each with its `file`. The game picks one of them |
+
+A few lists have one more field. `speaker` in `training` is the agent who speaks, `voice` in `protocol` is `female` or `male`, and `form` is `ultimate` for what an agent says only during their ultimate.
+
+Voices are in 14 languages. A sound that is the same in all of them, such as the noises of Gekko's creatures, has `all` in place of a language. The [quick commands](https://static.communitydragon.org/val/latest/cdragon/sounds/index.json) are in `commands` of `index.json`, with their names in 18 languages: `need-healing` is "Need Healing!".
+
+About one recording in 200 is only in a zip:
+
+<!-- check https://static.communitydragon.org/val/latest/cdragon/sounds/breach.json voice[].recordings{}[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `file` | string | The `.ogg` file, or the zip, from the address of the version on |
+| `start`, `size` | number, optional | Only for a zip: where the recording is in it, in bytes. Ask for that part as in [2XKO](#2xko) |
+| `type` | string, optional | Only for a zip: `ogg` |
+
+### Music and effects
+
+There is no list of these. The way to find one is to listen to it on explore. They are in [`shootergame/content/wwiseaudio/`](https://explore.communitydragon.org/val/latest/shootergame/content/wwiseaudio/):
 
 | Folder or file | Holds |
 | --- | --- |
@@ -122,11 +190,9 @@ All sounds are in [`shootergame/content/wwiseaudio/`](https://explore.communityd
 | `sb_….zip` | More music and effects |
 | `event/` | `.bnk` files without sound. They say which sounds belong to an action |
 
-In `media/`, every sound is there twice: as `.wem`, the original, and as `.ogg`, the one you want. The names are numbers, and Riot does not ship a list of what each number is. The way to find a sound is to listen to it on explore. A voice line has a different number in every language.
-
 ## 2XKO
 
-[`cdragon/sounds/`](https://explore.communitydragon.org/2xko/latest/cdragon/sounds/) lists everything you can hear, with the moment, the skin and the place of every recording. [`index.json`](https://static.communitydragon.org/2xko/latest/cdragon/sounds/index.json) names the lists: one for each fighter, such as [`ahri.json`](https://static.communitydragon.org/2xko/latest/cdragon/sounds/ahri.json), and `announcer`, `music`, `menus`, `stages`, `finishers`, `avatars` and `others`.
+[`cdragon/sounds/`](https://explore.communitydragon.org/2xko/latest/cdragon/sounds/) lists everything you can hear, with the moment, the skin and the place of every recording. [Voice lines on explore](https://explore.communitydragon.org/2xko/latest/?view=sounds) plays it, conversations as a whole. [`index.json`](https://static.communitydragon.org/2xko/latest/cdragon/sounds/index.json) names the lists: one for each fighter, such as [`ahri.json`](https://static.communitydragon.org/2xko/latest/cdragon/sounds/ahri.json), and `announcer`, `music`, `menus`, `stages`, `finishers`, `avatars` and `others`.
 
 The recordings are in the zips of the game, one zip for each event. You do not need the whole zip: ask for the part with the recording.
 
@@ -177,4 +243,4 @@ When an event has several recordings, the game picks one. Version `1.0.1` has no
 | `stage0/`, `stage1/` | Music and effects |
 | `english(us)_stage1/`, `japanese(japan)_stage1/` and ten more | Voices in one language |
 
-All of them are `.ogg` files with the Opus codec, and their names are numbers. As in VALORANT, there is no list of what is what, and a line has a different number in every language.
+All of them are `.ogg` files with the Opus codec, and their names are numbers. There is no list of what is what, and a line has a different number in every language.

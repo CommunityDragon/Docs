@@ -124,4 +124,4 @@ texts.Wraith_Strings.Ability1_Description; // "EQUIP <whitebold>Paranoia</>. FIR
 
 ## Sounds
 
-Voices, music and effects are `.ogg` files in `wwiseaudio/`. Their names are numbers. [Sounds](../sounds.md#valorant) explains how to find one.
+Voices, music and effects are `.ogg` files in `wwiseaudio/`. Their names are numbers. For every voice line there is [a list](../sounds.md#valorant) that says who speaks, when and about whom.
