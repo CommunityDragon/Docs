@@ -23,6 +23,7 @@ order: 2
 
 - [把击杀画到小地图上](league/map-places.md)：每张地图在各种语言里的名称、小地图图片，以及把对局里的坐标换算到图片上所需的边界。很多工具对部分地图使用的边界是错的，这里也列出了[正确的边界](league/map-places.md#正确的边界)。
 - [每座防御塔、水晶、野怪营地和植物的位置](league/map-places.md#查找防御塔野怪营地和路线)，以及小兵的路线，包括召唤师峡谷、嚎哭深渊和其他地图。对局事件里被摧毁的防御塔可以[按坐标找到](league/map-places.md#哪座塔被摧毁了)。
+- [对局里任何坐标所在的地点](league/map-places.md#判断击杀发生在哪个区域)：兵线、河道、红色方野区还是男爵坑，从 `10.9` 起的每个版本都有。
 - [每个皮肤、炫彩、野怪和宠物的 3D 模型](league/models.md)，带动画的 `.glb` 文件，从 `9.7` 起的每个版本都有。用几行 three.js 代码就能在网页上展示。
 - cdn 上也有短链接：[`/latest/champion/ahri/model`](https://cdn.communitydragon.org/latest/champion/ahri/model)，在后面加 `/skin/15` 就是对应的皮肤或炫彩。
 - [每张地图的 3D 模型](league/maps.md)，也是 `.glb` 文件：被各种元素龙改变后的召唤师峡谷、嚎哭深渊、斗魂竞技场，还有 160 个云顶之弈棋盘。

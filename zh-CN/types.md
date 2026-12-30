@@ -140,6 +140,7 @@ func main() {
 | [英雄联盟 3D 模型里有什么](league/models.md#模型里有什么)，以及全部角色的列表 | `lol/model`、`lol/models` | `LeagueModel`、`LeagueModels` |
 | [英雄联盟 3D 地图的列表](league/maps.md#地图列表) | `lol/maps-3d` | `LeagueMapModels` |
 | [英雄联盟的防御塔、野怪营地和路线的位置](league/map-places.md#查找防御塔野怪营地和路线)，即 `places.json` | `lol/map-places` | `LeagueMapPlaces` |
+| [英雄联盟地图上的坐标属于哪个区域](league/map-places.md#判断击杀发生在哪个区域)，即 `areas.json` | `lol/map-areas` | `LeagueMapAreas` |
 | [云顶之弈的大文件](games/tft.md#数据文件)，以及[阵容规划器代码](games/tft.md#阵容规划器代码)用到的列表 | `tft/data`、`tft/teamplanner` | `TftData`、`TftTeamPlanner` |
 | [云顶之弈的 `rules.json`](games/tft-numbers.md#商店等级和回合) | `tft/rules` | `TftRules` |
 | [云顶之弈 3D 模型的列表](games/tft-models.md) | `tft/models` | `TftModels` |

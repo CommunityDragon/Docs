@@ -23,6 +23,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 - [Kills on the minimap](league/map-places.md): the name of every map in every language, its minimap and the corners to turn a position of a match into a place on the picture. For some maps the corners that many tools use are wrong, and [the right ones](league/map-places.md#the-right-corners) are there too.
 - [Where every tower, inhibitor, camp and plant stands](league/map-places.md#find-a-tower-a-camp-or-a-path), and the paths of the minions, for Summoner's Rift, the Howling Abyss and other maps. A tower in a match event [is found by its position](league/map-places.md#which-tower-fell).
+- [The name of a place](league/map-places.md#say-where-a-kill-was) for any position of a match: a lane, the river, the red team's jungle, Baron's pit. For every patch since `10.9`.
 - [Every skin, chroma, monster and pet in 3D](league/models.md) as a `.glb` file with its animations, for every patch since `9.7`. Your page can show one with a few lines of three.js.
 - Short links for them on cdn: [`/latest/champion/ahri/model`](https://cdn.communitydragon.org/latest/champion/ahri/model), with `/skin/15` for a skin or chroma.
 - [Every map in 3D](league/maps.md) as a `.glb` file: Summoner's Rift as each dragon leaves it, the Howling Abyss, Arena and 160 boards of Teamfight Tactics.

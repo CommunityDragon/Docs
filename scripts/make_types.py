@@ -82,6 +82,7 @@ OTHERS = {
     "lol/models": "LeagueModels",
     "lol/maps-3d": "LeagueMapModels",
     "lol/map-places": "LeagueMapPlaces",
+    "lol/map-areas": "LeagueMapAreas",
     "tft/rules": "TftRules",
     "tft/data": "TftData",
     "tft/teamplanner": "TftTeamPlannerUnit",
@@ -138,6 +139,10 @@ NAMES = {
     "LeagueMapPlaces.places": "LeagueMapPlace",
     "LeagueMapPlace.monsters": "LeagueCampMonster",
     "LeagueMapPlace.spawns": "LeagueMapSpawn",
+    "LeagueMapAreas.areas": "LeagueMapGrid",
+    "LeagueMapAreas.layers": "LeagueMapLayer",
+    "LeagueMapAreas.overlays": "LeagueMapOverlay",
+    "LeagueMapLayer.key": "LeagueMapLetter",
     "ValorantUuids.uuids": "ValorantUuid",
     "ValorantFile.passes": "ValorantPass",
     "ValorantPassChapter.levels": "ValorantPassLevel",
@@ -210,6 +215,7 @@ MAPS = {"values", "formulas", "modes", "recordings", "ValorantVoiceLine.text", "
         "Texts.entries", "ChangesWords.names", "ChangesWords.texts", "TextChanges.added", "TextChanges.changed",
         "TextChanges.removed", "ChangesIndexEntry.changed", "ChangesIndexEntry.new", "Translation.names",
         "TranslationAbility.names", "LeagueMapsFile.monsters", "LeagueMap.layers", "LeagueMapPlaces.places",
+        "LeagueMapAreas.areas", "LeagueMapAreas.layers", "LeagueMapAreas.overlays", "LeagueMapLayer.key",
         "ValorantUuids.uuids", "TftData.sets", "TftDataItem.effects", "TftDataTraitEffect.variables"}
 
 # Types without a table of their own that have the fields of another one.
@@ -288,6 +294,7 @@ def kind_of(url):
             (rf"{RAW}[^/]+/cdragon/models/characters\.json", "lol/models"),
             (rf"{RAW}[^/]+/cdragon/models/maps\.json", "lol/maps-3d"),
             (rf"{RAW}[^/]+/cdragon/maps/places\.json", "lol/map-places"),
+            (rf"{RAW}[^/]+/cdragon/maps/areas\.json", "lol/map-areas"),
             (rf"{RAW}[^/]+/cdragon/models/(?:\d+|\w+/\d+)\.json(?:\?form=\w+)?", "lol/model"),
             (rf"{RAW}[^/]+/cdragon/(\w+)/{language}\.json", r"lol/\1"),
             (rf"{STATIC}versions\.json", "all/versions"),
@@ -427,9 +434,9 @@ def addresses(live, count):
     urls += [f"{RAW}{version}/cdragon/models/{name}" for version in ("latest", "9.7", "12.8")
              for name in ("characters.json", "103015.json", "99007.json", "99007.json?form=fire", "sru_baron/0.json")]
     urls += [f"{RAW}{version}/cdragon/models/maps.json" for version in ("latest", "pbe")]
-    # Positions are there since 9.7, camps since 15.1, and only 15.x has a camp with two places.
-    urls += [f"{RAW}{version}/cdragon/maps/{name}.json" for version in ("latest", "pbe", "15.10", "9.7", "8.16")
-             for name in ("en_us", "places")]
+    # Positions are there since 9.7, areas since 10.9, camps since 15.1, and only 15.x has a camp with two places.
+    urls += [f"{RAW}{version}/cdragon/maps/{name}.json" for version in ("latest", "pbe", "15.10", "10.9", "9.7", "8.16")
+             for name in ("en_us", "places", "areas")]
     urls.append(f"{STATIC}val/latest/cdragon/uuids.json")
     # What there is to hear differs more between the lists than between versions. 1.0.1 has none.
     for version in ("latest", "0.5.1"):

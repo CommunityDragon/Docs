@@ -117,6 +117,13 @@
       "string",
       "null"
      ]
+    },
+    "areas": {
+     "description": "Which entry in `areas.json` belongs to it",
+     "type": [
+      "string",
+      "null"
+     ]
     }
    },
    "required": [

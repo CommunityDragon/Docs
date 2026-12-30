@@ -1,0 +1,184 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lol/map-areas.schema.json",
+ "title": "LeagueMapAreas",
+ "description": "Which part of the map each spot belongs to: a lane, the river, a jungle, a pit. One file for all languages. See https://www.communitydragon.org/docs/league/map-places",
+ "type": "object",
+ "properties": {
+  "version": {
+   "type": "string"
+  },
+  "areas": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/LeagueMapGrid"
+   }
+  },
+  "layers": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/LeagueMapLayer"
+   }
+  },
+  "overlays": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "array",
+    "items": {
+     "$ref": "#/$defs/LeagueMapOverlay"
+    }
+   }
+  }
+ },
+ "required": [
+  "version",
+  "areas",
+  "layers",
+  "overlays"
+ ],
+ "$defs": {
+  "LeagueMapGrid": {
+   "description": "Fields of the areas. See https://www.communitydragon.org/docs/league/map-places#fields-of-the-areas",
+   "type": "object",
+   "properties": {
+    "low": {
+     "description": "`x` and `y` of the bottom left corner of the first square. It is not the corner of the minimap",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "cell": {
+     "description": "How wide a square is",
+     "type": "number"
+    },
+    "ground": {
+     "description": "Which of the `layers` says what the ground is",
+     "type": "string"
+    },
+    "area": {
+     "description": "The same for the other four",
+     "type": "string"
+    },
+    "lane": {
+     "description": "The same for the other four",
+     "type": "string"
+    },
+    "spot": {
+     "description": "The same for the other four",
+     "type": "string"
+    },
+    "line": {
+     "description": "The same for the other four",
+     "type": "string"
+    },
+    "overlays": {
+     "description": "Changes to the map that can happen in a match",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "low",
+    "cell",
+    "ground"
+   ]
+  },
+  "LeagueMapLayer": {
+   "description": "Fields of the areas. See https://www.communitydragon.org/docs/league/map-places#fields-of-the-areas",
+   "type": "object",
+   "properties": {
+    "key": {
+     "description": "What each letter means: `id`, and `name`, the game's own name or `null`. For `ground` also the game's `flags`",
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/LeagueMapLetter"
+     }
+    },
+    "rows": {
+     "description": "One letter for each square. The first row is at the bottom of the map, the first letter at the left",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "key",
+    "rows"
+   ]
+  },
+  "LeagueMapLetter": {
+   "description": "What each letter means: `id`, and `name`, the game's own name or `null`. For `ground` also the game's `flags`",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "What each letter means: `id`, and `name`, the game's own name or `null`. For `ground` also the game's `flags`",
+     "type": "string"
+    },
+    "name": {
+     "description": "What each letter means: `id`, and `name`, the game's own name or `null`. For `ground` also the game's `flags`",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "flags": {
+     "description": "What each letter means: `id`, and `name`, the game's own name or `null`. For `ground` also the game's `flags`",
+     "type": "number"
+    }
+   },
+   "required": [
+    "id",
+    "name"
+   ]
+  },
+  "LeagueMapOverlay": {
+   "type": "object",
+   "properties": {
+    "x": {
+     "type": "number"
+    },
+    "y": {
+     "type": "number"
+    },
+    "ground": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "area": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "lane": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "spot": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "line": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "x",
+    "y"
+   ]
+  }
+ }
+}

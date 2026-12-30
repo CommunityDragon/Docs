@@ -6,12 +6,13 @@ order: 8.5
 
 # Places on the map
 
-Match data says where things happened as `x` and `y`. These two files turn that into a dot on the minimap, and say what stands where:
+Match data says where things happened as `x` and `y`. These files turn that into a dot on the minimap or the name of a place, and say what stands where:
 
 | File | Size | What it holds |
 | --- | --- | --- |
 | [`cdragon/maps/en_us.json`](https://raw.communitydragon.org/latest/cdragon/maps/en_us.json) | 47 KB | Every map with its corners and its minimap pictures. In [all languages](../getting-started/locales.md) |
 | [`cdragon/maps/places.json`](https://raw.communitydragon.org/latest/cdragon/maps/places.json) | 431 KB | Towers, camps, plants, paths and more, with their positions. One file for all languages |
+| [`cdragon/maps/areas.json`](https://raw.communitydragon.org/latest/cdragon/maps/areas.json) | 3 MB, 110 KB as it is sent | Which part of the map each spot belongs to: a lane, the river, a jungle, a pit. One file for all languages |
 
 They are in the folder of the patch: `https://raw.communitydragon.org/16.24/cdragon/maps/en_us.json`. For a match, take [the patch it was played on](riot-api.md#use-the-patch-of-the-match).
 
@@ -233,6 +234,90 @@ The names in the ids are the game's old ones. `order` is the blue side and `chao
 
 In patches from `15.1` to `15.24`, Atakhan has two possible places in `spawns`.
 
+## Say where a kill was
+
+"In Baron's pit" or "in the jungle on the red side" says more than two numbers. The game splits its maps into squares of 50 units and knows for each square which part of the map it is. [`cdragon/maps/areas.json`](https://raw.communitydragon.org/latest/cdragon/maps/areas.json) has these squares for every map, since `10.9`:
+
+```js
+const folder = "https://raw.communitydragon.org/16.24/cdragon/maps/";
+const load = async (file) => (await fetch(folder + file)).json();
+const [{ maps }, { areas, layers }] = await Promise.all([load("en_us.json"), load("areas.json")]);
+
+const rift = maps.find(({ id }) => id === 11);
+const version = rift.versions.find(({ version }) => version === rift.version);
+const grid = areas[version.areas];
+
+function whereIs({ x, y }, layer) {
+  const { key, rows } = layers[grid[layer]];
+  const column = Math.floor((x - grid.low[0]) / grid.cell);
+  const row = Math.floor((y - grid.low[1]) / grid.cell);
+  return key[rows[row]?.[column]]?.id;
+}
+
+const position = { x: 5007, y: 10471 };
+whereIs(position, "area"); // "river-top"
+whereIs(position, "spot"); // "pit-baron"
+whereIs(position, "line"); // "chaos-river"
+```
+
+The same in Python, which counts the kills of a match by area. `load` and the two files of the match are those of [the example above](#python):
+
+```python
+import collections
+
+areas = json.loads(load(f"{RAW}/{patch}/cdragon/maps/areas.json"))
+grid = areas["areas"][version["areas"]]
+layer = areas["layers"][grid["area"]]
+
+def where_is(x, y):
+    column = int((x - grid["low"][0]) // grid["cell"])
+    row = int((y - grid["low"][1]) // grid["cell"])
+    if 0 <= row < len(layer["rows"]) and 0 <= column < len(layer["rows"][row]):
+        return layer["key"][layer["rows"][row][column]]["id"]
+
+kills = [event["position"] for frame in timeline["frames"] for event in frame["events"]
+         if event["type"] == "CHAMPION_KILL"]
+print(collections.Counter(where_is(kill["x"], kill["y"]) for kill in kills))
+```
+
+### What a square can say
+
+There are up to five answers for each square. `order` is the blue side and `chaos` the red side.
+
+| Layer | Its answers | What it says |
+| --- | --- | --- |
+| `area` | `lane-top`, `lane-mid`, `lane-bot`, `jungle-top`, `jungle-bot`, `river-top`, `river-bot`, `alcove-top`, `alcove-bot`, `base`, `base-perimeter-top`, `base-perimeter-bot`, `platform` | The part of the map. `jungle-top` is the jungle of both teams on the side of the top lane, and `platform` is where players start |
+| `line` | `order-nexus`, `order-base`, `order-inner`, `order-outer`, `order-river` and the same with `chaos` | How far it is from the base, from tower to tower. `order-outer` goes from the blue inner towers to the outer ones, also in the jungle. `order-river` and `chaos-river` are between the outer towers of both teams |
+| `spot` | `pit-baron`, `pit-dragon`, `camp-blue`, `camp-red`, `camp-gromp`, `camp-krugs`, `camp-murkwolves`, `camp-razorbeaks`, `near-turret`, `base-gates`, `no-interest` | A place worth a name. `camp-razorbeaks` are the Raptors. Pits and camps are there since `12.8` |
+| `lane` | `top-order`, `mid-chaos`, `neutral-bot-order` and more | The nearest lane, and whose side of it |
+| `ground` | `open`, `bush`, `wall`, `wall-bush`, `building` | What the ground is made of |
+
+With `area` and `line` together you know whose jungle it is: `jungle-top` and `chaos-outer` is the red team's jungle on the side of the top lane.
+
+- Summoner's Rift has all five. ARAM has `area`, `lane` and `ground`, on some of its maps `spot` too. Arena has only `ground`.
+- A champion can die at the edge of a wall, so `ground` can say `wall` for a kill.
+
+### Fields of the areas
+
+<!-- check cdragon/maps/areas.json areas{} -->
+
+| Field in `areas` | Type | Meaning |
+| --- | --- | --- |
+| `low` | number[] | `x` and `y` of the bottom left corner of the first square. It is not the corner of the minimap |
+| `cell` | number | How wide a square is |
+| `ground` | string | Which of the `layers` says what the ground is |
+| `area`, `lane`, `spot`, `line` | string, optional | The same for the other four |
+| `overlays` | string[], optional | Changes to the map that can happen in a match. See below |
+
+<!-- check cdragon/maps/areas.json layers{} -->
+
+| Field in `layers` | Type | Meaning |
+| --- | --- | --- |
+| `key` | object | What each letter means: `id`, and `name`, the game's own name or `null`. For `ground` also the game's `flags` |
+| `rows` | string[] | One letter for each square. The first row is at the bottom of the map, the first letter at the left |
+
+A dragon that changes the map moves walls and bushes. `overlays` of the file has these changes by name, such as `infernal`. Each is a list of rectangles with the column `x` and the row `y` of their first square, and new rows for one or more layers. The game has more of them than a normal match uses.
+
 ## Fields of the maps
 
 <!-- check cdragon/maps/en_us.json maps[] -->
@@ -257,6 +342,7 @@ Maps that the game no longer has are only in the older patches.
 | `bounds` | object | The corners `low` and `high`, each with `x` and `y` |
 | `minimaps` | object[] | Its pictures. The first one is the normal one |
 | `places` | string | Which list in `places.json` belongs to it |
+| `areas` | string, null | Which entry in `areas.json` belongs to it |
 
 <!-- check cdragon/maps/en_us.json maps[].versions[].minimaps[] -->
 
@@ -277,6 +363,7 @@ Maps that the game no longer has are only in the older patches.
 | `8.16` | The pictures of the minimap. `bounds` and `places` are `null` |
 | `9.7` | Corners, towers, inhibitors, nexuses, spawns, shops and minion paths of Summoner's Rift and the Howling Abyss |
 | `10.3` | Spawn gates |
+| `10.9` | [The areas](#say-where-a-kill-was) |
 | `10.14` | Places of Nexus Blitz, until `16.16` |
 | `13.11` | 60 spots for plants on Summoner's Rift |
 | `13.14` | Arena |
@@ -288,6 +375,6 @@ Maps that the game no longer has are only in the older patches.
 - The Twisted Treeline has only a picture, until `10.3`.
 - In `12.9` the towers of the Howling Abyss moved by about 20 units. Take the file of the match's patch and you need not think about it.
 
-In TypeScript the files are `LeagueMapsFile` and `LeagueMapPlaces`. [Types for your language](../types.md) has them for C#, Python, Go and others too.
+In TypeScript the files are `LeagueMapsFile`, `LeagueMapPlaces` and `LeagueMapAreas`. [Types for your language](../types.md) has them for C#, Python, Go and others too.
 
 To see a map from all sides, there are [Maps in 3D](maps.md).

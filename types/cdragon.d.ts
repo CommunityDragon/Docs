@@ -593,6 +593,8 @@ export interface LeagueMapVersion {
   minimaps: LeagueMinimap[];
   /** Which list in `places.json` belongs to it */
   places: string | null;
+  /** Which entry in `areas.json` belongs to it */
+  areas?: string | null;
 }
 
 /** The corners `low` and `high`, each with `x` and `y` */
@@ -3755,6 +3757,62 @@ export interface LeagueCampMonster {
 export interface LeagueMapSpawn {
   position: number[];
   height: number;
+}
+
+/** Which part of the map each spot belongs to: a lane, the river, a jungle, a pit. One file for all languages. See https://www.communitydragon.org/docs/league/map-places */
+export interface LeagueMapAreas {
+  version: string;
+  areas: Record<string, LeagueMapGrid>;
+  layers: Record<string, LeagueMapLayer>;
+  overlays: Record<string, LeagueMapOverlay[]>;
+}
+
+/** Fields of the areas. See https://www.communitydragon.org/docs/league/map-places#fields-of-the-areas */
+export interface LeagueMapGrid {
+  /** `x` and `y` of the bottom left corner of the first square. It is not the corner of the minimap */
+  low: number[];
+  /** How wide a square is */
+  cell: number;
+  /** Which of the `layers` says what the ground is */
+  ground: string;
+  /** The same for the other four */
+  area?: string;
+  /** The same for the other four */
+  lane?: string;
+  /** The same for the other four */
+  spot?: string;
+  /** The same for the other four */
+  line?: string;
+  /** Changes to the map that can happen in a match */
+  overlays?: string[];
+}
+
+/** Fields of the areas. See https://www.communitydragon.org/docs/league/map-places#fields-of-the-areas */
+export interface LeagueMapLayer {
+  /** What each letter means: `id`, and `name`, the game's own name or `null`. For `ground` also the game's `flags` */
+  key: Record<string, LeagueMapLetter>;
+  /** One letter for each square. The first row is at the bottom of the map, the first letter at the left */
+  rows: string[];
+}
+
+/** What each letter means: `id`, and `name`, the game's own name or `null`. For `ground` also the game's `flags` */
+export interface LeagueMapLetter {
+  /** What each letter means: `id`, and `name`, the game's own name or `null`. For `ground` also the game's `flags` */
+  id: string;
+  /** What each letter means: `id`, and `name`, the game's own name or `null`. For `ground` also the game's `flags` */
+  name: string | null;
+  /** What each letter means: `id`, and `name`, the game's own name or `null`. For `ground` also the game's `flags` */
+  flags?: number;
+}
+
+export interface LeagueMapOverlay {
+  x: number;
+  y: number;
+  ground?: string[];
+  area?: string[];
+  lane?: string[];
+  spot?: string[];
+  line?: string[];
 }
 
 /** The shop, levels and rounds. See https://www.communitydragon.org/docs/games/tft-numbers#the-shop-levels-and-rounds */

@@ -6,12 +6,13 @@ order: 8.5
 
 # 地图上的位置
 
-对局数据用 `x` 和 `y` 记录事情发生在哪里。下面两个文件能把它们变成小地图上的一个点，并告诉你每个位置上有什么：
+对局数据用 `x` 和 `y` 记录事情发生在哪里。下面的文件能把它们变成小地图上的一个点或一个地点的名字，并告诉你每个位置上有什么：
 
 | 文件 | 大小 | 内容 |
 | --- | --- | --- |
 | [`cdragon/maps/zh_cn.json`](https://raw.communitydragon.org/latest/cdragon/maps/zh_cn.json) | 47 KB | 每张地图的边界和小地图图片，有[所有语言](../getting-started/locales.md) |
 | [`cdragon/maps/places.json`](https://raw.communitydragon.org/latest/cdragon/maps/places.json) | 431 KB | 防御塔、野怪营地、植物、路线等的位置，所有语言共用一个文件 |
+| [`cdragon/maps/areas.json`](https://raw.communitydragon.org/latest/cdragon/maps/areas.json) | 3 MB，传输时 110 KB | 每个位置属于地图的哪个部分：兵线、河道、野区还是龙坑。所有语言共用一个文件 |
 
 它们在版本文件夹里：`https://raw.communitydragon.org/16.24/cdragon/maps/zh_cn.json`。读取对局时，请用[对局所在的版本](riot-api.md#使用对局所在的版本)。
 
@@ -233,6 +234,90 @@ buildingAt({ x: 1172, y: 3583 }).id; // "inhibitor/blue/top"
 
 在 `15.1` 到 `15.24` 的版本里，厄塔汗有两个可能出现的地点，写在 `spawns` 里。
 
+## 判断击杀发生在哪个区域
+
+“在男爵坑里”“在红色方的上半野区”，比两个数字更容易理解。游戏把地图分成边长 50 个单位的方格，并记录了每一格属于地图的哪个部分。[`cdragon/maps/areas.json`](https://raw.communitydragon.org/latest/cdragon/maps/areas.json) 收录了每张地图的这些方格，从 `10.9` 起都有：
+
+```js
+const folder = "https://raw.communitydragon.org/16.24/cdragon/maps/";
+const load = async (file) => (await fetch(folder + file)).json();
+const [{ maps }, { areas, layers }] = await Promise.all([load("zh_cn.json"), load("areas.json")]);
+
+const rift = maps.find(({ id }) => id === 11);
+const version = rift.versions.find(({ version }) => version === rift.version);
+const grid = areas[version.areas];
+
+function whereIs({ x, y }, layer) {
+  const { key, rows } = layers[grid[layer]];
+  const column = Math.floor((x - grid.low[0]) / grid.cell);
+  const row = Math.floor((y - grid.low[1]) / grid.cell);
+  return key[rows[row]?.[column]]?.id;
+}
+
+const position = { x: 5007, y: 10471 };
+whereIs(position, "area"); // "river-top"
+whereIs(position, "spot"); // "pit-baron"
+whereIs(position, "line"); // "chaos-river"
+```
+
+下面用 Python 统计一场对局里每个区域的击杀数。`load` 和对局的两个文件与[上面的例子](#python)相同：
+
+```python
+import collections
+
+areas = json.loads(load(f"{RAW}/{patch}/cdragon/maps/areas.json"))
+grid = areas["areas"][version["areas"]]
+layer = areas["layers"][grid["area"]]
+
+def where_is(x, y):
+    column = int((x - grid["low"][0]) // grid["cell"])
+    row = int((y - grid["low"][1]) // grid["cell"])
+    if 0 <= row < len(layer["rows"]) and 0 <= column < len(layer["rows"][row]):
+        return layer["key"][layer["rows"][row][column]]["id"]
+
+kills = [event["position"] for frame in timeline["frames"] for event in frame["events"]
+         if event["type"] == "CHAMPION_KILL"]
+print(collections.Counter(where_is(kill["x"], kill["y"]) for kill in kills))
+```
+
+### 一个方格能告诉你什么
+
+每个方格最多有五个答案。`order` 是蓝色方，`chaos` 是红色方。
+
+| 图层 | 可能的答案 | 含义 |
+| --- | --- | --- |
+| `area` | `lane-top`、`lane-mid`、`lane-bot`、`jungle-top`、`jungle-bot`、`river-top`、`river-bot`、`alcove-top`、`alcove-bot`、`base`、`base-perimeter-top`、`base-perimeter-bot`、`platform` | 地图的哪个部分。`jungle-top` 是双方靠近上路的野区，`platform` 是玩家出生的地方 |
+| `line` | `order-nexus`、`order-base`、`order-inner`、`order-outer`、`order-river`，以及 `chaos` 开头的同样五个 | 离基地有多远，按防御塔分段。`order-outer` 是从蓝色方内塔到外塔的一段，野区也算在内。`order-river` 和 `chaos-river` 在双方外塔之间 |
+| `spot` | `pit-baron`、`pit-dragon`、`camp-blue`、`camp-red`、`camp-gromp`、`camp-krugs`、`camp-murkwolves`、`camp-razorbeaks`、`near-turret`、`base-gates`、`no-interest` | 有名字的地点。`camp-razorbeaks` 是锋喙鸟。龙坑和野怪营地从 `12.8` 起才有 |
+| `lane` | `top-order`、`mid-chaos`、`neutral-bot-order` 等 | 离哪条兵线最近，在哪一方那边 |
+| `ground` | `open`、`bush`、`wall`、`wall-bush`、`building` | 地面是什么：空地、草丛、墙、墙里的草丛、建筑 |
+
+把 `area` 和 `line` 放在一起，就知道是谁的野区：`jungle-top` 加 `chaos-outer` 就是红色方靠近上路的野区。
+
+- 召唤师峡谷五个图层都有。极地大乱斗有 `area`、`lane` 和 `ground`，部分地图还有 `spot`。斗魂竞技场只有 `ground`。
+- 英雄可能死在墙边，所以击杀位置的 `ground` 有时会是 `wall`。
+
+### 区域文件的字段
+
+<!-- check cdragon/maps/areas.json areas{} -->
+
+| `areas` 里的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `low` | number[] | 第一个方格左下角的 `x` 和 `y`，和小地图的边界不同 |
+| `cell` | number | 方格的边长 |
+| `ground` | string | `layers` 里哪一个写着地面的类型 |
+| `area`、`lane`、`spot`、`line` | string, optional | 其他四个图层，用法相同 |
+| `overlays` | string[], optional | 对局中地图可能发生的变化，见下文 |
+
+<!-- check cdragon/maps/areas.json layers{} -->
+
+| `layers` 里的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `key` | object | 每个字母的含义：`id`，以及游戏自己的名称 `name`，没有时是 `null`。`ground` 还有游戏里的 `flags` |
+| `rows` | string[] | 每个方格一个字母。第一行在地图最下面，第一个字母在最左边 |
+
+元素龙改变地形时，墙和草丛的位置会变。文件里的 `overlays` 按名称列出了这些变化，例如 `infernal`。每个变化由若干个矩形组成：`x` 是第一个方格的列，`y` 是行，后面是一个或多个图层的新内容。其中有些变化在普通对局里不会出现。
+
 ## 地图的字段
 
 <!-- check cdragon/maps/zh_cn.json maps[] -->
@@ -257,6 +342,7 @@ buildingAt({ x: 1172, y: 3583 }).id; // "inhibitor/blue/top"
 | `bounds` | object | 两个角 `low` 和 `high`，各有 `x` 和 `y` |
 | `minimaps` | object[] | 小地图图片，第一张是平时用的 |
 | `places` | string | 对应 `places.json` 里的哪个列表 |
+| `areas` | string, null | 对应 `areas.json` 里的哪一项 |
 
 <!-- check cdragon/maps/zh_cn.json maps[].versions[].minimaps[] -->
 
@@ -277,6 +363,7 @@ buildingAt({ x: 1172, y: 3583 }).id; // "inhibitor/blue/top"
 | `8.16` | 小地图图片。`bounds` 和 `places` 是 `null` |
 | `9.7` | 召唤师峡谷和嚎哭深渊的边界、防御塔、召唤水晶、水晶枢纽、出生点、商店和小兵路线 |
 | `10.3` | 出生点前的门 |
+| `10.9` | [区域](#判断击杀发生在哪个区域) |
 | `10.14` | 极限闪击的各种位置，到 `16.16` 为止 |
 | `13.11` | 召唤师峡谷的 60 个植物地点 |
 | `13.14` | 斗魂竞技场 |
@@ -288,6 +375,6 @@ buildingAt({ x: 1172, y: 3583 }).id; // "inhibitor/blue/top"
 - 扭曲丛林只有图片，到 `10.3` 为止。
 - 嚎哭深渊的防御塔在 `12.9` 移动了大约 20 个单位。只要用对局所在版本的文件，就不用考虑这一点。
 
-在 TypeScript 里，这两个文件是 `LeagueMapsFile` 和 `LeagueMapPlaces`。C#、Python、Go 等语言的类型见[各种编程语言的类型](../types.md)。
+在 TypeScript 里，这些文件是 `LeagueMapsFile`、`LeagueMapPlaces` 和 `LeagueMapAreas`。C#、Python、Go 等语言的类型见[各种编程语言的类型](../types.md)。
 
 想从各个角度查看地图，可以用 [3D 地图](maps.md)。
