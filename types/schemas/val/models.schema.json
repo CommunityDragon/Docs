@@ -1,0 +1,191 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/val/models.schema.json",
+ "title": "ValorantModels",
+ "type": "object",
+ "properties": {
+  "game": {
+   "type": "string"
+  },
+  "pin": {
+   "type": "string"
+  },
+  "version": {
+   "type": "string"
+  },
+  "models": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/ValorantModelsModel"
+   }
+  }
+ },
+ "required": [
+  "game",
+  "pin",
+  "version",
+  "models"
+ ],
+ "$defs": {
+  "ValorantModelsModel": {
+   "description": "The list. See https://www.communitydragon.org/docs/games/valorant-models#the-list",
+   "type": "object",
+   "properties": {
+    "key": {
+     "description": "Its short name, `ak_dragon`",
+     "type": "string"
+    },
+    "kind": {
+     "description": "`skin` for a gun, `melee`, `buddy` or `agent`",
+     "type": "string",
+     "enum": [
+      "skin",
+      "melee",
+      "buddy",
+      "agent"
+     ]
+    },
+    "name": {
+     "description": "In English: \"Elderflame Vandal\"",
+     "type": "string"
+    },
+    "id": {
+     "description": "The `id` in the file with all skins, buddies or agents, which has the name in other languages, the rarity and the picture",
+     "type": "string"
+    },
+    "weapon": {
+     "description": "For `skin` and `melee`: the `id` in the file with all weapons",
+     "type": "string"
+    },
+    "variants": {
+     "description": "The colours in it, by the `id` they have in `colours` of the skin. The first one is what you see without choosing",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "file": {
+     "description": "The `.glb`, next to the list",
+     "type": "string"
+    },
+    "error": {
+     "description": "Why there is no file. It is a handful of models",
+     "type": "string"
+    },
+    "bytes": {
+     "description": "The size of the file",
+     "type": "number"
+    },
+    "package": {
+     "description": "The game's own names for the thing and its shape",
+     "type": "string"
+    },
+    "mesh": {
+     "description": "The game's own names for the thing and its shape",
+     "type": "string"
+    },
+    "vertices": {
+     "description": "How detailed it is",
+     "type": "number"
+    },
+    "triangles": {
+     "description": "How detailed it is",
+     "type": "number"
+    },
+    "bones": {
+     "description": "How detailed it is",
+     "type": "number"
+    },
+    "parts": {
+     "description": "Its parts",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ValorantModelsModelPart"
+     }
+    },
+    "pictures": {
+     "description": "The game's pictures in it",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "animations": {
+     "description": "`name`, also in the file, and `seconds` of each one. Guns and knives have none",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ValorantModelsModelAnimation"
+     }
+    },
+    "problems": {
+     "description": "What of it is not as in the game",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "key",
+    "kind",
+    "name",
+    "id"
+   ]
+  },
+  "ValorantModelsModelPart": {
+   "description": "The list. See https://www.communitydragon.org/docs/games/valorant-models#the-list",
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "The game's name for the part",
+     "type": "string"
+    },
+    "mesh": {
+     "description": "The game's file with this part, when it is not the one of the model: a magazine or a sight",
+     "type": "string"
+    },
+    "material": {
+     "description": "What it looks like",
+     "type": "string"
+    },
+    "picture": {
+     "description": "What it looks like",
+     "type": "string"
+    },
+    "color": {
+     "description": "What it looks like",
+     "type": "string"
+    },
+    "shader": {
+     "description": "The program that draws it in the game, when it does more than show a picture",
+     "type": "string"
+    },
+    "leftOut": {
+     "description": "Why it is not in the file. Glows and muzzle flashes are programs in the game and have no picture",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "ValorantModelsModelAnimation": {
+   "description": "`name`, also in the file, and `seconds` of each one. Guns and knives have none",
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "`name`, also in the file, and `seconds` of each one. Guns and knives have none",
+     "type": "string"
+    },
+    "seconds": {
+     "description": "`name`, also in the file, and `seconds` of each one. Guns and knives have none",
+     "type": "number"
+    }
+   },
+   "required": [
+    "name",
+    "seconds"
+   ]
+  }
+ }
+}

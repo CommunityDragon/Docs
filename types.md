@@ -141,6 +141,8 @@ These files have another form:
 | [TFT's `rules.json`](games/tft-numbers.md#the-shop-levels-and-rounds) | `tft/rules` | `TftRules` |
 | [The list of TFT's 3D models](games/tft-models.md) | `tft/models` | `TftModels` |
 | [The list of 2XKO's 3D models](games/2xko-models.md) | `2xko/models` | `TwoXkoModels` |
+| [The list of VALORANT's 3D models](games/valorant-models.md) | `val/models` | `ValorantModels` |
+| [The list of Runeterra's 3D models](games/runeterra-models.md) | `lor/models` | `RuneterraModels` |
 | [TFT's sounds](sounds.md#teamfight-tactics) of a champion, an arena and so on, and their `index.json` | `tft/sounds`, `tft/sounds-index` | `TftSounds`, `TftSoundsIndex` |
 | [2XKO's sounds](sounds.md#2xko) of a fighter, and their `index.json` | `2xko/sounds`, `2xko/sounds-index` | `TwoXkoSounds`, `TwoXkoSoundsIndex` |
 | [VALORANT's voice lines](sounds.md#valorant) of an agent, a map and so on, and their `index.json` | `val/sounds`, `val/sounds-index` | `ValorantSounds`, `ValorantSoundsIndex` |

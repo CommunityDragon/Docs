@@ -92,3 +92,5 @@ mixer.clipAction(animations[0]).play();
 - `latest` changes with every patch. Use a number, such as `16.24`, for a page that must stay as it is.
 
 Teamfight Tactics has [its own models](../games/tft-models.md). The files these are made from are on the page about [models, animations and effects](effects.md).
+
+[All games' models on one page](../getting-started/3d-models.md), with a page of code that shows any of them.

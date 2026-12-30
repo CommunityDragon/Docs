@@ -7,7 +7,7 @@ order: 4
 # Legends of Runeterra
 
 > [!TIP]
-> For cards, relics, powers and champions there are small, finished files: [Runeterra cards and The Path of Champions](runeterra-cards.md), and also for [guardians, boards, card backs, emotes and icons](runeterra-collectibles.md). This page is about the game's own files.
+> For cards, relics, powers and champions there are small, finished files: [Runeterra cards and The Path of Champions](runeterra-cards.md), and also for [guardians, boards, card backs, emotes and icons](runeterra-collectibles.md). Guardians and boards have [3D models](runeterra-models.md) too. This page is about the game's own files.
 
 Browse the files at [explore.communitydragon.org/lor](https://explore.communitydragon.org/lor/latest/) and load them from `static.communitydragon.org/lor/latest/`:
 

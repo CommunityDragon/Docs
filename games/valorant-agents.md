@@ -237,3 +237,5 @@ It works like the [file with League's names](../league/names.md).
 ## Pictures
 
 Put the address of the version in front of a path: `https://static.communitydragon.org/val/latest/` and the `picture`. All of them are `.png`.
+
+To see a skin, gun buddy or agent from all sides, take its [3D model](valorant-models.md).

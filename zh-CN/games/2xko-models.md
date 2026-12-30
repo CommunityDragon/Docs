@@ -15,6 +15,8 @@ order: 3.6
 
 `latest` 是正式服当前的版本，`1.3.3` 这样的版本不会再变。模型从 `1.3.3` 开始提供。
 
+在 explore 上[查看全部模型](https://explore.communitydragon.cn/2xko/latest/?view=models)：可以旋转模型、切换炫彩、播放动画并保存文件。
+
 只需要一个模型时，不用先读列表：cdn 有[短链接](../cdn.md#2xko)，例如 [`/2xko/latest/skin/arcade-ahri/model`](https://cdn.communitydragon.org/2xko/latest/skin/arcade-ahri/model) 和 [`/2xko/latest/fighter/ahri/model`](https://cdn.communitydragon.org/2xko/latest/fighter/ahri/model)。
 
 ## 在网页上展示
@@ -83,3 +85,5 @@ order: 3.6
 - 黑色描边、特效、飞行道具和对手不在文件里。
 
 [角色、招式、皮肤和炫彩](2xko-fighters.md)的名称、说明和图片有单独的文件。
+
+[全部游戏的模型](../getting-started/3d-models.md)在同一页，还有一个能显示任意模型的完整网页。

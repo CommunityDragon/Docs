@@ -94,3 +94,5 @@ mixer.clipAction(animations.find(({ name }) => name === idle.name)).play();
 只需要一个模型时，不用先读列表：cdn 有[短链接](../cdn.md#云顶之弈)，例如 [`/tft/latest/champion/ahri/model`](https://cdn.communitydragon.org/tft/latest/champion/ahri/model)。
 
 在地址里加上 `&model=` 和列表里的 `key`，就能直接打开某个模型：[`?view=models&model=elise19_spider`](https://explore.communitydragon.cn/tft/latest/?view=models&model=elise19_spider)。
+
+[全部游戏的模型](../getting-started/3d-models.md)在同一页，还有一个能显示任意模型的完整网页。

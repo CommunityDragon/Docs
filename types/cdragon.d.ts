@@ -3289,6 +3289,146 @@ export interface TwoXkoModelsModelAnimation {
   move?: string;
 }
 
+export interface ValorantModels {
+  game: string;
+  pin: string;
+  version: string;
+  models: ValorantModelsModel[];
+}
+
+/** The list. See https://www.communitydragon.org/docs/games/valorant-models#the-list */
+export interface ValorantModelsModel {
+  /** Its short name, `ak_dragon` */
+  key: string;
+  /** `skin` for a gun, `melee`, `buddy` or `agent` */
+  kind: "skin" | "melee" | "buddy" | "agent";
+  /** In English: "Elderflame Vandal" */
+  name: string;
+  /** The `id` in the file with all skins, buddies or agents, which has the name in other languages, the rarity and the picture */
+  id: string;
+  /** For `skin` and `melee`: the `id` in the file with all weapons */
+  weapon?: string;
+  /** The colours in it, by the `id` they have in `colours` of the skin. The first one is what you see without choosing */
+  variants?: string[];
+  /** The `.glb`, next to the list */
+  file?: string;
+  /** Why there is no file. It is a handful of models */
+  error?: string;
+  /** The size of the file */
+  bytes?: number;
+  /** The game's own names for the thing and its shape */
+  package?: string;
+  /** The game's own names for the thing and its shape */
+  mesh?: string;
+  /** How detailed it is */
+  vertices?: number;
+  /** How detailed it is */
+  triangles?: number;
+  /** How detailed it is */
+  bones?: number;
+  /** Its parts */
+  parts?: ValorantModelsModelPart[];
+  /** The game's pictures in it */
+  pictures?: string[];
+  /** `name`, also in the file, and `seconds` of each one. Guns and knives have none */
+  animations?: ValorantModelsModelAnimation[];
+  /** What of it is not as in the game */
+  problems?: string[];
+}
+
+/** The list. See https://www.communitydragon.org/docs/games/valorant-models#the-list */
+export interface ValorantModelsModelPart {
+  /** The game's name for the part */
+  name: string;
+  /** The game's file with this part, when it is not the one of the model: a magazine or a sight */
+  mesh?: string;
+  /** What it looks like */
+  material?: string;
+  /** What it looks like */
+  picture?: string;
+  /** What it looks like */
+  color?: string;
+  /** The program that draws it in the game, when it does more than show a picture */
+  shader?: string;
+  /** Why it is not in the file. Glows and muzzle flashes are programs in the game and have no picture */
+  leftOut?: string;
+}
+
+/** `name`, also in the file, and `seconds` of each one. Guns and knives have none */
+export interface ValorantModelsModelAnimation {
+  /** `name`, also in the file, and `seconds` of each one. Guns and knives have none */
+  name: string;
+  /** `name`, also in the file, and `seconds` of each one. Guns and knives have none */
+  seconds: number;
+}
+
+export interface RuneterraModels {
+  game: string;
+  pin: string;
+  version: string;
+  models: RuneterraModelsModel[];
+}
+
+/** The list. See https://www.communitydragon.org/docs/games/runeterra-models#the-list */
+export interface RuneterraModelsModel {
+  /** Its short name, `guardian_chip` */
+  key: string;
+  /** `guardian` or `board` */
+  kind: "guardian" | "board";
+  /** In English: "Chip". A few that players cannot get have none */
+  name?: string;
+  /** The `id` in the files with all guardians and boards, which have the name in other languages, the price and the pictures */
+  id?: string;
+  /** The `.glb`, next to the list */
+  file?: string;
+  /** The size of the file */
+  bytes?: number;
+  /** The game's own names for it and its shape */
+  package: string;
+  /** The game's own names for it and its shape */
+  mesh: string;
+  /** How detailed it is */
+  vertices?: number;
+  /** How detailed it is */
+  triangles?: number;
+  /** How many bones its skeleton has */
+  bones?: number;
+  /** Its parts */
+  parts?: RuneterraModelsModelPart[];
+  /** The game's pictures in it */
+  pictures?: string[];
+  /** Guardians have 16 to 21. Boards have none */
+  animations?: RuneterraModelsModelAnimation[];
+  /** What the file lacks */
+  problems?: string[];
+  /** Why there is no file: four boards of the Labs have no shape of their own */
+  error?: string;
+}
+
+/** The list. See https://www.communitydragon.org/docs/games/runeterra-models#the-list */
+export interface RuneterraModelsModelPart {
+  /** The game's name for the part */
+  name: string;
+  /** The game's file with this part */
+  mesh?: string;
+  /** What it looks like */
+  material?: string;
+  /** What it looks like */
+  picture?: string;
+  /** Why it is not in the file. Glows and moving surfaces are programs in the game */
+  leftOut?: string;
+}
+
+/** The list. See https://www.communitydragon.org/docs/games/runeterra-models#the-list */
+export interface RuneterraModelsModelAnimation {
+  /** Its name, also in the file */
+  name: string;
+  /** How long it is */
+  seconds: number;
+  /** What the game uses it for */
+  role: string;
+}
+
 export interface TftSounds {
   /** The name of the list's file */
   id: string;

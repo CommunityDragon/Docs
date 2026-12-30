@@ -237,3 +237,5 @@ skins.filter(({ theme }) => theme === oni.theme).length; // “般若假面”�
 ## 图片
 
 在路径前面加上版本的地址：`https://static.communitydragon.org/val/latest/` 加 `picture`。全部是 `.png`。
+
+想从各个角度查看皮肤、挂饰或英雄，可以用 [3D 模型](valorant-models.md)。

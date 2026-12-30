@@ -15,6 +15,8 @@ All fighters and skins of 2XKO as `.glb` files, which browsers, Blender and game
 
 `latest` is the game people play now, and a version such as `1.3.3` stays as it is. Models start with `1.3.3`.
 
+[Look at all of them](https://explore.communitydragon.org/2xko/latest/?view=models) on explore: turn a model, change its colour, play its animations and save the file.
+
 For one model you do not need the list: cdn has [short links](../cdn.md#2xko) such as [`/2xko/latest/skin/arcade-ahri/model`](https://cdn.communitydragon.org/2xko/latest/skin/arcade-ahri/model) and [`/2xko/latest/fighter/ahri/model`](https://cdn.communitydragon.org/2xko/latest/fighter/ahri/model).
 
 ## Show one on a page
@@ -83,3 +85,5 @@ For one model you do not need the list: cdn has [short links](../cdn.md#2xko) su
 - The black outline, effects, projectiles and the opponent are not in the files.
 
 [Fighters, moves, skins and colours](2xko-fighters.md) have files with their names, texts and pictures.
+
+[All games' models on one page](../getting-started/3d-models.md), with a page of code that shows any of them.

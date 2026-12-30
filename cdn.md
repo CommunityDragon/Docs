@@ -252,6 +252,7 @@ The links start with `/val/latest/`, and the data is from [these files](games/va
 | [`agent/{agent}/role-icon`](https://cdn.communitydragon.org/val/latest/agent/gekko/role-icon) | Icon of the role |
 | [`agent/{agent}/ability-icon/{ability}`](https://cdn.communitydragon.org/val/latest/agent/gekko/ability-icon/q) | Ability icon. `{ability}` is the key (`q`, `e`, `c`, `x`), `passive` or the name |
 | [`agent/{agent}/data`](https://cdn.communitydragon.org/val/latest/agent/gekko/data) | The agent with the abilities |
+| [`agent/{agent}/model`](https://cdn.communitydragon.org/val/latest/agent/gekko/model) | [3D model](games/valorant-models.md) with animations, GLB |
 | [`agents`](https://cdn.communitydragon.org/val/latest/agents) | All agents |
 
 ### Weapons and skins
@@ -264,6 +265,7 @@ The links start with `/val/latest/`, and the data is from [these files](games/va
 | [`skin/{skin}/level/{level}`](https://cdn.communitydragon.org/val/latest/skin/prime-vandal/level/1) | The skin at a level, from 1. Only for levels that look different |
 | [`skin/{skin}/colour/{colour}`](https://cdn.communitydragon.org/val/latest/skin/prime-vandal/colour/1) | The skin in another colour, by its place from 0, id or name |
 | [`skin/{skin}/colour/{colour}/swatch`](https://cdn.communitydragon.org/val/latest/skin/prime-vandal/colour/1/swatch) | The small picture to choose the colour with |
+| [`skin/{skin}/model`](https://cdn.communitydragon.org/val/latest/skin/prime-vandal/model) | [3D model](games/valorant-models.md) with all colours, GLB |
 | [`theme/{theme}`](https://cdn.communitydragon.org/val/latest/theme/kuronami) | Picture of a collection of skins |
 | [`theme/{theme}/symbol`](https://cdn.communitydragon.org/val/latest/theme/kuronami/symbol) | Its symbol |
 | [`tier/{tier}`](https://cdn.communitydragon.org/val/latest/tier/ultra) | Icon of an edition, such as Ultra |
@@ -279,6 +281,7 @@ You may write `color` for `colour`. Lists are at [`weapons`](https://cdn.communi
 | [`card/{card}/small`](https://cdn.communitydragon.org/val/latest/card/signature-card/small) | The small one |
 | [`spray/{spray}`](https://cdn.communitydragon.org/val/latest/spray/nap-stack-tower-spray) | Spray |
 | [`buddy/{buddy}`](https://cdn.communitydragon.org/val/latest/buddy/chilling-nugget-buddy) | Gun buddy |
+| [`buddy/{buddy}/model`](https://cdn.communitydragon.org/val/latest/buddy/chilling-nugget-buddy/model) | [3D model](games/valorant-models.md) of a gun buddy, GLB |
 | [`flex/{flex}`](https://cdn.communitydragon.org/val/latest/flex/boom-ball-flex) | Flex |
 | [`border/{border}`](https://cdn.communitydragon.org/val/latest/border/level-100-border) | Level border |
 | [`title/{title}/data`](https://cdn.communitydragon.org/val/latest/title/clown-title/data) | Title. It has no picture |
@@ -299,6 +302,8 @@ Lists are at [`cards`](https://cdn.communitydragon.org/val/latest/cards), [`spra
 | [`rank/{rank}/up`](https://cdn.communitydragon.org/val/latest/rank/radiant/up) | Arrow for going up. `down` is the other one |
 | [`shield/{shield}`](https://cdn.communitydragon.org/val/latest/shield/heavy-armor) | Shield |
 | [`currency/{currency}`](https://cdn.communitydragon.org/val/latest/currency/valorant-points) | Currency |
+| [`model/{key}`](https://cdn.communitydragon.org/val/latest/model/ak_afterglow_lv1) | Any 3D model by its key, GLB |
+| [`models`](https://cdn.communitydragon.org/val/latest/models) | The list of models with their keys, since `13.11.00.6022148` |
 | [`names`](https://cdn.communitydragon.org/val/latest/names) | The names of everything |
 
 Lists are at [`maps`](https://cdn.communitydragon.org/val/latest/maps), [`modes`](https://cdn.communitydragon.org/val/latest/modes), [`ranks`](https://cdn.communitydragon.org/val/latest/ranks), [`shields`](https://cdn.communitydragon.org/val/latest/shields) and [`currencies`](https://cdn.communitydragon.org/val/latest/currencies). `…/data` works for each of them.
@@ -373,9 +378,11 @@ The links start with `/lor/latest/`, and the data is from [these files](games/ru
 | --- | --- |
 | [`guardian/{guardian}`](https://cdn.communitydragon.org/lor/latest/guardian/gloomtooth) | Guardian. Add `/portrait` for the large picture and `/background` for what is behind it |
 | [`board/{board}`](https://cdn.communitydragon.org/lor/latest/board/hextech-lab) | Board. Add `/background` for the loading screen |
+| [`guardian/{guardian}/model`](https://cdn.communitydragon.org/lor/latest/guardian/gloomtooth/model) | [3D model](games/runeterra-models.md) with animations, GLB. `board/{board}/model` is that of a board |
 | [`cardback/{cardback}`](https://cdn.communitydragon.org/lor/latest/cardback/ionia-card-back) | Card back |
 | [`emote/{emote}`](https://cdn.communitydragon.org/lor/latest/emote/sad-poro) | Emote |
 | [`icon/{icon}`](https://cdn.communitydragon.org/lor/latest/icon/dravens-biggest-fan) | Profile icon |
+| [`model/{key}`](https://cdn.communitydragon.org/lor/latest/model/guardian_chip) | Any 3D model by its key, GLB. [`models`](https://cdn.communitydragon.org/lor/latest/models) is the list with the keys, since `7.11.16` |
 
 The data is from [these files](games/runeterra-collectibles.md), and `…/data` works for each of them. Lists are at [`guardians`](https://cdn.communitydragon.org/lor/latest/guardians), [`boards`](https://cdn.communitydragon.org/lor/latest/boards), [`cardbacks`](https://cdn.communitydragon.org/lor/latest/cardbacks), [`emotes`](https://cdn.communitydragon.org/lor/latest/emotes) and [`icons`](https://cdn.communitydragon.org/lor/latest/icons).
 

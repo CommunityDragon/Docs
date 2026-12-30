@@ -7,7 +7,7 @@ order: 2
 # 无畏契约
 
 > [!TIP]
-> 英雄和技能、皮肤、地图和全部收藏品有整理好的小文件：[无畏契约英雄、皮肤与收藏品](valorant-agents.md)。这一页介绍的是游戏自己的文件。
+> 英雄和技能、皮肤、地图和全部收藏品有整理好的小文件：[无畏契约英雄、皮肤与收藏品](valorant-agents.md)，英雄、武器皮肤和挂饰还有 [3D 模型](valorant-models.md)。这一页介绍的是游戏自己的文件。
 
 在 [explore.communitydragon.cn/val](https://explore.communitydragon.cn/val/latest/) 浏览文件，在程序里从 `static.communitydragon.org/val/latest/` 读取。几乎所有内容都在 [`shootergame/content/`](https://explore.communitydragon.cn/val/latest/shootergame/content/) 里：
 

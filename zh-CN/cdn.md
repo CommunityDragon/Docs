@@ -252,6 +252,7 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 | [`agent/{agent}/role-icon`](https://cdn.communitydragon.org/val/latest/agent/gekko/role-icon) | 定位图标 |
 | [`agent/{agent}/ability-icon/{ability}`](https://cdn.communitydragon.org/val/latest/agent/gekko/ability-icon/q) | 技能图标。`{ability}` 是按键（`q`、`e`、`c`、`x`）、`passive` 或技能的英文名 |
 | [`agent/{agent}/data`](https://cdn.communitydragon.org/val/latest/agent/gekko/data?lang=zh_cn) | 英雄和技能 |
+| [`agent/{agent}/model`](https://cdn.communitydragon.org/val/latest/agent/gekko/model) | 英雄的 [3D 模型](games/valorant-models.md)，带动画，GLB |
 | [`agents`](https://cdn.communitydragon.org/val/latest/agents?lang=zh_cn) | 全部英雄 |
 
 ### 武器和皮肤
@@ -264,6 +265,7 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 | [`skin/{skin}/level/{level}`](https://cdn.communitydragon.org/val/latest/skin/prime-vandal/level/1) | 某个等级的皮肤，从 1 开始。只有外观不同的等级才有图片 |
 | [`skin/{skin}/colour/{colour}`](https://cdn.communitydragon.org/val/latest/skin/prime-vandal/colour/1) | 皮肤的炫彩。`{colour}` 是从 0 开始的序号、id 或英文名 |
 | [`skin/{skin}/colour/{colour}/swatch`](https://cdn.communitydragon.org/val/latest/skin/prime-vandal/colour/1/swatch) | 选择炫彩时的小色块 |
+| [`skin/{skin}/model`](https://cdn.communitydragon.org/val/latest/skin/prime-vandal/model) | 皮肤的 [3D 模型](games/valorant-models.md)，包含全部炫彩，GLB |
 | [`theme/{theme}`](https://cdn.communitydragon.org/val/latest/theme/kuronami) | 皮肤系列的图片 |
 | [`theme/{theme}/symbol`](https://cdn.communitydragon.org/val/latest/theme/kuronami/symbol) | 皮肤系列的标志 |
 | [`tier/{tier}`](https://cdn.communitydragon.org/val/latest/tier/ultra) | 皮肤品质的图标 |
@@ -279,6 +281,7 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 | [`card/{card}/small`](https://cdn.communitydragon.org/val/latest/card/signature-card/small) | 小卡面 |
 | [`spray/{spray}`](https://cdn.communitydragon.org/val/latest/spray/nap-stack-tower-spray) | 喷漆 |
 | [`buddy/{buddy}`](https://cdn.communitydragon.org/val/latest/buddy/chilling-nugget-buddy) | 挂饰 |
+| [`buddy/{buddy}/model`](https://cdn.communitydragon.org/val/latest/buddy/chilling-nugget-buddy/model) | 挂饰的 [3D 模型](games/valorant-models.md)，GLB |
 | [`flex/{flex}`](https://cdn.communitydragon.org/val/latest/flex/boom-ball-flex) | 盘盘（Flex） |
 | [`border/{border}`](https://cdn.communitydragon.org/val/latest/border/level-100-border) | 等级边框 |
 | [`title/{title}/data`](https://cdn.communitydragon.org/val/latest/title/clown-title/data?lang=zh_cn) | 称号，没有图片 |
@@ -299,6 +302,8 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 | [`rank/{rank}/up`](https://cdn.communitydragon.org/val/latest/rank/radiant/up) | 段位上升的箭头，下降的是 `down` |
 | [`shield/{shield}`](https://cdn.communitydragon.org/val/latest/shield/heavy-armor) | 护甲 |
 | [`currency/{currency}`](https://cdn.communitydragon.org/val/latest/currency/valorant-points) | 货币 |
+| [`model/{key}`](https://cdn.communitydragon.org/val/latest/model/ak_afterglow_lv1) | 用键名找到任意 3D 模型，GLB |
+| [`models`](https://cdn.communitydragon.org/val/latest/models) | 全部模型和它们的键名，从 `13.11.00.6022148` 开始 |
 | [`names`](https://cdn.communitydragon.org/val/latest/names?lang=zh_cn) | 以上所有内容的名称 |
 
 列表是 [`maps`](https://cdn.communitydragon.org/val/latest/maps?lang=zh_cn)、[`modes`](https://cdn.communitydragon.org/val/latest/modes?lang=zh_cn)、[`ranks`](https://cdn.communitydragon.org/val/latest/ranks?lang=zh_cn)、[`shields`](https://cdn.communitydragon.org/val/latest/shields?lang=zh_cn) 和 [`currencies`](https://cdn.communitydragon.org/val/latest/currencies?lang=zh_cn)，每一种都可以加上 `/data`。
@@ -373,9 +378,11 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 | --- | --- |
 | [`guardian/{guardian}`](https://cdn.communitydragon.org/lor/latest/guardian/gloomtooth) | 宠物。加 `/portrait` 得到大图，加 `/background` 得到背景 |
 | [`board/{board}`](https://cdn.communitydragon.org/lor/latest/board/hextech-lab) | 牌桌。加 `/background` 得到加载画面 |
+| [`guardian/{guardian}/model`](https://cdn.communitydragon.org/lor/latest/guardian/gloomtooth/model) | [3D 模型](games/runeterra-models.md)，带动画，GLB。牌桌用 `board/{board}/model` |
 | [`cardback/{cardback}`](https://cdn.communitydragon.org/lor/latest/cardback/ionia-card-back) | 卡背 |
 | [`emote/{emote}`](https://cdn.communitydragon.org/lor/latest/emote/sad-poro) | 表情 |
 | [`icon/{icon}`](https://cdn.communitydragon.org/lor/latest/icon/dravens-biggest-fan) | 头像 |
+| [`model/{key}`](https://cdn.communitydragon.org/lor/latest/model/guardian_chip) | 用键名找到任意 3D 模型，GLB。[`models`](https://cdn.communitydragon.org/lor/latest/models) 是带键名的列表，从 `7.11.16` 开始 |
 
 数据来自[这些文件](games/runeterra-collectibles.md)，每一种都可以加 `/data`。列表在 [`guardians`](https://cdn.communitydragon.org/lor/latest/guardians)、[`boards`](https://cdn.communitydragon.org/lor/latest/boards)、[`cardbacks`](https://cdn.communitydragon.org/lor/latest/cardbacks)、[`emotes`](https://cdn.communitydragon.org/lor/latest/emotes) 和 [`icons`](https://cdn.communitydragon.org/lor/latest/icons)。
 

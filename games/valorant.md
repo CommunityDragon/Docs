@@ -7,7 +7,7 @@ order: 2
 # VALORANT
 
 > [!TIP]
-> For agents with their abilities, skins, maps and everything players collect there are small, finished files: [VALORANT agents, skins and collectibles](valorant-agents.md). This page is about the game's own files.
+> For agents with their abilities, skins, maps and everything players collect there are small, finished files: [VALORANT agents, skins and collectibles](valorant-agents.md). Agents, weapon skins and gun buddies have [3D models](valorant-models.md) too. This page is about the game's own files.
 
 Browse the files at [explore.communitydragon.org/val](https://explore.communitydragon.org/val/latest/) and load them from `static.communitydragon.org/val/latest/`. Nearly everything is in [`shootergame/content/`](https://explore.communitydragon.org/val/latest/shootergame/content/):
 

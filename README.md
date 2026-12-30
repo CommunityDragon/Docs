@@ -33,7 +33,7 @@ That is the list of League champions of the newest patch. [Getting started](gett
 | Read exact numbers of abilities, items, runes or augments | [Abilities](league/ability-numbers.md), [items, runes and augments](league/item-numbers.md) with their numbers, [the same for TFT](games/tft-numbers.md) |
 | Read Runeterra's cards, or the champions, relics and powers of The Path of Champions | [Runeterra cards and The Path of Champions](games/runeterra-cards.md) |
 | Read League's skins, chromas, skin lines, icons, emotes or wards | [Skins and everything players collect](league/collection.md) |
-| Show a League champion, skin or monster in 3D | [League in 3D](league/models.md) |
+| Show a champion, skin, agent, gun or monster in 3D | [3D models](getting-started/3d-models.md) of all five games |
 | Read VALORANT's agents, skins, maps or collectibles | [VALORANT agents, skins and collectibles](games/valorant-agents.md) |
 | Read 2XKO's fighters, moves, skins or collectibles | [2XKO fighters and collectibles](games/2xko-fighters.md) |
 | Work out numbers from the game files yourself | [Bin files](binfile.md) and [tooltips](league/tooltips.md) |

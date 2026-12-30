@@ -1,0 +1,175 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lor/models.schema.json",
+ "title": "RuneterraModels",
+ "type": "object",
+ "properties": {
+  "game": {
+   "type": "string"
+  },
+  "pin": {
+   "type": "string"
+  },
+  "version": {
+   "type": "string"
+  },
+  "models": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/RuneterraModelsModel"
+   }
+  }
+ },
+ "required": [
+  "game",
+  "pin",
+  "version",
+  "models"
+ ],
+ "$defs": {
+  "RuneterraModelsModel": {
+   "description": "The list. See https://www.communitydragon.org/docs/games/runeterra-models#the-list",
+   "type": "object",
+   "properties": {
+    "key": {
+     "description": "Its short name, `guardian_chip`",
+     "type": "string"
+    },
+    "kind": {
+     "description": "`guardian` or `board`",
+     "type": "string",
+     "enum": [
+      "guardian",
+      "board"
+     ]
+    },
+    "name": {
+     "description": "In English: \"Chip\". A few that players cannot get have none",
+     "type": "string"
+    },
+    "id": {
+     "description": "The `id` in the files with all guardians and boards, which have the name in other languages, the price and the pictures",
+     "type": "string"
+    },
+    "file": {
+     "description": "The `.glb`, next to the list",
+     "type": "string"
+    },
+    "bytes": {
+     "description": "The size of the file",
+     "type": "number"
+    },
+    "package": {
+     "description": "The game's own names for it and its shape",
+     "type": "string"
+    },
+    "mesh": {
+     "description": "The game's own names for it and its shape",
+     "type": "string"
+    },
+    "vertices": {
+     "description": "How detailed it is",
+     "type": "number"
+    },
+    "triangles": {
+     "description": "How detailed it is",
+     "type": "number"
+    },
+    "bones": {
+     "description": "How many bones its skeleton has",
+     "type": "number"
+    },
+    "parts": {
+     "description": "Its parts",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RuneterraModelsModelPart"
+     }
+    },
+    "pictures": {
+     "description": "The game's pictures in it",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "animations": {
+     "description": "Guardians have 16 to 21. Boards have none",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RuneterraModelsModelAnimation"
+     }
+    },
+    "problems": {
+     "description": "What the file lacks",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "error": {
+     "description": "Why there is no file: four boards of the Labs have no shape of their own",
+     "type": "string"
+    }
+   },
+   "required": [
+    "key",
+    "kind",
+    "package",
+    "mesh"
+   ]
+  },
+  "RuneterraModelsModelPart": {
+   "description": "The list. See https://www.communitydragon.org/docs/games/runeterra-models#the-list",
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "The game's name for the part",
+     "type": "string"
+    },
+    "mesh": {
+     "description": "The game's file with this part",
+     "type": "string"
+    },
+    "material": {
+     "description": "What it looks like",
+     "type": "string"
+    },
+    "picture": {
+     "description": "What it looks like",
+     "type": "string"
+    },
+    "leftOut": {
+     "description": "Why it is not in the file. Glows and moving surfaces are programs in the game",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "RuneterraModelsModelAnimation": {
+   "description": "The list. See https://www.communitydragon.org/docs/games/runeterra-models#the-list",
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "Its name, also in the file",
+     "type": "string"
+    },
+    "seconds": {
+     "description": "How long it is",
+     "type": "number"
+    },
+    "role": {
+     "description": "What the game uses it for",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "seconds",
+    "role"
+   ]
+  }
+ }
+}

@@ -29,6 +29,8 @@ order: 2
 **无畏契约**
 
 - [全部语音](sounds.md#无畏契约)，标明了是谁说的、什么时候说的、提到了谁，例如对方队伍里有贤者时捷风会说什么。共 14 种语言，从 `07.06` 起的每个版本都有。
+- [全部武器皮肤、近战武器、挂饰和英雄的 3D 模型](games/valorant-models.md)，`.glb` 文件，一个皮肤的全部炫彩都在同一个文件里。cdn 上有对应的[短链接](cdn.md#无畏契约)，例如 [`skin/prime-vandal/model`](https://cdn.communitydragon.org/val/latest/skin/prime-vandal/model)。
+- 在 explore 上[查看全部模型](https://explore.communitydragon.cn/val/latest/?view=models)：可以旋转模型、切换炫彩并保存文件。[2XKO](https://explore.communitydragon.cn/2xko/latest/?view=models) 也有同样的页面。
 
 **2XKO**
 
@@ -37,6 +39,8 @@ order: 2
 **符文大地传说**
 
 - [宠物、牌桌、卡背、表情和头像](games/runeterra-collectibles.md)：16 种语言的名称、价格、推出日期和图片。[图片压缩包](getting-started/bulk-downloads.md#下载一类图片)里也有，cdn 上还有[短链接](cdn.md#宠物牌桌和其他收藏品)：[`guardian/gloomtooth`](https://cdn.communitydragon.org/lor/latest/guardian/gloomtooth)。
+- 在 explore 上[查看全部收藏品](https://explore.communitydragon.cn/lor/latest/?view=cards&show=collection)，每一个都有自己的页面：完整图片、价格、推出日期和同系列的其他收藏品。
+- [宠物和牌桌的 3D 模型](games/runeterra-models.md)，`.glb` 文件，宠物带有全部动画。cdn 上有[短链接](cdn.md#宠物牌桌和其他收藏品)，例如 [`guardian/gloomtooth/model`](https://cdn.communitydragon.org/lor/latest/guardian/gloomtooth/model)。
 
 **所有游戏**
 
