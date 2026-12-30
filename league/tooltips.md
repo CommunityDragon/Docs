@@ -6,18 +6,37 @@ order: 10
 
 # Tooltips
 
+The finished files have every ability text with its numbers, and every formula worked out:
+
+```js
+const akali = await (await fetch("https://raw.communitydragon.org/16.24/cdragon/champions/en_us/akali.json")).json();
+const q = akali.abilities[1];
+
+q.formulas.Damage.text;            // "45/70/95/120/145 (+65% AD) (+60% AP)"
+q.formulas.Damage.parts[2];        // { by: "ap", text: "60% AP", values: [0.6] }
+q.modes.ARAM.formulas.Damage.text; // "45/70/95/120/145 (+65% AD) (+70% AP)"
+```
+
+| Instead of | Use in [abilities](ability-numbers.md) and [items, runes and augments](item-numbers.md) |
+| --- | --- |
+| `mSpellCalculations`, `mItemCalculations` | `formulas` |
+| `DataValues`, `mDataValues` | `values`. The first number is rank 1 |
+| `mana`, `manaValues`, `cooldownTime`, `Cooldown` | `cost`, `cooldown` |
+| `DataValuesModeOverride` | `modes` |
+| `mFlatHPPoolMod` and other stats of an item | `stats` |
+| `dynamicDescription` with `@placeholders@` | `description`. What is still in there, such as `@f1@`, is only known during a match and listed in `live` |
+
+The rest of this page is for patches before 11.1, summoner spells and your own calculations.
+
+## Where text and numbers are
+
 The ability text of Aatrox's Q in [`v1/champions/266.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champions/266.json) reads:
 
 ```text
 Aatrox slams his greatsword, dealing <physicalDamage>@QDamage@ physical damage</physicalDamage>. …
 ```
 
-The number behind `@QDamage@` is not in that file. It is in the champion's [bin file](../binfile.md). This page shows how to put the two together.
-
-> [!TIP]
-> This is done already for [abilities](ability-numbers.md) and for [items, runes and augments](item-numbers.md): their files have every text with the numbers in it. You need this page for patches before 11.1, summoner spells and your own calculations.
-
-## The three places
+The number behind `@QDamage@` is not in that file. It is in the champion's [bin file](../binfile.md):
 
 | What | Where |
 | --- | --- |
@@ -42,6 +61,8 @@ The bin file is [`game/data/characters/aatrox/aatrox.bin.json`](https://raw.comm
 Each list has seven numbers. **Index 1 is rank 1.** Index 0 and everything above the highest rank is never used. Aatrox's Q does 10 damage at rank 1 and 70 at rank 5.
 
 Ratios are stored as fractions with rounding noise: `0.6000000238418579` is 60%. Round before you show them.
+
+Cost and cooldown stand beside these lists, and newer files have them twice. The two can differ: for Syndra's E at 16.24, `mana` says 50 and `manaValues` says 60, `cooldownTime` says 15 and `Cooldown` starts at 17. Take `manaValues` and `Cooldown`. The client shows those numbers, and the [finished file](https://raw.communitydragon.org/16.24/cdragon/champions/en_us/syndra.json) has them too: `cost` is 60. In `mana` and `manaValues`, index 0 is rank 1.
 
 ## Formulas
 

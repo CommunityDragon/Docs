@@ -6,18 +6,37 @@ order: 10
 
 # 技能描述
 
+整理好的文件里，每个技能的描述都已经填好数值，公式也都算好了：
+
+```js
+const akali = await (await fetch("https://raw.communitydragon.org/16.24/cdragon/champions/zh_cn/akali.json")).json();
+const q = akali.abilities[1];
+
+q.formulas.Damage.text;            // "45/70/95/120/145 (+65% 攻击力) (+60% 法术强度)"
+q.formulas.Damage.parts[2].values; // [0.6]，也就是 60% 法术强度
+q.modes.ARAM.formulas.Damage.text; // "45/70/95/120/145 (+65% 攻击力) (+70% 法术强度)"
+```
+
+| 不用再读 | [技能](ability-numbers.md)以及[装备、符文和强化符文](item-numbers.md)的文件里直接有 |
+| --- | --- |
+| `mSpellCalculations`、`mItemCalculations` | `formulas` |
+| `DataValues`、`mDataValues` | `values`，第一个数就是 1 级 |
+| `mana`、`manaValues`、`cooldownTime`、`Cooldown` | `cost`、`cooldown` |
+| `DataValuesModeOverride` | `modes` |
+| `mFlatHPPoolMod` 等装备属性 | `stats` |
+| 带 `@占位符@` 的 `dynamicDescription` | `description`。里面剩下的占位符（例如 `@f1@`）只有在对局中才有数值，都列在 `live` 里 |
+
+11.1 之前的版本、召唤师技能，或者想自己计算时，再看下面的内容。
+
+## 文本和数值在哪里
+
 在 [`v1/champions/266.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/champions/266.json) 里，亚托克斯 Q 技能的描述是：
 
 ```text
 亚托克斯猛砸他的巨剑，造成<physicalDamage>@QDamage@物理伤害</physicalDamage>。…
 ```
 
-`@QDamage@` 的数值不在这个文件里，而在英雄的 [bin 文件](../binfile.md)里。这一页讲怎样把两者结合起来。
-
-> [!TIP]
-> 多数时候不需要自己动手：[技能](ability-numbers.md)以及[装备、符文和强化符文](item-numbers.md)都有现成的文件，数值已经填好。11.1 之前的版本、召唤师技能和自己计算时才需要这一页。
-
-## 三个位置
+`@QDamage@` 的数值不在这个文件里，而在英雄的 [bin 文件](../binfile.md)里：
 
 | 内容 | 位置 |
 | --- | --- |
@@ -42,6 +61,8 @@ bin 文件的地址是 [`game/data/characters/aatrox/aatrox.bin.json`](https://r
 每个列表有七个数，**下标 1 对应 1 级**。下标 0 和超过最高等级的数不会用到。亚托克斯的 Q 在 1 级造成 10 点伤害，5 级造成 70 点。
 
 加成用小数保存，而且带有精度误差：`0.6000000238418579` 就是 60%。显示之前请四舍五入。
+
+消耗和冷却时间就在这些列表旁边，较新的文件里各有两份，而且两份可能不一样：16.24 里辛德拉的 E，`mana` 是 50，`manaValues` 是 60；`cooldownTime` 是 15，`Cooldown` 从 17 开始。请使用 `manaValues` 和 `Cooldown`：客户端显示的就是它们，[整理好的文件](https://raw.communitydragon.org/16.24/cdragon/champions/zh_cn/syndra.json)也是如此，`cost` 是 60。在 `mana` 和 `manaValues` 里，下标 0 就是 1 级。
 
 ## 公式
 
