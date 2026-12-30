@@ -54,6 +54,7 @@ infinityEdge.formerId; // "TFT_Item_InfinityEdge"
 
 augments.filter(({ tier }) => tier === "prismatic"); // 棱彩强化符文
 champions.filter(({ copies }) => copies); // 商店的弈子
+champions.find(({ key }) => key === "janna").unlock.description; // 解锁迦娜的条件
 traits.find(({ key }) => key === "arcanist").levels.map(({ units, style }) => `${units} ${style}`);
 // ["2 bronze", "4 silver", "6 gold"]
 ```
@@ -88,6 +89,7 @@ traits.find(({ key }) => key === "arcanist").levels.map(({ units, style }) => `$
 | `price` | number | 购买需要的金币。通常和 `cost` 相同，但第 19 赛季的纳什男爵、洛、史密奇和娑娜 `cost` 是 5，价格是 7 |
 | `sellsFor` | number[], optional | 一星、二星、三星的出售价格 |
 | `copies` | number, null | 所有玩家共用的卡池里有多少张。也可能是 `null`：第 18 赛季有些弈子有第二形态，不会出现在商店里，例如伊莉丝的蜘蛛形态。它们的 `id` 和 `cost` 看起来和普通弈子一样，所以请用 `copies` 判断 |
+| `unlock` | object, null | 玩家要做到什么，商店才会出现这名弈子，见[下文](#需要解锁的弈子)。一开始就有的弈子为 `null` |
 | `plannerCode` | number, optional | 在[阵容规划器代码](tft.md#阵容规划器代码)里的编号 |
 | `role` | string, null | `APCaster`、`ADTank` 等 |
 | `traits` | string[] | 羁绊的 `key` |
@@ -108,6 +110,39 @@ traits.find(({ key }) => key === "arcanist").levels.map(({ units, style }) => `$
 | `range` | number | 以格为单位 |
 | `critChance` | number | 暴击几率，`0.25` 是 25% |
 | `critDamage` | number | 暴击伤害，`1.4` 是 140% |
+
+### 需要解锁的弈子
+
+第 16 和 19 赛季有一些弈子，玩家达成条件之后商店里才会出现，例如让某名弈子装备三件装备。第 19 赛季有 32 名。只想在网页上显示条件的话，用 `unlock.description` 就够了：
+
+```js
+for (const { name, unlock } of champions) {
+  if (unlock?.description) console.log(`${name}：${unlock.description}`);
+}
+```
+
+其他字段可以让程序判断或分类。
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/champions/zh_cn.json champions[].unlock -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `description`, `markup` | string, null | 全部条件的[说明](#说明)，每个条件一行。阿卡丽(真实伤害)也需要解锁，但文件里没有写条件，所以她的这三个字段为 `null` |
+| `conditions` | object[], null | 逐条列出的条件，见下表 |
+| `level` | number, optional | 玩家需要达到的等级 |
+| `doubleUp` | object, optional | 双人模式的条件不同时，这里有同样的字段：迦娜需要 20 利息，而不是 25 |
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/champions/zh_cn.json champions[].unlock.conditions[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `description`, `markup` | string | 这个条件自己的[说明](#说明) |
+| `values` | object | 说明里的数值，以名称为键 |
+| `required` | number | 游戏实际计数的目标，可能和说明里的数字不同：条件是一名带 1 件装备的 2 星吉格斯时，这里是 1 |
+| `champions`, `traits`, `items` | string[], optional | 条件涉及的弈子、羁绊和装备的 `key` |
+| `stars` | number, optional | 弈子需要的星级 |
+| `before` | object, optional | 必须在这个 `stage` 和 `round` 之前完成 |
+| `blockedBy` | string[], optional | 如果玩家先解锁了这些弈子，就不能再解锁这一名 |
 
 ## 羁绊
 
@@ -316,6 +351,7 @@ https://raw.communitydragon.org/12.4/cdragon/tft/champions/zh_cn.json
 拳头当时的文件内容较少，所以有些地方不同：
 
 - `rules.json` 没有 `player`、`experience`、`sellsFor` 和 `damage`，`income` 里没有 `rounds`。从 `10.22` 开始才有这个文件。
+- 第 16 赛季（`15.24` 至 `16.7`）有 40 名弈子带 `unlock`。`16.8` 至 `16.15` 只有劫：他由一个强化符文带来，所以他的 `unlock` 有 `stage` 和 `round`，条件里有这个强化符文的 `key`，字段名是 `augment`。
 - `copies` 从 `11.4` 开始才有。第 15 和 16 赛季请看每名弈子自己的数值，因为同一费用的弈子张数不完全相同。
 - 没有 `price` 和 `plannerCode`。
 - 有少数数值在拳头的文件里根本没有，此时为 `null`：特殊弈子的 `role`、`stats` 中的某一项、强化符文的 `tier`。

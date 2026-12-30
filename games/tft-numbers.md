@@ -54,6 +54,7 @@ infinityEdge.formerId; // "TFT_Item_InfinityEdge"
 
 augments.filter(({ tier }) => tier === "prismatic");
 champions.filter(({ copies }) => copies); // the champions of the shop
+champions.find(({ key }) => key === "janna").unlock.description; // "Earn 25 interest while fielding Xayah."
 traits.find(({ key }) => key === "arcanist").levels.map(({ units, style }) => `${units} ${style}`);
 // ["2 bronze", "4 silver", "6 gold"]
 ```
@@ -88,6 +89,7 @@ Each file is an object with the number of the `set` and the list. These fields m
 | `price` | number | What it costs in gold. Mostly the same as `cost`, but Baron Nashor, Rakan, Smeech and Sona of set 19 have a cost of 5 and a price of 7 |
 | `sellsFor` | number[], optional | What it sells for with one, two and three stars |
 | `copies` | number, null | How many of it all players share. It can be `null`: set 18 has champions with a second form that the shop never offers, such as Elise's spider. Their `id` and `cost` look like those of any other champion, so `copies` is the field to check |
+| `unlock` | object, null | What a player has to do before the shop offers it, see [below](#champions-to-unlock). `null` for champions that are there from the start |
 | `plannerCode` | number, optional | Its number in the [codes of the team planner](tft.md#team-planner-codes) |
 | `role` | string, null | `APCaster`, `ADTank`… |
 | `traits` | string[] | Keys of its traits |
@@ -108,6 +110,40 @@ Each file is an object with the number of the `set` and the list. These fields m
 | `range` | number | In hexes |
 | `critChance` | number | `0.25` is 25% |
 | `critDamage` | number | `1.4` is 140% |
+
+### Champions to unlock
+
+Sets 16 and 19 have champions the shop only offers after a player did something, such as having a certain champion with three items. Set 19 has 32 of them. For a page you need no more than `unlock.description`:
+
+```js
+for (const { name, unlock } of champions) {
+  if (unlock?.description) console.log(`${name}: ${unlock.description}`);
+}
+// "Kobuko: 2-star Ziggs with 1 item"
+```
+
+The other fields let a program check or group them.
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/champions/en_us.json champions[].unlock -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `description`, `markup` | string, null | All of it as one [text](#texts), one line for each condition. True Damage Akali has to be unlocked too, but the files do not say how: these three are `null` for her |
+| `conditions` | object[], null | The conditions one by one, see the next table |
+| `level` | number, optional | The level a player must have |
+| `doubleUp` | object, optional | The same fields for Double Up, where it is different there: Janna needs 20 interest, not 25 |
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/champions/en_us.json champions[].unlock.conditions[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `description`, `markup` | string | Its own [text](#texts) |
+| `values` | object | The numbers in that text by their names |
+| `required` | number | The number the game counts to. It can be another one than in the text: for "2-star Ziggs with 1 item" it is one Ziggs |
+| `champions`, `traits`, `items` | string[], optional | Keys of what it is about |
+| `stars` | number, optional | How many stars the champion needs |
+| `before` | object, optional | It has to happen before this `stage` and `round` |
+| `blockedBy` | string[], optional | Keys of champions that lock this one when a player unlocks them first |
 
 ## Traits
 
@@ -316,6 +352,7 @@ There are no files of `12.24` and `13.2`, nor of sets 1 to 3 and `18.1` to `18.6
 Riot's files of that time say less, so some things are different:
 
 - `rules.json` has no `player`, no `experience`, `sellsFor` or `damage`, and no `rounds` in `income`. It starts with `10.22`.
+- Set 16 (`15.24` to `16.7`) has 40 champions with an `unlock`. In `16.8` to `16.15` only Zed has one: an augment brings him, so his `unlock` has a `stage` and a `round` and the condition has the key of the `augment`.
 - `copies` starts with `11.4`. For sets 15 and 16 look at each champion: not all of one cost had as many.
 - There is no `price` and no `plannerCode`.
 - A few values are not in Riot's files at all and are `null`: the `role` of a special champion, one of its `stats`, the `tier` of an augment.

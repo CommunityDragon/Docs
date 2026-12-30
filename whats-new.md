@@ -53,8 +53,13 @@ This page is about our own files and addresses. For what a patch changed in the 
 - Coming from Data Dragon: which field is which for [cards](games/runeterra-cards.md#riots-own-files), and for [Teamfight Tactics](games/tft-numbers.md#coming-from-data-dragon) too.
 - [Regions](games/runeterra-cards.md#regions-sets-and-words) have their number in a deck code, in `deckNumber`. Cards that Riot only tests with no longer count as `isCollectible`.
 
+**Teamfight Tactics**
+
+- [What unlocks a champion](games/tft-numbers.md#champions-to-unlock): the 32 of set 19 and the 40 of set 16 say what a player has to do before the shop offers them, in every language.
+
 **For all games**
 
+- [A page with every short link](https://explore.communitydragon.org/lol/latest/?view=cdn) on explore: type a name, see its pictures, sounds, 3D model and data, and copy the link to it. There is one for each game.
 - [Types](types.md) for [the big TFT file](games/tft.md#the-data-file) and for the list behind [team planner codes](games/tft.md#team-planner-codes): `TftData` and `TftTeamPlanner`.
 - [Names in all languages in one file](league/names.md#all-languages-in-one-file): champions, items, agents, cards and more, for a page that lets people switch languages.
 - [All pictures of one kind in one zip](getting-started/bulk-downloads.md#download-all-pictures-of-one-kind): icons of champions, abilities, items and agents, splash arts, weapon skins, card art and more, with readable file names and a list that says what each one is.

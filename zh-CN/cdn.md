@@ -6,7 +6,7 @@ order: 20
 
 # cdn 短链接
 
-`cdn.communitydragon.org` 让你用 id 或名称直接得到拳头各款游戏的图片、音频或数据。不需要先读 JSON，而且拳头移动文件之后链接也不会变。
+`cdn.communitydragon.org` 让你用 id 或名称直接得到拳头各款游戏的图片、音频或数据。不需要先读 JSON，而且拳头移动文件之后链接也不会变。想手动查找链接，可以用 [explore 上的页面](https://explore.communitydragon.cn/lol/latest/?view=cdn)：输入名称，复制需要的链接。
 
 ```html
 <img src="https://cdn.communitydragon.org/latest/champion/ahri/square" alt="阿狸">

@@ -53,8 +53,13 @@ order: 2
 - 从 Data Dragon 迁移：[卡牌](games/runeterra-cards.md#拳头自己的文件)和[云顶之弈](games/tft-numbers.md#从-data-dragon-迁移)的字段对照表。
 - [阵营](games/runeterra-cards.md#阵营系列和词语)现在带有卡组代码里的数字 `deckNumber`。拳头仅用于测试的卡牌不再算作 `isCollectible`。
 
+**云顶之弈**
+
+- [弈子的解锁条件](games/tft-numbers.md#需要解锁的弈子)：第 19 赛季的 32 名和第 16 赛季的 40 名弈子，现在写明了玩家要做到什么，商店里才会出现。所有语言都有。
+
 **所有游戏**
 
+- explore 上有了[短链接页面](https://explore.communitydragon.cn/lol/latest/?view=cdn)：输入名称，就能看到对应的图片、声音、3D 模型和数据，并复制短链接。每款游戏都有一个这样的页面。
 - [云顶之弈的大文件](games/tft.md#数据文件)和[阵容规划器代码](games/tft.md#阵容规划器代码)用的列表也有[类型](types.md)了：`TftData` 和 `TftTeamPlanner`。
 - [一个文件包含所有语言的名称](league/names.md#所有语言在一个文件里)：英雄、装备、皮肤、卡牌等等，适合可以切换语言的网页。
 - [一个 zip 下载一类图片](getting-started/bulk-downloads.md#下载一类图片)：英雄、技能和装备图标、原画、武器皮肤、卡牌原画等等。文件名一看就懂，还附有说明每张图片的列表。

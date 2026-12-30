@@ -167,6 +167,7 @@ def entries_at(data, place):
             found = [entry for part in found for entry in part.values()]
         else:
             found = [part[step] for part in found if step in part]
+        found = [part for part in found if part is not None]
     return found
 
 
