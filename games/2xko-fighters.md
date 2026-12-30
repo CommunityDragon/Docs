@@ -107,7 +107,8 @@ Only fighters you can play are in the list.
 | `id` | string | Made from the English name |
 | `name` | string | |
 | `kind` | string, null | `normal`, `special`, `super`, `ultimate`, `assist` or `superAssist` |
-| `input` | string, null | The [buttons](#buttons) |
+| `input` | string, null | The [buttons](#buttons), such as `down+S1` |
+| `notation` | string, null | The same as players write it, such as `2S1` |
 | `bars` | number, null | How many bars of the super meter it costs, when the game says so |
 | `description` | string | |
 | `notes` | string[] | Short texts beside the name, such as "(in Twilight Shroud)" |
@@ -123,25 +124,26 @@ The videos that belong to no move are still in `videos`:
 | Field of a video | Type | Meaning |
 | --- | --- | --- |
 | `input` | string, null | The buttons it shows |
+| `notation` | string, null | The same as players write it |
 | `label` | string | What the makers call it, such as `jS2` |
 | `move` | string, null | The `id` of the move, when we know it |
 | `video` | string | |
 
 ### Buttons
 
-The game writes them in several ways. We write all of them in this one:
+The game writes them in several ways. We write all of them in one, in `input`. `notation` has the same as players write it, in combos and on the 2XKO wiki, with the directions as the keys of a number pad:
 
-| Written | Meaning |
-| --- | --- |
-| `L`, `M`, `H`, `S1`, `S2`, `T` | Light, medium, heavy, special 1, special 2 and tag |
-| `down+S1`, `down+forward+H` | A direction held while pressing the button. `forward` is towards the opponent |
-| `air L+M` | Two buttons pressed together |
-| `S1 > H` | One after another |
-| `super S1`, `super S2` | A super |
-| `S1+S2` | The ultimate |
-| `forward+T`, `back+T`, `down+T` | The two assists and the super assist |
-| `air S2`, `run H`, `hold S1` | In the air, while running, or held |
-| `wraith S1`, `unbreakable down+S2`… | Only in a special state of this fighter |
+| `input` | `notation` | Meaning |
+| --- | --- | --- |
+| `L`, `M`, `H`, `S1`, `S2`, `T` | `5L`, `5M`, `5H`, `5S1`, `5S2`, `5T` | Light, medium, heavy, special 1, special 2 and tag |
+| `down+S1`, `down+forward+H` | `2S1`, `3H` | A direction held while pressing the button. `forward` is towards the opponent: `6` on the number pad |
+| `air L+M` | `j.(L+M)` | Two buttons pressed together |
+| `S1 > H` | `5S1~H` | One after another |
+| `super S1`, `super S2` | `Super1`, `Super2` | A super |
+| `S1+S2` | `Ultimate` | The ultimate |
+| `forward+T`, `back+T`, `down+T` | `6T`, `4T`, `2T` | The two assists and the super assist |
+| `air S2`, `run H`, `hold S1` | `j.S2`, `66H`, `5[S1]` | In the air, while running, or held |
+| `wraith S1`, `unbreakable down+S2`… | `wraith 5S1`, `unbreakable 2S2`… | Only in a special state of this fighter |
 
 ## Skins
 

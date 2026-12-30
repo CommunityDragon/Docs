@@ -107,7 +107,8 @@ skins.filter(({ fighter }) => fighter === "ahri").map(({ name }) => name); // ["
 | `id` | string | 来自英文名 |
 | `name` | string | |
 | `kind` | string, null | `normal`、`special`、`super`、`ultimate`、`assist` 或 `superAssist` |
-| `input` | string, null | [按键](#按键) |
+| `input` | string, null | [按键](#按键)，例如 `down+S1` |
+| `notation` | string, null | 同样的按键，用玩家的写法，例如 `2S1` |
 | `bars` | number, null | 消耗几格能量，仅在游戏写明时才有 |
 | `description` | string | 说明 |
 | `notes` | string[] | 名称旁边的简短文字，例如使用条件 |
@@ -123,25 +124,26 @@ skins.filter(({ fighter }) => fighter === "ahri").map(({ name }) => name); // ["
 | 视频的字段 | 类型 | 含义 |
 | --- | --- | --- |
 | `input` | string, null | 视频里的按键 |
+| `notation` | string, null | 同样的按键，用玩家的写法 |
 | `label` | string | 制作者的叫法，例如 `jS2` |
 | `move` | string, null | 对应招式的 `id`，不确定时为 `null` |
 | `video` | string | |
 
 ### 按键
 
-游戏里有好几种写法，这里统一成一种：
+游戏里有好几种写法，`input` 把它们统一成一种。`notation` 是同样的按键，用玩家在连招和 2XKO 维基里的写法：方向用数字小键盘表示。
 
-| 写法 | 含义 |
-| --- | --- |
-| `L`、`M`、`H`、`S1`、`S2`、`T` | 轻攻击、中攻击、重攻击、必杀技 1、必杀技 2 和换人 |
-| `down+S1`、`down+forward+H` | 按住方向的同时按键。`forward` 是朝向对手的方向 |
-| `air L+M` | 两个键同时按下 |
-| `S1 > H` | 依次按下 |
-| `super S1`、`super S2` | 超必杀技 |
-| `S1+S2` | 终极技能 |
-| `forward+T`、`back+T`、`down+T` | 两种援护和超级援护 |
-| `air S2`、`run H`、`hold S1` | 在空中、奔跑时，或按住 |
-| `wraith S1`、`unbreakable down+S2`…… | 只在这名角色的特殊状态下可用 |
+| `input` | `notation` | 含义 |
+| --- | --- | --- |
+| `L`、`M`、`H`、`S1`、`S2`、`T` | `5L`、`5M`、`5H`、`5S1`、`5S2`、`5T` | 轻攻击、中攻击、重攻击、必杀技 1、必杀技 2 和换人 |
+| `down+S1`、`down+forward+H` | `2S1`、`3H` | 按住方向的同时按键。`forward` 是朝向对手的方向，也就是小键盘的 `6` |
+| `air L+M` | `j.(L+M)` | 两个键同时按下 |
+| `S1 > H` | `5S1~H` | 依次按下 |
+| `super S1`、`super S2` | `Super1`、`Super2` | 超必杀技 |
+| `S1+S2` | `Ultimate` | 终极技能 |
+| `forward+T`、`back+T`、`down+T` | `6T`、`4T`、`2T` | 两种援护和超级援护 |
+| `air S2`、`run H`、`hold S1` | `j.S2`、`66H`、`5[S1]` | 在空中、奔跑时，或按住 |
+| `wraith S1`、`unbreakable down+S2`…… | `wraith 5S1`、`unbreakable 2S2`…… | 只在这名角色的特殊状态下可用 |
 
 ## 皮肤
 
