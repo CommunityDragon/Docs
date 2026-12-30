@@ -1,17 +1,19 @@
 ---
 title: VALORANT in 3D
-description: Every weapon skin, knife, gun buddy and agent of VALORANT as .glb files, with all colours of a skin in one file.
+description: Every weapon skin, knife, gun buddy and agent of VALORANT as .glb files, with all colours of a skin in one file, and all maps.
 order: 2.7
 ---
 
 # VALORANT in 3D
 
-All weapon skins, knives, gun buddies and agents of VALORANT as `.glb` files, which browsers, Blender and game engines open as they are. All colours of a skin are in one file. Agents have their animations from the select screen, and some buddies move.
+All weapon skins, knives, gun buddies and agents of VALORANT as `.glb` files, which browsers, Blender and game engines open as they are. All colours of a skin are in one file. Agents have their animations from the select screen, and some buddies move. [The maps](#maps) are there too.
 
 | Address below `https://static.communitydragon.org/` | What it is |
 | --- | --- |
 | [`val/latest/cdragon/models/models.json`](https://static.communitydragon.org/val/latest/cdragon/models/models.json) | The list of all models |
 | [`val/latest/cdragon/models/ak_dragon.glb`](https://static.communitydragon.org/val/latest/cdragon/models/ak_dragon.glb) | One model |
+| [`val/latest/cdragon/models/maps.json`](https://static.communitydragon.org/val/latest/cdragon/models/maps.json) | The list of all maps |
+| [`val/latest/cdragon/models/ascent.glb`](https://static.communitydragon.org/val/latest/cdragon/models/ascent.glb) | One map |
 
 `latest` is the game people play now, and a version such as `13.11.00.6022148` stays as it is. Models start with that one.
 
@@ -70,7 +72,49 @@ A skin that gets another shape when you upgrade it has a model for each shape: `
 | `shader` | string, optional | The program that draws it in the game, when it does more than show a picture |
 | `leftOut` | string, optional | Why it is not in the file. Glows and muzzle flashes are programs in the game and have no picture |
 
+## Maps
+
+All 27 maps are there too: the standard ones, those of Team Deathmatch and Skirmish, The Range and Basic Training. They have a list of their own, [`maps.json`](https://static.communitydragon.org/val/latest/cdragon/models/maps.json), and their files are next to it: [`ascent.glb`](https://static.communitydragon.org/val/latest/cdragon/models/ascent.glb).
+
+```js
+const folder = "https://static.communitydragon.org/val/latest/cdragon/models/";
+const { models } = await (await fetch(folder + "maps.json")).json();
+const map = models.find(({ name }) => name === "Ascent");
+
+const { scene: world } = await new GLTFLoader().loadAsync(folder + map.file);
+scene.add(world);
+
+// stand on A Site, at the height of a player
+const site = map.places.find(({ name }) => name === "A Site");
+const [x, y, z] = site.position;
+camera.position.set(x, y + 1.6, z);
+```
+
+`scene` and `camera` are those of your page, as in [the page of code for all games](../getting-started/3d-models.md#a-page-of-your-own-with-threejs).
+
+<!-- check https://static.communitydragon.org/val/latest/cdragon/models/maps.json models[] -->
+
+| Field of a map | Type | Meaning |
+| --- | --- | --- |
+| `key`, `id` | string | Its short name, `ascent`. The same `id` is in [the file with all maps](valorant-agents.md#maps-and-modes), which has the name in other languages and the pictures |
+| `kind` | string | `map` |
+| `name` | string | In English: "Ascent" |
+| `file` | string | The `.glb`, next to the list |
+| `bytes` | number | The size of the file, 6 to 54 MB |
+| `camera` | object | A good first view: `position` and `target`, both `[x, y, z]` |
+| `places` | object[], optional | The callouts, "A Site" or "Mid Bottom", each with its `name` in English and its `position` on the ground |
+| `parts` | object[] | The `name` of each part of the map. In the file it is a node with that name, so you can hide the scenery in the distance |
+| `vertices`, `triangles` | number | How detailed it is |
+| `package`, `mesh` | string | The game's own names for it |
+
+- Sizes are in metres, and up is Y. Everything has its real place, so distances are right.
+- Light and shadow are painted on (`KHR_materials_unlit` with vertex colours): lights in your scene change nothing.
+- One crate stands on a map in many places. In the file it is one shape with many nodes, and drawing them one by one takes thousands of draw calls. three.js has [`InstancedMesh`](https://threejs.org/docs/#api/en/objects/InstancedMesh) for that.
+- The sky, water that moves, doors, ropes to climb and effects are not in the files, and the light is a little simpler than in the game.
+
 ## The files
+
+What follows is about skins, buddies and agents.
 
 - Materials have colour, metal, roughness, relief and glow, so they need light: a scene with an environment picture looks best.
 - The colours of a skin are a `KHR_materials_variants`. In three.js, its [example for variants](https://threejs.org/examples/#webgl_loader_gltf_variants) shows how to switch them.

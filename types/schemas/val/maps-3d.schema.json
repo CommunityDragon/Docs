@@ -1,0 +1,167 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/val/maps-3d.schema.json",
+ "title": "ValorantMapModels",
+ "type": "object",
+ "properties": {
+  "game": {
+   "type": "string"
+  },
+  "pin": {
+   "type": "string"
+  },
+  "version": {
+   "type": "string"
+  },
+  "models": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/ValorantMapModelsModel"
+   }
+  }
+ },
+ "required": [
+  "game",
+  "pin",
+  "version",
+  "models"
+ ],
+ "$defs": {
+  "ValorantMapModelsModel": {
+   "description": "A map. See https://www.communitydragon.org/docs/games/valorant-models#maps",
+   "type": "object",
+   "properties": {
+    "key": {
+     "description": "Its short name, `ascent`. The same `id` is in the file with all maps, which has the name in other languages and the pictures",
+     "type": "string"
+    },
+    "id": {
+     "description": "Its short name, `ascent`. The same `id` is in the file with all maps, which has the name in other languages and the pictures",
+     "type": "string"
+    },
+    "kind": {
+     "description": "`map`",
+     "type": "string"
+    },
+    "name": {
+     "description": "In English: \"Ascent\"",
+     "type": "string"
+    },
+    "file": {
+     "description": "The `.glb`, next to the list",
+     "type": "string"
+    },
+    "bytes": {
+     "description": "The size of the file, 6 to 54 MB",
+     "type": "number"
+    },
+    "camera": {
+     "description": "A good first view: `position` and `target`, both `[x, y, z]`",
+     "$ref": "#/$defs/ValorantMapModelsModelCamera"
+    },
+    "places": {
+     "description": "The callouts, \"A Site\" or \"Mid Bottom\", each with its `name` in English and its `position` on the ground",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ValorantMapModelsModelPlace"
+     }
+    },
+    "parts": {
+     "description": "The `name` of each part of the map. In the file it is a node with that name, so you can hide the scenery in the distance",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ValorantMapModelsModelPart"
+     }
+    },
+    "vertices": {
+     "description": "How detailed it is",
+     "type": "number"
+    },
+    "triangles": {
+     "description": "How detailed it is",
+     "type": "number"
+    },
+    "package": {
+     "description": "The game's own names for it",
+     "type": "string"
+    },
+    "mesh": {
+     "description": "The game's own names for it",
+     "type": "string"
+    }
+   },
+   "required": [
+    "key",
+    "id",
+    "kind",
+    "name",
+    "file",
+    "bytes",
+    "camera",
+    "parts",
+    "vertices",
+    "triangles",
+    "package",
+    "mesh"
+   ]
+  },
+  "ValorantMapModelsModelCamera": {
+   "description": "A good first view: `position` and `target`, both `[x, y, z]`",
+   "type": "object",
+   "properties": {
+    "position": {
+     "description": "A good first view: `position` and `target`, both `[x, y, z]`",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "target": {
+     "description": "A good first view: `position` and `target`, both `[x, y, z]`",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    }
+   },
+   "required": [
+    "position",
+    "target"
+   ]
+  },
+  "ValorantMapModelsModelPlace": {
+   "description": "The callouts, \"A Site\" or \"Mid Bottom\", each with its `name` in English and its `position` on the ground",
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "The callouts, \"A Site\" or \"Mid Bottom\", each with its `name` in English and its `position` on the ground",
+     "type": "string"
+    },
+    "position": {
+     "description": "The callouts, \"A Site\" or \"Mid Bottom\", each with its `name` in English and its `position` on the ground",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    }
+   },
+   "required": [
+    "name",
+    "position"
+   ]
+  },
+  "ValorantMapModelsModelPart": {
+   "description": "The `name` of each part of the map. In the file it is a node with that name, so you can hide the scenery in the distance",
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "The `name` of each part of the map. In the file it is a node with that name, so you can hide the scenery in the distance",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  }
+ }
+}

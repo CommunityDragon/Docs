@@ -1,17 +1,19 @@
 ---
 title: 2XKO in 3D
-description: Every fighter and skin of 2XKO in all colours as .glb files, with twelve animations each, and the things they fight with.
+description: Every fighter and skin of 2XKO in all colours as .glb files, with twelve animations each, the things they fight with, and all stages.
 order: 3.6
 ---
 
 # 2XKO in 3D
 
-All fighters and skins of 2XKO as `.glb` files, which browsers, Blender and game engines open as they are: shape, skeleton, pictures, animations and all colours of the skin in one file. Kunai, shuriken and other things the fighters use have files of their own.
+All fighters and skins of 2XKO as `.glb` files, which browsers, Blender and game engines open as they are: shape, skeleton, pictures, animations and all colours of the skin in one file. Kunai, shuriken and other things the fighters use have files of their own, and so have [the stages](#stages).
 
 | Address below `https://static.communitydragon.org/` | What it is |
 | --- | --- |
 | [`2xko/latest/cdragon/models/models.json`](https://static.communitydragon.org/2xko/latest/cdragon/models/models.json) | The list of all models |
 | [`2xko/latest/cdragon/models/ahriarcade.glb`](https://static.communitydragon.org/2xko/latest/cdragon/models/ahriarcade.glb) | One model |
+| [`2xko/latest/cdragon/models/maps.json`](https://static.communitydragon.org/2xko/latest/cdragon/models/maps.json) | The list of all stages |
+| [`2xko/latest/cdragon/models/tav_tavern.glb`](https://static.communitydragon.org/2xko/latest/cdragon/models/tav_tavern.glb) | One stage |
 
 `latest` is the game people play now, and a version such as `1.3.3` stays as it is. Models start with `1.3.3`.
 
@@ -76,6 +78,40 @@ For one model you do not need the list: cdn has [short links](../cdn.md#2xko) su
 | `mesh` | string, optional | The game's file with this part |
 | `material`, `picture`, `color` | string, optional | What it looks like |
 | `leftOut` | string, optional | Why it is not in the file. Outlines, glows and shadows are programs in the game and have no picture |
+
+## Stages
+
+All 16 stages are there too, in a list of their own: [`maps.json`](https://static.communitydragon.org/2xko/latest/cdragon/models/maps.json). Their files are next to it: [`tav_tavern.glb`](https://static.communitydragon.org/2xko/latest/cdragon/models/tav_tavern.glb).
+
+```js
+const folder = "https://static.communitydragon.org/2xko/latest/cdragon/models/";
+const { models } = await (await fetch(folder + "maps.json")).json();
+const stage = models.find(({ name }) => name === "THE BRAZEN HYDRA");
+
+const { scene: world } = await new GLTFLoader().loadAsync(folder + stage.file);
+scene.add(world);
+
+camera.position.set(...stage.camera.position);
+camera.lookAt(...stage.camera.target);
+```
+
+`scene` and `camera` are those of your page, as in [the page of code for all games](../getting-started/3d-models.md#a-page-of-your-own-with-threejs).
+
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/models/maps.json models[] -->
+
+| Field of a stage | Type | Meaning |
+| --- | --- | --- |
+| `key`, `id` | string | Its short name, `tav_tavern`. The same `id` is in [the file with all stages](2xko-fighters.md#collectibles), which has the name in other languages and the pictures |
+| `kind` | string | `stage` |
+| `name` | string | In English, as the game writes it: "THE BRAZEN HYDRA" |
+| `file` | string | The `.glb`, next to the list |
+| `bytes` | number | The size of the file, 4 to 13 MB |
+| `camera` | object | Where the game looks from in a fight: `position` and `target`, both `[x, y, z]`, and `fieldOfView`, the angle from left to right in degrees |
+| `parts` | object[] | The `name` of each part of the stage, which is a node in the file |
+| `vertices`, `triangles` | number | How detailed it is |
+| `package`, `mesh` | string | The game's own names for it |
+
+The fighters stand on the line where z is 0. Stages are made to be seen from the front, so there is little behind the camera. Crowds, effects and things that move are not in the files.
 
 ## The files
 

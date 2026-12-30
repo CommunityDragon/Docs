@@ -6,12 +6,14 @@ order: 3.6
 
 # 2XKO 3D 模型
 
-2XKO 的全部角色和皮肤都有 `.glb` 文件，浏览器、Blender 和游戏引擎都能直接打开：外形、骨骼、贴图、动画和皮肤的所有炫彩都在一个文件里。苦无、手里剑等角色使用的东西有单独的文件。
+2XKO 的全部角色和皮肤都有 `.glb` 文件，浏览器、Blender 和游戏引擎都能直接打开：外形、骨骼、贴图、动画和皮肤的所有炫彩都在一个文件里。苦无、手里剑等角色使用的东西有单独的文件，[场景](#场景)也是。
 
 | `https://static.communitydragon.org/` 之后的地址 | 内容 |
 | --- | --- |
 | [`2xko/latest/cdragon/models/models.json`](https://static.communitydragon.org/2xko/latest/cdragon/models/models.json) | 全部模型的列表 |
 | [`2xko/latest/cdragon/models/ahriarcade.glb`](https://static.communitydragon.org/2xko/latest/cdragon/models/ahriarcade.glb) | 一个模型 |
+| [`2xko/latest/cdragon/models/maps.json`](https://static.communitydragon.org/2xko/latest/cdragon/models/maps.json) | 全部场景的列表 |
+| [`2xko/latest/cdragon/models/tav_tavern.glb`](https://static.communitydragon.org/2xko/latest/cdragon/models/tav_tavern.glb) | 一个场景 |
 
 `latest` 是正式服当前的版本，`1.3.3` 这样的版本不会再变。模型从 `1.3.3` 开始提供。
 
@@ -76,6 +78,40 @@ order: 3.6
 | `mesh` | string, optional | 这一部分所在的游戏文件 |
 | `material`, `picture`, `color` | string, optional | 外观 |
 | `leftOut` | string, optional | 不在文件里的原因。描边、光效和阴影在游戏里由程序绘制，没有贴图 |
+
+## 场景
+
+全部 16 个场景也有模型，列表是单独的 [`maps.json`](https://static.communitydragon.org/2xko/latest/cdragon/models/maps.json)，文件就在旁边：[`tav_tavern.glb`](https://static.communitydragon.org/2xko/latest/cdragon/models/tav_tavern.glb)。
+
+```js
+const folder = "https://static.communitydragon.org/2xko/latest/cdragon/models/";
+const { models } = await (await fetch(folder + "maps.json")).json();
+const stage = models.find(({ name }) => name === "THE BRAZEN HYDRA");
+
+const { scene: world } = await new GLTFLoader().loadAsync(folder + stage.file);
+scene.add(world);
+
+camera.position.set(...stage.camera.position);
+camera.lookAt(...stage.camera.target);
+```
+
+`scene` 和 `camera` 是你自己网页里的，参见[适用于所有游戏的完整代码](../getting-started/3d-models.md#用-threejs-写自己的网页)。
+
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/models/maps.json models[] -->
+
+| 场景的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `key`, `id` | string | 代号，`tav_tavern`。[全部场景的文件](2xko-fighters.md#收藏品)里用的是同一个 `id`，那里有其他语言的名称和图片 |
+| `kind` | string | `stage` |
+| `name` | string | 英文名称，和游戏里的写法一样："THE BRAZEN HYDRA" |
+| `file` | string | `.glb` 文件，和列表在同一个文件夹 |
+| `bytes` | number | 文件大小，4 到 13 MB |
+| `camera` | object | 对战时的视角：`position` 和 `target`，都是 `[x, y, z]`，还有 `fieldOfView`，即水平视角（度） |
+| `parts` | object[] | 场景每一部分的 `name`，文件里有同名的节点 |
+| `vertices`, `triangles` | number | 精细程度 |
+| `package`, `mesh` | string | 在游戏里的名称 |
+
+角色站在 z 为 0 的线上。场景是给正面看的，镜头后面几乎没有东西。观众、特效和会动的物体不在文件里。
 
 ## 模型文件
 

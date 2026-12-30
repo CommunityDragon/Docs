@@ -85,6 +85,8 @@ OTHERS = {
     "2xko/models": "TwoXkoModels",
     "val/models": "ValorantModels",
     "lor/models": "RuneterraModels",
+    "val/maps-3d": "ValorantMapModels",
+    "2xko/maps-3d": "TwoXkoStageModels",
     "tft/sounds": "TftSounds",
     "tft/sounds-index": "TftSoundsIndex",
     "2xko/sounds": "TwoXkoSounds",
@@ -257,6 +259,7 @@ def kind_of(url):
             (rf"{STATIC}versions\.json", "all/versions"),
             (rf"{STATIC}tft/[^/]+/cdragon/rules\.json", "tft/rules"),
             (rf"{STATIC}(tft|2xko|val|lor)/[^/]+/cdragon/models/models\.json", r"\1/models"),
+            (rf"{STATIC}(2xko|val)/[^/]+/cdragon/models/maps\.json", r"\1/maps-3d"),
             (rf"{STATIC}(\w+)/[^/]+/cdragon/(\w+)/{language}\.json", r"\1/\2"),
             (rf"{STATIC}(tft|2xko|val)/[^/]+/cdragon/sounds/index\.json", r"\1/sounds-index"),
             (rf"{STATIC}(tft|2xko|val)/[^/]+/cdragon/sounds/\w+\.json", r"\1/sounds"),
@@ -379,6 +382,7 @@ def addresses(live, count):
         urls += [f"{RAW}{version}/cdragon/tft/{kind}/{language}.json"
                  for kind in KINDS["tft"].split() for language in LANGUAGES["tft"]]
     urls += [f"{STATIC}{version}/cdragon/models/models.json" for version in ("tft/latest", "tft/pbe", "2xko/latest", "val/latest", "lor/latest")]
+    urls += [f"{STATIC}{game}/latest/cdragon/models/maps.json" for game in ("val", "2xko")]
     urls += [f"{RAW}{version}/cdragon/models/{name}" for version in ("latest", "9.7", "12.8")
              for name in ("characters.json", "103015.json", "99007.json", "99007.json?form=fire", "sru_baron/0.json")]
     # What there is to hear differs more between the lists than between versions. 1.0.1 has none.

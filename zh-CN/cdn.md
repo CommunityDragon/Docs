@@ -296,6 +296,7 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 | [`map/{map}/background`](https://cdn.communitydragon.org/val/latest/map/ascent/background) | 背景图 |
 | [`map/{map}/preview`](https://cdn.communitydragon.org/val/latest/map/ascent/preview) | 小预览图 |
 | [`map/{map}/minimap`](https://cdn.communitydragon.org/val/latest/map/ascent/minimap) | 俯视的小地图 |
+| [`map/{map}/model`](https://cdn.communitydragon.org/val/latest/map/ascent/model) | [地图的 3D 模型](games/valorant-models.md#地图)，GLB |
 | [`mode/{mode}`](https://cdn.communitydragon.org/val/latest/mode/deathmatch) | 模式图片 |
 | [`mode/{mode}/icon`](https://cdn.communitydragon.org/val/latest/mode/deathmatch/icon) | 模式图标 |
 | [`rank/{rank}`](https://cdn.communitydragon.org/val/latest/rank/radiant) | 段位。`{rank}` 是名称、id 或编号：`gold-1`、`12` |
@@ -303,7 +304,7 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 | [`shield/{shield}`](https://cdn.communitydragon.org/val/latest/shield/heavy-armor) | 护甲 |
 | [`currency/{currency}`](https://cdn.communitydragon.org/val/latest/currency/valorant-points) | 货币 |
 | [`model/{key}`](https://cdn.communitydragon.org/val/latest/model/ak_afterglow_lv1) | 用键名找到任意 3D 模型，GLB |
-| [`models`](https://cdn.communitydragon.org/val/latest/models) | 全部模型和它们的键名，从 `13.11.00.6022148` 开始 |
+| [`models`](https://cdn.communitydragon.org/val/latest/models) | 全部模型和它们的键名，从 `13.11.00.6022148` 开始。地图的列表是 [`models/maps`](https://cdn.communitydragon.org/val/latest/models/maps) |
 | [`names`](https://cdn.communitydragon.org/val/latest/names?lang=zh_cn) | 以上所有内容的名称 |
 
 列表是 [`maps`](https://cdn.communitydragon.org/val/latest/maps?lang=zh_cn)、[`modes`](https://cdn.communitydragon.org/val/latest/modes?lang=zh_cn)、[`ranks`](https://cdn.communitydragon.org/val/latest/ranks?lang=zh_cn)、[`shields`](https://cdn.communitydragon.org/val/latest/shields?lang=zh_cn) 和 [`currencies`](https://cdn.communitydragon.org/val/latest/currencies?lang=zh_cn)，每一种都可以加上 `/data`。
@@ -332,8 +333,9 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 | [`emote/{emote}`](https://cdn.communitydragon.org/2xko/latest/emote/peace-out) | 表情动作 |
 | [`fuse/{fuse}`](https://cdn.communitydragon.org/2xko/latest/fuse/double-down) | 引信 |
 | [`stage/{stage}`](https://cdn.communitydragon.org/2xko/latest/stage/the-stage) | 场景。加上 `/icon` 是小图 |
+| [`stage/{stage}/model`](https://cdn.communitydragon.org/2xko/latest/stage/the-stage/model) | [场景的 3D 模型](games/2xko-models.md#场景)，GLB |
 | [`model/{key}`](https://cdn.communitydragon.org/2xko/latest/model/akalibase_kunai) | 角色所用道具的 3D 模型，GLB |
-| [`models`](https://cdn.communitydragon.org/2xko/latest/models) | 全部模型和它们的代号（`key`），从 `1.3.3` 开始 |
+| [`models`](https://cdn.communitydragon.org/2xko/latest/models) | 全部模型和它们的代号（`key`），从 `1.3.3` 开始。场景的列表是 [`models/maps`](https://cdn.communitydragon.org/2xko/latest/models/maps) |
 | [`names`](https://cdn.communitydragon.org/2xko/latest/names?lang=zh_tw) | 以上所有内容的名称 |
 
 每一种都可以加上 `/data`，例如 [`skin/snow-moon-ahri/data`](https://cdn.communitydragon.org/2xko/latest/skin/snow-moon-ahri/data?lang=zh_tw)。列表是 [`skins`](https://cdn.communitydragon.org/2xko/latest/skins?lang=zh_tw)、[`taunts`](https://cdn.communitydragon.org/2xko/latest/taunts?lang=zh_tw)、[`finishers`](https://cdn.communitydragon.org/2xko/latest/finishers?lang=zh_tw)、[`stickers`](https://cdn.communitydragon.org/2xko/latest/stickers?lang=zh_tw)、[`cards`](https://cdn.communitydragon.org/2xko/latest/cards?lang=zh_tw)、[`titles`](https://cdn.communitydragon.org/2xko/latest/titles?lang=zh_tw)、[`avatar`](https://cdn.communitydragon.org/2xko/latest/avatar?lang=zh_tw)、[`emotes`](https://cdn.communitydragon.org/2xko/latest/emotes?lang=zh_tw)、[`fuses`](https://cdn.communitydragon.org/2xko/latest/fuses?lang=zh_tw) 和 [`stages`](https://cdn.communitydragon.org/2xko/latest/stages?lang=zh_tw)。

@@ -3429,6 +3429,116 @@ export interface RuneterraModelsModelAnimation {
   role: string;
 }
 
+export interface ValorantMapModels {
+  game: string;
+  pin: string;
+  version: string;
+  models: ValorantMapModelsModel[];
+}
+
+/** A map. See https://www.communitydragon.org/docs/games/valorant-models#maps */
+export interface ValorantMapModelsModel {
+  /** Its short name, `ascent`. The same `id` is in the file with all maps, which has the name in other languages and the pictures */
+  key: string;
+  /** Its short name, `ascent`. The same `id` is in the file with all maps, which has the name in other languages and the pictures */
+  id: string;
+  /** `map` */
+  kind: string;
+  /** In English: "Ascent" */
+  name: string;
+  /** The `.glb`, next to the list */
+  file: string;
+  /** The size of the file, 6 to 54 MB */
+  bytes: number;
+  /** A good first view: `position` and `target`, both `[x, y, z]` */
+  camera: ValorantMapModelsModelCamera;
+  /** The callouts, "A Site" or "Mid Bottom", each with its `name` in English and its `position` on the ground */
+  places?: ValorantMapModelsModelPlace[];
+  /** The `name` of each part of the map. In the file it is a node with that name, so you can hide the scenery in the distance */
+  parts: ValorantMapModelsModelPart[];
+  /** How detailed it is */
+  vertices: number;
+  /** How detailed it is */
+  triangles: number;
+  /** The game's own names for it */
+  package: string;
+  /** The game's own names for it */
+  mesh: string;
+}
+
+/** A good first view: `position` and `target`, both `[x, y, z]` */
+export interface ValorantMapModelsModelCamera {
+  /** A good first view: `position` and `target`, both `[x, y, z]` */
+  position: number[];
+  /** A good first view: `position` and `target`, both `[x, y, z]` */
+  target: number[];
+}
+
+/** The callouts, "A Site" or "Mid Bottom", each with its `name` in English and its `position` on the ground */
+export interface ValorantMapModelsModelPlace {
+  /** The callouts, "A Site" or "Mid Bottom", each with its `name` in English and its `position` on the ground */
+  name: string;
+  /** The callouts, "A Site" or "Mid Bottom", each with its `name` in English and its `position` on the ground */
+  position: number[];
+}
+
+/** The `name` of each part of the map. In the file it is a node with that name, so you can hide the scenery in the distance */
+export interface ValorantMapModelsModelPart {
+  /** The `name` of each part of the map. In the file it is a node with that name, so you can hide the scenery in the distance */
+  name: string;
+}
+
+export interface TwoXkoStageModels {
+  game: string;
+  pin: string;
+  version: string;
+  models: TwoXkoStageModelsModel[];
+}
+
+/** A stage. See https://www.communitydragon.org/docs/games/2xko-models#stages */
+export interface TwoXkoStageModelsModel {
+  /** Its short name, `tav_tavern`. The same `id` is in the file with all stages, which has the name in other languages and the pictures */
+  key: string;
+  /** Its short name, `tav_tavern`. The same `id` is in the file with all stages, which has the name in other languages and the pictures */
+  id: string;
+  /** `stage` */
+  kind: string;
+  /** In English, as the game writes it: "THE BRAZEN HYDRA" */
+  name: string;
+  /** The `.glb`, next to the list */
+  file: string;
+  /** The size of the file, 4 to 13 MB */
+  bytes: number;
+  /** Where the game looks from in a fight: `position` and `target`, both `[x, y, z]`, and `fieldOfView`, the angle from left to right in degrees */
+  camera: TwoXkoStageModelsModelCamera;
+  /** The `name` of each part of the stage, which is a node in the file */
+  parts: TwoXkoStageModelsModelPart[];
+  /** How detailed it is */
+  vertices: number;
+  /** How detailed it is */
+  triangles: number;
+  /** The game's own names for it */
+  package: string;
+  /** The game's own names for it */
+  mesh: string;
+}
+
+/** Where the game looks from in a fight: `position` and `target`, both `[x, y, z]`, and `fieldOfView`, the angle from left to right in degrees */
+export interface TwoXkoStageModelsModelCamera {
+  /** Where the game looks from in a fight: `position` and `target`, both `[x, y, z]`, and `fieldOfView`, the angle from left to right in degrees */
+  position: number[];
+  /** Where the game looks from in a fight: `position` and `target`, both `[x, y, z]`, and `fieldOfView`, the angle from left to right in degrees */
+  target: number[];
+  /** Where the game looks from in a fight: `position` and `target`, both `[x, y, z]`, and `fieldOfView`, the angle from left to right in degrees */
+  fieldOfView: number;
+}
+
+/** The `name` of each part of the stage, which is a node in the file */
+export interface TwoXkoStageModelsModelPart {
+  /** The `name` of each part of the stage, which is a node in the file */
+  name: string;
+}
+
 export interface TftSounds {
   /** The name of the list's file */
   id: string;

@@ -31,16 +31,18 @@ This page is about our own files and addresses. For what a patch changed in the 
 - [Every voice line](sounds.md#valorant), with who says it, when, and about whom: what Jett says when Sage is on the other team, for example. In 14 languages, for every version since `07.06`.
 - [Every weapon skin, knife, gun buddy and agent in 3D](games/valorant-models.md) as a `.glb` file, with all colours of a skin in one file. cdn has [short links](cdn.md#valorant) for them, such as [`skin/prime-vandal/model`](https://cdn.communitydragon.org/val/latest/skin/prime-vandal/model).
 - [All of them to look at](https://explore.communitydragon.org/val/latest/?view=models) on explore: turn a model, change its colour and save the file. [2XKO](https://explore.communitydragon.org/2xko/latest/?view=models) has the same page.
+- [All 27 maps in 3D](games/valorant-models.md#maps) as `.glb` files, in metres, with the place of every callout. The [short link](cdn.md#valorant) is [`map/ascent/model`](https://cdn.communitydragon.org/val/latest/map/ascent/model).
 
 **2XKO**
 
 - [Every fighter and skin in 3D](games/2xko-models.md) as a `.glb` file, with all colours and twelve animations, and the kunai, shuriken and other things they use. cdn has [short links](cdn.md#2xko) for them, such as [`skin/arcade-ahri/model`](https://cdn.communitydragon.org/2xko/latest/skin/arcade-ahri/model).
+- [All 16 stages in 3D](games/2xko-models.md#stages) as `.glb` files, with the camera of a fight. The short link is [`stage/the-stage/model`](https://cdn.communitydragon.org/2xko/latest/stage/the-stage/model).
 
 **Legends of Runeterra**
 
 - [Guardians, boards, card backs, emotes and icons](games/runeterra-collectibles.md) with names in 16 languages, prices, release dates and pictures. The [zips of pictures](getting-started/bulk-downloads.md#download-all-pictures-of-one-kind) have them too, and cdn has [short links](cdn.md#guardians-boards-and-more): [`guardian/gloomtooth`](https://cdn.communitydragon.org/lor/latest/guardian/gloomtooth).
 - [All of them to look at](https://explore.communitydragon.org/lor/latest/?view=cards&show=collection) on explore, with a page for each: its picture in full, what it costs, when it came out and what else is in its collection.
-- [Guardians and boards in 3D](games/runeterra-models.md) as `.glb` files, guardians with all their animations. cdn has [short links](cdn.md#guardians-boards-and-more), such as [`guardian/gloomtooth/model`](https://cdn.communitydragon.org/lor/latest/guardian/gloomtooth/model).
+- [Guardians and boards in 3D](games/runeterra-models.md) as `.glb` files, guardians with all their animations. [Look at them](https://explore.communitydragon.org/lor/latest/?view=models) on explore. cdn has [short links](cdn.md#guardians-boards-and-more), such as [`guardian/gloomtooth/model`](https://cdn.communitydragon.org/lor/latest/guardian/gloomtooth/model).
 
 **For all games**
 

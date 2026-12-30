@@ -1,0 +1,144 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/2xko/maps-3d.schema.json",
+ "title": "TwoXkoStageModels",
+ "type": "object",
+ "properties": {
+  "game": {
+   "type": "string"
+  },
+  "pin": {
+   "type": "string"
+  },
+  "version": {
+   "type": "string"
+  },
+  "models": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TwoXkoStageModelsModel"
+   }
+  }
+ },
+ "required": [
+  "game",
+  "pin",
+  "version",
+  "models"
+ ],
+ "$defs": {
+  "TwoXkoStageModelsModel": {
+   "description": "A stage. See https://www.communitydragon.org/docs/games/2xko-models#stages",
+   "type": "object",
+   "properties": {
+    "key": {
+     "description": "Its short name, `tav_tavern`. The same `id` is in the file with all stages, which has the name in other languages and the pictures",
+     "type": "string"
+    },
+    "id": {
+     "description": "Its short name, `tav_tavern`. The same `id` is in the file with all stages, which has the name in other languages and the pictures",
+     "type": "string"
+    },
+    "kind": {
+     "description": "`stage`",
+     "type": "string"
+    },
+    "name": {
+     "description": "In English, as the game writes it: \"THE BRAZEN HYDRA\"",
+     "type": "string"
+    },
+    "file": {
+     "description": "The `.glb`, next to the list",
+     "type": "string"
+    },
+    "bytes": {
+     "description": "The size of the file, 4 to 13 MB",
+     "type": "number"
+    },
+    "camera": {
+     "description": "Where the game looks from in a fight: `position` and `target`, both `[x, y, z]`, and `fieldOfView`, the angle from left to right in degrees",
+     "$ref": "#/$defs/TwoXkoStageModelsModelCamera"
+    },
+    "parts": {
+     "description": "The `name` of each part of the stage, which is a node in the file",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TwoXkoStageModelsModelPart"
+     }
+    },
+    "vertices": {
+     "description": "How detailed it is",
+     "type": "number"
+    },
+    "triangles": {
+     "description": "How detailed it is",
+     "type": "number"
+    },
+    "package": {
+     "description": "The game's own names for it",
+     "type": "string"
+    },
+    "mesh": {
+     "description": "The game's own names for it",
+     "type": "string"
+    }
+   },
+   "required": [
+    "key",
+    "id",
+    "kind",
+    "name",
+    "file",
+    "bytes",
+    "camera",
+    "parts",
+    "vertices",
+    "triangles",
+    "package",
+    "mesh"
+   ]
+  },
+  "TwoXkoStageModelsModelCamera": {
+   "description": "Where the game looks from in a fight: `position` and `target`, both `[x, y, z]`, and `fieldOfView`, the angle from left to right in degrees",
+   "type": "object",
+   "properties": {
+    "position": {
+     "description": "Where the game looks from in a fight: `position` and `target`, both `[x, y, z]`, and `fieldOfView`, the angle from left to right in degrees",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "target": {
+     "description": "Where the game looks from in a fight: `position` and `target`, both `[x, y, z]`, and `fieldOfView`, the angle from left to right in degrees",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "fieldOfView": {
+     "description": "Where the game looks from in a fight: `position` and `target`, both `[x, y, z]`, and `fieldOfView`, the angle from left to right in degrees",
+     "type": "number"
+    }
+   },
+   "required": [
+    "position",
+    "target",
+    "fieldOfView"
+   ]
+  },
+  "TwoXkoStageModelsModelPart": {
+   "description": "The `name` of each part of the stage, which is a node in the file",
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "The `name` of each part of the stage, which is a node in the file",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  }
+ }
+}

@@ -12,13 +12,13 @@ order: 7
 | --- | --- | --- | --- |
 | [英雄联盟](../league/models.md) | 皮肤、炫彩、野怪、小兵、防御塔、宠物和守卫，`9.7` 起的每个版本都有 | [`/latest/champion/ahri/model`](https://cdn.communitydragon.org/latest/champion/ahri/model) | [`characters.json`](https://raw.communitydragon.org/latest/cdragon/models/characters.json) |
 | [云顶之弈](../games/tft-models.md) | 弈子、野怪、小小英雄和棋盘，`19.2` 起 | [`/tft/latest/champion/ahri/model`](https://cdn.communitydragon.org/tft/latest/champion/ahri/model) | [`models.json`](https://static.communitydragon.org/tft/latest/cdragon/models/models.json) |
-| [无畏契约](../games/valorant-models.md) | 武器皮肤、近战武器、挂饰和英雄，`13.11` 起 | [`/val/latest/agent/jett/model`](https://cdn.communitydragon.org/val/latest/agent/jett/model) | [`models.json`](https://static.communitydragon.org/val/latest/cdragon/models/models.json) |
-| [2XKO](../games/2xko-models.md) | 英雄、皮肤和战斗中使用的物件，`1.3.3` 起 | [`/2xko/latest/fighter/ahri/model`](https://cdn.communitydragon.org/2xko/latest/fighter/ahri/model) | [`models.json`](https://static.communitydragon.org/2xko/latest/cdragon/models/models.json) |
+| [无畏契约](../games/valorant-models.md) | 武器皮肤、近战武器、挂饰、英雄和[地图](../games/valorant-models.md#地图)，`13.11` 起 | [`/val/latest/agent/jett/model`](https://cdn.communitydragon.org/val/latest/agent/jett/model) | [`models.json`](https://static.communitydragon.org/val/latest/cdragon/models/models.json) |
+| [2XKO](../games/2xko-models.md) | 角色、皮肤、战斗中使用的物件和[场景](../games/2xko-models.md#场景)，`1.3.3` 起 | [`/2xko/latest/fighter/ahri/model`](https://cdn.communitydragon.org/2xko/latest/fighter/ahri/model) | [`models.json`](https://static.communitydragon.org/2xko/latest/cdragon/models/models.json) |
 | [符文大地传说](../games/runeterra-models.md) | 宠物和牌桌，`7.11.16` 起 | [`/lor/latest/guardian/gloomtooth/model`](https://cdn.communitydragon.org/lor/latest/guardian/gloomtooth/model) | [`models.json`](https://static.communitydragon.org/lor/latest/cdragon/models/models.json) |
 
 第三列是 `https://cdn.communitydragon.org` 上的[短链接](../cdn.md)，会跳转到对应的文件。
 
-在 explore 上可以直接查看[英雄联盟](https://explore.communitydragon.cn/lol/latest/?view=skins)、[云顶之弈](https://explore.communitydragon.cn/tft/latest/?view=models)、[无畏契约](https://explore.communitydragon.cn/val/latest/?view=models)和 [2XKO](https://explore.communitydragon.cn/2xko/latest/?view=models) 的模型，喜欢的可以保存下来。
+在 explore 上可以直接查看[英雄联盟](https://explore.communitydragon.cn/lol/latest/?view=skins)、[云顶之弈](https://explore.communitydragon.cn/tft/latest/?view=models)、[无畏契约](https://explore.communitydragon.cn/val/latest/?view=models)、[2XKO](https://explore.communitydragon.cn/2xko/latest/?view=models) 和[符文大地传说](https://explore.communitydragon.cn/lor/latest/?view=models)的模型，喜欢的可以保存下来。
 
 ## 放到网页上
 

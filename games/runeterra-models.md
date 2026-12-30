@@ -15,6 +15,8 @@ The guardians and boards of Legends of Runeterra as `.glb` files, which browsers
 
 `latest` is the game people play now, and a version such as `7.11.16` stays as it is. Models start with `7.11.16`.
 
+[Look at all of them](https://explore.communitydragon.org/lor/latest/?view=models) on explore: turn a guardian or a board, play the animations and save the file.
+
 For one model you do not need the list: cdn has [short links](../cdn.md#guardians-boards-and-more) such as [`/lor/latest/guardian/gloomtooth/model`](https://cdn.communitydragon.org/lor/latest/guardian/gloomtooth/model) and [`/lor/latest/board/hextech-lab/model`](https://cdn.communitydragon.org/lor/latest/board/hextech-lab/model).
 
 ## Show one on a page

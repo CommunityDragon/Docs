@@ -296,6 +296,7 @@ Lists are at [`cards`](https://cdn.communitydragon.org/val/latest/cards), [`spra
 | [`map/{map}/background`](https://cdn.communitydragon.org/val/latest/map/ascent/background) | Background |
 | [`map/{map}/preview`](https://cdn.communitydragon.org/val/latest/map/ascent/preview) | Small preview |
 | [`map/{map}/minimap`](https://cdn.communitydragon.org/val/latest/map/ascent/minimap) | The map from above |
+| [`map/{map}/model`](https://cdn.communitydragon.org/val/latest/map/ascent/model) | [The map in 3D](games/valorant-models.md#maps), GLB |
 | [`mode/{mode}`](https://cdn.communitydragon.org/val/latest/mode/deathmatch) | Picture of the mode |
 | [`mode/{mode}/icon`](https://cdn.communitydragon.org/val/latest/mode/deathmatch/icon) | Its icon |
 | [`rank/{rank}`](https://cdn.communitydragon.org/val/latest/rank/radiant) | Rank. `{rank}` is the name, the id or the number: `gold-1`, `12` |
@@ -303,7 +304,7 @@ Lists are at [`cards`](https://cdn.communitydragon.org/val/latest/cards), [`spra
 | [`shield/{shield}`](https://cdn.communitydragon.org/val/latest/shield/heavy-armor) | Shield |
 | [`currency/{currency}`](https://cdn.communitydragon.org/val/latest/currency/valorant-points) | Currency |
 | [`model/{key}`](https://cdn.communitydragon.org/val/latest/model/ak_afterglow_lv1) | Any 3D model by its key, GLB |
-| [`models`](https://cdn.communitydragon.org/val/latest/models) | The list of models with their keys, since `13.11.00.6022148` |
+| [`models`](https://cdn.communitydragon.org/val/latest/models) | The list of models with their keys, since `13.11.00.6022148`. [`models/maps`](https://cdn.communitydragon.org/val/latest/models/maps) is that of the maps |
 | [`names`](https://cdn.communitydragon.org/val/latest/names) | The names of everything |
 
 Lists are at [`maps`](https://cdn.communitydragon.org/val/latest/maps), [`modes`](https://cdn.communitydragon.org/val/latest/modes), [`ranks`](https://cdn.communitydragon.org/val/latest/ranks), [`shields`](https://cdn.communitydragon.org/val/latest/shields) and [`currencies`](https://cdn.communitydragon.org/val/latest/currencies). `…/data` works for each of them.
@@ -332,8 +333,9 @@ The links start with `/2xko/latest/`, and the data is from [these files](games/2
 | [`emote/{emote}`](https://cdn.communitydragon.org/2xko/latest/emote/peace-out) | Emote |
 | [`fuse/{fuse}`](https://cdn.communitydragon.org/2xko/latest/fuse/double-down) | Fuse |
 | [`stage/{stage}`](https://cdn.communitydragon.org/2xko/latest/stage/the-stage) | Stage. Add `/icon` for the small one |
+| [`stage/{stage}/model`](https://cdn.communitydragon.org/2xko/latest/stage/the-stage/model) | [The stage in 3D](games/2xko-models.md#stages), GLB |
 | [`model/{key}`](https://cdn.communitydragon.org/2xko/latest/model/akalibase_kunai) | 3D model of something the fighters use, GLB |
-| [`models`](https://cdn.communitydragon.org/2xko/latest/models) | The list of models with their keys, since `1.3.3` |
+| [`models`](https://cdn.communitydragon.org/2xko/latest/models) | The list of models with their keys, since `1.3.3`. [`models/maps`](https://cdn.communitydragon.org/2xko/latest/models/maps) is that of the stages |
 | [`names`](https://cdn.communitydragon.org/2xko/latest/names) | The names of everything |
 
 `…/data` works for all of them, such as [`skin/snow-moon-ahri/data`](https://cdn.communitydragon.org/2xko/latest/skin/snow-moon-ahri/data). Lists are at [`skins`](https://cdn.communitydragon.org/2xko/latest/skins), [`taunts`](https://cdn.communitydragon.org/2xko/latest/taunts), [`finishers`](https://cdn.communitydragon.org/2xko/latest/finishers), [`stickers`](https://cdn.communitydragon.org/2xko/latest/stickers), [`cards`](https://cdn.communitydragon.org/2xko/latest/cards), [`titles`](https://cdn.communitydragon.org/2xko/latest/titles), [`avatar`](https://cdn.communitydragon.org/2xko/latest/avatar), [`emotes`](https://cdn.communitydragon.org/2xko/latest/emotes), [`fuses`](https://cdn.communitydragon.org/2xko/latest/fuses) and [`stages`](https://cdn.communitydragon.org/2xko/latest/stages).
