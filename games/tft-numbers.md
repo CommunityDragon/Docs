@@ -23,6 +23,7 @@ For one picture or entry by its name there are [short links](../cdn.md#teamfight
 | [`cdragon/items/{language}.json`](https://static.communitydragon.org/tft/latest/cdragon/items/en_us.json) | Components, finished items, emblems, radiant items, artifacts and the rest |
 | [`cdragon/augments/{language}.json`](https://static.communitydragon.org/tft/latest/cdragon/augments/en_us.json) | Augments with their tier |
 | [`cdragon/names/{language}.json`](https://static.communitydragon.org/tft/latest/cdragon/names/en_us.json) | Only the names of all of them, for a search box |
+| [`cdragon/translations/{kind}.json`](https://static.communitydragon.org/tft/latest/cdragon/translations/champions.json) | The names of one kind [in all languages at once](../league/names.md#all-languages-in-one-file) |
 | [`cdragon/rules.json`](https://static.communitydragon.org/tft/latest/cdragon/rules.json) | The odds of the shop, copies of a champion, levels, income and rounds. It has no texts, so there is one for all languages |
 
 `latest` is the set people play now, `pbe` the one on the test server, and `19.2` stays as it is. The languages are the 20 that TFT itself has. They are written [as in League](../getting-started/locales.md), but there is no Greek, Romanian or Indonesian, and `zh_sg` is Chinese for Singapore.

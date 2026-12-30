@@ -24,6 +24,7 @@ order: 3.5
 | [`cdragon/stages/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/stages/zh_tw.json) | 场景 |
 | [`cdragon/fuses/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/fuses/zh_tw.json) | 引信（Fuse），也就是两名角色的组队方式 |
 | [`cdragon/names/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/names/zh_tw.json) | 只有所有内容的名称，适合搜索框 |
+| [`cdragon/translations/{类别}.json`](https://static.communitydragon.org/2xko/latest/cdragon/translations/fighters.json) | 某一类的名称，[所有语言在一个文件里](../league/names.md#所有语言在一个文件里) |
 
 **里面没有帧数和伤害数据**，因为我们能得到的游戏文件里没有。
 

@@ -24,6 +24,7 @@ For one picture or entry by its name there are [short links](../cdn.md#2xko): [`
 | [`cdragon/stages/{language}.json`](https://static.communitydragon.org/2xko/latest/cdragon/stages/en_us.json) | Stages |
 | [`cdragon/fuses/{language}.json`](https://static.communitydragon.org/2xko/latest/cdragon/fuses/en_us.json) | Fuses, the ways two fighters work as a team |
 | [`cdragon/names/{language}.json`](https://static.communitydragon.org/2xko/latest/cdragon/names/en_us.json) | Only the names of everything, for a search box |
+| [`cdragon/translations/{kind}.json`](https://static.communitydragon.org/2xko/latest/cdragon/translations/fighters.json) | The names of one kind [in all languages at once](../league/names.md#all-languages-in-one-file) |
 
 **Frame data and damage are not in them**, because they are not in the game's files that we have.
 

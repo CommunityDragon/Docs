@@ -44,6 +44,38 @@ TFT has [such a file too](../games/tft-numbers.md#names). With the `key` you fin
 | `champion`, `ability` | `cdragon/champions/{language}/{key}.json`, see [Abilities with their numbers](ability-numbers.md) |
 | `item`, `rune`, `augment` | the entry with that `id` in `cdragon/items`, `runes` or `augments`, see [Items, runes and augments with their numbers](item-numbers.md) |
 
+## All languages in one file
+
+A program that shows a name in the language of its visitor does not need a file per language. [`cdragon/translations/champions.json`](https://raw.communitydragon.org/latest/cdragon/translations/champions.json) has the names of all champions and their abilities in all languages, and there is such a file for each kind:
+
+```js
+const base = "https://raw.communitydragon.org/latest/";
+const { items } = await (await fetch(base + "cdragon/translations/items.json")).json();
+
+const trinity = items.find(({ id }) => id === 3078);
+trinity.names.de_de; // "Stärke der Dreieinigkeit"
+trinity.names.zh_cn; // "三相之力"
+```
+
+<!-- check cdragon/translations/champions.json champions[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | number | The same as in the other files of its kind. In TFT and some others it is a string |
+| `alias` | string | Only for champions. The other games have a `key` where their files have one |
+| `names` | object | The name in each language: `en_us`, `de_de`, `zh_cn`… A language the thing has no name in is left out |
+| `abilities` | object[], optional | Only for champions: the `slot` (`P`, `Q`, `W`, `E`, `R`) and `names` of each ability |
+
+`languages` at the top of the file lists the languages in it.
+
+| Game | Files in `cdragon/translations/` |
+| --- | --- |
+| League of Legends | [`champions`](https://raw.communitydragon.org/latest/cdragon/translations/champions.json), [`items`](https://raw.communitydragon.org/latest/cdragon/translations/items.json), [`runes`](https://raw.communitydragon.org/latest/cdragon/translations/runes.json), [`augments`](https://raw.communitydragon.org/latest/cdragon/translations/augments.json), [`skins`](https://raw.communitydragon.org/latest/cdragon/translations/skins.json), [`lines`](https://raw.communitydragon.org/latest/cdragon/translations/lines.json), [`icons`](https://raw.communitydragon.org/latest/cdragon/translations/icons.json), [`emotes`](https://raw.communitydragon.org/latest/cdragon/translations/emotes.json), [`wards`](https://raw.communitydragon.org/latest/cdragon/translations/wards.json), [`banners`](https://raw.communitydragon.org/latest/cdragon/translations/banners.json), [`finishers`](https://raw.communitydragon.org/latest/cdragon/translations/finishers.json) |
+| Teamfight Tactics | [`champions`](https://static.communitydragon.org/tft/latest/cdragon/translations/champions.json), `traits`, `items`, `augments` |
+| VALORANT | [`agents`](https://static.communitydragon.org/val/latest/cdragon/translations/agents.json), `weapons`, `skins`, `themes`, `cards`, `sprays`, `buddies`, `flex`, `titles`, `borders`, `maps`, `modes`, `ranks`, `shields`, `currencies` |
+| 2XKO | [`fighters`](https://static.communitydragon.org/2xko/latest/cdragon/translations/fighters.json), `fuses`, `skins`, `cards`, `stickers`, `avatar`, `titles`, `taunts`, `emotes`, `finishers`, `stages` |
+| Legends of Runeterra | [`cards`](https://static.communitydragon.org/lor/latest/cdragon/translations/cards.json), `keywords`, `regions`, `sets`, `champions`, `relics`, `powers`, `items`, `runes`, `adventures`, `encounters` |
+
 ## What is in it
 
 - Everything a player can meet today. Items nobody can buy, old runes and augments that are switched off are left out.

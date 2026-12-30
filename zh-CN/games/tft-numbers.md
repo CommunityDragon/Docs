@@ -23,6 +23,7 @@ order: 1.5
 | [`cdragon/items/{语言}.json`](https://static.communitydragon.org/tft/latest/cdragon/items/zh_cn.json) | 散件、成装、纹章、光明装备、奥恩神器等 |
 | [`cdragon/augments/{语言}.json`](https://static.communitydragon.org/tft/latest/cdragon/augments/zh_cn.json) | 强化符文，带等级 |
 | [`cdragon/names/{语言}.json`](https://static.communitydragon.org/tft/latest/cdragon/names/zh_cn.json) | 只有以上所有内容的名称，适合搜索框 |
+| [`cdragon/translations/{类别}.json`](https://static.communitydragon.org/tft/latest/cdragon/translations/champions.json) | 某一类的名称，[所有语言在一个文件里](../league/names.md#所有语言在一个文件里) |
 | [`cdragon/rules.json`](https://static.communitydragon.org/tft/latest/cdragon/rules.json) | 商店概率、卡池数量、等级、金币收入和回合。里面没有文字，所以所有语言共用一个文件 |
 
 `latest` 是正式服当前的赛季，`pbe` 是测试服的赛季，`19.2` 这样的版本不会再变。语言是云顶之弈自带的 20 种，写法[和英雄联盟一样](../getting-started/locales.md)，但没有希腊语、罗马尼亚语和印尼语，另有新加坡中文 `zh_sg`。

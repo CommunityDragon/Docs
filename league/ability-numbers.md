@@ -21,6 +21,7 @@ CommunityDragon makes them from the game files for every patch since 11.1 of Jan
 | --- | --- |
 | [`cdragon/champions/{language}.json`](https://raw.communitydragon.org/latest/cdragon/champions/en_us.json) | All champions in one file, about 2 MB: `{ "champions": [ … ] }` |
 | [`cdragon/champions/{language}/{alias}.json`](https://raw.communitydragon.org/latest/cdragon/champions/en_us/ahri.json) | One champion, about 10 KB. The alias is in lower case |
+| [`cdragon/champions/summary/{language}.json`](https://raw.communitydragon.org/latest/cdragon/champions/summary/en_us.json) | All champions without their abilities, about 140 KB: names, lanes, roles and base stats |
 
 The [languages](../getting-started/locales.md) have the same names as elsewhere, except that English is `en_us` here and not `default`. The champions of the Classic Rift mode have a file of their own (`jade_ahri.json`) and are not in the file with all champions.
 
@@ -52,8 +53,44 @@ Put a patch in the place of `latest` for the numbers of that time: `14.1/cdragon
 | `resource` | string, optional | What the champion casts with: "Mana", "Energy", "Fury". Left out when abilities are free |
 | `stats` | object | Base stats, see below |
 | `abilities` | object[] | Always five: passive, Q, W, E, R |
+| `positions` | object[], optional | The lanes the champion is played in, the most common one first, see [below](#lanes) |
+| `attackType` | string, optional | `melee` or `ranged` |
+| `damageType` | string, optional | `physical`, `magic` or `mixed` |
+| `difficulty` | number, optional | `1` to `3`, as in the client |
+| `strengths` | object, optional | What the champion is good at, see the next table |
+| `style` | number, optional | `1` to `10`: `1` fights with basic attacks, `10` with abilities |
+| `attack` | object, optional | The basic attack of a ranged champion, see [below](#cast-times-and-missiles) |
+| `tags` | string[], optional | "Mobile", "Burst". Translated. Since `15.13` |
+| `since` | string, optional | The patch the champion came with, such as `7.23`. Left out for those from before 2017 |
+
+<!-- check cdragon/champions/en_us.json champions[].strengths -->
+
+| Strength | Type | Meaning |
+| --- | --- | --- |
+| `damage`, `durability`, `crowdControl`, `mobility`, `utility` | number, optional | `1` to `3`, as in the client. One without a mark is left out |
 
 Simplified Chinese has the names the right way round here: `name` is 阿狸 and `title` is 九尾妖狐.
+
+## Lanes
+
+`positions` is what the client itself uses to sort champions by lane.
+
+<!-- check cdragon/champions/en_us.json champions[].positions[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `position` | string | `TOP`, `JUNGLE`, `MIDDLE`, `BOTTOM` or `UTILITY` (support), the same words as in Riot's match data |
+| `share` | number, optional | How many of all picks in that lane are this champion: `0.05` is every 20th |
+
+```js
+const { champions } = await (await fetch(base + "cdragon/champions/summary/en_us.json")).json();
+
+const mid = champions.filter(({ positions = [] }) =>
+  positions.some(({ position }) => position === "MIDDLE"),
+);
+```
+
+Riot's client only lists a lane when the champion is played there often. Each patch has the lanes of its own time, and a new champion can be without any for a patch.
 
 ## Base stats
 
@@ -93,6 +130,9 @@ Stats do not grow in even steps. At level `n` the champion has `base + perLevel 
 | `costText` | string, optional | "55/65/75/85/95 Mana" |
 | `charges` | number[], optional | How many can be stored, per rank |
 | `recharge` | number[], optional | Seconds until the next one is stored, per rank |
+| `castTime` | number, optional | Seconds before the ability goes off. `0` is at once. Left out when it follows attack speed |
+| `channel` | number[], optional | Seconds the champion channels or charges at most, per rank |
+| `missiles` | object[], optional | What the ability shoots, see [below](#cast-times-and-missiles) |
 | `levelUp` | object[], optional | What the game lists when you can learn the next rank: `name` ("Damage") and `text` ("35/60/85/110/135") |
 | `values` | object, optional | All named numbers of the ability, per rank |
 | `formulas` | object, optional | The calculations behind the texts, see below |
@@ -107,6 +147,42 @@ const at = (values, rank) => values[Math.min(rank, values.length) - 1];
 at(ahri.abilities[1].cost, 3);     // 75
 at(ahri.abilities[1].cooldown, 3); // 7
 ```
+
+## Cast times and missiles
+
+Ahri's charm takes a quarter of a second to cast and then flies at 1550 units per second:
+
+```json
+"castTime": 0.25,
+"missiles": [
+  { "spell": "AhriEMissile", "speed": 1550, "width": 60 }
+]
+```
+
+An ability that shoots several things has them all. Her orb is one missile on the way out and another one on the way back.
+
+<!-- check cdragon/champions/en_us.json champions[].abilities[].missiles[] -->
+
+| Field of a missile | Type | Meaning |
+| --- | --- | --- |
+| `spell` | string | Name of the missile in the [bin file](../binfile.md) |
+| `speed` | number, optional | Units per second. For a missile that speeds up or slows down, the speed it starts at |
+| `minSpeed`, `maxSpeed` | number, optional | The slowest and fastest it can get |
+| `acceleration` | number, optional | How much the speed changes every second. Below zero it slows down |
+| `travelTime` | number, optional | In place of a speed: the seconds it always takes, near or far |
+| `width` | number, optional | How wide it is |
+| `movement` | string, optional | How it flies when that is not straight and even: `accelerating`, `slowing`, `time` (always the same time), `curve`, `circle`, `wall` (along a wall), `guided` (follows the mouse), `physics` or `variable` |
+
+`attack` is the same for the basic attack of a ranged champion, at base attack speed:
+
+<!-- check cdragon/champions/en_us.json champions[].attack -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `castTime` | number, optional | Seconds before the attack leaves. More attack speed makes it shorter |
+| `missileSpeed` | number, optional | Units per second. Left out when it hits at once |
+
+**A field that is missing means the files do not say it, not that it is zero.** The numbers are from Riot's files. The running game can change some of them: Jinx's rocket gets faster on its way, and the cast time of her zap goes down with attack speed.
 
 ## Formulas
 

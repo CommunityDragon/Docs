@@ -24,6 +24,7 @@ order: 2.5
 | [`cdragon/ranks/{语言}.json`](https://static.communitydragon.org/val/latest/cdragon/ranks/zh_cn.json) | 段位，从未定级到源能战魂 |
 | [`cdragon/tiers/{语言}.json`](https://static.communitydragon.org/val/latest/cdragon/tiers/zh_cn.json)、[`shields`](https://static.communitydragon.org/val/latest/cdragon/shields/zh_cn.json)、[`currencies`](https://static.communitydragon.org/val/latest/cdragon/currencies/zh_cn.json) | 皮肤品质、护甲和货币 |
 | [`cdragon/names/{语言}.json`](https://static.communitydragon.org/val/latest/cdragon/names/zh_cn.json) | 只有所有内容的名称，适合搜索框 |
+| [`cdragon/translations/{类别}.json`](https://static.communitydragon.org/val/latest/cdragon/translations/agents.json) | 某一类的名称，[所有语言在一个文件里](../league/names.md#所有语言在一个文件里) |
 | [`cdragon/sounds/{英雄}.json`](https://static.communitydragon.org/val/latest/cdragon/sounds/wushu.json) | 一名英雄的全部语音，包含各种语言，说明见[声音](../sounds.md#无畏契约) |
 
 **里面没有伤害、价格等数值**，因为我们能得到的游戏文件里没有。也没有套装、通行证和赛季。

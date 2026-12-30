@@ -61,6 +61,11 @@ trinity.description; // 带数值的说明
 | `summary` | string, optional | 有翻译 |
 | `price` | number | 最后一步的价格 |
 | `priceTotal` | number | 总价 |
+| `sell` | number, optional | 卖出时返还的金币。商店不回收的装备没有这一项 |
+| `limits` | object[], optional | 不能同时拥有的装备，见[下文](#不能同时拥有的装备) |
+| `tier` | string, optional | `starter`、`basic`、`epic`、`legendary`、`mythic`、`prismatic` 或 `anvil` |
+| `boots`, `consumable`, `trinket` | boolean, optional | 只有为 `true` 时才会出现 |
+| `requires` | string, optional | 唯一能购买它的英雄，用内部名称表示 |
 | `from` | number[] | 合成所需装备的 id |
 | `to` | number[] | 可以合成的装备的 id |
 | `categories` | string[] | `Health`、`SpellDamage`、`Boots` 等 |
@@ -85,6 +90,19 @@ trinity.description; // 带数值的说明
 | `baseHealthRegenPercent`, `baseManaRegenPercent` | 基础生命和法力回复的百分比，`1` 是 100% |
 | `healthRegen`, `manaRegen` | **每秒**回复 |
 | `cooldown` | 只有少数内部条目才有 |
+
+### 不能同时拥有的装备
+
+一件装备可以属于一个或多个组，玩家只能拥有同组中有限的几件。三相之力和巫妖之祸都在 `Spellblade` 组里，`most` 为 `1`：有了其中一件，就不能再买另一件。
+
+<!-- check cdragon/items/en_us.json items[].limits[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `group` | string | 该组在游戏文件中的名称，同组的装备都一样 |
+| `most` | number | 同一个物品栏里最多能有该组的几件装备 |
+
+传说装备大多自成一组（`Item3157`），所以谁也不能拥有两件。
 
 ## 符文
 

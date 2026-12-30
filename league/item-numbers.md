@@ -61,6 +61,11 @@ Many items do less for ranged champions. The text has both numbers: `Attacks dea
 | `summary` | string, optional | Translated |
 | `price` | number | Cost of the last step |
 | `priceTotal` | number | Cost of everything |
+| `sell` | number, optional | The gold you get back. Left out for items the shop does not take |
+| `limits` | object[], optional | Items that do not go together, see [below](#items-that-do-not-go-together) |
+| `tier` | string, optional | `starter`, `basic`, `epic`, `legendary`, `mythic`, `prismatic` or `anvil` |
+| `boots`, `consumable`, `trinket` | boolean, optional | Only there when it is `true` |
+| `requires` | string, optional | The only champion that can buy it, by its internal name |
 | `from` | number[] | Ids of the parts |
 | `to` | number[] | Ids of what it builds into |
 | `categories` | string[] | `Health`, `SpellDamage`, `Boots`… |
@@ -85,6 +90,19 @@ Many items do less for ranged champions. The text has both numbers: `Attacks dea
 | `baseHealthRegenPercent`, `baseManaRegenPercent` | `1` is "100% Base Health Regen" |
 | `healthRegen`, `manaRegen` | Per **second** |
 | `cooldown` | Only a few internal entries have it |
+
+### Items that do not go together
+
+An item can be in one or more groups, and a player can only own so many items of a group. Trinity Force and Lich Bane are both in `Spellblade`, with `most: 1`: whoever has one cannot buy the other.
+
+<!-- check cdragon/items/en_us.json items[].limits[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `group` | string | The group's name in the game files. The same for all items in it |
+| `most` | number | How many items of the group fit in one inventory |
+
+A legendary item is mostly in a group of its own (`Item3157`), which is why nobody can own it twice.
 
 ## Runes
 

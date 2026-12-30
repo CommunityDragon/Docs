@@ -22,6 +22,9 @@ order: 2
 
 - [每个皮肤、炫彩、野怪和宠物的 3D 模型](league/models.md)，带动画的 `.glb` 文件，从 `9.7` 起的每个版本都有。用几行 three.js 代码就能在网页上展示。
 - cdn 上也有短链接：[`/latest/champion/ahri/model`](https://cdn.communitydragon.org/latest/champion/ahri/model)，在后面加 `/skin/15` 就是对应的皮肤或炫彩。
+- 每个技能的[施法时间、引导时间和弹道](league/ability-numbers.md#施法时间和弹道)：要多久、飞多快、有多宽，还有普通攻击的前摇和弹道速度。[explore 的英雄页面](https://explore.communitydragon.cn/lol/latest/?view=numbers&champion=ahri)上也能看到。
+- 每个英雄的[分路](league/ability-numbers.md#分路)、伤害类型、难度、长处和推出版本，以及[不含技能的英雄简表](https://raw.communitydragon.org/latest/cdragon/champions/summary/zh_cn.json)。
+- [不能同时拥有的装备](league/item-numbers.md#不能同时拥有的装备)、出售价格，以及装备是不是鞋子、消耗品或饰品。
 
 **无畏契约**
 
@@ -29,6 +32,7 @@ order: 2
 
 **所有游戏**
 
+- [一个文件包含所有语言的名称](league/names.md#所有语言在一个文件里)：英雄、装备、皮肤、卡牌等等，适合可以切换语言的网页。
 - [一个 zip 下载一类图片](getting-started/bulk-downloads.md#下载一类图片)：英雄、技能和装备图标、原画、武器皮肤、卡牌原画等等。文件名一看就懂，还附有说明每张图片的列表。
 - explore 上的语音页面现在也有[无畏契约](https://explore.communitydragon.cn/val/latest/?view=sounds)、[2XKO](https://explore.communitydragon.cn/2xko/latest/?view=sounds) 和[云顶之弈](https://explore.communitydragon.cn/tft/latest/?view=sounds)。可以试听、对比两种语言，下载一个声音或全部下载。对话会完整播放。
 

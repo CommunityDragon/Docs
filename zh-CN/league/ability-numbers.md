@@ -21,6 +21,7 @@ CommunityDragon 根据游戏文件生成它们，包括 2021 年 1 月的 11.1 �
 | --- | --- |
 | [`cdragon/champions/{语言}.json`](https://raw.communitydragon.org/latest/cdragon/champions/zh_cn.json) | 一个文件包含所有英雄，约 2 MB：`{ "champions": [ … ] }` |
 | [`cdragon/champions/{语言}/{alias}.json`](https://raw.communitydragon.org/latest/cdragon/champions/zh_cn/ahri.json) | 单个英雄，约 10 KB。alias 用小写 |
+| [`cdragon/champions/summary/{语言}.json`](https://raw.communitydragon.org/latest/cdragon/champions/summary/zh_cn.json) | 全部英雄，不含技能，约 140 KB：名称、分路、定位和基础属性 |
 
 [语言](../getting-started/locales.md)的写法和其他地方一样，只有英语在这里是 `en_us`，不是 `default`。“经典召唤师峡谷”模式的英雄有单独的文件（`jade_ahri.json`），不在包含所有英雄的文件里。
 
@@ -52,9 +53,45 @@ base + ahri.abilities[1].icon; // 图标
 | `resource` | string, optional | 施放技能消耗的资源：“法力”“能量”“怒气”。技能没有消耗时没有这个字段 |
 | `stats` | object | 基础属性，见下文 |
 | `abilities` | object[] | 总是五个：被动、Q、W、E、R |
+| `positions` | object[], optional | 英雄常去的分路，最常见的排在最前，见[下文](#分路) |
+| `attackType` | string, optional | `melee`（近战）或 `ranged`（远程） |
+| `damageType` | string, optional | `physical`、`magic` 或 `mixed` |
+| `difficulty` | number, optional | `1` 到 `3`，与客户端一致 |
+| `strengths` | object, optional | 英雄擅长什么，见下一张表 |
+| `style` | number, optional | `1` 到 `10`：`1` 靠普通攻击，`10` 靠技能 |
+| `attack` | object, optional | 远程英雄的普通攻击，见[下文](#施法时间和弹道) |
+| `tags` | string[], optional | “机动”、“爆发”之类的标签。已翻译。从 `15.13` 开始 |
+| `since` | string, optional | 英雄随哪个版本上线，例如 `7.23`。2017 年之前的英雄没有这一项 |
+
+<!-- check cdragon/champions/zh_cn.json champions[].strengths -->
+
+| 长处 | 类型 | 含义 |
+| --- | --- | --- |
+| `damage`, `durability`, `crowdControl`, `mobility`, `utility` | number, optional | 伤害、坚韧、控制、机动、功能，`1` 到 `3`，与客户端相同。没有标记的不出现 |
 
 > [!NOTE]
 > 客户端的中文数据把名字和称号写反了，这里已经纠正：`name` 是阿狸，`title` 是九尾妖狐。
+
+## 分路
+
+`positions` 来自客户端自己按分路给英雄分类的数据。
+
+<!-- check cdragon/champions/en_us.json champions[].positions[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `position` | string | `TOP`、`JUNGLE`、`MIDDLE`、`BOTTOM` 或 `UTILITY`（辅助），与拳头的对局数据用词相同 |
+| `share` | number, optional | 该分路的全部选择中，这个英雄占多少：`0.05` 表示每 20 次有 1 次 |
+
+```js
+const { champions } = await (await fetch(base + "cdragon/champions/summary/zh_cn.json")).json();
+
+const mid = champions.filter(({ positions = [] }) =>
+  positions.some(({ position }) => position === "MIDDLE"),
+);
+```
+
+只有英雄经常出现在某条分路时，客户端才会列出它。每个版本都是当时的分路，新英雄可能有一个版本没有分路。
 
 ## 基础属性
 
@@ -94,6 +131,9 @@ base + ahri.abilities[1].icon; // 图标
 | `costText` | string, optional | “55/65/75/85/95 法力” |
 | `charges` | number[], optional | 每级最多储存几次 |
 | `recharge` | number[], optional | 每级充能一次需要的秒数 |
+| `castTime` | number, optional | 施法时间，单位是秒。`0` 表示立即释放。随攻击速度变化时不出现 |
+| `channel` | number[], optional | 每级最多引导或蓄力几秒 |
+| `missiles` | object[], optional | 技能射出的弹道，见[下文](#施法时间和弹道) |
 | `levelUp` | object[], optional | 升级技能时游戏列出的内容：`name`（“伤害”）和 `text`（“35/60/85/110/135”） |
 | `values` | object, optional | 技能所有带名称的数值，按等级 |
 | `formulas` | object, optional | 描述背后的计算公式，见下文 |
@@ -108,6 +148,42 @@ const at = (values, rank) => values[Math.min(rank, values.length) - 1];
 at(ahri.abilities[1].cost, 3);     // 75
 at(ahri.abilities[1].cooldown, 3); // 7
 ```
+
+## 施法时间和弹道
+
+阿狸的魅惑妖术需要四分之一秒施法，然后以每秒 1550 码的速度飞行：
+
+```json
+"castTime": 0.25,
+"missiles": [
+  { "spell": "AhriEMissile", "speed": 1550, "width": 60 }
+]
+```
+
+射出多个弹道的技能会全部列出。她的欺诈宝珠飞出去是一个弹道，飞回来是另一个。
+
+<!-- check cdragon/champions/zh_cn.json champions[].abilities[].missiles[] -->
+
+| 弹道的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `spell` | string | 弹道在 [bin 文件](../binfile.md)里的名称 |
+| `speed` | number, optional | 每秒飞行多少码。会加速或减速时，是起始速度 |
+| `minSpeed`, `maxSpeed` | number, optional | 最慢和最快的速度 |
+| `acceleration` | number, optional | 速度每秒变化多少，小于零表示减速 |
+| `travelTime` | number, optional | 代替速度：不管远近，总是飞行这么多秒 |
+| `width` | number, optional | 弹道宽度 |
+| `movement` | string, optional | 不是匀速直线飞行时的方式：`accelerating`（加速）、`slowing`（减速）、`time`（时间固定）、`curve`（曲线）、`circle`（环绕）、`wall`（沿着墙）、`guided`（跟随鼠标）、`physics`（物理）或 `variable`（不固定） |
+
+`attack` 是远程英雄普通攻击的同类数据，按基础攻击速度计算：
+
+<!-- check cdragon/champions/zh_cn.json champions[].attack -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `castTime` | number, optional | 攻击出手前的秒数，攻击速度越高越短 |
+| `missileSpeed` | number, optional | 每秒飞行多少码。立即命中时不出现 |
+
+**缺少某个字段表示文件里没有写，不代表它是零。** 这些数值来自拳头的文件，游戏运行时可能会改变其中一些：金克丝的火箭会越飞越快，她的震荡电磁波的施法时间会随攻击速度变短。
 
 ## 公式
 

@@ -44,6 +44,38 @@ found[0]; // { kind: "item", key: "3078", name: "三相之力", english: "Trinit
 | `champion`、`ability` | `cdragon/champions/{语言}/{key}.json`，见[带数值的技能描述](ability-numbers.md) |
 | `item`、`rune`、`augment` | `cdragon/items`、`runes` 或 `augments` 里 `id` 相同的那一项，见[带数值的装备、符文和强化符文](item-numbers.md) |
 
+## 所有语言在一个文件里
+
+如果程序要用访问者的语言显示名称，不必每种语言各下载一个文件。[`cdragon/translations/champions.json`](https://raw.communitydragon.org/latest/cdragon/translations/champions.json) 包含全部英雄及其技能在所有语言中的名称，每一类都有这样一个文件：
+
+```js
+const base = "https://raw.communitydragon.org/latest/";
+const { items } = await (await fetch(base + "cdragon/translations/items.json")).json();
+
+const trinity = items.find(({ id }) => id === 3078);
+trinity.names.zh_cn; // "三相之力"
+trinity.names.en_us; // "Trinity Force"
+```
+
+<!-- check cdragon/translations/champions.json champions[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id` | number | 与同类其他文件中的相同。云顶之弈等游戏里是字符串 |
+| `alias` | string | 仅英雄有。其他游戏的文件里有 `key` 的，这里也有 `key` |
+| `names` | object | 每种语言的名称：`en_us`、`de_de`、`zh_cn`……没有名称的语言不会出现 |
+| `abilities` | object[], optional | 仅英雄有：每个技能的 `slot`（`P`、`Q`、`W`、`E`、`R`）和 `names` |
+
+文件开头的 `languages` 列出其中包含的语言。
+
+| 游戏 | `cdragon/translations/` 中的文件 |
+| --- | --- |
+| 英雄联盟 | [`champions`](https://raw.communitydragon.org/latest/cdragon/translations/champions.json)、[`items`](https://raw.communitydragon.org/latest/cdragon/translations/items.json)、[`runes`](https://raw.communitydragon.org/latest/cdragon/translations/runes.json)、[`augments`](https://raw.communitydragon.org/latest/cdragon/translations/augments.json)、[`skins`](https://raw.communitydragon.org/latest/cdragon/translations/skins.json)、[`lines`](https://raw.communitydragon.org/latest/cdragon/translations/lines.json)、[`icons`](https://raw.communitydragon.org/latest/cdragon/translations/icons.json)、[`emotes`](https://raw.communitydragon.org/latest/cdragon/translations/emotes.json)、[`wards`](https://raw.communitydragon.org/latest/cdragon/translations/wards.json)、[`banners`](https://raw.communitydragon.org/latest/cdragon/translations/banners.json)、[`finishers`](https://raw.communitydragon.org/latest/cdragon/translations/finishers.json) |
+| 云顶之弈 | [`champions`](https://static.communitydragon.org/tft/latest/cdragon/translations/champions.json)、`traits`、`items`、`augments` |
+| 无畏契约 | [`agents`](https://static.communitydragon.org/val/latest/cdragon/translations/agents.json)、`weapons`、`skins`、`themes`、`cards`、`sprays`、`buddies`、`flex`、`titles`、`borders`、`maps`、`modes`、`ranks`、`shields`、`currencies` |
+| 2XKO | [`fighters`](https://static.communitydragon.org/2xko/latest/cdragon/translations/fighters.json)、`fuses`、`skins`、`cards`、`stickers`、`avatar`、`titles`、`taunts`、`emotes`、`finishers`、`stages` |
+| 符文大地传说 | [`cards`](https://static.communitydragon.org/lor/latest/cdragon/translations/cards.json)、`keywords`、`regions`、`sets`、`champions`、`relics`、`powers`、`items`、`runes`、`adventures`、`encounters` |
+
 ## 包含哪些内容
 
 - 玩家现在能遇到的一切。买不到的装备、旧符文和已关闭的强化符文不在里面。

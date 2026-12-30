@@ -23,6 +23,7 @@ order: 4.5
 | [`cdragon/regions/{语言}.json`](https://static.communitydragon.org/lor/latest/cdragon/regions/zh_cn.json)、[`sets`](https://static.communitydragon.org/lor/latest/cdragon/sets/zh_cn.json) | 阵营和系列，带图标 |
 | [`cdragon/words/{语言}.json`](https://static.communitydragon.org/lor/latest/cdragon/words/zh_cn.json) | 类型、稀有度、子类型、赛制、玩法风格和难度的名称 |
 | [`cdragon/names/{语言}.json`](https://static.communitydragon.org/lor/latest/cdragon/names/zh_cn.json) | 只有所有内容的名称，适合搜索框 |
+| [`cdragon/translations/{类别}.json`](https://static.communitydragon.org/lor/latest/cdragon/translations/cards.json) | 某一类的名称，[所有语言在一个文件里](../league/names.md#所有语言在一个文件里) |
 
 下面这些文件是英雄之路（The Path of Champions）的内容：
 

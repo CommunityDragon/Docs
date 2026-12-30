@@ -23,6 +23,7 @@ For one picture or entry by its name there are [short links](../cdn.md#legends-o
 | [`cdragon/regions/{language}.json`](https://static.communitydragon.org/lor/latest/cdragon/regions/en_us.json), [`sets`](https://static.communitydragon.org/lor/latest/cdragon/sets/en_us.json) | Regions and sets with their icons |
 | [`cdragon/words/{language}.json`](https://static.communitydragon.org/lor/latest/cdragon/words/en_us.json) | What types, rarities, subtypes, formats, play styles and difficulties are called |
 | [`cdragon/names/{language}.json`](https://static.communitydragon.org/lor/latest/cdragon/names/en_us.json) | Only the names of everything, for a search box |
+| [`cdragon/translations/{kind}.json`](https://static.communitydragon.org/lor/latest/cdragon/translations/cards.json) | The names of one kind [in all languages at once](../league/names.md#all-languages-in-one-file) |
 
 These are about The Path of Champions:
 
