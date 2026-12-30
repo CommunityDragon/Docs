@@ -81,6 +81,8 @@ A queue in this file is not always open. The file says what the client knows, no
 
 Map 12 is the map of ARAM. It was called Howling Abyss until ARAM got more maps. Old maps are taken out of the file, so read old matches with [the folder of their patch](riot-api.md#use-the-patch-of-the-match).
 
+The minimap of each map, its corners and what stands where are in [Places on the map](map-places.md).
+
 ## Code names
 
 Riot uses internal names for modes in file names, in `gameModes` and in the Riot API's `gameMode`:

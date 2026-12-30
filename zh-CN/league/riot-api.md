@@ -26,7 +26,7 @@ order: 13
 | `playerAugment1` 等 | `cherry-augments.json` | `id` | `nameTRA` | `augmentSmallIconPath` |
 | `profileIcon` | `summoner-icons.json` | `id` | `title` | `default` 里的 `v1/profile-icons/{id}.jpg` |
 | `queueId` | `queues.json` | `id` | `name` | |
-| `mapId` | `maps.json` | `id` | `name` | |
+| `mapId` | `maps.json` | `id` | `name` | [小地图](map-places.md) |
 
 中文的英雄名在 `description` 里，`name` 是称号，说明见[英雄](champions.md)。
 
@@ -77,6 +77,10 @@ const pictures = participants.map((player) => ({
 | tft-match-v1：`companion.item_ID` | `tactician/{item_ID}` | |
 
 大部分链接加上 `/data?lang=zh_cn` 就能得到中文名称。如果某个版本的游戏里还没有这种图片，会返回 404；各种图标从哪个版本开始有，见[短链接](../cdn.md#对局数据)。
+
+## 时间线里的位置
+
+击杀、野怪和建筑的事件都带有 `position`（`x` 和 `y`），玩家的位置每分钟记录一次。[地图上的位置](map-places.md#把击杀画到小地图上)介绍了怎样把它们画到小地图上，有 JavaScript 和 Python 的例子，还能查到[哪座塔被摧毁了](map-places.md#哪座塔被摧毁了)。
 
 ## 使用对局所在的版本
 

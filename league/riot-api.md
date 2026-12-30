@@ -23,7 +23,7 @@ All files are in [`plugins/rcp-be-lol-game-data/global/default/v1/`](https://raw
 | `playerAugment1` and so on | `cherry-augments.json` | `id` | `nameTRA` | `augmentSmallIconPath` |
 | `profileIcon` | `summoner-icons.json` | `id` | `title` | `v1/profile-icons/{id}.jpg` |
 | `queueId` | `queues.json` | `id` | `name` | |
-| `mapId` | `maps.json` | `id` | `name` | |
+| `mapId` | `maps.json` | `id` | `name` | [The minimap](map-places.md) |
 
 Special values:
 
@@ -72,6 +72,10 @@ const pictures = participants.map((player) => ({
 | tft-match-v1: `companion.item_ID` | `tactician/{item_ID}` | |
 
 Most of them give the name with `/data` at the end, in the language of `?lang=`. A patch from before a picture existed gives a 404; [the page about short links](../cdn.md#match-data) says since when there are icons.
+
+## Positions in the timeline
+
+Kills, monsters and buildings have a `position` with `x` and `y`, and players have one every minute. [Places on the map](map-places.md#put-kills-on-the-minimap) turns them into dots on the minimap, with an example in JavaScript and in Python. It also says [which tower fell](map-places.md#which-tower-fell).
 
 ## Use the patch of the match
 

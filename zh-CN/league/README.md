@@ -12,7 +12,7 @@ order: 30
 | --- | --- | --- |
 | [`plugins/rcp-be-lol-game-data/global/`](https://raw.communitydragon.cn/latest/plugins/rcp-be-lol-game-data/global/) | 客户端的数据：整理好的 JSON 文件，带有名称、文本和图片路径 | 几乎所有用途 |
 | [`game/`](https://raw.communitydragon.cn/latest/game/) | 游戏本体的文件：贴图、[bin 文件](../binfile.md)、文本表 | 准确数值、游戏内图片 |
-| [`cdragon/`](https://raw.communitydragon.cn/latest/cdragon/) | CommunityDragon 根据前两部分生成的文件 | [带数值的技能描述](ability-numbers.md)、[装备、符文和强化符文](item-numbers.md)、[云顶之弈](../games/tft-numbers.md)、[皮肤和收藏品](collection.md)、[斗魂竞技场强化符文](augments.md)、[文件清单](../getting-started/bulk-downloads.md) |
+| [`cdragon/`](https://raw.communitydragon.cn/latest/cdragon/) | CommunityDragon 根据前两部分生成的文件 | [带数值的技能描述](ability-numbers.md)、[装备、符文和强化符文](item-numbers.md)、[云顶之弈](../games/tft-numbers.md)、[皮肤和收藏品](collection.md)、[地图上的位置](map-places.md)、[斗魂竞技场强化符文](augments.md)、[文件清单](../getting-started/bulk-downloads.md) |
 
 先从第一个文件夹看起。中文 JSON 在 [`zh_cn/v1/`](https://raw.communitydragon.cn/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/)，英文 JSON 和所有图片在 [`default/v1/`](https://raw.communitydragon.cn/latest/plugins/rcp-be-lol-game-data/global/default/v1/)。两边的文件名和 id 完全相同，只有皮肤的[稀有度](skins.md#国服的稀有度)不一样。这几页里把地址简写成 `v1/…`，链接指向中文文件。
 
@@ -37,6 +37,7 @@ order: 30
 | [`v1/queues.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/queues.json)、[`v1/maps.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/maps.json) | 队列和地图 | [队列和地图](queues-and-maps.md) |
 | [`v1/summoner-icons.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/summoner-icons.json) 等 | 图标、表情、守卫皮肤、旗帜 | [其他外观内容](cosmetics.md) |
 | [`game/data/characters/{name}/skins/`](https://raw.communitydragon.cn/latest/game/data/characters/ahri/skins/) | 皮肤的模型、动画和特效 | [模型和特效](effects.md) |
+| [`cdragon/maps/zh_cn.json`](https://raw.communitydragon.org/latest/cdragon/maps/zh_cn.json) | 小地图图片和边界，以及防御塔、野怪营地和植物的位置 | [地图上的位置](map-places.md) |
 | [`game/data/maps/mapgeometry/`](https://raw.communitydragon.cn/latest/game/data/maps/mapgeometry/) | 3D 地图 | [3D 地图](maps.md) |
 
 ## 文件之间的关系

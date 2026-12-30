@@ -18,6 +18,8 @@ order: 12
 
 `latest`、`pbe` 和 `16.24` 起的所有版本都有。想先看看地图，可以打开 explore 上的 [**3D 地图**](https://explore.communitydragon.cn/lol/latest/game/data/maps/mapgeometry/map11/?view=map)，那里还能看到特效，点击**下载 .glb** 会保存当前显示的样子。
 
+想要小地图，或者防御塔、野怪营地和植物的坐标，请看[地图上的位置](map-places.md)。
+
 > [!NOTE]
 > 地图在第一次有人请求时才生成，最多要十秒，之后会保存下来。请一个接一个地下载：一分钟超过十二个请求，会得到 `429`。
 

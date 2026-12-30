@@ -35,6 +35,8 @@ curl https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/
 | 读取英雄联盟的皮肤、炫彩、皮肤系列、头像、表情或守卫 | [皮肤和全部收藏品](league/collection.md) |
 | 用 3D 展示英雄、皮肤、武器或野怪 | 五款游戏的 [3D 模型](getting-started/3d-models.md) |
 | 读取无畏契约的英雄、皮肤、地图或收藏品 | [无畏契约英雄、皮肤与收藏品](games/valorant-agents.md) |
+| 给无畏契约对局里的 id 配上名称，或从 valorant-api.com 迁移 | [无畏契约对局数据](games/valorant-match-data.md) |
+| 把对局里的击杀画到小地图上 | [英雄联盟](league/map-places.md)、[无畏契约](games/valorant-match-data.md#把击杀画到小地图上) |
 | 读取 2XKO 的角色、招式、皮肤或收藏品 | [2XKO 角色与收藏品](games/2xko-fighters.md) |
 | 自己从游戏文件里计算数值 | [bin 文件](binfile.md)和[技能描述](league/tooltips.md) |
 | 在 TypeScript、C#、Python、Go 等语言里使用现成的类型 | [各种编程语言的类型](types.md) |

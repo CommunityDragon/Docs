@@ -136,7 +136,7 @@ Lists are at [`augments`](https://cdn.communitydragon.org/latest/augments), [`ma
 | Camps | `blue-buff`, `red-buff`, `gromp`, `krug`, `wolf`, `raptor`, `scuttle-crab` |
 | Buildings | `tower`, `inhibitor`, `nexus` |
 
-The icons are there since `10.18`, the portraits since `12.22` and the team colours since `7.1`. The game has no team colours for the camps, voidgrubs, Atakhan and the Hextech and Chemtech dragons: use the plain icon there.
+The icons are there since `10.18`, the portraits since `12.22` and the team colours since `7.1`. The game has no team colours for the camps, voidgrubs, Atakhan and the Hextech and Chemtech dragons: use the plain icon there. Where they belong on the minimap is in [Places on the map](league/map-places.md).
 
 ## Ranks, mastery and challenges
 

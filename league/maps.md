@@ -18,6 +18,8 @@ Every map of League as one `.glb` file, which browsers, Blender and game engines
 
 `latest`, `pbe` and all patches from `16.24` have them. To look at a map first, open [**3D maps**](https://explore.communitydragon.org/lol/latest/game/data/maps/mapgeometry/map11/?view=map) on explore. It shows the effects too, and its **Download .glb** button saves the map as you see it.
 
+For the minimap, and for the positions of towers, camps and plants as numbers, see [Places on the map](map-places.md).
+
 > [!NOTE]
 > A map is made when somebody asks for it the first time, which takes up to ten seconds. After that it is kept. Ask for one after another: more than twelve in a minute are answered with `429`.
 

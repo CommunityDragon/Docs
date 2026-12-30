@@ -12,7 +12,7 @@ League comes in two parts, and each patch folder on raw holds both:
 | --- | --- | --- |
 | [`plugins/rcp-be-lol-game-data/global/default/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/) | Data of the League client: finished JSON files with names, texts and picture paths | Almost everything |
 | [`game/`](https://raw.communitydragon.org/latest/game/) | Files of the game itself: textures, [bin files](../binfile.md), text tables | Exact numbers, in-game pictures |
-| [`cdragon/`](https://raw.communitydragon.org/latest/cdragon/) | Files CommunityDragon builds from the two above | [Abilities](ability-numbers.md), [items, runes and augments](item-numbers.md) with their numbers, [TFT](../games/tft-numbers.md), [skins and collectibles](collection.md), [Arena augments](augments.md), [file lists](../getting-started/bulk-downloads.md) |
+| [`cdragon/`](https://raw.communitydragon.org/latest/cdragon/) | Files CommunityDragon builds from the two above | [Abilities](ability-numbers.md), [items, runes and augments](item-numbers.md) with their numbers, [TFT](../games/tft-numbers.md), [skins and collectibles](collection.md), [places on the map](map-places.md), [Arena augments](augments.md), [file lists](../getting-started/bulk-downloads.md) |
 
 Start in the first folder. Its JSON files are in [`v1/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/), and these pages shorten their addresses to `v1/…`.
 
@@ -37,6 +37,7 @@ Start in the first folder. Its JSON files are in [`v1/`](https://raw.communitydr
 | [`v1/queues.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/queues.json), [`v1/maps.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/maps.json) | Queues and maps | [Queues and maps](queues-and-maps.md) |
 | [`v1/summoner-icons.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/summoner-icons.json) and others | Icons, emotes, wards, banners | [Other cosmetics](cosmetics.md) |
 | [`game/data/characters/{name}/skins/`](https://raw.communitydragon.org/latest/game/data/characters/ahri/skins/) | Models, animations and effects of a skin | [Models and effects](effects.md) |
+| [`cdragon/maps/en_us.json`](https://raw.communitydragon.org/latest/cdragon/maps/en_us.json) | Minimap pictures with their corners, and where towers, camps and plants are | [Places on the map](map-places.md) |
 | [`game/data/maps/mapgeometry/`](https://raw.communitydragon.org/latest/game/data/maps/mapgeometry/) | The maps in 3D | [Maps in 3D](maps.md) |
 
 ## How they fit together

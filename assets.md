@@ -28,7 +28,7 @@ If your code builds a path from an id or a name, use a [short link on cdn](cdn.m
 | `ranked-mini-crests` | [`rank/gold/crest`](https://cdn.communitydragon.org/latest/rank/gold/crest): the small one, SVG |
 | `position-selector` | [`position/jungle`](https://cdn.communitydragon.org/latest/position/jungle): a lane, SVG |
 | `roleicon` | [`class/mage`](https://cdn.communitydragon.org/latest/class/mage): what a champion is, such as mage or tank |
-| `ux/minimap/icons` | [`objective/FIRE_DRAGON`](https://cdn.communitydragon.org/latest/objective/FIRE_DRAGON): dragons, Baron, towers and camps, by their name in match data |
+| `ux/minimap/icons` | [`objective/FIRE_DRAGON`](https://cdn.communitydragon.org/latest/objective/FIRE_DRAGON): dragons, Baron, towers and camps, by their name in match data. [Where they stand](league/map-places.md) |
 
 ## Client paths
 

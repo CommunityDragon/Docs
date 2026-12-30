@@ -59,6 +59,10 @@ raw、cdn、explore 和 static 上的所有文件都允许任何网页请求。�
 
 cdn 的短链接认识每种野怪的名称：[`objective/raptor`](https://cdn.communitydragon.org/latest/objective/raptor) 是小地图图标，[`objective/raptor/square`](https://cdn.communitydragon.org/latest/objective/raptor/square) 是头像。所有名称见[对局数据](cdn.md#对局数据)。
 
+## 怎样把击杀画到小地图上？
+
+英雄联盟的小地图图片、边界和公式，以及防御塔和野怪营地的位置，都在[地图上的位置](league/map-places.md#把击杀画到小地图上)。无畏契约请看[把击杀画到小地图上](games/valorant-match-data.md#把击杀画到小地图上)。
+
 ## 技能数值在哪里？
 
 英雄技能见[带数值的技能描述](league/ability-numbers.md)，每个描述里都有数值；[装备、符文和强化符文](league/item-numbers.md)以及[云顶之弈](games/tft-numbers.md)也有这样的文件。其他内容在 bin 文件里，怎样把数值填进描述，见[技能描述](league/tooltips.md)。

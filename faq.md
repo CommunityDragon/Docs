@@ -55,6 +55,10 @@ The game has no `gromp.png` or `raptor.png`. On the minimap, all small camps sha
 
 The short links on cdn know every monster by its name: [`objective/raptor`](https://cdn.communitydragon.org/latest/objective/raptor) is the icon on the minimap and [`objective/raptor/square`](https://cdn.communitydragon.org/latest/objective/raptor/square) is the portrait. See [Match data](cdn.md#match-data) for all names.
 
+## How do I put kills on the minimap?
+
+[Places on the map](league/map-places.md#put-kills-on-the-minimap) has the picture, its corners and the formula for League, and where towers and camps are. For VALORANT see [Kills on the minimap](games/valorant-match-data.md#kills-on-the-minimap).
+
 ## Where are the ability numbers?
 
 [Abilities with their numbers](league/ability-numbers.md) has every ability text with the numbers in it, and there are such files for [items, runes and augments](league/item-numbers.md) and for [TFT](games/tft-numbers.md). Everything else is in the bin files: [Tooltips](league/tooltips.md) explains how to fill the numbers into the text.

@@ -28,7 +28,7 @@ order: 60
 | `ranked-mini-crests` | [`rank/gold/crest`](https://cdn.communitydragon.org/latest/rank/gold/crest)，小号图标，SVG |
 | `position-selector` | [`position/jungle`](https://cdn.communitydragon.org/latest/position/jungle)，分路位置，SVG |
 | `roleicon` | [`class/mage`](https://cdn.communitydragon.org/latest/class/mage)，英雄定位，例如法师或坦克 |
-| `ux/minimap/icons` | [`objective/FIRE_DRAGON`](https://cdn.communitydragon.org/latest/objective/FIRE_DRAGON)，小龙、纳什男爵、防御塔和野怪，用对局数据里的名称 |
+| `ux/minimap/icons` | [`objective/FIRE_DRAGON`](https://cdn.communitydragon.org/latest/objective/FIRE_DRAGON)，小龙、纳什男爵、防御塔和野怪，用对局数据里的名称。它们的位置见[地图上的位置](league/map-places.md) |
 
 ## 客户端路径
 
