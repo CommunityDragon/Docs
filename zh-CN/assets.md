@@ -8,10 +8,27 @@ order: 60
 
 客户端和游戏文件里有大量素材，这一页列出大家最常找的文件夹。链接都指向 `latest`，需要旧版本时，把它换成版本号。
 
-拳头有时会移动文件。在程序里，请尽量从 JSON 文件里读取路径，做法见[资源路径](getting-started/asset-paths.md)；常用的图片在 [cdn](cdn.md) 上有短链接。
+拳头有时会移动文件。在程序里，请尽量从 JSON 文件里读取路径，做法见[资源路径](getting-started/asset-paths.md)。
 
 > [!TIP]
 > 这里没有列出？请在 [explore](https://explore.communitydragon.cn/lol/latest/) 上搜索，或者在某个版本的[完整文件清单](https://raw.communitydragon.org/latest/cdragon/files.exported.txt)里查找。要下载整个文件夹，见[批量下载](getting-started/bulk-downloads.md)。
+
+## 常用图片的短链接
+
+如果你的代码是用 id 或名称拼路径，请改用 [cdn 短链接](cdn.md)。它直接接受[对局数据](league/riot-api.md#每个字段对应的短链接)里的 id 和名称，拳头移动文件后也仍然有效。
+
+| 路径里有 | 改用 `https://cdn.communitydragon.org/{patch}/` 加上 |
+| --- | --- |
+| `champion-icons` | [`champion/103/square`](https://cdn.communitydragon.org/latest/champion/103/square)，id、名称或别名都可以：`62`、`wukong`、`MonkeyKing` |
+| `champion-splashes` | [`champion/ahri/splash-art/centered`](https://cdn.communitydragon.org/latest/champion/ahri/splash-art/centered)，英雄居中的原画 |
+| `hud/icons2d` | [`champion/ahri/ability-icon/q`](https://cdn.communitydragon.org/latest/champion/ahri/ability-icon/q)，技能图标 |
+| `items/icons2d` | [`item/3089`](https://cdn.communitydragon.org/latest/item/3089) |
+| `perk-images` | [`perk/8112`](https://cdn.communitydragon.org/latest/perk/8112)，属性碎片是 [`stat-mod/5008`](https://cdn.communitydragon.org/latest/stat-mod/5008) |
+| `ranked-emblem` | [`rank/gold`](https://cdn.communitydragon.org/latest/rank/gold) |
+| `ranked-mini-crests` | [`rank/gold/crest`](https://cdn.communitydragon.org/latest/rank/gold/crest)，小号图标，SVG |
+| `position-selector` | [`position/jungle`](https://cdn.communitydragon.org/latest/position/jungle)，分路位置，SVG |
+| `roleicon` | [`class/mage`](https://cdn.communitydragon.org/latest/class/mage)，英雄定位，例如法师或坦克 |
+| `ux/minimap/icons` | [`objective/FIRE_DRAGON`](https://cdn.communitydragon.org/latest/objective/FIRE_DRAGON)，小龙、纳什男爵、防御塔和野怪，用对局数据里的名称 |
 
 ## 客户端路径
 
@@ -128,7 +145,7 @@ for name, s in sprites.items():
 | 对局数据、玩家和胜率 | 使用 [Riot API](https://developer.riotgames.com/) |
 | 16.24 以前的 3D 地图、骨骼和动画 | 不提供。可以用 [CDTB](https://github.com/CommunityDragon/CDTB) 从自己安装的游戏里提取 |
 | 新闻和当前活动的页面 | 客户端是从拳头的网站上读取的 |
-| 版本更新日期 | 文件里没有，见拳头的[更新时间表](https://support.riotgames.com/en-us/league-of-legends/gameplay/patch-schedule-league-of-legends)（英文，国服的时间可能不同） |
+| 今后版本的更新日期 | 见拳头的[更新时间表](https://support.riotgames.com/en-us/league-of-legends/gameplay/patch-schedule-league-of-legends)（英文，国服的时间可能不同）。以往版本的日期在我们的 [`versions.json`](getting-started/patches.md#怎样知道新版本已经准备好) 里 |
 
 ## 旧文件夹
 

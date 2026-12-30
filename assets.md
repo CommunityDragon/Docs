@@ -8,10 +8,27 @@ order: 60
 
 A lot of assets are available in client and game files. This page lists the folders people ask for most. All of them are on `latest`; put a patch number in its place for an older version.
 
-Riot moves files now and then. In a program, take the path from a JSON file where you can. [Asset paths](getting-started/asset-paths.md) explains how, and [cdn](cdn.md) has short links for the common pictures.
+Riot moves files now and then. In a program, take the path from a JSON file where you can. [Asset paths](getting-started/asset-paths.md) explains how.
 
 > [!TIP]
 > Not in the list? Search on [explore](https://explore.communitydragon.org/lol/latest/), or in the [list of all files](https://raw.communitydragon.org/latest/cdragon/files.exported.txt) of a patch. To download a whole folder, see [Bulk downloads](getting-started/bulk-downloads.md).
+
+## Short links for the common pictures
+
+If your code builds a path from an id or a name, use a [short link on cdn](cdn.md) in its place. It takes the ids and words of [match data](league/riot-api.md#short-links-for-every-field), and it still works when Riot moves the file.
+
+| Instead of a path with | Use `https://cdn.communitydragon.org/{patch}/` and |
+| --- | --- |
+| `champion-icons` | [`champion/103/square`](https://cdn.communitydragon.org/latest/champion/103/square). The id, the name or the alias: `62`, `wukong` or `MonkeyKing` |
+| `champion-splashes` | [`champion/ahri/splash-art/centered`](https://cdn.communitydragon.org/latest/champion/ahri/splash-art/centered): splash art, centred on the champion |
+| `hud/icons2d` | [`champion/ahri/ability-icon/q`](https://cdn.communitydragon.org/latest/champion/ahri/ability-icon/q): ability icon |
+| `items/icons2d` | [`item/3089`](https://cdn.communitydragon.org/latest/item/3089) |
+| `perk-images` | [`perk/8112`](https://cdn.communitydragon.org/latest/perk/8112). Stat shards are [`stat-mod/5008`](https://cdn.communitydragon.org/latest/stat-mod/5008) |
+| `ranked-emblem` | [`rank/gold`](https://cdn.communitydragon.org/latest/rank/gold) |
+| `ranked-mini-crests` | [`rank/gold/crest`](https://cdn.communitydragon.org/latest/rank/gold/crest): the small one, SVG |
+| `position-selector` | [`position/jungle`](https://cdn.communitydragon.org/latest/position/jungle): a lane, SVG |
+| `roleicon` | [`class/mage`](https://cdn.communitydragon.org/latest/class/mage): what a champion is, such as mage or tank |
+| `ux/minimap/icons` | [`objective/FIRE_DRAGON`](https://cdn.communitydragon.org/latest/objective/FIRE_DRAGON): dragons, Baron, towers and camps, by their name in match data |
 
 ## Client paths
 
@@ -48,7 +65,7 @@ The client first looks for a file made for its own region and language, and then
 | Stat shards | [`v1/perk-images/statmods/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/perk-images/statmods/) |
 | Summoner icons | [`v1/profile-icons/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/profile-icons/) |
 | Buffs, debuffs and summoner spells | [`game/data/spells/icons2d/`](https://raw.communitydragon.org/latest/game/data/spells/icons2d/) |
-| Role icons | [PNG](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-clash/global/default/assets/images/position-selector/positions/), [SVG](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/svg/), both in several colours |
+| Position icons: top, jungle and so on | [PNG](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-clash/global/default/assets/images/position-selector/positions/), [SVG](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/svg/), both in several colours |
 | Gold, minions and other match history icons | [`rcp-fe-lol-match-history`](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-match-history/global/default/), such as [gold](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-match-history/global/default/icon_gold.png) and [minions](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-match-history/global/default/icon_minions.png) |
 
 ## Ranks, mastery and challenges
@@ -128,7 +145,7 @@ for name, s in sprites.items():
 | Match data, players and win rates | Use the [Riot API](https://developer.riotgames.com/) |
 | Maps in 3D, skeletons and animations before 16.24 | Not published. [CDTB](https://github.com/CommunityDragon/CDTB) takes them from your own copy of the game |
 | News and pages of current events | The client loads them from Riot's website |
-| Dates of patches | Not in the files. Riot's [patch schedule](https://support.riotgames.com/en-us/league-of-legends/gameplay/patch-schedule-league-of-legends) has them |
+| Dates of coming patches | Riot's [patch schedule](https://support.riotgames.com/en-us/league-of-legends/gameplay/patch-schedule-league-of-legends) has them. The dates of past patches are in our [`versions.json`](getting-started/patches.md#know-when-a-new-version-is-ready) |
 
 ## Old folders
 

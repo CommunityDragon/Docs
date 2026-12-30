@@ -20,6 +20,18 @@ const assetUrl = (path, patch = "latest") =>
 
 这个方法在 raw 上对每个版本都有效。raw 会查出文件的实际位置，并在响应头 `Content-Location` 里给出文件自己的地址。
 
+## 整理好的文件里的路径
+
+CommunityDragon 自己生成的文件，例如 [`cdragon/champions`](../league/ability-numbers.md) 和[云顶之弈的列表](../games/tft-numbers.md)，里面写的就是文件的实际地址，不需要再改。只有前面要加的部分因游戏而不同：
+
+| 文件 | 路径前面加上 |
+| --- | --- |
+| 英雄联盟，以及第 17 赛季及以前的云顶之弈 | `https://raw.communitydragon.org/latest/`，也可以把 `latest` 换成版本号 |
+| 第 18 赛季起的云顶之弈 | `https://static.communitydragon.org/tft/latest/`，也可以换成[版本号](../games/README.md#版本) |
+| 无畏契约、2XKO、符文大地传说 | `https://static.communitydragon.org/val/latest/`，另外两个游戏把 `val` 换成 `2xko` 或 `lor` |
+
+云顶之弈的大文件 `cdragon/tft/{language}.json` 里两种路径都有：以 `tft/` 开头的和上面一样，以 `assets/` 开头的请用[规则二](#规则二游戏文件)。
+
 ## 文件自己的地址
 
 在 explore 和 cdn 上、在下载清单里，或者要加载成千上万个文件时，请使用文件的实际地址。路径分两种，每种对应一条规则。
@@ -31,7 +43,7 @@ const assetUrl = (path, patch = "latest") =>
 
 ## 规则一：客户端数据
 
-1. 去掉 `/lol-game-data/assets/`。
+1. 去掉 `/lol-game-data/assets/`，后面如果还有 `ASSETS/`，要保留。
 2. 剩下的部分改成小写。
 3. 在前面加上 `https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/`。
 

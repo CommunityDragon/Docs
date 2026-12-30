@@ -20,6 +20,18 @@ const assetUrl = (path, patch = "latest") =>
 
 This works on raw, for every patch. raw looks up where the file is and names its own address in the `Content-Location` header.
 
+## Paths in our finished files
+
+The files CommunityDragon makes, such as [`cdragon/champions`](../league/ability-numbers.md) and [TFT's lists](../games/tft-numbers.md), already have the file's own address in them, so nothing needs to change. Only what goes in front depends on the game:
+
+| File | In front of the path |
+| --- | --- |
+| League, and TFT up to set 17 | `https://raw.communitydragon.org/latest/`, or the patch in place of `latest` |
+| TFT since set 18 | `https://static.communitydragon.org/tft/latest/`, or the [version](../games/README.md#versions) |
+| VALORANT, 2XKO, Legends of Runeterra | `https://static.communitydragon.org/val/latest/`, and the same with `2xko` or `lor` |
+
+The big TFT file `cdragon/tft/{language}.json` has both kinds. Paths that start with `tft/` are like these, and those that start with `assets/` follow [rule 2](#rule-2-game-files).
+
 ## The file's own address
 
 On explore and cdn, in a download list, or when you load thousands of files, use the address the file really has. There are two kinds of paths, and each has one rule.
@@ -31,7 +43,7 @@ On explore and cdn, in a download list, or when you load thousands of files, use
 
 ## Rule 1: client data
 
-1. Cut off `/lol-game-data/assets/`.
+1. Cut off `/lol-game-data/assets/`. An `ASSETS/` after it stays.
 2. Make the rest lower case.
 3. Put `https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/` in front.
 
