@@ -1,0 +1,86 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lol/model.schema.json",
+ "title": "LeagueModel",
+ "description": "What is in a model. See https://www.communitydragon.org/docs/league/models#what-is-in-a-model",
+ "type": "object",
+ "properties": {
+  "patch": {
+   "description": "As in the address",
+   "type": "string"
+  },
+  "character": {
+   "description": "The name of its folder",
+   "type": "string"
+  },
+  "skin": {
+   "description": "The number of the skin or chroma, 0 for the base skin",
+   "type": "number"
+  },
+  "form": {
+   "description": "The form this is about, `null` for the first one. Add `?form=` to read about another",
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "forms": {
+   "description": "The other forms it can have",
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "parts": {
+   "description": "The parts you see while it stands still. They have the same names in the file",
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "idle": {
+   "description": "The animation of standing still",
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "animations": {
+   "description": "All its animations",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LeagueAnimation"
+   }
+  }
+ },
+ "required": [
+  "patch",
+  "character",
+  "skin",
+  "form",
+  "forms",
+  "parts",
+  "idle",
+  "animations"
+ ],
+ "$defs": {
+  "LeagueAnimation": {
+   "description": "What is in a model. See https://www.communitydragon.org/docs/league/models#what-is-in-a-model",
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "Riot's name for it, also in the file",
+     "type": "string"
+    },
+    "label": {
+     "description": "The same in words: \"Attack 1 to idle\"",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "label"
+   ]
+  }
+ }
+}

@@ -66,6 +66,8 @@ OTHERS = {
     "lol/history-rune": "LeagueRuneHistory",
     "lol/history-augment": "LeagueAugmentHistory",
     "lol/changes-file": "LeagueFileChanges",
+    "lol/model": "LeagueModel",
+    "lol/models": "LeagueModels",
     "tft/rules": "TftRules",
     "tft/models": "TftModels",
     "tft/sounds": "TftSounds",
@@ -111,6 +113,8 @@ NAMES = {
     "TwoXkoSounds.music": "TwoXkoSound",
     "TwoXkoVoiceLine.recordings": "TwoXkoRecording",
     "TwoXkoSound.recordings": "TwoXkoRecording",
+    "LeagueModel.animations": "LeagueAnimation",
+    "LeagueModels.characters": "LeagueModelCharacter",
     "Versions.games": "VersionsGames",
     "Changes.files": "ChangesFileCounts",
     "ChangesIndexEntry.files": "ChangesFileCounts",
@@ -207,6 +211,8 @@ def kind_of(url):
             (rf"{RAW}[^/]+/cdragon/tft/rules\.json", "tft/rules"),
             (rf"{RAW}[^/]+/cdragon/tft/(\w+)/{language}\.json", r"tft/\1"),
             (rf"{RAW}[^/]+/cdragon/champions/{language}/\w+\.json", "lol/champion"),
+            (rf"{RAW}[^/]+/cdragon/models/characters\.json", "lol/models"),
+            (rf"{RAW}[^/]+/cdragon/models/(?:\d+|\w+/\d+)\.json(?:\?form=\w+)?", "lol/model"),
             (rf"{RAW}[^/]+/cdragon/(\w+)/{language}\.json", r"lol/\1"),
             (rf"{STATIC}versions\.json", "all/versions"),
             (rf"{STATIC}tft/[^/]+/cdragon/rules\.json", "tft/rules"),
@@ -328,6 +334,8 @@ def addresses(live, count):
         urls += [f"{RAW}{version}/cdragon/tft/{kind}/{language}.json"
                  for kind in KINDS["tft"].split() for language in LANGUAGES["tft"]]
     urls += [f"{STATIC}tft/{version}/cdragon/models/models.json" for version in ("latest", "pbe")]
+    urls += [f"{RAW}{version}/cdragon/models/{name}" for version in ("latest", "9.7", "12.8")
+             for name in ("characters.json", "103015.json", "99007.json", "99007.json?form=fire", "sru_baron/0.json")]
     # What there is to hear differs more between the lists than between versions. 1.0.1 has none.
     for version in ("latest", "0.5.1"):
         urls += [f"{STATIC}2xko/{version}/cdragon/sounds/{name}.json"

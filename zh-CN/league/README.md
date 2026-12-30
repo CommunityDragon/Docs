@@ -28,6 +28,7 @@ order: 30
 | [`cdragon/history/champions/zh_cn/ahri.json`](https://raw.communitydragon.org/latest/cdragon/history/champions/zh_cn/ahri.json) | 每个英雄、装备、符文和强化符文在 11.1 以来各版本的内容 | [英雄和装备的历史](history.md) |
 | [`cdragon/texts/lol/zh_cn.json`](https://raw.communitydragon.org/latest/cdragon/texts/lol/zh_cn.json) | 按键排列的全部游戏文本，11.1 以来每个版本都有 | [技能描述](tooltips.md#文本表) |
 | [`cdragon/skins/zh_cn.json`](https://raw.communitydragon.org/latest/cdragon/skins/zh_cn.json)，还有 `lines`、`icons`、`emotes`、`wards` 等 | 全部皮肤的炫彩、图片和首次出现的版本，以及其他收藏品 | [皮肤和全部收藏品](collection.md) |
+| [`cdragon/models/103015.glb`](https://raw.communitydragon.org/latest/cdragon/models/103015.glb) | 任意皮肤、炫彩、野怪或宠物的 3D 模型，带动画 | [英雄联盟 3D 模型](models.md) |
 | [`v1/skins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/skins.json) | 所有皮肤和炫彩 | [皮肤和炫彩](skins.md) |
 | [`v1/items.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/items.json) | 装备、价格和合成路线 | [装备](items.md) |
 | [`v1/perks.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/perks.json)、[`v1/perkstyles.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/perkstyles.json) | 符文、属性碎片和符文系 | [符文](runes.md) |

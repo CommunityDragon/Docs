@@ -8,6 +8,13 @@ order: 2
 
 This page is about our own files and addresses. For what a patch changed in the game, see [What changed in a patch](league/changes.md). To know when a new version is ready, use [versions.json and the feeds](getting-started/patches.md#know-when-a-new-version-is-ready).
 
+## 30 December 2026
+
+**League of Legends**
+
+- [Every skin, chroma, monster and pet in 3D](league/models.md) as a `.glb` file with its animations, for every patch since `9.7`. Your page can show one with a few lines of three.js.
+- Short links for them on cdn: [`/latest/champion/ahri/model`](https://cdn.communitydragon.org/latest/champion/ahri/model), with `/skin/15` for a skin or chroma.
+
 ## 29 December 2026
 
 **Data Dragon**

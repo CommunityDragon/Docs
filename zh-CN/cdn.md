@@ -42,6 +42,7 @@ https://cdn.communitydragon.org/{patch}/{link}
 | [`champion/{champion}/portrait`](https://cdn.communitydragon.org/latest/champion/ahri/portrait) | 载入界面的竖图，JPG 或 PNG |
 | [`champion/{champion}/ability-icon/q`](https://cdn.communitydragon.org/latest/champion/ahri/ability-icon/q) | 技能图标，PNG：`q`、`w`、`e`、`r`、`p` 或 `passive` |
 | [`champion/{champion}/data`](https://cdn.communitydragon.org/latest/champion/ahri/data?lang=zh_cn) | 该英雄的 [JSON 文件](league/champions.md) |
+| [`champion/{champion}/model`](https://cdn.communitydragon.org/latest/champion/ahri/model) | 带站立动画的 [3D 模型](league/models.md)，GLB。其他皮肤或炫彩在后面加 `/skin/{编号}`：[`ahri/model/skin/15`](https://cdn.communitydragon.org/latest/champion/ahri/model/skin/15) |
 | [`champion/generic/square`](https://cdn.communitydragon.org/latest/champion/generic/square) | “没有英雄”的占位图 |
 | [`champions`](https://cdn.communitydragon.org/latest/champions) | 所有英雄和皮肤的列表，JSON |
 | [`class/{class}`](https://cdn.communitydragon.org/latest/class/mage) | 英雄定位的图标，PNG：`assassin`、`fighter`、`mage`、`marksman`、`support` 或 `tank` |

@@ -1,0 +1,48 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lol/models.schema.json",
+ "title": "LeagueModels",
+ "type": "object",
+ "properties": {
+  "patch": {
+   "type": "string"
+  },
+  "characters": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LeagueModelCharacter"
+   }
+  }
+ },
+ "required": [
+  "patch",
+  "characters"
+ ],
+ "$defs": {
+  "LeagueModelCharacter": {
+   "description": "Everything that has a model. See https://www.communitydragon.org/docs/league/models#everything-that-has-a-model",
+   "type": "object",
+   "properties": {
+    "character": {
+     "description": "The name of its folder, for the address",
+     "type": "string"
+    },
+    "champion": {
+     "description": "The champion's id",
+     "type": "number"
+    },
+    "skins": {
+     "description": "The numbers of its skins and chromas",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    }
+   },
+   "required": [
+    "character",
+    "skins"
+   ]
+  }
+ }
+}

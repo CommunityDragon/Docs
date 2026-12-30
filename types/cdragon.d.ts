@@ -2727,6 +2727,49 @@ export interface LeagueFileChange {
   to?: string;
 }
 
+/** What is in a model. See https://www.communitydragon.org/docs/league/models#what-is-in-a-model */
+export interface LeagueModel {
+  /** As in the address */
+  patch: string;
+  /** The name of its folder */
+  character: string;
+  /** The number of the skin or chroma, 0 for the base skin */
+  skin: number;
+  /** The form this is about, `null` for the first one. Add `?form=` to read about another */
+  form: string | null;
+  /** The other forms it can have */
+  forms: string[];
+  /** The parts you see while it stands still. They have the same names in the file */
+  parts: string[];
+  /** The animation of standing still */
+  idle: string | null;
+  /** All its animations */
+  animations: LeagueAnimation[];
+}
+
+/** What is in a model. See https://www.communitydragon.org/docs/league/models#what-is-in-a-model */
+export interface LeagueAnimation {
+  /** Riot's name for it, also in the file */
+  name: string;
+  /** The same in words: "Attack 1 to idle" */
+  label: string;
+}
+
+export interface LeagueModels {
+  patch: string;
+  characters: LeagueModelCharacter[];
+}
+
+/** Everything that has a model. See https://www.communitydragon.org/docs/league/models#everything-that-has-a-model */
+export interface LeagueModelCharacter {
+  /** The name of its folder, for the address */
+  character: string;
+  /** The champion's id */
+  champion?: number;
+  /** The numbers of its skins and chromas */
+  skins: number[];
+}
+
 /** The shop, levels and rounds. See https://www.communitydragon.org/docs/games/tft-numbers#the-shop-levels-and-rounds */
 export interface TftRules {
   /** The number of the set */

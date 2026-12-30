@@ -42,6 +42,7 @@ On the day of a patch its folder can be a few hours late. Until then the number 
 | [`champion/{champion}/portrait`](https://cdn.communitydragon.org/latest/champion/ahri/portrait) | Tall picture of the loading screen, JPG or PNG |
 | [`champion/{champion}/ability-icon/q`](https://cdn.communitydragon.org/latest/champion/ahri/ability-icon/q) | Ability icon, PNG: `q`, `w`, `e`, `r`, `p` or `passive` |
 | [`champion/{champion}/data`](https://cdn.communitydragon.org/latest/champion/ahri/data) | The champion's [JSON file](league/champions.md) |
+| [`champion/{champion}/model`](https://cdn.communitydragon.org/latest/champion/ahri/model) | [3D model](league/models.md) with the animation of standing still, GLB. For another skin or a chroma add `/skin/{number}`: [`ahri/model/skin/15`](https://cdn.communitydragon.org/latest/champion/ahri/model/skin/15) |
 | [`champion/generic/square`](https://cdn.communitydragon.org/latest/champion/generic/square) | Placeholder for "no champion" |
 | [`champions`](https://cdn.communitydragon.org/latest/champions) | List of all champions with their skins, JSON |
 | [`class/{class}`](https://cdn.communitydragon.org/latest/class/mage) | Icon of a class, PNG: `assassin`, `fighter`, `mage`, `marksman`, `support` or `tank` |

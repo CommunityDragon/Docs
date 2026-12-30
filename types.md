@@ -137,6 +137,7 @@ These files have another form:
 | --- | --- | --- |
 | [One League champion](league/ability-numbers.md) | `lol/champion` | `LeagueChampion` |
 | [History of a champion, item, rune or augment](league/history.md) | `lol/history-champion`, `history-item`, `history-rune`, `history-augment` | `LeagueChampionHistory`, `LeagueItemHistory`, `LeagueRuneHistory`, `LeagueAugmentHistory` |
+| [What is in a 3D model of League](league/models.md#what-is-in-a-model), and the list of all characters | `lol/model`, `lol/models` | `LeagueModel`, `LeagueModels` |
 | [TFT's `rules.json`](games/tft-numbers.md#the-shop-levels-and-rounds) | `tft/rules` | `TftRules` |
 | [The list of TFT's 3D models](games/tft-models.md) | `tft/models` | `TftModels` |
 | [TFT's sounds](sounds.md#teamfight-tactics) of a champion, an arena and so on, and their `index.json` | `tft/sounds`, `tft/sounds-index` | `TftSounds`, `TftSoundsIndex` |

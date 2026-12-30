@@ -137,6 +137,7 @@ func main() {
 | --- | --- | --- |
 | [英雄联盟的单个英雄](league/ability-numbers.md) | `lol/champion` | `LeagueChampion` |
 | [英雄、装备、符文或强化符文的历史](league/history.md) | `lol/history-champion`、`history-item`、`history-rune`、`history-augment` | `LeagueChampionHistory`、`LeagueItemHistory`、`LeagueRuneHistory`、`LeagueAugmentHistory` |
+| [英雄联盟 3D 模型里有什么](league/models.md#模型里有什么)，以及全部角色的列表 | `lol/model`、`lol/models` | `LeagueModel`、`LeagueModels` |
 | [云顶之弈的 `rules.json`](games/tft-numbers.md#商店等级和回合) | `tft/rules` | `TftRules` |
 | [云顶之弈 3D 模型的列表](games/tft-models.md) | `tft/models` | `TftModels` |
 | [云顶之弈的声音](sounds.md#云顶之弈)：弈子、棋盘等的列表和 `index.json` | `tft/sounds`、`tft/sounds-index` | `TftSounds`、`TftSoundsIndex` |

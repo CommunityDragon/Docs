@@ -6,11 +6,11 @@ order: 11
 
 # Models and effects
 
-To look at a skin in 3D you need none of this: open its folder on explore, such as [Ahri's](https://explore.communitydragon.org/lol/latest/game/assets/characters/ahri/skins/base/), and press "View in 3D". The viewer plays the animations and every effect in the list. This page is for tools that read the files themselves.
+To look at a skin in 3D you need none of this: open its folder on explore, such as [Ahri's](https://explore.communitydragon.org/lol/latest/game/assets/characters/ahri/skins/base/), and press "View in 3D". The viewer plays the animations and every effect in the list. To use one in your own page or program, take [the finished `.glb`](models.md). This page is for tools that read the files themselves.
 
 | File | What it is | On raw since |
 | --- | --- | --- |
-| `.skn` | The model. The folder of the same name next to it has its parts as `.obj` | always |
+| `.skn` | The model. The folder of the same name next to it has its parts as `.obj`, those since 9.7 | 10.12 |
 | `.skl` | The skeleton that moves it | 16.24 |
 | `.anm` | One animation | 16.24 |
 | `.scb`, `.sco` | A shape that an effect is made of, such as a ring or a cone | 16.24 |
