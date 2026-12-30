@@ -1,0 +1,77 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/val/uuids.schema.json",
+ "title": "ValorantUuids",
+ "description": "What an id is of. See https://www.communitydragon.org/docs/games/valorant-agents",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game that the file is from",
+   "type": "string"
+  },
+  "uuids": {
+   "description": "What an id is of",
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/ValorantUuid"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "uuids"
+ ],
+ "$defs": {
+  "ValorantUuid": {
+   "description": "An id you do not know. See https://www.communitydragon.org/docs/games/valorant-match-data#an-id-you-do-not-know",
+   "type": "object",
+   "properties": {
+    "kind": {
+     "description": "The file. `null` for things we have no list of, such as queues. `roles` are in `role` of the agents",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "id": {
+     "description": "The entry in that file. `null` for something that is in none of our lists, such as the Spike or the \"no title\" of a player",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "level": {
+     "description": "The level or the colour of a skin, or the level of a spray or gun buddy. What a player owns is a level",
+     "type": "string"
+    },
+    "colour": {
+     "description": "The level or the colour of a skin, or the level of a spray or gun buddy. What a player owns is a level",
+     "type": "string"
+    },
+    "ability": {
+     "description": "The key of the ability",
+     "type": "string"
+    },
+    "part": {
+     "description": "`ranked` for the ranked part of an act",
+     "type": "string"
+    },
+    "name": {
+     "description": "Only when `id` is `null`: the game's name in English",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "asset": {
+     "description": "Only when `id` is `null`: its place in the game",
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind",
+    "id"
+   ]
+  }
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/val/bundles.schema.json",
+ "title": "ValorantBundlesFile",
+ "description": "The bundles of the shop with their pictures and texts. See https://www.communitydragon.org/docs/games/valorant-seasons",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game that the file is from",
+   "type": "string"
+  },
+  "bundles": {
+   "description": "The bundles of the shop with their pictures and texts",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/ValorantBundle"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "bundles"
+ ],
+ "$defs": {
+  "ValorantBundle": {
+   "description": "Bundles. See https://www.communitydragon.org/docs/games/valorant-seasons#bundles",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The game's own name for it, in small letters and the same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "uuid": {
+     "description": "The id in the Riot API and on valorant-api.com, in small letters. Ranks have none",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "asset": {
+     "description": "The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them",
+     "type": "string"
+    },
+    "description": {
+     "description": "Texts of the shop. All but the first are often empty",
+     "type": "string"
+    },
+    "subtitle": {
+     "description": "Texts of the shop. All but the first are often empty",
+     "type": "string"
+    },
+    "details": {
+     "description": "Texts of the shop. All but the first are often empty",
+     "type": "string"
+    },
+    "promotion": {
+     "description": "Texts of the shop. All but the first are often empty",
+     "type": "string"
+    },
+    "picture": {
+     "description": "The bundle in the shop, and at the front of the shop",
+     "type": "string"
+    },
+    "featured": {
+     "description": "The bundle in the shop, and at the front of the shop",
+     "type": "string"
+    },
+    "banner": {
+     "description": "The wide picture of the home screen",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "logo": {
+     "description": "The team, for bundles of a team",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "uuid",
+    "name",
+    "asset",
+    "description",
+    "subtitle",
+    "details",
+    "promotion",
+    "picture",
+    "featured",
+    "banner",
+    "logo"
+   ]
+  }
+ }
+}

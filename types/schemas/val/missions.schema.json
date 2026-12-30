@@ -1,0 +1,133 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/val/missions.schema.json",
+ "title": "ValorantMissionsFile",
+ "description": "Daily, weekly and other missions. See https://www.communitydragon.org/docs/games/valorant-seasons",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game that the file is from",
+   "type": "string"
+  },
+  "missions": {
+   "description": "Daily, weekly and other missions",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/ValorantMission"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "missions"
+ ],
+ "$defs": {
+  "ValorantMission": {
+   "description": "Missions. See https://www.communitydragon.org/docs/games/valorant-seasons#missions",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The game's own name for it, in small letters and the same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "uuid": {
+     "description": "The id in the Riot API and on valorant-api.com, in small letters. Ranks have none",
+     "type": "string"
+    },
+    "asset": {
+     "description": "The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them",
+     "type": "string"
+    },
+    "name": {
+     "description": "\"Use Your Abilities\". Many missions have the same name",
+     "type": "string"
+    },
+    "type": {
+     "description": "`daily`, `weekly`, `beginner`, `tutorial` or `newplayer`",
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "daily",
+      "weekly",
+      "beginner",
+      "tutorial",
+      "newplayer",
+      null
+     ]
+    },
+    "xp": {
+     "description": "What it gives. `null` where the game does not say it",
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "start": {
+     "description": "Weekly missions have dates, daily ones do not",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "end": {
+     "description": "Weekly missions have dates, daily ones do not",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "goals": {
+     "description": "What to do: `id`, `uuid` and `amount`, such as `abilityusageobjective` 200 times.",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ValorantMissionGoal"
+     }
+    },
+    "tags": {
+     "description": "Mostly empty",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "uuid",
+    "asset",
+    "name",
+    "type",
+    "xp",
+    "start",
+    "end",
+    "goals",
+    "tags"
+   ]
+  },
+  "ValorantMissionGoal": {
+   "description": "What to do: `id`, `uuid` and `amount`, such as `abilityusageobjective` 200 times.",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The game's own name for it, in small letters and the same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "uuid": {
+     "description": "The id in the Riot API and on valorant-api.com, in small letters. Ranks have none",
+     "type": "string"
+    },
+    "amount": {
+     "description": "What to do: `id`, `uuid` and `amount`, such as `abilityusageobjective` 200 times.",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "id",
+    "uuid",
+    "amount"
+   ]
+  }
+ }
+}

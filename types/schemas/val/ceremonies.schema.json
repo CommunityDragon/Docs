@@ -1,0 +1,49 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/val/ceremonies.schema.json",
+ "title": "ValorantCeremoniesFile",
+ "description": "The words at the end of a round, such as \"FLAWLESS\". See https://www.communitydragon.org/docs/games/valorant-agents",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game that the file is from",
+   "type": "string"
+  },
+  "ceremonies": {
+   "description": "The words at the end of a round, such as \"FLAWLESS\"",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/ValorantCeremony"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "ceremonies"
+ ],
+ "$defs": {
+  "ValorantCeremony": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "uuid": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "asset": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "uuid",
+    "name",
+    "asset"
+   ]
+  }
+ }
+}

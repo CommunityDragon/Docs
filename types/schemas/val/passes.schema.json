@@ -1,0 +1,253 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/val/passes.schema.json",
+ "title": "ValorantPassesFile",
+ "description": "Battle passes, event passes and the gear of the agents, with all rewards. See https://www.communitydragon.org/docs/games/valorant-seasons",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game that the file is from",
+   "type": "string"
+  },
+  "passes": {
+   "description": "Battle passes, event passes and the gear of the agents, with all rewards",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/ValorantPass"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "passes"
+ ],
+ "$defs": {
+  "ValorantPass": {
+   "description": "Passes. See https://www.communitydragon.org/docs/games/valorant-seasons#passes",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The game's own name for it, in small letters and the same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "uuid": {
+     "description": "The id in the Riot API and on valorant-api.com, in small letters. Ranks have none",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "asset": {
+     "description": "The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them",
+     "type": "string"
+    },
+    "type": {
+     "description": "`battlepass`, `event`, `agent` for the gear of an agent, or `newplayer`",
+     "type": "string",
+     "enum": [
+      "battlepass",
+      "event",
+      "agent",
+      "newplayer"
+     ]
+    },
+    "of": {
+     "description": "What it belongs to: `kind` is the file (`seasons`, `events` or `agents`) and `id` the entry in it",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ValorantPassOf"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "price": {
+     "description": "VALORANT Points for the battle pass. The others are free",
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "picture": {
+     "description": "Only few have one",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "chapters": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ValorantPassChapter"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "uuid",
+    "name",
+    "asset",
+    "type",
+    "of",
+    "price",
+    "picture",
+    "chapters"
+   ]
+  },
+  "ValorantPassOf": {
+   "description": "What it belongs to: `kind` is the file (`seasons`, `events` or `agents`) and `id` the entry in it",
+   "type": "object",
+   "properties": {
+    "kind": {
+     "description": "What it belongs to: `kind` is the file (`seasons`, `events` or `agents`) and `id` the entry in it",
+     "type": "string"
+    },
+    "id": {
+     "description": "The game's own name for it, in small letters and the same in every language. The files name each other by it",
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind",
+    "id"
+   ]
+  },
+  "ValorantPassChapter": {
+   "description": "A chapter. See https://www.communitydragon.org/docs/games/valorant-seasons#passes",
+   "type": "object",
+   "properties": {
+    "isEpilogue": {
+     "description": "The chapter after the last one",
+     "type": "boolean"
+    },
+    "levels": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ValorantPassLevel"
+     }
+    },
+    "rewards": {
+     "description": "What everybody gets at the end of the chapter, without buying the pass",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ValorantPassReward"
+     }
+    }
+   },
+   "required": [
+    "isEpilogue",
+    "levels",
+    "rewards"
+   ]
+  },
+  "ValorantPassLevel": {
+   "description": "A level. See https://www.communitydragon.org/docs/games/valorant-seasons#passes",
+   "type": "object",
+   "properties": {
+    "xp": {
+     "description": "How much XP this level needs",
+     "type": "integer"
+    },
+    "prices": {
+     "description": "What it costs to buy the level: `valorant_points` and `kingdom_credits`, `null` where you cannot pay with them",
+     "$ref": "#/$defs/ValorantPassLevelPrices"
+    },
+    "reward": {
+     "$ref": "#/$defs/ValorantPassReward"
+    }
+   },
+   "required": [
+    "xp",
+    "prices",
+    "reward"
+   ]
+  },
+  "ValorantPassLevelPrices": {
+   "description": "What it costs to buy the level: `valorant_points` and `kingdom_credits`, `null` where you cannot pay with them",
+   "type": "object",
+   "properties": {
+    "valorant_points": {
+     "description": "What it costs to buy the level: `valorant_points` and `kingdom_credits`, `null` where you cannot pay with them",
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "kingdom_credits": {
+     "description": "What it costs to buy the level: `valorant_points` and `kingdom_credits`, `null` where you cannot pay with them",
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "valorant_points",
+    "kingdom_credits"
+   ]
+  },
+  "ValorantPassReward": {
+   "description": "A reward. See https://www.communitydragon.org/docs/games/valorant-seasons#passes",
+   "type": "object",
+   "properties": {
+    "kind": {
+     "description": "The file: `skins`, `buddies`, `cards`, `sprays`, `titles`, `flex` or `currencies`",
+     "type": "string",
+     "enum": [
+      "skins",
+      "buddies",
+      "cards",
+      "sprays",
+      "titles",
+      "flex",
+      "currencies"
+     ]
+    },
+    "id": {
+     "description": "The entry in that file. In `rewards` of a chapter it is `null` for \"Default Title\" and \"Random Title\", which are in none of our lists",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "uuid": {
+     "description": "What the player gets. For a skin, gun buddy or spray this is a level of it",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "picture": {
+     "description": "Titles have none, and one spray",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "amount": {
+     "description": "How many. `null` for most of the Radianite Points: it is the usual amount then, and the files do not say how much that is",
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "isFree": {
+     "description": "Everybody gets it, without buying the pass",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "kind",
+    "id",
+    "uuid",
+    "name",
+    "picture",
+    "amount",
+    "isFree"
+   ]
+  }
+ }
+}

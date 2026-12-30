@@ -30,6 +30,10 @@
      "description": "The game's own name for it, in small letters and the same in every language. The files name each other by it",
      "type": "string"
     },
+    "uuid": {
+     "description": "The id in the Riot API and on valorant-api.com, in small letters. Ranks have none",
+     "type": "string"
+    },
     "name": {
      "description": "Translated",
      "type": "string"

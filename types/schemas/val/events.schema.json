@@ -1,0 +1,69 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/val/events.schema.json",
+ "title": "ValorantEventsFile",
+ "description": "Events with their dates. See https://www.communitydragon.org/docs/games/valorant-seasons",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game that the file is from",
+   "type": "string"
+  },
+  "events": {
+   "description": "Events with their dates",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/ValorantEvent"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "events"
+ ],
+ "$defs": {
+  "ValorantEvent": {
+   "description": "Events. See https://www.communitydragon.org/docs/games/valorant-seasons#events",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The game's own name for it, in small letters and the same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "uuid": {
+     "description": "The id in the Riot API and on valorant-api.com, in small letters. Ranks have none",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "asset": {
+     "description": "The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them",
+     "type": "string"
+    },
+    "shortName": {
+     "description": "\"Champions 2026\" for \"Champions 2026: Shanghai\"",
+     "type": "string"
+    },
+    "start": {
+     "description": "In UTC",
+     "type": "string"
+    },
+    "end": {
+     "description": "In UTC",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "uuid",
+    "name",
+    "asset",
+    "shortName",
+    "start",
+    "end"
+   ]
+  }
+ }
+}

@@ -60,7 +60,7 @@
      "$ref": "#/$defs/ValorantMapModelsModelCamera"
     },
     "places": {
-     "description": "The callouts, \"A Site\" or \"Mid Bottom\", each with its `name` in English and its `position` on the ground",
+     "description": "The callouts, \"A Site\" or \"Mid Bottom\", each with its `name` in English and its `position` on the ground. In all languages, and in the units of a match, they are in `callouts`",
      "type": "array",
      "items": {
       "$ref": "#/$defs/ValorantMapModelsModelPlace"
@@ -130,15 +130,15 @@
    ]
   },
   "ValorantMapModelsModelPlace": {
-   "description": "The callouts, \"A Site\" or \"Mid Bottom\", each with its `name` in English and its `position` on the ground",
+   "description": "The callouts, \"A Site\" or \"Mid Bottom\", each with its `name` in English and its `position` on the ground. In all languages, and in the units of a match, they are in `callouts`",
    "type": "object",
    "properties": {
     "name": {
-     "description": "The callouts, \"A Site\" or \"Mid Bottom\", each with its `name` in English and its `position` on the ground",
+     "description": "The callouts, \"A Site\" or \"Mid Bottom\", each with its `name` in English and its `position` on the ground. In all languages, and in the units of a match, they are in `callouts`",
      "type": "string"
     },
     "position": {
-     "description": "The callouts, \"A Site\" or \"Mid Bottom\", each with its `name` in English and its `position` on the ground",
+     "description": "The callouts, \"A Site\" or \"Mid Bottom\", each with its `name` in English and its `position` on the ground. In all languages, and in the units of a match, they are in `callouts`",
      "type": "array",
      "items": {
       "type": "number"

@@ -139,11 +139,13 @@ These files have another form:
 | [History of a champion, item, rune or augment](league/history.md) | `lol/history-champion`, `history-item`, `history-rune`, `history-augment` | `LeagueChampionHistory`, `LeagueItemHistory`, `LeagueRuneHistory`, `LeagueAugmentHistory` |
 | [What is in a 3D model of League](league/models.md#what-is-in-a-model), and the list of all characters | `lol/model`, `lol/models` | `LeagueModel`, `LeagueModels` |
 | [The list of maps in 3D of League](league/maps.md#the-list-of-maps) | `lol/maps-3d` | `LeagueMapModels` |
+| [Where towers, camps and paths of League are](league/map-places.md#find-a-tower-a-camp-or-a-path), `places.json` | `lol/map-places` | `LeagueMapPlaces` |
 | [TFT's big file](games/tft.md#the-data-file), and the list behind its [team planner codes](games/tft.md#team-planner-codes) | `tft/data`, `tft/teamplanner` | `TftData`, `TftTeamPlanner` |
 | [TFT's `rules.json`](games/tft-numbers.md#the-shop-levels-and-rounds) | `tft/rules` | `TftRules` |
 | [The list of TFT's 3D models](games/tft-models.md) | `tft/models` | `TftModels` |
 | [The list of 2XKO's 3D models](games/2xko-models.md), and of its [stages](games/2xko-models.md#stages) | `2xko/models`, `2xko/maps-3d` | `TwoXkoModels`, `TwoXkoStageModels` |
 | [The list of VALORANT's 3D models](games/valorant-models.md), and of its [maps](games/valorant-models.md#maps) | `val/models`, `val/maps-3d` | `ValorantModels`, `ValorantMapModels` |
+| [What every id of VALORANT is of](games/valorant-match-data.md#an-id-you-do-not-know), `uuids.json` | `val/uuids` | `ValorantUuids` |
 | [The list of Runeterra's 3D models](games/runeterra-models.md) | `lor/models` | `RuneterraModels` |
 | [TFT's sounds](sounds.md#teamfight-tactics) of a champion, an arena and so on, and their `index.json` | `tft/sounds`, `tft/sounds-index` | `TftSounds`, `TftSoundsIndex` |
 | [2XKO's sounds](sounds.md#2xko) of a fighter, and their `index.json` | `2xko/sounds`, `2xko/sounds-index` | `TwoXkoSounds`, `TwoXkoSoundsIndex` |

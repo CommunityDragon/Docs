@@ -1,0 +1,223 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lol/map-places.schema.json",
+ "title": "LeagueMapPlaces",
+ "description": "Towers, camps, plants, paths and more, with their positions. One file for all languages. See https://www.communitydragon.org/docs/league/map-places",
+ "type": "object",
+ "properties": {
+  "version": {
+   "type": "string"
+  },
+  "places": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "array",
+    "items": {
+     "$ref": "#/$defs/LeagueMapPlace"
+    }
+   }
+  }
+ },
+ "required": [
+  "version",
+  "places"
+ ],
+ "$defs": {
+  "LeagueMapPlace": {
+   "description": "What is in the list. See https://www.communitydragon.org/docs/league/map-places#what-is-in-the-list",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "An `id` is there once in each list",
+     "type": "string"
+    },
+    "kind": {
+     "description": "An `id` is there once in each list",
+     "type": "string"
+    },
+    "name": {
+     "description": "The game's own name for it, not translated",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "team": {
+     "description": "100 is blue, 200 is red, 300 belongs to nobody",
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "lane": {
+     "description": "`top`, `mid` or `bot`",
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "top",
+      "mid",
+      "bot",
+      null
+     ]
+    },
+    "tier": {
+     "description": "Of a tower",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "position": {
+     "description": "`x` and `y` as in match data",
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "type": "number"
+     }
+    },
+    "height": {
+     "description": "How high the ground is there",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "monsters": {
+     "description": "Only camps. See Camps",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueCampMonster"
+     }
+    },
+    "icon": {
+     "description": "Only camps: which icon the minimap uses",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "level": {
+     "description": "Only camps: the game's `CampLevel`. Dragon, Baron, Voidgrubs and Rift Herald have 2",
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "first": {
+     "description": "Only camps. The files do not know when a camp comes and how long it takes to come back",
+     "type": "null"
+    },
+    "respawn": {
+     "description": "Only camps. The files do not know when a camp comes and how long it takes to come back",
+     "type": "null"
+    },
+    "stop": {
+     "description": "The second of the match after which a camp no longer comes. Voidgrubs and the Rift Herald have it",
+     "type": "number"
+    },
+    "points": {
+     "description": "Only `minion-path`",
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "area": {
+     "description": "Only `ward-pad`",
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "layers": {
+     "description": "Three plants of Arena have it",
+     "type": "number"
+    },
+    "script": {
+     "description": "Many plants of Arena belong to a set, and this names it. A match can use just one of the sets",
+     "type": "string"
+    },
+    "spawns": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueMapSpawn"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "kind",
+    "name",
+    "team",
+    "lane",
+    "tier",
+    "position",
+    "height"
+   ]
+  },
+  "LeagueCampMonster": {
+   "description": "Camps. See https://www.communitydragon.org/docs/league/map-places#camps",
+   "type": "object",
+   "properties": {
+    "key": {
+     "description": "Its name is in `monsters` of the first file: `monsters[\"SRU_Gromp\"]`",
+     "type": "string"
+    },
+    "record": {
+     "description": "Its entry in the game's own files",
+     "type": "string"
+    },
+    "position": {
+     "description": "Where this one stands. `null` for the dragons: take the position of the camp",
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "type": "number"
+     }
+    },
+    "height": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "key",
+    "record",
+    "position",
+    "height"
+   ]
+  },
+  "LeagueMapSpawn": {
+   "type": "object",
+   "properties": {
+    "position": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "height": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "position",
+    "height"
+   ]
+  }
+ }
+}

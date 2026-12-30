@@ -38,6 +38,10 @@
      "description": "The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them",
      "type": "string"
     },
+    "uuid": {
+     "description": "The id in the Riot API and on valorant-api.com, in small letters. Ranks have none",
+     "type": "string"
+    },
     "text": {
      "description": "What stands below the player's name. The `name` is the one in the collection: \"Fortune Title\"",
      "type": "string"

@@ -30,6 +30,10 @@
      "description": "The game's own name for it, in small letters and the same in every language. The files name each other by it",
      "type": "string"
     },
+    "uuid": {
+     "description": "The id in the Riot API and on valorant-api.com, in small letters. Ranks have none",
+     "type": "string"
+    },
     "name": {
      "description": "Translated",
      "type": "string"
@@ -43,12 +47,37 @@
      "type": "string"
     },
     "role": {
-     "description": "`id` (`duelist`, `initiator`, `sentinel` or `controller`), `name`, `description` and `icon`",
+     "description": "`id` (`duelist`, `initiator`, `sentinel` or `controller`), `uuid`, `name`, `description` and `icon`",
      "$ref": "#/$defs/ValorantAgentRole"
     },
     "portraits": {
      "description": "Paths of four pictures: `full`, `icon`, `minimap` and `killfeed`",
      "$ref": "#/$defs/ValorantAgentPortraits"
+    },
+    "background": {
+     "description": "Four colours for the background of the portrait, as `#rrggbbaa`",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "tags": {
+     "description": "Words for how they play. Only few agents have any",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "isFree": {
+     "description": "One of the five that every player has from the start",
+     "type": "boolean"
+    },
+    "released": {
+     "description": "When they came: `2026-10-13T00:00:00Z`. The game says it only for those since `10.00`",
+     "type": [
+      "string",
+      "null"
+     ]
     },
     "abilities": {
      "description": "Four or five",
@@ -69,7 +98,7 @@
    ]
   },
   "ValorantAgentRole": {
-   "description": "`id` (`duelist`, `initiator`, `sentinel` or `controller`), `name`, `description` and `icon`",
+   "description": "`id` (`duelist`, `initiator`, `sentinel` or `controller`), `uuid`, `name`, `description` and `icon`",
    "type": "object",
    "properties": {
     "id": {
@@ -96,6 +125,10 @@
       "string",
       "null"
      ]
+    },
+    "uuid": {
+     "description": "The id in the Riot API and on valorant-api.com, in small letters. Ranks have none",
+     "type": "string"
     }
    },
    "required": [
@@ -150,7 +183,7 @@
    "type": "object",
    "properties": {
     "slot": {
-     "description": "The key players press at first: `C`, `Q`, `E` or `X`. An ability that works by itself is `passive`",
+     "description": "The key players press at first: `C`, `Q`, `E` or `X`. An ability that works by itself is `passive`. Matches have other words for it",
      "type": "string",
      "enum": [
       "C",
@@ -158,6 +191,13 @@
       "E",
       "X",
       "passive"
+     ]
+    },
+    "uuid": {
+     "description": "The id in the Riot API and on valorant-api.com, in small letters. Ranks have none",
+     "type": [
+      "string",
+      "null"
      ]
     },
     "name": {

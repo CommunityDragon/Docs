@@ -30,12 +30,20 @@
      "description": "The game's own name for it, in small letters and the same in every language. The files name each other by it",
      "type": "string"
     },
+    "uuid": {
+     "description": "The id in the Riot API and on valorant-api.com, in small letters. Ranks have none",
+     "type": "string"
+    },
     "name": {
      "description": "Translated",
      "type": "string"
     },
     "asset": {
      "description": "The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them",
+     "type": "string"
+    },
+    "path": {
+     "description": "`mapId` in a match: `/Game/Maps/Ascent/Ascent`",
      "type": "string"
     },
     "coordinates": {
@@ -69,6 +77,35 @@
       "string",
       "null"
      ]
+    },
+    "scale": {
+     "description": "`x` and `y`, to put kills on the minimap. Only the 13 maps with sites have them",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ValorantMapScale"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "offset": {
+     "description": "`x` and `y`, to put kills on the minimap. Only the 13 maps with sites have them",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ValorantMapOffset"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "callouts": {
+     "description": "The names of the places",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ValorantMapCallout"
+     }
     }
    },
    "required": [
@@ -80,6 +117,106 @@
     "background",
     "preview",
     "minimap"
+   ]
+  },
+  "ValorantMapScale": {
+   "description": "`x` and `y`, to put kills on the minimap. Only the 13 maps with sites have them",
+   "type": "object",
+   "properties": {
+    "x": {
+     "description": "`x` and `y`, to put kills on the minimap. Only the 13 maps with sites have them",
+     "type": "number"
+    },
+    "y": {
+     "description": "`x` and `y`, to put kills on the minimap. Only the 13 maps with sites have them",
+     "type": "number"
+    }
+   },
+   "required": [
+    "x",
+    "y"
+   ]
+  },
+  "ValorantMapOffset": {
+   "description": "`x` and `y`, to put kills on the minimap. Only the 13 maps with sites have them",
+   "type": "object",
+   "properties": {
+    "x": {
+     "description": "`x` and `y`, to put kills on the minimap. Only the 13 maps with sites have them",
+     "type": "number"
+    },
+    "y": {
+     "description": "`x` and `y`, to put kills on the minimap. Only the 13 maps with sites have them",
+     "type": "number"
+    }
+   },
+   "required": [
+    "x",
+    "y"
+   ]
+  },
+  "ValorantMapCallout": {
+   "description": "A callout. See https://www.communitydragon.org/docs/games/valorant-agents#maps-and-modes",
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "\"Site\"",
+     "type": "string"
+    },
+    "area": {
+     "description": "The part of the map it is in: `id` and `name`, such as \"A\" or \"Mid\"",
+     "$ref": "#/$defs/ValorantMapCalloutArea"
+    },
+    "place": {
+     "description": "`x`, `y` and `z` as in a match",
+     "$ref": "#/$defs/ValorantMapCalloutPlace"
+    }
+   },
+   "required": [
+    "name",
+    "area",
+    "place"
+   ]
+  },
+  "ValorantMapCalloutArea": {
+   "description": "The part of the map it is in: `id` and `name`, such as \"A\" or \"Mid\"",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The game's own name for it, in small letters and the same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "name"
+   ]
+  },
+  "ValorantMapCalloutPlace": {
+   "description": "`x`, `y` and `z` as in a match",
+   "type": "object",
+   "properties": {
+    "x": {
+     "description": "`x`, `y` and `z` as in a match",
+     "type": "number"
+    },
+    "y": {
+     "description": "`x`, `y` and `z` as in a match",
+     "type": "number"
+    },
+    "z": {
+     "description": "`x`, `y` and `z` as in a match",
+     "type": "number"
+    }
+   },
+   "required": [
+    "x",
+    "y",
+    "z"
    ]
   }
  }

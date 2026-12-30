@@ -47,11 +47,11 @@ PREFIX = {"lol": "League", "tft": "Tft", "val": "Valorant", "2xko": "TwoXko", "l
 
 # The lists of each game: cdragon/<kind>/<language>.json
 KINDS = {
-    "lol": "champions items runes augments names skins lines icons emotes wards banners trophies "
+    "lol": "champions items runes augments names maps skins lines icons emotes wards banners trophies "
            "finishers collectibles",
     "tft": "champions traits items augments names",
     "val": "agents weapons skins themes cards titles borders sprays buddies flex maps modes "
-           "ranks tiers shields currencies names",
+           "ranks tiers shields currencies names seasons passes bundles events missions ceremonies",
     "2xko": "fighters skins taunts stickers cards titles avatar emotes finishers stages fuses names",
     "lor": "cards keywords regions sets words names champions relics powers items runes "
            "adventures encounters guardians boards cardbacks emotes icons",
@@ -81,6 +81,7 @@ OTHERS = {
     "lol/model": "LeagueModel",
     "lol/models": "LeagueModels",
     "lol/maps-3d": "LeagueMapModels",
+    "lol/map-places": "LeagueMapPlaces",
     "tft/rules": "TftRules",
     "tft/data": "TftData",
     "tft/teamplanner": "TftTeamPlannerUnit",
@@ -89,6 +90,7 @@ OTHERS = {
     "val/models": "ValorantModels",
     "lor/models": "RuneterraModels",
     "val/maps-3d": "ValorantMapModels",
+    "val/uuids": "ValorantUuids",
     "2xko/maps-3d": "TwoXkoStageModels",
     "tft/sounds": "TftSounds",
     "tft/sounds-index": "TftSoundsIndex",
@@ -131,6 +133,16 @@ NAMES = {
     "LeagueChampionHistoryData.stats": "LeagueChampionStats",
     "LeagueAbilityHistory.shapes": "LeagueAbilityHistory",
     "LeagueItemHistoryData.stats": "LeagueItemStats",
+    "LeagueMapVersion.bounds": "LeagueMapBounds",
+    "LeagueMapVersion.minimaps": "LeagueMinimap",
+    "LeagueMapPlaces.places": "LeagueMapPlace",
+    "LeagueMapPlace.monsters": "LeagueCampMonster",
+    "LeagueMapPlace.spawns": "LeagueMapSpawn",
+    "ValorantUuids.uuids": "ValorantUuid",
+    "ValorantFile.passes": "ValorantPass",
+    "ValorantPassChapter.levels": "ValorantPassLevel",
+    "ValorantPassChapter.rewards": "ValorantPassReward",
+    "ValorantPassLevel.reward": "ValorantPassReward",
     "RuneterraPower.asYours": "RuneterraText",
     "RuneterraCard.levelUp": "RuneterraText",
     "RuneterraChampion.starPowers": "RuneterraStarPower",
@@ -197,7 +209,8 @@ NAMES["GameVersions.latest"] = NAMES["GameVersions.pbe"] = "GameVersion"
 MAPS = {"values", "formulas", "modes", "recordings", "ValorantVoiceLine.text", "ValorantSoundsIndex.commands",
         "Texts.entries", "ChangesWords.names", "ChangesWords.texts", "TextChanges.added", "TextChanges.changed",
         "TextChanges.removed", "ChangesIndexEntry.changed", "ChangesIndexEntry.new", "Translation.names",
-        "TranslationAbility.names", "TftData.sets", "TftDataItem.effects", "TftDataTraitEffect.variables"}
+        "TranslationAbility.names", "LeagueMapsFile.monsters", "LeagueMap.layers", "LeagueMapPlaces.places",
+        "ValorantUuids.uuids", "TftData.sets", "TftDataItem.effects", "TftDataTraitEffect.variables"}
 
 # Types without a table of their own that have the fields of another one.
 LIKE = {
@@ -223,6 +236,9 @@ for _kind in ("Item", "Rune", "Augment"):
 for _kind in ("Champion", "Item", "Rune"):
     LIKE[f"League{_kind}HistoryVersion"] = "LeagueAugmentHistoryVersion"
 
+# Pages whose files have the fields that another page explains once for all.
+SAME_FIELDS = {"games/valorant-seasons.md": "games/valorant-agents.md"}
+
 # Words that another field explains.
 SAME_WORDS = {"TwoXkoName.tier": "TwoXkoSkin.rarity"}
 
@@ -234,7 +250,7 @@ OPEN = {"playedIn", "modes", "TftVoiceLine.moment", "ValorantVoiceLine.moment"}
 INTEGERS = set("""id ids tree price priceTotal from to ranks charges levels level set cost copies units upTo
     maxLevel rerollPrice experience experiencePrice experienceBought experiencePerRound sellsFor stage
     number bars attack health star node leadsTo amount count difficulty format changed new added moved
-    removed gone version""".split())
+    removed gone version order wins xp team pit valorant_points kingdom_credits""".split())
 
 
 # Objects with a mistake of ours. The types do not learn from them, and the check still names them.
@@ -271,12 +287,14 @@ def kind_of(url):
             (rf"{RAW}[^/]+/cdragon/champions/{language}/\w+\.json", "lol/champion"),
             (rf"{RAW}[^/]+/cdragon/models/characters\.json", "lol/models"),
             (rf"{RAW}[^/]+/cdragon/models/maps\.json", "lol/maps-3d"),
+            (rf"{RAW}[^/]+/cdragon/maps/places\.json", "lol/map-places"),
             (rf"{RAW}[^/]+/cdragon/models/(?:\d+|\w+/\d+)\.json(?:\?form=\w+)?", "lol/model"),
             (rf"{RAW}[^/]+/cdragon/(\w+)/{language}\.json", r"lol/\1"),
             (rf"{STATIC}versions\.json", "all/versions"),
             (rf"{STATIC}tft/[^/]+/cdragon/rules\.json", "tft/rules"),
             (rf"{STATIC}(tft|2xko|val|lor)/[^/]+/cdragon/models/models\.json", r"\1/models"),
             (rf"{STATIC}(2xko|val)/[^/]+/cdragon/models/maps\.json", r"\1/maps-3d"),
+            (rf"{STATIC}val/[^/]+/cdragon/uuids\.json", "val/uuids"),
             (rf"{STATIC}(\w+)/[^/]+/cdragon/(\w+)/{language}\.json", r"\1/\2"),
             (rf"{STATIC}(tft|2xko|val)/[^/]+/cdragon/sounds/index\.json", r"\1/sounds-index"),
             (rf"{STATIC}(tft|2xko|val)/[^/]+/cdragon/sounds/\w+\.json", r"\1/sounds"),
@@ -354,7 +372,7 @@ def addresses(live, count):
 
     # What players collect is there for more patches than the rest, and the oldest lack the most.
     urls += [f"{RAW}{version}/cdragon/{kind}/en_us.json" for version in ("7.2", "7.24", "8.12", "9.24")
-             for kind in KINDS["lol"].split()[5:]]
+             for kind in KINDS["lol"].split()[6:]]
     since = {"lol": [11, 1], "tft": [18, 7], "val": [1, 7], "2xko": [0], "lor": [1, 11, 18]}
     for game, kinds in KINDS.items():
         base = RAW if game == "lol" else f"{STATIC}{game}/"
@@ -409,6 +427,10 @@ def addresses(live, count):
     urls += [f"{RAW}{version}/cdragon/models/{name}" for version in ("latest", "9.7", "12.8")
              for name in ("characters.json", "103015.json", "99007.json", "99007.json?form=fire", "sru_baron/0.json")]
     urls += [f"{RAW}{version}/cdragon/models/maps.json" for version in ("latest", "pbe")]
+    # Positions are there since 9.7, camps since 15.1, and only 15.x has a camp with two places.
+    urls += [f"{RAW}{version}/cdragon/maps/{name}.json" for version in ("latest", "pbe", "15.10", "9.7", "8.16")
+             for name in ("en_us", "places")]
+    urls.append(f"{STATIC}val/latest/cdragon/uuids.json")
     # What there is to hear differs more between the lists than between versions. 1.0.1 has none.
     for version in ("latest", "0.5.1"):
         urls += [f"{STATIC}2xko/{version}/cdragon/sounds/{name}.json"
@@ -677,6 +699,7 @@ class Pages:
 
     def game(self, page):
         return {"games/tft-numbers.md": "tft", "games/valorant-agents.md": "val",
+                "games/valorant-match-data.md": "val", "games/valorant-seasons.md": "val",
                 "games/2xko-fighters.md": "2xko", "games/runeterra-cards.md": "lor",
                 "games/runeterra-collectibles.md": "lor"}.get(page, "lol")
 
@@ -724,6 +747,7 @@ class Pages:
         above = self.meaning(*parent) if parent and name not in self.where else ""
         for text in (self.row(name, field)[0], self.inline(name, field),
                      self.common.get(page and page[0], {}).get(field, ""),
+                     self.common.get(SAME_FIELDS.get(page and page[0]), {}).get(field, ""),
                      above if f"`{field}`" in above else ""):
             if comment(text):
                 return comment(text)

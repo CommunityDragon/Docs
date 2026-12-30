@@ -30,6 +30,10 @@
      "description": "The game's own name for it, in small letters and the same in every language. The files name each other by it",
      "type": "string"
     },
+    "uuid": {
+     "description": "The id in the Riot API and on valorant-api.com, in small letters. Ranks have none",
+     "type": "string"
+    },
     "name": {
      "description": "Translated",
      "type": "string"
@@ -43,7 +47,14 @@
      "type": "string"
     },
     "theme": {
-     "description": "The id of the skin line in `themes`. `null` for the skins the weapons come with",
+     "description": "The id of the skin line in `themes`",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "tier": {
+     "description": "The edition, such as `premium` or `exclusive`: an id in `tiers`. `null` for the skins the weapons come with",
      "type": [
       "string",
       "null"
@@ -95,6 +106,10 @@
      "description": "The game's own name for it, in small letters and the same in every language. The files name each other by it",
      "type": "string"
     },
+    "uuid": {
+     "description": "The id in the Riot API and on valorant-api.com, in small letters. Ranks have none",
+     "type": "string"
+    },
     "name": {
      "description": "Translated",
      "type": "string"
@@ -117,6 +132,17 @@
       "string",
       "null"
      ]
+    },
+    "video": {
+     "description": "The `uuid` and the `asset` of the game's video of it. We do not have the video",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ValorantSkinLevelVideo"
+      },
+      {
+       "type": "null"
+      }
+     ]
     }
    },
    "required": [
@@ -128,12 +154,34 @@
     "picture"
    ]
   },
+  "ValorantSkinLevelVideo": {
+   "description": "The `uuid` and the `asset` of the game's video of it. We do not have the video",
+   "type": "object",
+   "properties": {
+    "uuid": {
+     "description": "The id in the Riot API and on valorant-api.com, in small letters. Ranks have none",
+     "type": "string"
+    },
+    "asset": {
+     "description": "The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them",
+     "type": "string"
+    }
+   },
+   "required": [
+    "uuid",
+    "asset"
+   ]
+  },
   "ValorantSkinColour": {
    "description": "A colour. See https://www.communitydragon.org/docs/games/valorant-agents#skins",
    "type": "object",
    "properties": {
     "id": {
      "description": "The game's own name for it, in small letters and the same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "uuid": {
+     "description": "The id in the Riot API and on valorant-api.com, in small letters. Ranks have none",
      "type": "string"
     },
     "name": {
@@ -165,6 +213,17 @@
       "string",
       "null"
      ]
+    },
+    "video": {
+     "description": "As in a level",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ValorantSkinColourVideo"
+      },
+      {
+       "type": "null"
+      }
+     ]
     }
    },
    "required": [
@@ -175,6 +234,24 @@
     "isStandard",
     "picture",
     "swatch"
+   ]
+  },
+  "ValorantSkinColourVideo": {
+   "description": "As in a level",
+   "type": "object",
+   "properties": {
+    "uuid": {
+     "description": "The id in the Riot API and on valorant-api.com, in small letters. Ranks have none",
+     "type": "string"
+    },
+    "asset": {
+     "description": "The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them",
+     "type": "string"
+    }
+   },
+   "required": [
+    "uuid",
+    "asset"
    ]
   }
  }

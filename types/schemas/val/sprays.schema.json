@@ -38,8 +38,33 @@
      "description": "The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them",
      "type": "string"
     },
+    "uuid": {
+     "description": "The id in the Riot API and on valorant-api.com, in small letters. Ranks have none",
+     "type": "string"
+    },
     "picture": {
      "description": "Path of a picture",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "levels": {
+     "description": "What a player owns is a level, with its own `id` and `uuid`. Each has one today",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ValorantSprayLevel"
+     }
+    },
+    "theme": {
+     "description": "The id in `themes`. `null` for most",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "type": {
+     "description": "`contextual` for a spray that looks different before and after a round, otherwise `null`",
      "type": [
       "string",
       "null"
@@ -51,6 +76,28 @@
     "name",
     "asset",
     "picture"
+   ]
+  },
+  "ValorantSprayLevel": {
+   "description": "What a player owns is a level, with its own `id` and `uuid`. Each has one today",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The game's own name for it, in small letters and the same in every language. The files name each other by it",
+     "type": "string"
+    },
+    "uuid": {
+     "description": "The id in the Riot API and on valorant-api.com, in small letters. Ranks have none",
+     "type": "string"
+    },
+    "level": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "id",
+    "uuid",
+    "level"
    ]
   }
  }

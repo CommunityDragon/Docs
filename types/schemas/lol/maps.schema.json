@@ -1,0 +1,194 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lol/maps.schema.json",
+ "title": "LeagueMapsFile",
+ "description": "Every map with its corners and its minimap pictures. In all languages. See https://www.communitydragon.org/docs/league/map-places",
+ "type": "object",
+ "properties": {
+  "version": {
+   "type": "string"
+  },
+  "maps": {
+   "description": "Every map with its corners and its minimap pictures. In all languages",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LeagueMap"
+   }
+  },
+  "monsters": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "maps",
+  "monsters"
+ ],
+ "$defs": {
+  "LeagueMap": {
+   "description": "Fields of the maps. See https://www.communitydragon.org/docs/league/map-places#fields-of-the-maps",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "`mapId` in match data",
+     "type": "integer"
+    },
+    "key": {
+     "description": "The game's folder: `map11`",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "version": {
+     "description": "Which of the `versions` a normal match uses",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "modes": {
+     "description": "Code names of the modes that use this map",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "layers": {
+     "description": "The game's numbers for the maps of the dragons: `\"2\"` is Infernal. The 3D maps use them",
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "versions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueMapVersion"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "key",
+    "name",
+    "version",
+    "modes",
+    "layers",
+    "versions"
+   ]
+  },
+  "LeagueMapVersion": {
+   "description": "Fields of the maps. See https://www.communitydragon.org/docs/league/map-places#fields-of-the-maps",
+   "type": "object",
+   "properties": {
+    "version": {
+     "description": "`base_srx` is Summoner's Rift as you know it. The others are from events and modes",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "bounds": {
+     "description": "The corners `low` and `high`, each with `x` and `y`",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/LeagueMapBounds"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "minimaps": {
+     "description": "Its pictures. The first one is the normal one",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueMinimap"
+     }
+    },
+    "places": {
+     "description": "Which list in `places.json` belongs to it",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "version",
+    "bounds",
+    "minimaps",
+    "places"
+   ]
+  },
+  "LeagueMapBounds": {
+   "description": "The corners `low` and `high`, each with `x` and `y`",
+   "type": "object",
+   "properties": {
+    "low": {
+     "description": "The corners `low` and `high`, each with `x` and `y`",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "high": {
+     "description": "The corners `low` and `high`, each with `x` and `y`",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    }
+   },
+   "required": [
+    "low",
+    "high"
+   ]
+  },
+  "LeagueMinimap": {
+   "description": "Fields of the maps. See https://www.communitydragon.org/docs/league/map-places#fields-of-the-maps",
+   "type": "object",
+   "properties": {
+    "picture": {
+     "description": "Path in the folder of the patch: `https://raw.communitydragon.org/16.24/` and the `picture`",
+     "type": "string"
+    },
+    "layer": {
+     "description": "`base` is the map before a dragon changes it. `mountain`, `ocean`, `cloud` and `hextech` are after that. Older patches have `infernal` and `chemtech` too",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "pit": {
+     "description": "Which shape Baron's pit has, 1 to 3",
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "size": {
+     "description": "How large the game draws the picture on the ground. For the formula you need `bounds`",
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "type": "number"
+     }
+    }
+   },
+   "required": [
+    "picture",
+    "layer",
+    "pit",
+    "size"
+   ]
+  }
+ }
+}
