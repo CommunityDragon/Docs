@@ -79,6 +79,8 @@ def request(url, method="GET"):
     """Status and body. Requests start at least PAUSE seconds apart, also those of several threads."""
     with turn:
         time.sleep(PAUSE)
+    # Chinese letters in an address go out as a browser sends them.
+    url = urllib.parse.quote(url, safe="%/:?#[]@!$&'()*+,;=~")
     headers = {"User-Agent": "cdragon-dev", "Accept-Encoding": "gzip"}
     try:
         with urllib.request.urlopen(
