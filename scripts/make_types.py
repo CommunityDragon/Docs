@@ -92,6 +92,10 @@ OTHERS = {
     "lor/models": "RuneterraModels",
     "val/maps-3d": "ValorantMapModels",
     "val/uuids": "ValorantUuids",
+    "val/rules": "ValorantRules",
+    "val/history-weapon": "ValorantWeaponHistory",
+    "val/history-agent": "ValorantAgentHistory",
+    "val/history-changes": "ValorantChanges",
     "2xko/maps-3d": "TwoXkoStageModels",
     "tft/sounds": "TftSounds",
     "tft/sounds-index": "TftSoundsIndex",
@@ -202,6 +206,9 @@ for _parent in ("League{}.formulas", "League{}Mode.formulas"):
         NAMES[_parent.format(_kind)] = "LeagueFormula"
 for _parent in ("StarPower", "ConstellationNode", "ChampionLevel", "Rune", "EncounterBattle"):
     NAMES[f"Runeterra{_parent}.items"] = "RuneterraItemOnCard"
+for _button in ("Primary", "Secondary"):
+    NAMES[f"ValorantWeaponStats{_button}.damage"] = "ValorantWeaponDamage"
+    NAMES[f"ValorantWeaponStats{_button}.spread"] = "ValorantWeaponSpread"
 for _game in KINDS:
     NAMES[f"VersionsGames.{_game}"] = "GameVersions"
     for _kind in KINDS[_game].split():
@@ -302,6 +309,9 @@ def kind_of(url):
             (rf"{STATIC}(tft|2xko|val|lor)/[^/]+/cdragon/models/models\.json", r"\1/models"),
             (rf"{STATIC}(2xko|val)/[^/]+/cdragon/models/maps\.json", r"\1/maps-3d"),
             (rf"{STATIC}val/[^/]+/cdragon/uuids\.json", "val/uuids"),
+            (rf"{STATIC}val/[^/]+/cdragon/rules\.json", "val/rules"),
+            (rf"{STATIC}val/latest/cdragon/history/(weapon|agent)s/{language}/\w+\.json", r"val/history-\1"),
+            (rf"{STATIC}val/latest/cdragon/history/changes/{language}\.json", "val/history-changes"),
             (rf"{STATIC}(\w+)/[^/]+/cdragon/(\w+)/{language}\.json", r"\1/\2"),
             (rf"{STATIC}(tft|2xko|val)/[^/]+/cdragon/sounds/index\.json", r"\1/sounds-index"),
             (rf"{STATIC}(tft|2xko|val)/[^/]+/cdragon/sounds/\w+\.json", r"\1/sounds"),
@@ -388,6 +398,8 @@ def addresses(live, count):
         test = games[game]["pbe"]
         picked = [v for v in spread(versions, count) if not test or v != test["version"]]
         for version in picked + ["pbe"] * bool(test):
+            if game == "val":
+                urls.append(f"{base}{version}/cdragon/rules.json")
             for language in LANGUAGES[game]:
                 urls += [f"{base}{version}/cdragon/{kind}/{language}.json" for kind in kinds.split()]
         urls.append(f"{base}latest/cdragon/names/de_de.json")
@@ -437,7 +449,14 @@ def addresses(live, count):
     # Positions are there since 9.7, areas since 10.9, camps since 15.1, and only 15.x has a camp with two places.
     urls += [f"{RAW}{version}/cdragon/maps/{name}.json" for version in ("latest", "pbe", "15.10", "10.9", "9.7", "8.16")
              for name in ("en_us", "places", "areas")]
-    urls.append(f"{STATIC}val/latest/cdragon/uuids.json")
+    val = f"{STATIC}val/latest/cdragon/"
+    urls.append(val + "uuids.json")
+    changes = val + "history/changes/en_us.json"
+    if live.json(changes) is not None:
+        urls.append(changes)
+        for kind in ("weapons", "agents"):
+            entries = live.json(f"{val}{kind}/en_us.json")[kind]
+            urls += [f"{val}history/{kind}/en_us/{one['id']}.json" for one in spread(entries, 8)]
     # What there is to hear differs more between the lists than between versions. 1.0.1 has none.
     for version in ("latest", "0.5.1"):
         urls += [f"{STATIC}2xko/{version}/cdragon/sounds/{name}.json"
@@ -707,6 +726,7 @@ class Pages:
     def game(self, page):
         return {"games/tft-numbers.md": "tft", "games/valorant-agents.md": "val",
                 "games/valorant-match-data.md": "val", "games/valorant-seasons.md": "val",
+                "games/valorant-numbers.md": "val",
                 "games/2xko-fighters.md": "2xko", "games/runeterra-cards.md": "lor",
                 "games/runeterra-collectibles.md": "lor"}.get(page, "lol")
 
@@ -791,7 +811,9 @@ class Schemas:
     def __init__(self, model, pages):
         self.model, self.pages = model, pages
         self.notes = []
-        self.roots = {root_type(kind): kind for kind in all_kinds()}
+        # VALORANT histories appear only once the numbers of all versions are available.
+        self.roots = {root_type(kind): kind for kind in all_kinds()
+                      if not kind.startswith("val/history-") or root_type(kind) in model.types}
         self.types = {name: self.object(name) for name in model.types}
 
     def object(self, name):
@@ -910,7 +932,7 @@ class Schemas:
         return found
 
     def in_order(self):
-        return dict.fromkeys(name for kind in all_kinds() for name in self.needed(root_type(kind)))
+        return dict.fromkeys(name for root in self.roots for name in self.needed(root))
 
     def file(self, kind):
         """The whole schema of one file, with the types it needs."""
@@ -1184,14 +1206,14 @@ def make(live, urls, fresh):
             model.merge(part.result())
     model.find_parents()
     schemas = Schemas(model, Pages(model))
-    for kind in all_kinds():
+    for kind in schemas.roots.values():
         path = TYPES / "schemas" / f"{kind}.schema.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(schemas.file(kind), indent=1, ensure_ascii=False) + "\n")
     (TYPES / "cdragon.d.ts").write_text(declaration(schemas))
     for note in dict.fromkeys(schemas.notes):
         print("  note:", note)
-    print(f"{len(urls)} files read, {len(schemas.types)} types in {len(all_kinds())} schemas")
+    print(f"{len(urls)} files read, {len(schemas.types)} types in {len(schemas.roots)} schemas")
 
 
 if __name__ == "__main__":

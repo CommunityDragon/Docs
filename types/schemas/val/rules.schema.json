@@ -1,0 +1,401 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/val/rules.schema.json",
+ "title": "ValorantRules",
+ "description": "Match rules. See https://www.communitydragon.org/docs/games/valorant-numbers#match-rules",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The full version of the game",
+   "type": "string"
+  },
+  "health": {
+   "description": "Health at the start of a round",
+   "type": "integer"
+  },
+  "shields": {
+   "description": "What each shield costs and how much damage it takes",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/ValorantRulesShield"
+   }
+  },
+  "speed": {
+   "description": "Metres per second when `running`, `walking` or `crouching`",
+   "$ref": "#/$defs/ValorantRulesSpeed"
+  },
+  "spike": {
+   "description": "Times, range and damage of the Spike",
+   "$ref": "#/$defs/ValorantRulesSpike"
+  },
+  "rounds": {
+   "description": "Length of a round and of each half",
+   "$ref": "#/$defs/ValorantRulesRounds"
+  },
+  "ultimatePoints": {
+   "description": "Points for a `kill`, a `death`, a `plant` or a `defuse`",
+   "$ref": "#/$defs/ValorantRulesUltimatePoints"
+  },
+  "money": {
+   "description": "Credits at the start and what you earn",
+   "$ref": "#/$defs/ValorantRulesMoney"
+  },
+  "modes": {
+   "description": "What each mode changes",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/ValorantRulesMode"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "health",
+  "shields",
+  "speed",
+  "spike",
+  "rounds",
+  "ultimatePoints",
+  "money",
+  "modes"
+ ],
+ "$defs": {
+  "ValorantRulesShield": {
+   "description": "A shield. See https://www.communitydragon.org/docs/games/valorant-numbers#match-rules",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The same as in the list of shields",
+     "type": "string"
+    },
+    "price": {
+     "description": "Credits to buy it",
+     "type": "integer"
+    },
+    "amount": {
+     "description": "Damage it can absorb when full",
+     "type": "integer"
+    },
+    "takes": {
+     "description": "Percent of each hit that goes to the shield while it lasts",
+     "type": "number"
+    },
+    "store": {
+     "description": "How much the Regen Shield can restore in all",
+     "type": "number"
+    },
+    "refillAfter": {
+     "description": "Seconds without taking damage before it starts refilling",
+     "type": "number"
+    },
+    "refillPerSecond": {
+     "description": "Shield points restored per second",
+     "type": "number"
+    }
+   },
+   "required": [
+    "id",
+    "price",
+    "amount",
+    "takes"
+   ]
+  },
+  "ValorantRulesSpeed": {
+   "description": "Metres per second when `running`, `walking` or `crouching`",
+   "type": "object",
+   "properties": {
+    "running": {
+     "description": "Metres per second when `running`, `walking` or `crouching`",
+     "type": "number"
+    },
+    "walking": {
+     "description": "Metres per second when `running`, `walking` or `crouching`",
+     "type": "number"
+    },
+    "crouching": {
+     "description": "Metres per second when `running`, `walking` or `crouching`",
+     "type": "number"
+    }
+   },
+   "required": [
+    "running",
+    "walking",
+    "crouching"
+   ]
+  },
+  "ValorantRulesSpike": {
+   "description": "Match rules. See https://www.communitydragon.org/docs/games/valorant-numbers#match-rules",
+   "type": "object",
+   "properties": {
+    "plant": {
+     "description": "Seconds to plant or fully defuse",
+     "type": "number"
+    },
+    "defuse": {
+     "description": "Seconds to plant or fully defuse",
+     "type": "number"
+    },
+    "defuseReach": {
+     "description": "How close you must be to defuse, in metres",
+     "type": "number"
+    },
+    "fuse": {
+     "description": "Seconds from planting to the explosion",
+     "type": "number"
+    },
+    "damage": {
+     "description": "Damage anywhere inside the blast",
+     "type": "number"
+    },
+    "radius": {
+     "description": "How far the blast goes in metres and how many seconds it takes to get there",
+     "type": "number"
+    },
+    "spreadsFor": {
+     "description": "How far the blast goes in metres and how many seconds it takes to get there",
+     "type": "number"
+    }
+   },
+   "required": [
+    "plant",
+    "defuse",
+    "defuseReach",
+    "fuse",
+    "damage",
+    "radius",
+    "spreadsFor"
+   ]
+  },
+  "ValorantRulesRounds": {
+   "description": "Match rules. See https://www.communitydragon.org/docs/games/valorant-numbers#match-rules",
+   "type": "object",
+   "properties": {
+    "buyTime": {
+     "description": "Seconds to buy, to play and to wait after a round",
+     "type": "number"
+    },
+    "time": {
+     "description": "Seconds to buy, to play and to wait after a round",
+     "type": "number"
+    },
+    "afterRound": {
+     "description": "Seconds to buy, to play and to wait after a round",
+     "type": "number"
+    },
+    "timeout": {
+     "description": "Seconds in a timeout",
+     "type": "number"
+    },
+    "buyAfterStart": {
+     "description": "Seconds you can still buy after the round starts",
+     "type": "number"
+    },
+    "perHalf": {
+     "description": "Rounds in a half",
+     "type": "number"
+    }
+   },
+   "required": [
+    "buyTime",
+    "time",
+    "afterRound",
+    "buyAfterStart",
+    "perHalf"
+   ]
+  },
+  "ValorantRulesUltimatePoints": {
+   "description": "Points for a `kill`, a `death`, a `plant` or a `defuse`",
+   "type": "object",
+   "properties": {
+    "kill": {
+     "description": "Points for a `kill`, a `death`, a `plant` or a `defuse`",
+     "type": "number"
+    },
+    "death": {
+     "description": "Points for a `kill`, a `death`, a `plant` or a `defuse`",
+     "type": "number"
+    },
+    "plant": {
+     "description": "Points for a `kill`, a `death`, a `plant` or a `defuse`",
+     "type": "number"
+    },
+    "defuse": {
+     "description": "Points for a `kill`, a `death`, a `plant` or a `defuse`",
+     "type": "number"
+    }
+   },
+   "required": [
+    "kill",
+    "death",
+    "plant",
+    "defuse"
+   ]
+  },
+  "ValorantRulesMoney": {
+   "description": "Match rules. See https://www.communitydragon.org/docs/games/valorant-numbers#match-rules",
+   "type": "object",
+   "properties": {
+    "start": {
+     "description": "Credits you start a half or overtime with",
+     "type": "number"
+    },
+    "overtime": {
+     "description": "Credits you start a half or overtime with",
+     "type": "number"
+    },
+    "win": {
+     "description": "Credits for a round won or a kill",
+     "type": "number"
+    },
+    "kill": {
+     "description": "Credits for a round won or a kill",
+     "type": "number"
+    },
+    "plant": {
+     "description": "Credits for planting the Spike",
+     "type": "number"
+    },
+    "loss": {
+     "description": "Credits for the first, second and third loss in a row. Further losses pay the last amount",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "survivedLoss": {
+     "description": "Credits for a round you lose but survive",
+     "type": "number"
+    },
+    "most": {
+     "description": "The most credits you can hold",
+     "type": "number"
+    }
+   },
+   "required": [
+    "start",
+    "overtime",
+    "win",
+    "kill",
+    "loss",
+    "most"
+   ]
+  },
+  "ValorantRulesMode": {
+   "description": "A mode. See https://www.communitydragon.org/docs/games/valorant-numbers#match-rules",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The same as in the list of modes",
+     "type": "string"
+    },
+    "rounds": {
+     "description": "Round times and what wins the match",
+     "$ref": "#/$defs/ValorantRulesModeRounds"
+    },
+    "ultimatePoints": {
+     "description": "Points for a `kill` or a `death`",
+     "$ref": "#/$defs/ValorantRulesModeUltimatePoints"
+    },
+    "money": {
+     "description": "Credits for each round (`byRound`) and the winner's bonus (`byRoundWinner`)",
+     "$ref": "#/$defs/ValorantRulesModeMoney"
+    }
+   },
+   "required": [
+    "id",
+    "rounds"
+   ]
+  },
+  "ValorantRulesModeRounds": {
+   "description": "A mode's `rounds`. See https://www.communitydragon.org/docs/games/valorant-numbers#match-rules",
+   "type": "object",
+   "properties": {
+    "firstBuyTime": {
+     "description": "Seconds to buy in the first round",
+     "type": "number"
+    },
+    "buyTime": {
+     "description": "Seconds to buy, to play and to wait after a round",
+     "type": "number"
+    },
+    "time": {
+     "description": "Seconds to buy, to play and to wait after a round",
+     "type": "number"
+    },
+    "afterRound": {
+     "description": "Seconds to buy, to play and to wait after a round",
+     "type": "number"
+    },
+    "perHalf": {
+     "description": "Rounds in a half",
+     "type": "number"
+    },
+    "roundsToWin": {
+     "description": "Rounds, kills or levels needed to win",
+     "type": "number"
+    },
+    "killsToWin": {
+     "description": "Rounds, kills or levels needed to win",
+     "type": "number"
+    },
+    "levelsToWin": {
+     "description": "Rounds, kills or levels needed to win",
+     "type": "number"
+    },
+    "respawn": {
+     "description": "Seconds until you come back after a death",
+     "type": "number"
+    },
+    "stages": {
+     "description": "Length of each stage in seconds",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "ValorantRulesModeUltimatePoints": {
+   "description": "Points for a `kill` or a `death`",
+   "type": "object",
+   "properties": {
+    "kill": {
+     "description": "Points for a `kill` or a `death`",
+     "type": "number"
+    },
+    "death": {
+     "description": "Points for a `kill` or a `death`",
+     "type": "number"
+    }
+   },
+   "required": [
+    "kill",
+    "death"
+   ]
+  },
+  "ValorantRulesModeMoney": {
+   "description": "Credits for each round (`byRound`) and the winner's bonus (`byRoundWinner`)",
+   "type": "object",
+   "properties": {
+    "byRound": {
+     "description": "Credits for each round (`byRound`) and the winner's bonus (`byRoundWinner`)",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "byRoundWinner": {
+     "description": "Credits for each round (`byRound`) and the winner's bonus (`byRoundWinner`)",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    }
+   },
+   "required": [
+    "byRound",
+    "byRoundWinner"
+   ]
+  }
+ }
+}

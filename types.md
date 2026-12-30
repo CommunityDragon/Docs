@@ -147,6 +147,7 @@ These files have another form:
 | [The list of 2XKO's 3D models](games/2xko-models.md), and of its [stages](games/2xko-models.md#stages) | `2xko/models`, `2xko/maps-3d` | `TwoXkoModels`, `TwoXkoStageModels` |
 | [The list of VALORANT's 3D models](games/valorant-models.md), and of its [maps](games/valorant-models.md#maps) | `val/models`, `val/maps-3d` | `ValorantModels`, `ValorantMapModels` |
 | [What every id of VALORANT is of](games/valorant-match-data.md#an-id-you-do-not-know), `uuids.json` | `val/uuids` | `ValorantUuids` |
+| [VALORANT's match rules](games/valorant-numbers.md#match-rules), `rules.json` | `val/rules` | `ValorantRules` |
 | [The list of Runeterra's 3D models](games/runeterra-models.md) | `lor/models` | `RuneterraModels` |
 | [TFT's sounds](sounds.md#teamfight-tactics) of a champion, an arena and so on, and their `index.json` | `tft/sounds`, `tft/sounds-index` | `TftSounds`, `TftSoundsIndex` |
 | [2XKO's sounds](sounds.md#2xko) of a fighter, and their `index.json` | `2xko/sounds`, `2xko/sounds-index` | `TwoXkoSounds`, `TwoXkoSoundsIndex` |

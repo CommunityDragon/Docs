@@ -214,6 +214,55 @@
       "string",
       "null"
      ]
+    },
+    "price": {
+     "description": "Credits for one charge, 0 for an ability you get for free",
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "charges": {
+     "description": "The most charges you can hold",
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "free": {
+     "description": "Charges you get free at the start of each round",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "cooldown": {
+     "description": "Seconds until a used charge comes back",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "kills": {
+     "description": "Kills needed to get a charge back",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "points": {
+     "description": "Points needed for the ultimate",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "numbers": {
+     "description": "Duration, damage, range and other numbers, each with its unit",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ValorantAgentAbilityNumber"
+     }
     }
    },
    "required": [
@@ -221,6 +270,48 @@
     "name",
     "description",
     "picture"
+   ]
+  },
+  "ValorantAgentAbilityNumber": {
+   "description": "A number. See https://www.communitydragon.org/docs/games/valorant-numbers#ability-numbers",
+   "type": "object",
+   "properties": {
+    "key": {
+     "description": "A stable name such as `duration` or `radius`",
+     "type": "string"
+    },
+    "name": {
+     "description": "A label for display, in Chinese for `zh_cn` and `zh_tw`, otherwise in English",
+     "type": "string"
+    },
+    "value": {
+     "description": "The number in the given unit",
+     "type": "number"
+    },
+    "unit": {
+     "description": "`seconds`, `metres`, `metresPerSecond`, `degrees`, `damage`, `damagePerSecond`, `damagePerMetre`, `health`, `healthPerSecond`, `percent`, `shotsPerSecond` or `count`",
+     "type": "string",
+     "enum": [
+      "seconds",
+      "metres",
+      "metresPerSecond",
+      "degrees",
+      "damage",
+      "damagePerSecond",
+      "damagePerMetre",
+      "health",
+      "healthPerSecond",
+      "percent",
+      "shotsPerSecond",
+      "count"
+     ]
+    }
+   },
+   "required": [
+    "key",
+    "name",
+    "value",
+    "unit"
    ]
   }
  }

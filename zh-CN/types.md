@@ -147,6 +147,7 @@ func main() {
 | [2XKO 3D 模型的列表](games/2xko-models.md)，以及[场景](games/2xko-models.md#场景)的列表 | `2xko/models`、`2xko/maps-3d` | `TwoXkoModels`、`TwoXkoStageModels` |
 | [无畏契约 3D 模型的列表](games/valorant-models.md)，以及[地图](games/valorant-models.md#地图)的列表 | `val/models`、`val/maps-3d` | `ValorantModels`、`ValorantMapModels` |
 | [无畏契约的每个 id 是什么](games/valorant-match-data.md#不知道是什么的-id)，即 `uuids.json` | `val/uuids` | `ValorantUuids` |
+| [无畏契约的对局规则](games/valorant-numbers.md#规则文件)，即 `rules.json` | `val/rules` | `ValorantRules` |
 | [符文大地传说 3D 模型的列表](games/runeterra-models.md) | `lor/models` | `RuneterraModels` |
 | [云顶之弈的声音](sounds.md#云顶之弈)：弈子、棋盘等的列表和 `index.json` | `tft/sounds`、`tft/sounds-index` | `TftSounds`、`TftSoundsIndex` |
 | [2XKO 的声音](sounds.md#2xko)：单个角色的列表和 `index.json` | `2xko/sounds`、`2xko/sounds-index` | `TwoXkoSounds`、`TwoXkoSoundsIndex` |

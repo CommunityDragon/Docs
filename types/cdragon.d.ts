@@ -1428,6 +1428,32 @@ export interface ValorantAgentAbility {
   description: string;
   /** A white drawing. Most passive ones have none */
   picture: string | null;
+  /** Credits for one charge, 0 for an ability you get for free */
+  price?: number | null;
+  /** The most charges you can hold */
+  charges?: number | null;
+  /** Charges you get free at the start of each round */
+  free?: number | null;
+  /** Seconds until a used charge comes back */
+  cooldown?: number | null;
+  /** Kills needed to get a charge back */
+  kills?: number | null;
+  /** Points needed for the ultimate */
+  points?: number | null;
+  /** Duration, damage, range and other numbers, each with its unit */
+  numbers?: ValorantAgentAbilityNumber[];
+}
+
+/** A number. See https://www.communitydragon.org/docs/games/valorant-numbers#ability-numbers */
+export interface ValorantAgentAbilityNumber {
+  /** A stable name such as `duration` or `radius` */
+  key: string;
+  /** A label for display, in Chinese for `zh_cn` and `zh_tw`, otherwise in English */
+  name: string;
+  /** The number in the given unit */
+  value: number;
+  /** `seconds`, `metres`, `metresPerSecond`, `degrees`, `damage`, `damagePerSecond`, `damagePerMetre`, `health`, `healthPerSecond`, `percent`, `shotsPerSecond` or `count` */
+  unit: "seconds" | "metres" | "metresPerSecond" | "degrees" | "damage" | "damagePerSecond" | "damagePerMetre" | "health" | "healthPerSecond" | "percent" | "shotsPerSecond" | "count";
 }
 
 /** Weapons. See https://www.communitydragon.org/docs/games/valorant-agents */
@@ -1456,6 +1482,10 @@ export interface ValorantWeapon {
   picture: string | null;
   /** A small white picture */
   icon: string | null;
+  /** Credits to buy the weapon in a match */
+  price?: number;
+  /** Damage by distance, fire rate, reload time and spread */
+  stats?: ValorantWeaponStats;
 }
 
 /** `id` (`sidearm`, `smg`, `shotgun`, `rifle`, `sniper`, `heavy` or `melee`) and `name` */
@@ -1464,6 +1494,118 @@ export interface ValorantWeaponClass {
   id: "sidearm" | "smg" | "shotgun" | "rifle" | "sniper" | "heavy" | "melee";
   /** Translated */
   name: string;
+}
+
+/** Weapons. See https://www.communitydragon.org/docs/games/valorant-numbers#weapons */
+export interface ValorantWeaponStats {
+  /** Bullets in a full magazine and in reserve */
+  magazine: number | null;
+  /** Bullets in a full magazine and in reserve */
+  reserve: number | null;
+  /** Time until you can fire when switching from another gun, or from the knife or an ability */
+  equip: number;
+  /** Time until you can fire when switching from another gun, or from the knife or an ability */
+  quickEquip: number;
+  /** From an empty magazine until you can fire again */
+  reload: number | null;
+  /** Time to reload the Outlaw with a bullet left */
+  reloadNotEmpty: number | null;
+  /** Time to start reloading the Bucky or Marshal and time for each round you put in */
+  reloadStart: number | null;
+  /** Time to start reloading the Bucky or Marshal and time for each round you put in */
+  reloadShell: number | null;
+  /** How fast you run with it */
+  speed: number;
+  /** Whether holding the button keeps firing */
+  automatic: boolean | null;
+  /** `low`, `medium` or `high` */
+  wallPenetration: "low" | "medium" | "high" | null;
+  /** Left mouse button */
+  primary: ValorantWeaponStatsPrimary;
+  /** Right mouse button, `null` if it does nothing */
+  secondary: ValorantWeaponStatsSecondary | null;
+}
+
+/** Weapons. See https://www.communitydragon.org/docs/games/valorant-numbers#weapons */
+export interface ValorantWeaponStatsPrimary {
+  /** Shots per second */
+  fireRate: number | null;
+  /** The Odin's top fire rate and when it reaches that rate during sustained fire */
+  fireRateMost: number | null;
+  /** The Odin's top fire rate and when it reaches that rate during sustained fire */
+  fireRateMostAfter: number | null;
+  /** Pellets in one shot */
+  pellets: number | null;
+  /** Damage per pellet by distance */
+  damage: ValorantWeaponDamage[];
+  /** Damage of a knife hit from behind */
+  damageFromBehind: number | null;
+  /** Spread in degrees */
+  spread: ValorantWeaponSpread | null;
+}
+
+/** A damage range. See https://www.communitydragon.org/docs/games/valorant-numbers#weapons */
+export interface ValorantWeaponDamage {
+  /** Start of the range in metres */
+  from: number;
+  /** Start of the next range, `null` for the last one */
+  to: number | null;
+  /** Damage to each part of the body */
+  head: number;
+  /** Damage to each part of the body */
+  body: number;
+  /** Damage to each part of the body */
+  legs: number;
+}
+
+/** Weapons. See https://www.communitydragon.org/docs/games/valorant-numbers#weapons */
+export interface ValorantWeaponSpread {
+  /** First shot while standing still */
+  standing: number;
+  /** First shot while crouching without moving */
+  crouching: number | null;
+  /** How much moving adds to the spread */
+  crouchWalking: number | null;
+  /** How much moving adds to the spread */
+  walking: number | null;
+  /** How much moving adds to the spread */
+  running: number | null;
+  /** How much moving adds to the spread */
+  jumping: number | null;
+}
+
+/** Weapons. See https://www.communitydragon.org/docs/games/valorant-numbers#weapons */
+export interface ValorantWeaponStatsSecondary {
+  /** `aim`, `burst` (Classic), `airBurst` (Bucky) or `hit` (knife) */
+  type: "aim" | "burst" | "airBurst" | "hit";
+  /** Magnification at each step of aiming */
+  zoom: number[];
+  /** How fast you move while aiming */
+  speed: number | null;
+  /** Shots per second, including the pauses between bursts */
+  fireRate: number | null;
+  /** Shots in a burst (`shots`), shots per second within it (`fireRate`) and seconds between bursts (`pause`) */
+  burst: ValorantWeaponStatsSecondaryBurst | null;
+  /** How far the Bucky's shell goes before it bursts. Measure its pellet damage from there */
+  burstDistance: number | null;
+  /** Pellets in one shot */
+  pellets: number | null;
+  /** Damage per pellet by distance */
+  damage: ValorantWeaponDamage[];
+  /** Damage of a knife hit from behind */
+  damageFromBehind: number | null;
+  /** Spread in degrees */
+  spread: ValorantWeaponSpread | null;
+}
+
+/** Shots in a burst (`shots`), shots per second within it (`fireRate`) and seconds between bursts (`pause`) */
+export interface ValorantWeaponStatsSecondaryBurst {
+  /** Shots in a burst (`shots`), shots per second within it (`fireRate`) and seconds between bursts (`pause`) */
+  shots: number;
+  /** Shots in a burst (`shots`), shots per second within it (`fireRate`) and seconds between bursts (`pause`) */
+  fireRate: number;
+  /** Shots in a burst (`shots`), shots per second within it (`fireRate`) and seconds between bursts (`pause`) */
+  pause: number;
 }
 
 /** Weapon skins with their levels and colours. See https://www.communitydragon.org/docs/games/valorant-agents */
@@ -4450,6 +4592,174 @@ export interface ValorantUuid {
   name?: string | null;
   /** Only when `id` is `null`: its place in the game */
   asset?: string;
+}
+
+/** Match rules. See https://www.communitydragon.org/docs/games/valorant-numbers#match-rules */
+export interface ValorantRules {
+  /** The full version of the game */
+  version: string;
+  /** Health at the start of a round */
+  health: number;
+  /** What each shield costs and how much damage it takes */
+  shields: ValorantRulesShield[];
+  /** Metres per second when `running`, `walking` or `crouching` */
+  speed: ValorantRulesSpeed;
+  /** Times, range and damage of the Spike */
+  spike: ValorantRulesSpike;
+  /** Length of a round and of each half */
+  rounds: ValorantRulesRounds;
+  /** Points for a `kill`, a `death`, a `plant` or a `defuse` */
+  ultimatePoints: ValorantRulesUltimatePoints;
+  /** Credits at the start and what you earn */
+  money: ValorantRulesMoney;
+  /** What each mode changes */
+  modes: ValorantRulesMode[];
+}
+
+/** A shield. See https://www.communitydragon.org/docs/games/valorant-numbers#match-rules */
+export interface ValorantRulesShield {
+  /** The same as in the list of shields */
+  id: string;
+  /** Credits to buy it */
+  price: number;
+  /** Damage it can absorb when full */
+  amount: number;
+  /** Percent of each hit that goes to the shield while it lasts */
+  takes: number;
+  /** How much the Regen Shield can restore in all */
+  store?: number;
+  /** Seconds without taking damage before it starts refilling */
+  refillAfter?: number;
+  /** Shield points restored per second */
+  refillPerSecond?: number;
+}
+
+/** Metres per second when `running`, `walking` or `crouching` */
+export interface ValorantRulesSpeed {
+  /** Metres per second when `running`, `walking` or `crouching` */
+  running: number;
+  /** Metres per second when `running`, `walking` or `crouching` */
+  walking: number;
+  /** Metres per second when `running`, `walking` or `crouching` */
+  crouching: number;
+}
+
+/** Match rules. See https://www.communitydragon.org/docs/games/valorant-numbers#match-rules */
+export interface ValorantRulesSpike {
+  /** Seconds to plant or fully defuse */
+  plant: number;
+  /** Seconds to plant or fully defuse */
+  defuse: number;
+  /** How close you must be to defuse, in metres */
+  defuseReach: number;
+  /** Seconds from planting to the explosion */
+  fuse: number;
+  /** Damage anywhere inside the blast */
+  damage: number;
+  /** How far the blast goes in metres and how many seconds it takes to get there */
+  radius: number;
+  /** How far the blast goes in metres and how many seconds it takes to get there */
+  spreadsFor: number;
+}
+
+/** Match rules. See https://www.communitydragon.org/docs/games/valorant-numbers#match-rules */
+export interface ValorantRulesRounds {
+  /** Seconds to buy, to play and to wait after a round */
+  buyTime: number;
+  /** Seconds to buy, to play and to wait after a round */
+  time: number;
+  /** Seconds to buy, to play and to wait after a round */
+  afterRound: number;
+  /** Seconds in a timeout */
+  timeout?: number;
+  /** Seconds you can still buy after the round starts */
+  buyAfterStart: number;
+  /** Rounds in a half */
+  perHalf: number;
+}
+
+/** Points for a `kill`, a `death`, a `plant` or a `defuse` */
+export interface ValorantRulesUltimatePoints {
+  /** Points for a `kill`, a `death`, a `plant` or a `defuse` */
+  kill: number;
+  /** Points for a `kill`, a `death`, a `plant` or a `defuse` */
+  death: number;
+  /** Points for a `kill`, a `death`, a `plant` or a `defuse` */
+  plant: number;
+  /** Points for a `kill`, a `death`, a `plant` or a `defuse` */
+  defuse: number;
+}
+
+/** Match rules. See https://www.communitydragon.org/docs/games/valorant-numbers#match-rules */
+export interface ValorantRulesMoney {
+  /** Credits you start a half or overtime with */
+  start: number;
+  /** Credits you start a half or overtime with */
+  overtime: number;
+  /** Credits for a round won or a kill */
+  win: number;
+  /** Credits for a round won or a kill */
+  kill: number;
+  /** Credits for planting the Spike */
+  plant?: number;
+  /** Credits for the first, second and third loss in a row. Further losses pay the last amount */
+  loss: number[];
+  /** Credits for a round you lose but survive */
+  survivedLoss?: number;
+  /** The most credits you can hold */
+  most: number;
+}
+
+/** A mode. See https://www.communitydragon.org/docs/games/valorant-numbers#match-rules */
+export interface ValorantRulesMode {
+  /** The same as in the list of modes */
+  id: string;
+  /** Round times and what wins the match */
+  rounds: ValorantRulesModeRounds;
+  /** Points for a `kill` or a `death` */
+  ultimatePoints?: ValorantRulesModeUltimatePoints;
+  /** Credits for each round (`byRound`) and the winner's bonus (`byRoundWinner`) */
+  money?: ValorantRulesModeMoney;
+}
+
+/** A mode's `rounds`. See https://www.communitydragon.org/docs/games/valorant-numbers#match-rules */
+export interface ValorantRulesModeRounds {
+  /** Seconds to buy in the first round */
+  firstBuyTime?: number;
+  /** Seconds to buy, to play and to wait after a round */
+  buyTime?: number;
+  /** Seconds to buy, to play and to wait after a round */
+  time?: number;
+  /** Seconds to buy, to play and to wait after a round */
+  afterRound?: number;
+  /** Rounds in a half */
+  perHalf?: number;
+  /** Rounds, kills or levels needed to win */
+  roundsToWin?: number;
+  /** Rounds, kills or levels needed to win */
+  killsToWin?: number;
+  /** Rounds, kills or levels needed to win */
+  levelsToWin?: number;
+  /** Seconds until you come back after a death */
+  respawn?: number;
+  /** Length of each stage in seconds */
+  stages?: number[];
+}
+
+/** Points for a `kill` or a `death` */
+export interface ValorantRulesModeUltimatePoints {
+  /** Points for a `kill` or a `death` */
+  kill: number;
+  /** Points for a `kill` or a `death` */
+  death: number;
+}
+
+/** Credits for each round (`byRound`) and the winner's bonus (`byRoundWinner`) */
+export interface ValorantRulesModeMoney {
+  /** Credits for each round (`byRound`) and the winner's bonus (`byRoundWinner`) */
+  byRound: number[];
+  /** Credits for each round (`byRound`) and the winner's bonus (`byRoundWinner`) */
+  byRoundWinner: number[];
 }
 
 export interface TwoXkoStageModels {
