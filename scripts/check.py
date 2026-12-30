@@ -3,7 +3,7 @@
 
     python3 scripts/check.py pages     links between pages, anchors, headers, both languages
     python3 scripts/check.py fields    field tables against the live files
-    python3 scripts/check.py links     every http address, once, at most 10 per second
+    python3 scripts/check.py links     every http address, once, at most 10 per second and site
     python3 scripts/check.py           all three
 
 A field table is checked when this comment stands above it:
@@ -20,6 +20,7 @@ column for the type, only the names are checked.
 The same tables are the comments of the types in types/. After a change in one,
 run scripts/make_types.py.
 """
+import collections
 import gzip
 import json
 import pathlib
@@ -71,13 +72,13 @@ def without_code(text):
 # --- requests ---------------------------------------------------------------
 
 PAUSE = 0.1
-AT_ONCE = 8
-turn = threading.Lock()
+AT_ONCE = 24
+turns = collections.defaultdict(threading.Lock)  # one for each site
 
 
 def request(url, method="GET"):
-    """Status and body. Requests start at least PAUSE seconds apart, also those of several threads."""
-    with turn:
+    """Status and body. Requests to one site start at least PAUSE seconds apart, also those of several threads."""
+    with turns[urllib.parse.urlsplit(url).netloc]:
         time.sleep(PAUSE)
     # Chinese letters in an address go out as a browser sends them.
     url = urllib.parse.quote(url, safe="%/:?#[]@!$&'()*+,;=~")
