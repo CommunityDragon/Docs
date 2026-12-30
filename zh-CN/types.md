@@ -6,7 +6,7 @@ order: 45
 
 # 各种编程语言的类型
 
-有了类型，编辑器就知道我们整理的文件里有哪些字段、各是什么意思、什么时候可能没有。类型有两种形式：
+我们的文件都是普通的 JSON，不需要 SDK。有了类型，编辑器就知道整理好的文件里有哪些字段、各是什么意思、什么时候可能没有。类型有两种形式：
 
 | 文件 | 用途 |
 | --- | --- |
@@ -153,4 +153,6 @@ func main() {
 | [版本里的新文本](league/tooltips.md#版本里的新文本) | `all/text-changes` | `TextChanges` |
 | [`versions.json`](getting-started/patches.md#怎样知道新版本已经准备好) | `all/versions` | `Versions` |
 
-拳头自己的文件（例如 `v1/` 里的）没有类型，因为它们随时可能改变。
+拳头自己的文件（例如 `v1/` 里的）没有类型，因为它们随时可能改变。[bin 文件](binfile.md)里的类型名和字段名，在[已知名称的列表](hashes.md#已知名称的列表)里，文件是 `hashes.bintypes.txt` 和 `hashes.binfields.txt`。
+
+cdn 短链接有一份 [OpenAPI 文件](cdn.md#给程序使用)，工具可以用它生成客户端代码。

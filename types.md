@@ -6,7 +6,7 @@ order: 45
 
 # Types for your language
 
-Your editor can know every field of our finished files: what it is called, what it means and when it can be missing. There are two forms:
+Our files are plain JSON, so you need no SDK. With these types your editor knows every field of the finished ones: what it is called, what it means and when it can be missing. There are two forms:
 
 | File | For |
 | --- | --- |
@@ -153,4 +153,6 @@ These files have another form:
 | [New texts in a patch](league/tooltips.md#new-texts-in-a-patch) | `all/text-changes` | `TextChanges` |
 | [`versions.json`](getting-started/patches.md#know-when-a-new-version-is-ready) | `all/versions` | `Versions` |
 
-There are no types for the files Riot makes, such as those in `v1/`. They change without notice.
+There are no types for the files Riot makes, such as those in `v1/`. They change without notice. The names Riot gives the types and fields of its [bin files](binfile.md) are in the [lists of known names](hashes.md#lists-of-known-names), `hashes.bintypes.txt` and `hashes.binfields.txt`.
+
+For the short links on cdn there is [an OpenAPI file](cdn.md#for-programs), from which a tool can write a client.

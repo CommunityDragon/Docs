@@ -26,7 +26,7 @@ Safari 从 18.4 版本开始才能播放 `.ogg` 文件。要支持更旧的苹�
 | 禁用时的语音 | [`zh_cn/v1/champion-ban-vo/{id}.ogg`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/champion-ban-vo/103.ogg) |
 | 选用时的音效 | [`default/v1/champion-sfx-audios/{id}.ogg`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-sfx-audios/103.ogg) |
 
-要用其他语言，把 `zh_cn` 换成对应的语言代码，英文是 `default`，韩文是 [`ko_kr/v1/champion-choose-vo/103.ogg`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/ko_kr/v1/champion-choose-vo/103.ogg)。除英文外，一共有 18 种语言的语音。同样的声音在 [cdn](cdn.md#选英雄时的声音) 上有短链接。
+要用其他语言，把 `zh_cn` 换成对应的语言代码，英文是 `default`，韩文是 [`ko_kr/v1/champion-choose-vo/103.ogg`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/ko_kr/v1/champion-choose-vo/103.ogg)。除英文外，一共有 18 种语言的语音。同样的声音在 [cdn](cdn.md#选英雄时的声音) 上有短链接，用英雄的名称或 id 就行，语言写在 `lang` 里：[`champion/ahri/champ-select/sounds/ban?lang=zh_cn`](https://cdn.communitydragon.org/latest/champion/ahri/champ-select/sounds/ban?lang=zh_cn)。
 
 ```js
 const base = "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/";

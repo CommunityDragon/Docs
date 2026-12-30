@@ -26,7 +26,7 @@ Safari has played `.ogg` files only since version 18.4. For older Apple devices,
 | Voice line of the ban | [`default/v1/champion-ban-vo/{id}.ogg`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-ban-vo/103.ogg) |
 | Sound effect of the pick | [`default/v1/champion-sfx-audios/{id}.ogg`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-sfx-audios/103.ogg) |
 
-For another language, write it in place of `default`: [`ko_kr/v1/champion-choose-vo/103.ogg`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/ko_kr/v1/champion-choose-vo/103.ogg). There are 18 voice languages next to English. [cdn](cdn.md#sounds-of-the-champion-select) has short links to the same sounds.
+For another language, write it in place of `default`: [`ko_kr/v1/champion-choose-vo/103.ogg`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/ko_kr/v1/champion-choose-vo/103.ogg). There are 18 voice languages next to English. [cdn](cdn.md#sounds-of-the-champion-select) has short links to the same sounds, by the champion's name or id and with the language as `lang`: [`champion/ahri/champ-select/sounds/ban?lang=pt_br`](https://cdn.communitydragon.org/latest/champion/ahri/champ-select/sounds/ban?lang=pt_br).
 
 ```js
 const base = "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/";

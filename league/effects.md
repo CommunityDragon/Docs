@@ -6,7 +6,7 @@ order: 11
 
 # Models and effects
 
-To look at a skin in 3D you need none of this: open its folder on explore, such as [Ahri's](https://explore.communitydragon.org/lol/latest/game/assets/characters/ahri/skins/base/), and press "View in 3D". The viewer plays the animations and every effect in the list. To use one in your own page or program, take [the finished `.glb`](models.md). This page is for tools that read the files themselves.
+To look at a skin in 3D you need none of this: open its folder on explore, such as [Ahri's](https://explore.communitydragon.org/lol/latest/game/assets/characters/ahri/skins/base/), and press "View in 3D". The viewer plays the animations and every effect in the list. To use one in your own page or program, take [the finished `.glb`](models.md): the model, its textures and the idle animation in one file, such as [Ahri's](https://cdn.communitydragon.org/latest/champion/ahri/model). You need no `skin0.bin` for that. This page is for tools that read the files themselves.
 
 | File | What it is | On raw since |
 | --- | --- | --- |

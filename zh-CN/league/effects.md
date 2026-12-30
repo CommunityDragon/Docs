@@ -6,7 +6,7 @@ order: 11
 
 # 模型和特效
 
-只想看皮肤的 3D 模型，不需要读这一页：在 explore 上打开皮肤的文件夹，例如[阿狸的](https://explore.communitydragon.cn/lol/latest/game/assets/characters/ahri/skins/base/)，点“3D 查看”就行，动作和列表里的每个特效都能播放。想用在自己的网页或程序里，请用[做好的 `.glb`](models.md)。这一页写给要自己读取这些文件的程序。
+只想看皮肤的 3D 模型，不需要读这一页：在 explore 上打开皮肤的文件夹，例如[阿狸的](https://explore.communitydragon.cn/lol/latest/game/assets/characters/ahri/skins/base/)，点“3D 查看”就行，动作和列表里的每个特效都能播放。想用在自己的网页或程序里，请用[做好的 `.glb`](models.md)：模型、贴图和站立动画都在一个文件里，例如[阿狸的](https://cdn.communitydragon.org/latest/champion/ahri/model)，不需要自己读取 `skin0.bin`。这一页写给要自己读取这些文件的程序。
 
 | 文件 | 是什么 | raw 上从哪个版本开始有 |
 | --- | --- | --- |
