@@ -6,7 +6,7 @@ order: 1.5
 
 # 带数值的弈子、羁绊、装备和强化符文
 
-[大数据文件](tft.md#数据文件)包含所有赛季，数值要自己填进说明。这里的文件只有一个赛季，体积小，而且说明已经填好数值：
+[大数据文件](tft.md#数据文件)包含大部分赛季，数值要自己填进说明。这里的文件只有一个赛季，体积小，而且说明已经填好数值：
 
 ```text
 变为蜘蛛形态，获得280/330/400 (法术加成)生命值。
@@ -53,7 +53,7 @@ infinityEdge.from;     // ["component_bfsword", "component_sparringgloves"]
 infinityEdge.formerId; // "TFT_Item_InfinityEdge"
 
 augments.filter(({ tier }) => tier === "prismatic"); // 棱彩强化符文
-champions.filter(({ copies }) => copies); // 商店里会出现的弈子
+champions.filter(({ copies }) => copies); // 商店的弈子
 traits.find(({ key }) => key === "arcanist").levels.map(({ units, style }) => `${units} ${style}`);
 // ["2 bronze", "4 silver", "6 gold"]
 ```
@@ -178,7 +178,7 @@ traits.find(({ key }) => key === "arcanist").levels.map(({ units, style }) => `$
 
 ## 商店、等级和回合
 
-`rules.json` 是一局游戏里对所有玩家都相同的数值。商店的一个格子出现某名弈子的概率，等于这个费用的概率，乘以这名弈子剩余的张数，再除以这个费用所有弈子剩余的总张数。explore 上的[商店页面](https://explore.communitydragon.cn/tft/latest/?view=tftset&show=shop)可以查看这些数值，还能算出找到某名弈子的概率。
+`rules.json` 是一局游戏里对所有玩家都相同的数值。商店的一个格子出现某名弈子的概率，等于这个费用的概率，乘以这名弈子剩余的张数，再除以这个费用所有弈子剩余的总张数。有些弈子要先解锁，例如第 19 赛季的纳什男爵：解锁之前商店里不会出现，尽管它们也有 `copies`。explore 上的[商店页面](https://explore.communitydragon.cn/tft/latest/?view=tftset&show=shop)可以查看这些数值，还能算出找到某名弈子的概率。
 
 ```js
 const rules = await (await fetch(`${base}cdragon/rules.json`)).json();
@@ -322,6 +322,26 @@ https://raw.communitydragon.org/12.4/cdragon/tft/champions/zh_cn.json
 - 装备可能有 `attackDamageFlat`：`10` 表示增加 10 点攻击力，而 `attackDamage` 是百分比。第 5 赛季有 `kind` 为 `shadow` 的装备（暗影装备）。
 - 拳头在两个版本之间做的改动，会出现在下一个版本里。
 - 没有第 12 赛季的魔咒、第 15 赛季的强化能力，也没有双人模式和狂暴模式的不同之处。
+
+## 从 Data Dragon 迁移
+
+拳头的 Data Dragon 用 `tft-champion.json`、`tft-item.json`、`tft-trait.json` 和 `tft-augments.json` 提供最新赛季的名称和图片。`id` 完全相同，所以程序能找到同样的内容。不同的只有结构，另外有一个字段名的含义不一样：
+
+| `tft-champion.json` | 这里 |
+| --- | --- |
+| `data`，以 `id` 为键的对象 | `champions`，列表 |
+| `id`、`name` | `id`、`name` |
+| `tier` | `cost`，弈子的费用，1 到 5 |
+| `cost` | `price`，购买一张需要的金币 |
+| `image.icon`、`image.full` | `icon`、`splash`：[图片的路径](#图片)，不是文件名 |
+
+```js
+const byId = Object.fromEntries(champions.map((one) => [one.id, one]));
+byId.DA_BaronNashor19.cost;  // 5，即 Data Dragon 的 `tier`
+byId.DA_BaronNashor19.price; // 7，即那里的 `cost`
+```
+
+羁绊、技能、数值、合成公式、商店以及简体中文，只有这里才有。Data Dragon 里的小小英雄和棋盘，在我们的[英雄联盟里的其他云顶之弈文件](tft.md#英雄联盟里的其他云顶之弈文件)里。
 
 ## 已经在读取 raw 的程序
 

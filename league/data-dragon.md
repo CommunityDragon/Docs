@@ -64,7 +64,8 @@ Lower case, and American English is called `default` in the client data. [Langua
 | `summoner.json` | [`v1/summoner-spells.json`](summoner-spells.md) |
 | `profileicon.json` | [`v1/summoner-icons.json`](cosmetics.md#summoner-icons) |
 | `map.json` | [`v1/maps.json`](queues-and-maps.md) |
-| `tft-*.json` | [`cdragon/tft/{language}.json`](../games/tft.md) |
+| `tft-*.json` | [`cdragon/champions/{language}.json`](../games/tft-numbers.md#coming-from-data-dragon) of Teamfight Tactics, and `traits`, `items` and `augments` beside it |
+| Cards of Legends of Runeterra | [`cdragon/cards/{language}.json`](../games/runeterra-cards.md#riots-own-files) |
 
 ## Fields
 

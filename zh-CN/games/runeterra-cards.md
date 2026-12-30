@@ -141,6 +141,8 @@ new URL(card.picture, base).href;      // 卡图
 | --- | --- | --- |
 | `id`, `name` | string | |
 | `abbreviation` | string | 缩写，例如 `PZ` |
+| `deckNumber` | number, null | 阵营在[卡组代码](https://github.com/RiotGames/LoRDeckCodes)里的数字，例如 `PZ` 是 4。没有可组牌卡牌的阵营为 `null` |
+| `deckVersion` | number, null | 从哪个版本的卡组代码开始支持这个阵营 |
 | `color` | string, null | 颜色，例如 `#e57021` |
 | `isListed` | boolean | |
 | `icon` | string, null | 彩色图标 |
@@ -342,3 +344,19 @@ new URL(card.picture, base).href;      // 卡图
 ## 拳头自己的文件
 
 拳头的 Data Dragon 提供卡牌（例如[英文的第一个系列](https://dd.b.pvp.net/latest/set1/en_us/data/set1-en_us.json)）、[圣物](https://dd.b.pvp.net/latest/adventure/en_us/data/relics-en_us.json)、能力和道具。代码和这里的相同，另外还有整张卡牌的图片和画师的名字。英雄的星级和等级、符文、冒险、遭遇，以及简体中文，只有这里才有。
+
+已经在读取拳头卡牌的程序，可以用下面的字段名找到同样的内容。这里所有系列都在一个文件里，不用每个系列各读一个：
+
+| Data Dragon | `cards` |
+| --- | --- |
+| `cardCode` | `id` |
+| `regionRefs`、`keywordRefs`、`associatedCardRefs` | `regions`、`keywords`、`associatedCards` |
+| `type`、`rarityRef`、`spellSpeedRef`，例如 `Unit` | `type`、`rarity`、`speed`，例如 `unit`。没有时为 `null` |
+| `collectible` | `isCollectible` |
+| `supertype`：`Champion` | `isChampion` |
+| `flavorText` | `flavor` |
+| `levelupDescription` | `levelUp.description` |
+| `assets[].fullAbsolutePath` | `picture` |
+| `assets[].gameAbsolutePath`、`artistName` | 只有 Data Dragon 才有 |
+
+卡牌所属的系列请看 `set`，不要从代码推断：`Set6` 和 `Set6cde` 的卡牌都以 `06` 开头。拳头的列表把专注法术也写成 `Burst`，这里写作 `focus`。

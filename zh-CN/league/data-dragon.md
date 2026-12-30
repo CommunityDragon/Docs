@@ -64,7 +64,8 @@ Data Dragon 的版本号有三个数字，这里是两个：`16.24.1` 对应文�
 | `summoner.json` | [`v1/summoner-spells.json`](summoner-spells.md) |
 | `profileicon.json` | [`v1/summoner-icons.json`](cosmetics.md#召唤师图标) |
 | `map.json` | [`v1/maps.json`](queues-and-maps.md) |
-| `tft-*.json` | [`cdragon/tft/{language}.json`](../games/tft.md) |
+| `tft-*.json` | 云顶之弈的 [`cdragon/champions/{language}.json`](../games/tft-numbers.md#从-data-dragon-迁移)，旁边还有 `traits`、`items` 和 `augments` |
+| 符文大地传说的卡牌 | [`cdragon/cards/{language}.json`](../games/runeterra-cards.md#拳头自己的文件) |
 
 ## 字段
 

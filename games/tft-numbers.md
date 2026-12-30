@@ -6,7 +6,7 @@ order: 1.5
 
 # TFT champions, traits, items and augments with their numbers
 
-The big [TFT data file](tft.md#the-data-file) has every set and leaves filling the numbers into the texts to you. These files have one set, are small, and everything in them is finished:
+The big [TFT data file](tft.md#the-data-file) has most sets and leaves filling the numbers into the texts to you. These files have one set, are small, and everything in them is finished:
 
 ```text
 Transform into Spider Form, gaining 280/330/400 (AP) Health.
@@ -53,7 +53,7 @@ infinityEdge.from;     // ["component_bfsword", "component_sparringgloves"]
 infinityEdge.formerId; // "TFT_Item_InfinityEdge"
 
 augments.filter(({ tier }) => tier === "prismatic");
-champions.filter(({ copies }) => copies); // the champions the shop offers
+champions.filter(({ copies }) => copies); // the champions of the shop
 traits.find(({ key }) => key === "arcanist").levels.map(({ units, style }) => `${units} ${style}`);
 // ["2 bronze", "4 silver", "6 gold"]
 ```
@@ -178,7 +178,7 @@ Each file is an object with the number of the `set` and the list. These fields m
 
 ## The shop, levels and rounds
 
-`rules.json` has the numbers of a match that are the same for everybody. The chance to see one certain champion in a slot of the shop is the chance of its cost, times the copies of it that are left, divided by all copies of that cost that are left. The [shop page](https://explore.communitydragon.org/tft/latest/?view=tftset&show=shop) on explore shows these numbers and works out how likely you are to find a champion.
+`rules.json` has the numbers of a match that are the same for everybody. The chance to see one certain champion in a slot of the shop is the chance of its cost, times the copies of it that are left, divided by all copies of that cost that are left. Some champions have to be unlocked first, such as Baron Nashor in set 19: until then the shop does not offer them, although they have `copies`. The [shop page](https://explore.communitydragon.org/tft/latest/?view=tftset&show=shop) on explore shows these numbers and works out how likely you are to find a champion.
 
 ```js
 const rules = await (await fetch(`${base}cdragon/rules.json`)).json();
@@ -322,6 +322,26 @@ Riot's files of that time say less, so some things are different:
 - An item can have `attackDamageFlat`: `10` is 10 more attack damage, where `attackDamage` is a share. Set 5 has items of the `kind` `shadow`.
 - A change Riot made between two patches is in the next patch.
 - The charms of set 12, the power-ups of set 15, and what is different in Double Up and Hyper Roll are left out.
+
+## Coming from Data Dragon
+
+Riot's Data Dragon has names and pictures of the newest set in `tft-champion.json`, `tft-item.json`, `tft-trait.json` and `tft-augments.json`. The ids are the same, so a program finds everything again. Only the shape differs, and one name means something else:
+
+| In `tft-champion.json` | Here |
+| --- | --- |
+| `data`, an object with the ids as keys | `champions`, a list |
+| `id`, `name` | `id`, `name` |
+| `tier` | `cost`, from 1 to 5 |
+| `cost` | `price`, the gold it takes to buy one |
+| `image.icon`, `image.full` | `icon`, `splash`: the [path of a picture](#pictures), not a file name |
+
+```js
+const byId = Object.fromEntries(champions.map((one) => [one.id, one]));
+byId.DA_BaronNashor19.cost;  // 5, which is `tier` on Data Dragon
+byId.DA_BaronNashor19.price; // 7, which is `cost` there
+```
+
+Traits, abilities, numbers, recipes, the shop and Simplified Chinese are only here. Data Dragon also has Little Legends and arenas; ours are in [more TFT files from League](tft.md#more-tft-files-from-league).
 
 ## Programs that read raw
 

@@ -141,6 +141,8 @@ The list also has cards that never came out. Filter by `isCollectible` for the o
 | --- | --- | --- |
 | `id`, `name` | string | |
 | `abbreviation` | string | `PZ` |
+| `deckNumber` | number, null | The number of the region in a [deck code](https://github.com/RiotGames/LoRDeckCodes): 4 for `PZ`. Regions that have no cards in decks have none |
+| `deckVersion` | number, null | The first version of deck codes that has the region |
 | `color` | string, null | `#e57021` |
 | `isListed` | boolean | |
 | `icon` | string, null | In colour |
@@ -342,3 +344,19 @@ The pictures are the art without the frame, name and numbers of the card.
 ## Riot's own files
 
 Riot has cards on its Data Dragon, for example [set 1 in English](https://dd.b.pvp.net/latest/set1/en_us/data/set1-en_us.json), and [relics](https://dd.b.pvp.net/latest/adventure/en_us/data/relics-en_us.json), powers and items. They have the same codes, also pictures of whole cards, and the names of the artists. Champions with their stars and levels, runes, adventures and encounters are only here, and so is Simplified Chinese.
+
+A program that reads Riot's cards finds the same things under these names. It needs one file for all sets instead of one for each:
+
+| On Data Dragon | In `cards` |
+| --- | --- |
+| `cardCode` | `id` |
+| `regionRefs`, `keywordRefs`, `associatedCardRefs` | `regions`, `keywords`, `associatedCards` |
+| `type`, `rarityRef`, `spellSpeedRef`, such as `Unit` | `type`, `rarity`, `speed`, such as `unit`. None is `null` |
+| `collectible` | `isCollectible` |
+| `supertype`: `Champion` | `isChampion` |
+| `flavorText` | `flavor` |
+| `levelupDescription` | `levelUp.description` |
+| `assets[].fullAbsolutePath` | `picture` |
+| `assets[].gameAbsolutePath`, `artistName` | Only on Data Dragon |
+
+Take the set of a card from `set`, not from its code: the cards of `Set6` and `Set6cde` both start with `06`. Spells that Riot's list calls `Burst` are `focus` here if they are focus spells.
