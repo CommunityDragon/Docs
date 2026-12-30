@@ -1,0 +1,287 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/val/history-changes.schema.json",
+ "title": "ValorantChanges",
+ "description": "Every patch that changed a weapon, an agent or a rule, with all its changes. See https://www.communitydragon.org/docs/games/valorant-numbers",
+ "type": "object",
+ "properties": {
+  "first": {
+   "description": "The oldest version covered",
+   "type": "string"
+  },
+  "notKnown": {
+   "description": "Versions that could not be read, including `11.00.00.3635925`",
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "versions": {
+   "description": "One entry for each version that changed something, newest first",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/ValorantChangesVersion"
+   }
+  }
+ },
+ "required": [
+  "first",
+  "notKnown",
+  "versions"
+ ],
+ "$defs": {
+  "ValorantChangesVersion": {
+   "description": "A patch. See https://www.communitydragon.org/docs/games/valorant-numbers#history",
+   "type": "object",
+   "properties": {
+    "version": {
+     "description": "The first version with these numbers. They stay until the next entry above",
+     "type": "string"
+    },
+    "between": {
+     "description": "The versions on either side of a gap if the exact patch is unknown",
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "type": "string"
+     }
+    },
+    "agents": {
+     "description": "Each entry has `id`, `name`, `what` (`changed`, `new` or `gone`) and `changes`",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ValorantChangedThing"
+     }
+    },
+    "weapons": {
+     "description": "Each entry has `id`, `name`, `what` (`changed`, `new` or `gone`) and `changes`",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ValorantChangedThing"
+     }
+    },
+    "rules": {
+     "description": "Changes to the rules. Where a mode or shield is involved, `of` tells you which one",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ValorantRuleChange"
+     }
+    }
+   },
+   "required": [
+    "version",
+    "between",
+    "agents",
+    "weapons",
+    "rules"
+   ]
+  },
+  "ValorantChangedThing": {
+   "description": "Each entry has `id`, `name`, `what` (`changed`, `new` or `gone`) and `changes`",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "Each entry has `id`, `name`, `what` (`changed`, `new` or `gone`) and `changes`",
+     "type": "string"
+    },
+    "name": {
+     "description": "Each entry has `id`, `name`, `what` (`changed`, `new` or `gone`) and `changes`",
+     "type": "string"
+    },
+    "what": {
+     "description": "`changed`, `new` or `gone`",
+     "type": "string",
+     "enum": [
+      "changed",
+      "new",
+      "gone"
+     ]
+    },
+    "changes": {
+     "description": "Each entry has `id`, `name`, `what` (`changed`, `new` or `gone`) and `changes`",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ValorantNumberChange"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "what",
+    "changes"
+   ]
+  },
+  "ValorantNumberChange": {
+   "description": "What changed from the previous version",
+   "type": "object",
+   "properties": {
+    "mode": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "key": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "unit": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "from": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "string"
+      },
+      {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/ValorantWeaponDamage"
+       }
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "to": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "string"
+      },
+      {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/ValorantWeaponDamage"
+       }
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "ability": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "key",
+    "name",
+    "unit",
+    "from",
+    "to"
+   ]
+  },
+  "ValorantWeaponDamage": {
+   "description": "A damage range. See https://www.communitydragon.org/docs/games/valorant-numbers#weapons",
+   "type": "object",
+   "properties": {
+    "from": {
+     "description": "Start of the range in metres",
+     "type": "number"
+    },
+    "to": {
+     "description": "Start of the next range, `null` for the last one",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "head": {
+     "description": "Damage to each part of the body",
+     "type": "number"
+    },
+    "body": {
+     "description": "Damage to each part of the body",
+     "type": "number"
+    },
+    "legs": {
+     "description": "Damage to each part of the body",
+     "type": "number"
+    }
+   },
+   "required": [
+    "from",
+    "to",
+    "head",
+    "body",
+    "legs"
+   ]
+  },
+  "ValorantRuleChange": {
+   "description": "Changes to the rules. Where a mode or shield is involved, `of` tells you which one",
+   "type": "object",
+   "properties": {
+    "of": {
+     "description": "Changes to the rules. Where a mode or shield is involved, `of` tells you which one",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "key": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "unit": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "from": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "to": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "string"
+      }
+     ]
+    }
+   },
+   "required": [
+    "of",
+    "key",
+    "name",
+    "unit",
+    "from",
+    "to"
+   ]
+  }
+ }
+}

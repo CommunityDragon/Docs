@@ -1,0 +1,574 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/val/history-weapon.schema.json",
+ "title": "ValorantWeaponHistory",
+ "description": "A weapon or agent history. See https://www.communitydragon.org/docs/games/valorant-numbers#history",
+ "type": "object",
+ "properties": {
+  "first": {
+   "description": "The oldest version covered",
+   "type": "string"
+  },
+  "notKnown": {
+   "description": "Versions that could not be read, including `11.00.00.3635925`",
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "versions": {
+   "description": "One entry for each version that changed something, newest first",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/ValorantWeaponHistoryVersion"
+   }
+  }
+ },
+ "required": [
+  "first",
+  "notKnown",
+  "versions"
+ ],
+ "$defs": {
+  "ValorantWeaponHistoryVersion": {
+   "description": "A version. See https://www.communitydragon.org/docs/games/valorant-numbers#history",
+   "type": "object",
+   "properties": {
+    "version": {
+     "description": "The first version with these numbers. They stay until the next entry above",
+     "type": "string"
+    },
+    "between": {
+     "description": "The versions on either side of a gap if the exact patch is unknown",
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "type": "string"
+     }
+    },
+    "data": {
+     "description": "The weapon or agent's numbers then, `null` if it was absent",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ValorantWeaponHistoryData"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "changes": {
+     "description": "What changed from the previous version",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ValorantNumberChange"
+     }
+    }
+   },
+   "required": [
+    "version",
+    "between",
+    "data",
+    "changes"
+   ]
+  },
+  "ValorantWeaponHistoryData": {
+   "description": "The weapon or agent's numbers then, `null` if it was absent",
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "A match has the `uuid` in capitals",
+     "type": "string"
+    },
+    "price": {
+     "description": "Credits to buy the weapon in a match",
+     "type": "integer"
+    },
+    "stats": {
+     "description": "Damage by distance, fire rate, reload time and spread",
+     "$ref": "#/$defs/ValorantWeaponStats"
+    }
+   },
+   "required": [
+    "name",
+    "price",
+    "stats"
+   ]
+  },
+  "ValorantWeaponStats": {
+   "description": "Weapons. See https://www.communitydragon.org/docs/games/valorant-numbers#weapons",
+   "type": "object",
+   "properties": {
+    "magazine": {
+     "description": "Bullets in a full magazine and in reserve",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "reserve": {
+     "description": "Bullets in a full magazine and in reserve",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "equip": {
+     "description": "Time until you can fire when switching from another gun, or from the knife or an ability",
+     "type": "number"
+    },
+    "quickEquip": {
+     "description": "Time until you can fire when switching from another gun, or from the knife or an ability",
+     "type": "number"
+    },
+    "reload": {
+     "description": "From an empty magazine until you can fire again",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "reloadNotEmpty": {
+     "description": "Time to reload the Outlaw with a bullet left",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "reloadStart": {
+     "description": "Time to start reloading the Bucky or Marshal and time for each round you put in",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "reloadShell": {
+     "description": "Time to start reloading the Bucky or Marshal and time for each round you put in",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "speed": {
+     "description": "How fast you run with it",
+     "type": "number"
+    },
+    "automatic": {
+     "description": "Whether holding the button keeps firing",
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "wallPenetration": {
+     "description": "`low`, `medium` or `high`",
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "low",
+      "medium",
+      "high",
+      null
+     ]
+    },
+    "primary": {
+     "description": "Left mouse button",
+     "$ref": "#/$defs/ValorantWeaponStatsPrimary"
+    },
+    "secondary": {
+     "description": "Right mouse button, `null` if it does nothing",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ValorantWeaponStatsSecondary"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "magazine",
+    "reserve",
+    "equip",
+    "quickEquip",
+    "reload",
+    "reloadNotEmpty",
+    "reloadStart",
+    "reloadShell",
+    "speed",
+    "automatic",
+    "wallPenetration",
+    "primary",
+    "secondary"
+   ]
+  },
+  "ValorantWeaponStatsPrimary": {
+   "description": "Weapons. See https://www.communitydragon.org/docs/games/valorant-numbers#weapons",
+   "type": "object",
+   "properties": {
+    "fireRate": {
+     "description": "Shots per second",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "fireRateMost": {
+     "description": "The Odin's top fire rate and when it reaches that rate during sustained fire",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "fireRateMostAfter": {
+     "description": "The Odin's top fire rate and when it reaches that rate during sustained fire",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "pellets": {
+     "description": "Pellets in one shot",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "damage": {
+     "description": "Damage per pellet by distance",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ValorantWeaponDamage"
+     }
+    },
+    "damageFromBehind": {
+     "description": "Damage of a knife hit from behind",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "spread": {
+     "description": "Spread in degrees",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ValorantWeaponSpread"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "fireRate",
+    "fireRateMost",
+    "fireRateMostAfter",
+    "pellets",
+    "damage",
+    "damageFromBehind",
+    "spread"
+   ]
+  },
+  "ValorantWeaponDamage": {
+   "description": "A damage range. See https://www.communitydragon.org/docs/games/valorant-numbers#weapons",
+   "type": "object",
+   "properties": {
+    "from": {
+     "description": "Start of the range in metres",
+     "type": "number"
+    },
+    "to": {
+     "description": "Start of the next range, `null` for the last one",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "head": {
+     "description": "Damage to each part of the body",
+     "type": "number"
+    },
+    "body": {
+     "description": "Damage to each part of the body",
+     "type": "number"
+    },
+    "legs": {
+     "description": "Damage to each part of the body",
+     "type": "number"
+    }
+   },
+   "required": [
+    "from",
+    "to",
+    "head",
+    "body",
+    "legs"
+   ]
+  },
+  "ValorantWeaponSpread": {
+   "description": "Weapons. See https://www.communitydragon.org/docs/games/valorant-numbers#weapons",
+   "type": "object",
+   "properties": {
+    "standing": {
+     "description": "First shot while standing still",
+     "type": "number"
+    },
+    "crouching": {
+     "description": "First shot while crouching without moving",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "crouchWalking": {
+     "description": "How much moving adds to the spread",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "walking": {
+     "description": "How much moving adds to the spread",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "running": {
+     "description": "How much moving adds to the spread",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "jumping": {
+     "description": "How much moving adds to the spread",
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "standing",
+    "crouching",
+    "crouchWalking",
+    "walking",
+    "running",
+    "jumping"
+   ]
+  },
+  "ValorantWeaponStatsSecondary": {
+   "description": "Weapons. See https://www.communitydragon.org/docs/games/valorant-numbers#weapons",
+   "type": "object",
+   "properties": {
+    "type": {
+     "description": "`aim`, `burst` (Classic), `airBurst` (Bucky) or `hit` (knife)",
+     "type": "string",
+     "enum": [
+      "aim",
+      "burst",
+      "airBurst",
+      "hit"
+     ]
+    },
+    "zoom": {
+     "description": "Magnification at each step of aiming",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "speed": {
+     "description": "How fast you move while aiming",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "fireRate": {
+     "description": "Shots per second, including the pauses between bursts",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "burst": {
+     "description": "Shots in a burst (`shots`), shots per second within it (`fireRate`) and seconds between bursts (`pause`)",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ValorantWeaponStatsSecondaryBurst"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "burstDistance": {
+     "description": "How far the Bucky's shell goes before it bursts. Measure its pellet damage from there",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "pellets": {
+     "description": "Pellets in one shot",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "damage": {
+     "description": "Damage per pellet by distance",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ValorantWeaponDamage"
+     }
+    },
+    "damageFromBehind": {
+     "description": "Damage of a knife hit from behind",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "spread": {
+     "description": "Spread in degrees",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ValorantWeaponSpread"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "type",
+    "zoom",
+    "speed",
+    "fireRate",
+    "burst",
+    "burstDistance",
+    "pellets",
+    "damage",
+    "damageFromBehind",
+    "spread"
+   ]
+  },
+  "ValorantWeaponStatsSecondaryBurst": {
+   "description": "Shots in a burst (`shots`), shots per second within it (`fireRate`) and seconds between bursts (`pause`)",
+   "type": "object",
+   "properties": {
+    "shots": {
+     "description": "Shots in a burst (`shots`), shots per second within it (`fireRate`) and seconds between bursts (`pause`)",
+     "type": "number"
+    },
+    "fireRate": {
+     "description": "Shots in a burst (`shots`), shots per second within it (`fireRate`) and seconds between bursts (`pause`)",
+     "type": "number"
+    },
+    "pause": {
+     "description": "Shots in a burst (`shots`), shots per second within it (`fireRate`) and seconds between bursts (`pause`)",
+     "type": "number"
+    }
+   },
+   "required": [
+    "shots",
+    "fireRate",
+    "pause"
+   ]
+  },
+  "ValorantNumberChange": {
+   "description": "What changed from the previous version",
+   "type": "object",
+   "properties": {
+    "mode": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "key": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "unit": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "from": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "string"
+      },
+      {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/ValorantWeaponDamage"
+       }
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "to": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "string"
+      },
+      {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/ValorantWeaponDamage"
+       }
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "ability": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "key",
+    "name",
+    "unit",
+    "from",
+    "to"
+   ]
+  }
+ }
+}

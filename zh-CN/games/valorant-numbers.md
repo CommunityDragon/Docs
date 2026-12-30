@@ -6,6 +6,8 @@ order: 2.4
 
 # 无畏契约武器和技能数值
 
+不写程序也能查：explore 上的[武器数值表](https://explore.communitydragon.cn/val/latest/?view=agents&show=numbers)列出全部武器，最多可以并排比较三把，还能看到每把枪几发击杀。[平衡性改动](https://explore.communitydragon.cn/val/latest/?view=agents&show=patches)和[对局规则](https://explore.communitydragon.cn/val/latest/?view=agents&show=rules)也各有一页。这些页面用的就是下面的文件。
+
 ## 不同距离的伤害
 
 生命值和重型护甲都是满的，能扛住幻影几枪？都打中身体的话，**近距离能扛 3 枪，远距离能扛 4 枪**。从 20 米开始，伤害会降低。
@@ -87,13 +89,13 @@ console.log(smoke.cooldown);               // 40
 
 把地址里的 `latest` 换成完整版本号，就能查当时的数值。在 [13.10](https://static.communitydragon.org/val/13.10.00.5893614/cdragon/weapons/zh_cn.json)，悍狼的射速是每秒 6.5 发。到了 [13.11](https://static.communitydragon.org/val/13.11.00.6022148/cdragon/weapons/zh_cn.json)，射速提高到每秒 7 发，穿透力也从中（`medium`）升到高（`high`）。
 
-最早可以查到 `1.07`。旧版本的数值正按从新到旧的顺序补齐。全部补齐后，历史文件会放在 `latest` 里，其他版本没有。
+最早可以查到 `1.07`，每个版本都有自己的数值。想知道某个版本改了什么，就用历史文件。历史文件只放在 `latest` 里，涵盖全部版本。
 
 | `val/latest/` 里的文件 | 内容 |
 | --- | --- |
-| `cdragon/history/weapons/{语言}/{id}.json` | 一件武器，例如狂徒（`ak`） |
-| `cdragon/history/agents/{语言}/{id}.json` | 一名英雄，例如捷风（`wushu`） |
-| `cdragon/history/changes/{语言}.json` | 每个改动了武器、英雄或对局规则的版本，以及具体改动 |
+| `cdragon/history/weapons/{语言}/{id}.json` | 一件武器，例如[狂徒](https://static.communitydragon.org/val/latest/cdragon/history/weapons/zh_cn/ak.json)（`ak`） |
+| `cdragon/history/agents/{语言}/{id}.json` | 一名英雄，例如[捷风](https://static.communitydragon.org/val/latest/cdragon/history/agents/zh_cn/wushu.json)（`wushu`） |
+| `cdragon/history/changes/{语言}.json` | [每个改动了武器、英雄或对局规则的版本](https://static.communitydragon.org/val/latest/cdragon/history/changes/zh_cn.json)，以及具体改动 |
 
 用[武器或英雄列表](valorant-agents.md)里的 `id`，[语言](valorant-agents.md#语言)的写法也一样。名称用的是现在的名称。查一件武器或一名英雄时，先看目标版本是否在 `notKnown` 里，列在这里的版本缺少数据。再从上往下读 `versions`，找到第一条不晚于目标版本的记录，`data` 就是当时的数值。
 
@@ -257,11 +259,15 @@ console.log(smoke.cooldown);               // 40
 
 ### 历史记录
 
+<!-- check https://static.communitydragon.org/val/latest/cdragon/history/weapons/en_us/ak.json . -->
+
 | 武器或英雄历史的字段 | 类型 | 含义 |
 | --- | --- | --- |
 | `first` | string | 有记录的最早版本 |
 | `notKnown` | string[] | 没有可用数据的版本，包括 `11.00.00.3635925` |
 | `versions` | object[] | 每个有改动的版本一项，最新的在前 |
+
+<!-- check https://static.communitydragon.org/val/latest/cdragon/history/weapons/en_us/ak.json versions[] -->
 
 | 每个版本的字段 | 类型 | 含义 |
 | --- | --- | --- |
@@ -271,6 +277,8 @@ console.log(smoke.cooldown);               // 40
 | `changes` | object[] | 和上个版本相比有哪些改动 |
 
 在 `history/changes/{语言}.json` 里，每个版本也有 `version` 和 `between`。
+
+<!-- check https://static.communitydragon.org/val/latest/cdragon/history/changes/en_us.json versions[] -->
 
 | 版本改动的字段 | 含义 |
 | --- | --- |

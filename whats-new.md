@@ -36,6 +36,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 **VALORANT**
 
 - [Weapon damage by distance](games/valorant-numbers.md), prices, ability charges and cooldowns, and [the rules of a round](games/valorant-numbers.md#rules). See how many hits you can survive with a shield and [what changed in each patch](games/valorant-numbers.md#what-changed-in-a-patch).
+- [All weapons in one table](https://explore.communitydragon.org/val/latest/?view=agents&show=numbers) on explore, with the shots each needs to kill. [Every balance change since 1.07](https://explore.communitydragon.org/val/latest/?view=agents&show=patches) and [the rules of each mode](https://explore.communitydragon.org/val/latest/?view=agents&show=rules) are there too.
 - [Every id of a match](games/valorant-match-data.md) with its name in 18 languages: agents, weapons, maps, modes, ranks, acts, cards and titles. When you do not know what an id is of, [`uuids.json`](games/valorant-match-data.md#an-id-you-do-not-know) says it, and so does the link [`uuid/…`](cdn.md#valorant) on cdn.
 - [Kills on the minimap](games/valorant-match-data.md#kills-on-the-minimap) of the 13 maps with sites, and [the callout](games/valorant-match-data.md#callouts) a kill was at.
 - [Seasons and acts](games/valorant-seasons.md) with their dates, passes with every reward, bundles of the store, events and missions.

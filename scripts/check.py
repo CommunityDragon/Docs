@@ -214,6 +214,8 @@ def check_table(page, file, place, rows, load):
                 seen.discard("array")  # an empty list next to filled ones
             if declared - seen == {"null"}:
                 print(f"  note: {page.relative_to(ROOT)}: {name}: `{field}` is never null today")
+            elif seen == {"null"} and "null" in declared:
+                print(f"  note: {page.relative_to(ROOT)}: {name}: `{field}` is nothing but null today")
             elif seen != declared:
                 problem(page, f"{name}: `{field}` is {sorted(seen)}, the page says {cells[1]}")
     missing = {field for entry in entries for field in entry} - documented

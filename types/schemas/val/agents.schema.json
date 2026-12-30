@@ -111,6 +111,10 @@
       "controller"
      ]
     },
+    "uuid": {
+     "description": "The id in the Riot API and on valorant-api.com, in small letters. Ranks have none",
+     "type": "string"
+    },
     "name": {
      "description": "Translated",
      "type": "string"
@@ -125,10 +129,6 @@
       "string",
       "null"
      ]
-    },
-    "uuid": {
-     "description": "The id in the Riot API and on valorant-api.com, in small letters. Ranks have none",
-     "type": "string"
     }
    },
    "required": [
@@ -195,10 +195,7 @@
     },
     "uuid": {
      "description": "The id in the Riot API and on valorant-api.com, in small letters. Ranks have none",
-     "type": [
-      "string",
-      "null"
-     ]
+     "type": "string"
     },
     "name": {
      "description": "Translated",

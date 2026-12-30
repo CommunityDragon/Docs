@@ -209,6 +209,15 @@ for _parent in ("StarPower", "ConstellationNode", "ChampionLevel", "Rune", "Enco
 for _button in ("Primary", "Secondary"):
     NAMES[f"ValorantWeaponStats{_button}.damage"] = "ValorantWeaponDamage"
     NAMES[f"ValorantWeaponStats{_button}.spread"] = "ValorantWeaponSpread"
+NAMES["ValorantWeaponHistoryData.stats"] = "ValorantWeaponStats"
+NAMES["ValorantAgentHistoryDataAbility.numbers"] = "ValorantAgentAbilityNumber"
+NAMES["ValorantChangesVersion.rules"] = "ValorantRuleChange"
+for _parent in ("WeaponHistoryVersion", "AgentHistoryVersion", "ChangedThing"):
+    NAMES[f"Valorant{_parent}.changes"] = "ValorantNumberChange"
+for _side in ("from", "to"):
+    NAMES[f"ValorantNumberChange.{_side}"] = "ValorantWeaponDamage"
+for _kind in ("agents", "weapons"):
+    NAMES[f"ValorantChangesVersion.{_kind}"] = "ValorantChangedThing"
 for _game in KINDS:
     NAMES[f"VersionsGames.{_game}"] = "GameVersions"
     for _kind in KINDS[_game].split():
@@ -239,6 +248,9 @@ LIKE = {
     "TftSound": "TftVoiceLine", "TftSounds": "TftSoundsIndexList",
     "TftDataSetByNumber": "TftDataSet",
     "ValorantSounds": "ValorantSoundsIndexList",
+    "ValorantAgentHistory": "ValorantWeaponHistory", "ValorantChanges": "ValorantWeaponHistory",
+    "ValorantAgentHistoryVersion": "ValorantWeaponHistoryVersion", "ValorantChangesVersion": "ValorantWeaponHistoryVersion",
+    "ValorantAgentHistoryDataAbility": "ValorantAgentAbility", "ValorantWeaponHistoryData": "ValorantWeapon",
 }
 for _kind in ("Taunt", "Sticker", "Card", "Clothes", "Emote", "Finisher", "Stage"):
     LIKE["TwoXko" + _kind] = "TwoXkoTitle"
@@ -884,8 +896,9 @@ class Schemas:
         declared = self.pages.row(name, field)[1]
         if shape.scalars == {"null"} and not (shape.arrays or shape.objects or shape.map):
             simple = sorted(declared & {"string", "number", "boolean"})  # nothing but null so far
-        if simple == ["integer", "number"]:
-            simple = ["number"]
+            choices = [{"type": "array", "items": {"type": kind[:-2]}} for kind in ("string[]", "number[]") if kind in declared]
+        if "number" in simple:
+            simple = [kind for kind in simple if kind != "integer"]
         for kind in simple:
             if kind == "integer" and field not in INTEGERS:
                 kind = "number"

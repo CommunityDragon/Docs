@@ -30,6 +30,10 @@
      "description": "The game's own name for it, in small letters and the same in every language. The files name each other by it",
      "type": "string"
     },
+    "uuid": {
+     "description": "The id in the Riot API and on valorant-api.com, in small letters. Ranks have none",
+     "type": "string"
+    },
     "name": {
      "description": "Translated",
      "type": "string"
@@ -38,16 +42,9 @@
      "description": "The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them",
      "type": "string"
     },
-    "uuid": {
-     "description": "The id in the Riot API and on valorant-api.com, in small letters. Ranks have none",
-     "type": "string"
-    },
     "icon": {
      "description": "Path of a picture",
-     "type": [
-      "string",
-      "null"
-     ]
+     "type": "string"
     },
     "rank": {
      "description": "From 0 for Select to 4 for Ultra",
@@ -68,9 +65,14 @@
    },
    "required": [
     "id",
+    "uuid",
     "name",
     "asset",
-    "icon"
+    "icon",
+    "rank",
+    "colour",
+    "juiceValue",
+    "juiceCost"
    ]
   }
  }

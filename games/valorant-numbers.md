@@ -6,6 +6,8 @@ order: 2.4
 
 # VALORANT weapon and ability numbers
 
+To look things up without a program, open [the weapon table](https://explore.communitydragon.org/val/latest/?view=agents&show=numbers) on explore: every gun with its numbers, up to three side by side, and the shots each needs to kill. [Balance changes](https://explore.communitydragon.org/val/latest/?view=agents&show=patches) and [match rules](https://explore.communitydragon.org/val/latest/?view=agents&show=rules) have pages too. They all use the files below.
+
 ## Damage by distance
 
 How many hits from a Phantom can you survive with Heavy Armor? At full health, **three body hits up close and four farther away**. The damage drops at 20 metres.
@@ -87,13 +89,13 @@ For the names and pictures of [shields](valorant-agents.md#tiers-shields-and-cur
 
 For the numbers of a particular version, put its full name in place of `latest`. In [13.10](https://static.communitydragon.org/val/13.10.00.5893614/cdragon/weapons/en_us.json) the Warden fired 6.5 shots a second. In [13.11](https://static.communitydragon.org/val/13.11.00.6022148/cdragon/weapons/en_us.json) it went up to 7, and its wall penetration went from `medium` to `high`.
 
-Versions go back to `1.07`. Older versions are getting their numbers from newest to oldest. The history files will be in `latest` only, once all versions are ready.
+Versions go back to `1.07`, and each has its own numbers. To see what a patch changed, use the history files. They are in `latest` only and cover all versions.
 
 | File in `val/latest/` | What it holds |
 | --- | --- |
-| `cdragon/history/weapons/{language}/{id}.json` | One weapon, such as the Vandal (`ak`) |
-| `cdragon/history/agents/{language}/{id}.json` | One agent, such as Jett (`wushu`) |
-| `cdragon/history/changes/{language}.json` | Every patch that changed a weapon, an agent or a rule, with all its changes |
+| `cdragon/history/weapons/{language}/{id}.json` | One weapon, such as [the Vandal](https://static.communitydragon.org/val/latest/cdragon/history/weapons/en_us/ak.json) (`ak`) |
+| `cdragon/history/agents/{language}/{id}.json` | One agent, such as [Jett](https://static.communitydragon.org/val/latest/cdragon/history/agents/en_us/wushu.json) (`wushu`) |
+| `cdragon/history/changes/{language}.json` | [Every patch](https://static.communitydragon.org/val/latest/cdragon/history/changes/en_us.json) that changed a weapon, an agent or a rule, with all its changes |
 
 Use the `id` from [weapons or agents](valorant-agents.md), and the same [language](valorant-agents.md#languages). Names are today's names. For one weapon or agent, check `notKnown` first. A version in that list has no reliable data. Then read `versions` from the top. The first entry at or before the patch you want has its numbers in `data`.
 
@@ -257,11 +259,15 @@ The [fields of an ability](valorant-agents.md#agents) give its price, charges, c
 
 ### History
 
+<!-- check https://static.communitydragon.org/val/latest/cdragon/history/weapons/en_us/ak.json . -->
+
 | Field of a weapon or agent history | Type | Meaning |
 | --- | --- | --- |
 | `first` | string | The oldest version covered |
 | `notKnown` | string[] | Versions that could not be read, including `11.00.00.3635925` |
 | `versions` | object[] | One entry for each version that changed something, newest first |
+
+<!-- check https://static.communitydragon.org/val/latest/cdragon/history/weapons/en_us/ak.json versions[] -->
 
 | Field of a version | Type | Meaning |
 | --- | --- | --- |
@@ -271,6 +277,8 @@ The [fields of an ability](valorant-agents.md#agents) give its price, charges, c
 | `changes` | object[] | What changed from the previous version |
 
 In `history/changes/{language}.json`, each patch has `version` and `between` too.
+
+<!-- check https://static.communitydragon.org/val/latest/cdragon/history/changes/en_us.json versions[] -->
 
 | Field of a patch | What it holds |
 | --- | --- |

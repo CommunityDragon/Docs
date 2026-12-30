@@ -1394,14 +1394,14 @@ export interface ValorantAgent {
 export interface ValorantAgentRole {
   /** `duelist`, `initiator`, `sentinel` or `controller` */
   id: "duelist" | "initiator" | "sentinel" | "controller";
+  /** The id in the Riot API and on valorant-api.com, in small letters. Ranks have none */
+  uuid?: string;
   /** Translated */
   name: string;
   /** Translated */
   description: string;
   /** Path of a picture */
   icon: string | null;
-  /** The id in the Riot API and on valorant-api.com, in small letters. Ranks have none */
-  uuid?: string;
 }
 
 /** Paths of four pictures: `full`, `icon`, `minimap` and `killfeed` */
@@ -1421,7 +1421,7 @@ export interface ValorantAgentAbility {
   /** The key players press at first: `C`, `Q`, `E` or `X`. An ability that works by itself is `passive`. Matches have other words for it */
   slot: "C" | "Q" | "E" | "X" | "passive";
   /** The id in the Riot API and on valorant-api.com, in small letters. Ranks have none */
-  uuid?: string | null;
+  uuid?: string;
   /** Translated */
   name: string;
   /** Translated */
@@ -1738,12 +1738,12 @@ export interface ValorantCardsFile {
 export interface ValorantCard {
   /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
   id: string;
+  /** The id in the Riot API and on valorant-api.com, in small letters. Ranks have none */
+  uuid?: string;
   /** Translated */
   name: string;
   /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
   asset: string;
-  /** The id in the Riot API and on valorant-api.com, in small letters. Ranks have none */
-  uuid?: string;
   /** Tall, wide and square. A few moving cards have no `large` */
   large: string | null;
   /** Tall, wide and square. A few moving cards have no `large` */
@@ -1812,12 +1812,12 @@ export interface ValorantSpraysFile {
 export interface ValorantSpray {
   /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
   id: string;
+  /** The id in the Riot API and on valorant-api.com, in small letters. Ranks have none */
+  uuid?: string;
   /** Translated */
   name: string;
   /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
   asset: string;
-  /** The id in the Riot API and on valorant-api.com, in small letters. Ranks have none */
-  uuid?: string;
   /** Path of a picture */
   picture: string | null;
   /** What a player owns is a level, with its own `id` and `uuid`. Each has one today */
@@ -1849,12 +1849,12 @@ export interface ValorantBuddiesFile {
 export interface ValorantBuddy {
   /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
   id: string;
+  /** The id in the Riot API and on valorant-api.com, in small letters. Ranks have none */
+  uuid?: string;
   /** Translated */
   name: string;
   /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
   asset: string;
-  /** The id in the Riot API and on valorant-api.com, in small letters. Ranks have none */
-  uuid?: string;
   /** Path of a picture */
   picture: string | null;
   /** What a player owns is a level, with its own `id` and `uuid`. Each has one today */
@@ -2046,22 +2046,22 @@ export interface ValorantTiersFile {
 export interface ValorantTier {
   /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
   id: string;
+  /** The id in the Riot API and on valorant-api.com, in small letters. Ranks have none */
+  uuid: string;
   /** Translated */
   name: string;
   /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
   asset: string;
-  /** The id in the Riot API and on valorant-api.com, in small letters. Ranks have none */
-  uuid?: string;
   /** Path of a picture */
-  icon: string | null;
+  icon: string;
   /** From 0 for Select to 4 for Ultra */
-  rank?: number;
+  rank: number;
   /** The colour of the edition, as `#rrggbbaa` */
-  colour?: string;
+  colour: string;
   /** Two numbers the game keeps for each edition. It does not say what they are for */
-  juiceValue?: number;
+  juiceValue: number;
   /** Two numbers the game keeps for each edition. It does not say what they are for */
-  juiceCost?: number;
+  juiceCost: number;
 }
 
 /** Editions of skins, shields and currencies. See https://www.communitydragon.org/docs/games/valorant-agents */
@@ -2171,11 +2171,11 @@ export interface ValorantSeason {
 /** Seasons and acts. See https://www.communitydragon.org/docs/games/valorant-seasons#seasons-and-acts */
 export interface ValorantSeasonRanked {
   /** An id of its own */
-  uuid: string;
+  uuid: string | null;
   start: string;
   end: string;
   /** Which ranks there were. Every act since June 2022 has `episode5`, the one in `ranks` */
-  table: string;
+  table: string | null;
   /** The borders of the act rank badge: `level`, `wins`, `uuid` and `picture`. You need 9, 25, 50, 75 and 100 wins */
   borders: ValorantSeasonRankedBorder[];
 }
@@ -2189,7 +2189,7 @@ export interface ValorantSeasonRankedBorder {
   /** The id in the Riot API and on valorant-api.com, in small letters. Ranks have none */
   uuid: string;
   /** Path of a picture */
-  picture: string;
+  picture: string | null;
 }
 
 /** Battle passes, event passes and the gear of the agents, with all rewards. See https://www.communitydragon.org/docs/games/valorant-seasons */
@@ -2241,10 +2241,10 @@ export interface ValorantPassChapter {
 /** A level. See https://www.communitydragon.org/docs/games/valorant-seasons#passes */
 export interface ValorantPassLevel {
   /** How much XP this level needs */
-  xp: number;
+  xp: number | null;
   /** What it costs to buy the level: `valorant_points` and `kingdom_credits`, `null` where you cannot pay with them */
   prices: ValorantPassLevelPrices;
-  reward: ValorantPassReward;
+  reward: ValorantPassReward | null;
 }
 
 /** What it costs to buy the level: `valorant_points` and `kingdom_credits`, `null` where you cannot pay with them */
@@ -2300,9 +2300,9 @@ export interface ValorantBundle {
   /** Texts of the shop. All but the first are often empty */
   promotion: string;
   /** The bundle in the shop, and at the front of the shop */
-  picture: string;
+  picture: string | null;
   /** The bundle in the shop, and at the front of the shop */
-  featured: string;
+  featured: string | null;
   /** The wide picture of the home screen */
   banner: string | null;
   /** The team, for bundles of a team */
@@ -4760,6 +4760,145 @@ export interface ValorantRulesModeMoney {
   byRound: number[];
   /** Credits for each round (`byRound`) and the winner's bonus (`byRoundWinner`) */
   byRoundWinner: number[];
+}
+
+/** A weapon or agent history. See https://www.communitydragon.org/docs/games/valorant-numbers#history */
+export interface ValorantWeaponHistory {
+  /** The oldest version covered */
+  first: string;
+  /** Versions that could not be read, including `11.00.00.3635925` */
+  notKnown: string[];
+  /** One entry for each version that changed something, newest first */
+  versions: ValorantWeaponHistoryVersion[];
+}
+
+/** A version. See https://www.communitydragon.org/docs/games/valorant-numbers#history */
+export interface ValorantWeaponHistoryVersion {
+  /** The first version with these numbers. They stay until the next entry above */
+  version: string;
+  /** The versions on either side of a gap if the exact patch is unknown */
+  between: string[] | null;
+  /** The weapon or agent's numbers then, `null` if it was absent */
+  data: ValorantWeaponHistoryData | null;
+  /** What changed from the previous version */
+  changes: ValorantNumberChange[];
+}
+
+/** The weapon or agent's numbers then, `null` if it was absent */
+export interface ValorantWeaponHistoryData {
+  /** A match has the `uuid` in capitals */
+  name: string;
+  /** Credits to buy the weapon in a match */
+  price: number;
+  /** Damage by distance, fire rate, reload time and spread */
+  stats: ValorantWeaponStats;
+}
+
+/** What changed from the previous version */
+export interface ValorantNumberChange {
+  mode?: string | null;
+  key: string;
+  name: string;
+  unit: string | null;
+  from: number | string | ValorantWeaponDamage[] | number[] | null;
+  to: number | string | ValorantWeaponDamage[] | number[] | null;
+  ability?: string;
+}
+
+/** One agent, such as Jett (`wushu`). See https://www.communitydragon.org/docs/games/valorant-numbers */
+export interface ValorantAgentHistory {
+  /** The oldest version covered */
+  first: string;
+  /** Versions that could not be read, including `11.00.00.3635925` */
+  notKnown: string[];
+  /** One entry for each version that changed something, newest first */
+  versions: ValorantAgentHistoryVersion[];
+}
+
+/** One entry for each version that changed something, newest first */
+export interface ValorantAgentHistoryVersion {
+  /** The first version with these numbers. They stay until the next entry above */
+  version: string;
+  /** The versions on either side of a gap if the exact patch is unknown */
+  between: string[] | null;
+  /** The weapon or agent's numbers then, `null` if it was absent */
+  data: ValorantAgentHistoryData | null;
+  /** What changed from the previous version */
+  changes: ValorantNumberChange[];
+}
+
+/** The weapon or agent's numbers then, `null` if it was absent */
+export interface ValorantAgentHistoryData {
+  name: string;
+  abilities: ValorantAgentHistoryDataAbility[];
+}
+
+export interface ValorantAgentHistoryDataAbility {
+  /** The key players press at first: `C`, `Q`, `E` or `X`. An ability that works by itself is `passive`. Matches have other words for it */
+  slot: "C" | "Q" | "E" | "X" | "passive";
+  /** Translated */
+  name: string;
+  /** Credits for one charge, 0 for an ability you get for free */
+  price: number | null;
+  /** The most charges you can hold */
+  charges: number | null;
+  /** Charges you get free at the start of each round */
+  free: number | null;
+  /** Seconds until a used charge comes back */
+  cooldown: number | null;
+  /** Kills needed to get a charge back */
+  kills: number | null;
+  /** Points needed for the ultimate */
+  points: number | null;
+  /** Duration, damage, range and other numbers, each with its unit */
+  numbers: ValorantAgentAbilityNumber[];
+}
+
+/** Every patch that changed a weapon, an agent or a rule, with all its changes. See https://www.communitydragon.org/docs/games/valorant-numbers */
+export interface ValorantChanges {
+  /** The oldest version covered */
+  first: string;
+  /** Versions that could not be read, including `11.00.00.3635925` */
+  notKnown: string[];
+  /** One entry for each version that changed something, newest first */
+  versions: ValorantChangesVersion[];
+}
+
+/** A patch. See https://www.communitydragon.org/docs/games/valorant-numbers#history */
+export interface ValorantChangesVersion {
+  /** The first version with these numbers. They stay until the next entry above */
+  version: string;
+  /** The versions on either side of a gap if the exact patch is unknown */
+  between: string[] | null;
+  /** Each entry has `id`, `name`, `what` (`changed`, `new` or `gone`) and `changes` */
+  agents: ValorantChangedThing[];
+  /** Each entry has `id`, `name`, `what` (`changed`, `new` or `gone`) and `changes` */
+  weapons: ValorantChangedThing[];
+  /** Changes to the rules. Where a mode or shield is involved, `of` tells you which one */
+  rules: ValorantRuleChange[];
+}
+
+/** Each entry has `id`, `name`, `what` (`changed`, `new` or `gone`) and `changes` */
+export interface ValorantChangedThing {
+  /** Each entry has `id`, `name`, `what` (`changed`, `new` or `gone`) and `changes` */
+  id: string;
+  /** Each entry has `id`, `name`, `what` (`changed`, `new` or `gone`) and `changes` */
+  name: string;
+  /** `changed`, `new` or `gone` */
+  what: "changed" | "new" | "gone";
+  /** Each entry has `id`, `name`, `what` (`changed`, `new` or `gone`) and `changes` */
+  changes: ValorantNumberChange[];
+}
+
+/** Changes to the rules. Where a mode or shield is involved, `of` tells you which one */
+export interface ValorantRuleChange {
+  /** Changes to the rules. Where a mode or shield is involved, `of` tells you which one */
+  of: string | null;
+  key: string;
+  name: string;
+  unit: string | null;
+  from: number | null;
+  to: number | string;
 }
 
 export interface TwoXkoStageModels {

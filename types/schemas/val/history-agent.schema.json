@@ -1,0 +1,339 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/val/history-agent.schema.json",
+ "title": "ValorantAgentHistory",
+ "description": "One agent, such as Jett (`wushu`). See https://www.communitydragon.org/docs/games/valorant-numbers",
+ "type": "object",
+ "properties": {
+  "first": {
+   "description": "The oldest version covered",
+   "type": "string"
+  },
+  "notKnown": {
+   "description": "Versions that could not be read, including `11.00.00.3635925`",
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "versions": {
+   "description": "One entry for each version that changed something, newest first",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/ValorantAgentHistoryVersion"
+   }
+  }
+ },
+ "required": [
+  "first",
+  "notKnown",
+  "versions"
+ ],
+ "$defs": {
+  "ValorantAgentHistoryVersion": {
+   "description": "One entry for each version that changed something, newest first",
+   "type": "object",
+   "properties": {
+    "version": {
+     "description": "The first version with these numbers. They stay until the next entry above",
+     "type": "string"
+    },
+    "between": {
+     "description": "The versions on either side of a gap if the exact patch is unknown",
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "type": "string"
+     }
+    },
+    "data": {
+     "description": "The weapon or agent's numbers then, `null` if it was absent",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ValorantAgentHistoryData"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "changes": {
+     "description": "What changed from the previous version",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ValorantNumberChange"
+     }
+    }
+   },
+   "required": [
+    "version",
+    "between",
+    "data",
+    "changes"
+   ]
+  },
+  "ValorantAgentHistoryData": {
+   "description": "The weapon or agent's numbers then, `null` if it was absent",
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "abilities": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ValorantAgentHistoryDataAbility"
+     }
+    }
+   },
+   "required": [
+    "name",
+    "abilities"
+   ]
+  },
+  "ValorantAgentHistoryDataAbility": {
+   "type": "object",
+   "properties": {
+    "slot": {
+     "description": "The key players press at first: `C`, `Q`, `E` or `X`. An ability that works by itself is `passive`. Matches have other words for it",
+     "type": "string",
+     "enum": [
+      "C",
+      "Q",
+      "E",
+      "X",
+      "passive"
+     ]
+    },
+    "name": {
+     "description": "Translated",
+     "type": "string"
+    },
+    "price": {
+     "description": "Credits for one charge, 0 for an ability you get for free",
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "charges": {
+     "description": "The most charges you can hold",
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "free": {
+     "description": "Charges you get free at the start of each round",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "cooldown": {
+     "description": "Seconds until a used charge comes back",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "kills": {
+     "description": "Kills needed to get a charge back",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "points": {
+     "description": "Points needed for the ultimate",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "numbers": {
+     "description": "Duration, damage, range and other numbers, each with its unit",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ValorantAgentAbilityNumber"
+     }
+    }
+   },
+   "required": [
+    "slot",
+    "name",
+    "price",
+    "charges",
+    "free",
+    "cooldown",
+    "kills",
+    "points",
+    "numbers"
+   ]
+  },
+  "ValorantAgentAbilityNumber": {
+   "description": "A number. See https://www.communitydragon.org/docs/games/valorant-numbers#ability-numbers",
+   "type": "object",
+   "properties": {
+    "key": {
+     "description": "A stable name such as `duration` or `radius`",
+     "type": "string"
+    },
+    "name": {
+     "description": "A label for display, in Chinese for `zh_cn` and `zh_tw`, otherwise in English",
+     "type": "string"
+    },
+    "value": {
+     "description": "The number in the given unit",
+     "type": "number"
+    },
+    "unit": {
+     "description": "`seconds`, `metres`, `metresPerSecond`, `degrees`, `damage`, `damagePerSecond`, `damagePerMetre`, `health`, `healthPerSecond`, `percent`, `shotsPerSecond` or `count`",
+     "type": "string",
+     "enum": [
+      "seconds",
+      "metres",
+      "metresPerSecond",
+      "degrees",
+      "damage",
+      "damagePerSecond",
+      "damagePerMetre",
+      "health",
+      "healthPerSecond",
+      "percent",
+      "shotsPerSecond",
+      "count"
+     ]
+    }
+   },
+   "required": [
+    "key",
+    "name",
+    "value",
+    "unit"
+   ]
+  },
+  "ValorantNumberChange": {
+   "description": "What changed from the previous version",
+   "type": "object",
+   "properties": {
+    "mode": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "key": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "unit": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "from": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "string"
+      },
+      {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/ValorantWeaponDamage"
+       }
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "to": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "string"
+      },
+      {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/ValorantWeaponDamage"
+       }
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "ability": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "key",
+    "name",
+    "unit",
+    "from",
+    "to"
+   ]
+  },
+  "ValorantWeaponDamage": {
+   "description": "A damage range. See https://www.communitydragon.org/docs/games/valorant-numbers#weapons",
+   "type": "object",
+   "properties": {
+    "from": {
+     "description": "Start of the range in metres",
+     "type": "number"
+    },
+    "to": {
+     "description": "Start of the next range, `null` for the last one",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "head": {
+     "description": "Damage to each part of the body",
+     "type": "number"
+    },
+    "body": {
+     "description": "Damage to each part of the body",
+     "type": "number"
+    },
+    "legs": {
+     "description": "Damage to each part of the body",
+     "type": "number"
+    }
+   },
+   "required": [
+    "from",
+    "to",
+    "head",
+    "body",
+    "legs"
+   ]
+  }
+ }
+}

@@ -73,8 +73,6 @@ An `id` almost never changes from one version to the next. Many are code names: 
 
 > [!NOTE]
 > We have pictures only from `11.02` on. In older versions the fields for pictures are `null`.
->
-> We added `uuid`, weapon and ability numbers and other fields on 30 December 2026. The newest versions got them first. Some older versions still lack them.
 
 ## Languages
 

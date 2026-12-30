@@ -148,14 +148,24 @@
    "properties": {
     "xp": {
      "description": "How much XP this level needs",
-     "type": "integer"
+     "type": [
+      "integer",
+      "null"
+     ]
     },
     "prices": {
      "description": "What it costs to buy the level: `valorant_points` and `kingdom_credits`, `null` where you cannot pay with them",
      "$ref": "#/$defs/ValorantPassLevelPrices"
     },
     "reward": {
-     "$ref": "#/$defs/ValorantPassReward"
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ValorantPassReward"
+      },
+      {
+       "type": "null"
+      }
+     ]
     }
    },
    "required": [

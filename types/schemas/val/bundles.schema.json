@@ -60,11 +60,17 @@
     },
     "picture": {
      "description": "The bundle in the shop, and at the front of the shop",
-     "type": "string"
+     "type": [
+      "string",
+      "null"
+     ]
     },
     "featured": {
      "description": "The bundle in the shop, and at the front of the shop",
-     "type": "string"
+     "type": [
+      "string",
+      "null"
+     ]
     },
     "banner": {
      "description": "The wide picture of the home screen",

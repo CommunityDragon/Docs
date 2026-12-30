@@ -106,7 +106,10 @@
    "properties": {
     "uuid": {
      "description": "An id of its own",
-     "type": "string"
+     "type": [
+      "string",
+      "null"
+     ]
     },
     "start": {
      "type": "string"
@@ -116,7 +119,10 @@
     },
     "table": {
      "description": "Which ranks there were. Every act since June 2022 has `episode5`, the one in `ranks`",
-     "type": "string"
+     "type": [
+      "string",
+      "null"
+     ]
     },
     "borders": {
      "description": "The borders of the act rank badge: `level`, `wins`, `uuid` and `picture`. You need 9, 25, 50, 75 and 100 wins",
@@ -152,7 +158,10 @@
     },
     "picture": {
      "description": "Path of a picture",
-     "type": "string"
+     "type": [
+      "string",
+      "null"
+     ]
     }
    },
    "required": [

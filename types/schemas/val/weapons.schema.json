@@ -294,12 +294,12 @@
    "properties": {
     "from": {
      "description": "Start of the range in metres",
-     "type": "integer"
+     "type": "number"
     },
     "to": {
      "description": "Start of the next range, `null` for the last one",
      "type": [
-      "integer",
+      "number",
       "null"
      ]
     },
