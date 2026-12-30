@@ -50,7 +50,7 @@ print(again.status_code)  # 304
 
 ## 减少下载量
 
-- JSON 文件压缩后大约只有原来的六分之一。浏览器、`requests` 和 `fetch` 会自动请求压缩；curl 需要加上 `--compressed`；C# 需要在 `HttpClientHandler` 上设置 `AutomaticDecompression = DecompressionMethods.All`。
+- JSON 文件会压缩后传输：用 Brotli 大约只有原来的十分之一，用 gzip 大约六分之一。云顶之弈的 `cdragon/tft/en_us.json` 有 12 MB，实际只需下载 0.8 MB。浏览器和 Node 的 `fetch` 会自动请求这两种压缩；Python 的 `requests` 会自动请求 gzip，执行 `pip install brotli` 之后也会请求 Brotli；curl 需要加上 `--compressed`；C# 需要在 `HttpClientHandler` 上设置 `AutomaticDecompression = DecompressionMethods.All`。
 - 图片、音频和视频支持 `Range` 请求。JSON 和文本文件总是返回完整内容。
 
 ## 版权

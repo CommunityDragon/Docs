@@ -8,6 +8,12 @@ order: 2
 
 This page is about our own files and addresses. For what a patch changed in the game, see [What changed in a patch](league/changes.md). To know when a new version is ready, use [versions.json and the feeds](getting-started/patches.md#know-when-a-new-version-is-ready).
 
+## 31 December 2026
+
+**Every game**
+
+- [JSON files are a half to a third of yesterday's size on their way](getting-started/caching.md#smaller-downloads) to a program that asks for Brotli, as browsers do. The files themselves are the same.
+
 ## 30 December 2026
 
 **AI assistants**

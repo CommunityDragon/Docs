@@ -50,7 +50,7 @@ For a whole patch it is simpler to look at one small file: [`latest/content-meta
 
 ## Smaller downloads
 
-- JSON files shrink to about a sixth when compressed. Browsers, `requests` and `fetch` ask for that by themselves. In curl, add `--compressed`. In C#, set `AutomaticDecompression = DecompressionMethods.All` on the `HttpClientHandler`.
+- JSON files travel compressed: about a tenth of their size with Brotli, a sixth with gzip. TFT's `cdragon/tft/en_us.json` is 12 MB and arrives as 0.8 MB. Browsers and Node's `fetch` ask for both by themselves. Python's `requests` always asks for gzip, and for Brotli once you `pip install brotli`. In curl, add `--compressed`. In C#, set `AutomaticDecompression = DecompressionMethods.All` on the `HttpClientHandler`.
 - `Range` requests work for pictures, sounds and videos. JSON and text files always come whole.
 
 ## Rights

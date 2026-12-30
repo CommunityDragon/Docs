@@ -8,6 +8,12 @@ order: 2
 
 这一页记录的是我们自己的文件和地址。想知道某个版本在游戏里改了什么，请看[版本改动](league/changes.md)；想知道新版本什么时候可以使用，请用 [versions.json 和订阅源](getting-started/patches.md#怎样知道新版本已经准备好)。
 
+## 2026 年 12 月 31 日
+
+**所有游戏**
+
+- 支持 Brotli 的程序（例如浏览器）[下载 JSON 文件](getting-started/caching.md#减少下载量)时，下载量只有昨天的一半到三分之一。文件内容没有变化。
+
 ## 2026 年 12 月 30 日
 
 **AI 助手**
