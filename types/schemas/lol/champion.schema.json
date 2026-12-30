@@ -46,6 +46,57 @@
    "items": {
     "$ref": "#/$defs/LeagueAbility"
    }
+  },
+  "positions": {
+   "description": "The lanes the champion is played in, the most common one first",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LeagueChampionPosition"
+   }
+  },
+  "attackType": {
+   "description": "`melee` or `ranged`",
+   "type": "string",
+   "enum": [
+    "melee",
+    "ranged"
+   ]
+  },
+  "damageType": {
+   "description": "`physical`, `magic` or `mixed`",
+   "type": "string",
+   "enum": [
+    "physical",
+    "magic",
+    "mixed"
+   ]
+  },
+  "difficulty": {
+   "description": "`1` to `3`, as in the client",
+   "type": "integer"
+  },
+  "strengths": {
+   "description": "What the champion is good at",
+   "$ref": "#/$defs/LeagueChampionStrengths"
+  },
+  "style": {
+   "description": "`1` to `10`: `1` fights with basic attacks, `10` with abilities",
+   "type": "number"
+  },
+  "attack": {
+   "description": "The basic attack of a ranged champion",
+   "$ref": "#/$defs/LeagueAttack"
+  },
+  "tags": {
+   "description": "\"Mobile\", \"Burst\". Translated. Since `15.13`",
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "since": {
+   "description": "The patch the champion came with, such as `7.23`. Left out for those from before 2017",
+   "type": "string"
   }
  },
  "required": [
@@ -243,6 +294,24 @@
       "type": "number"
      }
     },
+    "castTime": {
+     "description": "Seconds before the ability goes off. `0` is at once. Left out when it follows attack speed",
+     "type": "number"
+    },
+    "channel": {
+     "description": "Seconds the champion channels or charges at most, per rank",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "missiles": {
+     "description": "What the ability shoots",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueAbilityMissile"
+     }
+    },
     "levelUp": {
      "description": "What the game lists when you can learn the next rank: `name` (\"Damage\") and `text` (\"35/60/85/110/135\")",
      "type": "array",
@@ -296,6 +365,58 @@
     "description",
     "icon",
     "ranks"
+   ]
+  },
+  "LeagueAbilityMissile": {
+   "description": "A missile. See https://www.communitydragon.org/docs/league/ability-numbers#cast-times-and-missiles",
+   "type": "object",
+   "properties": {
+    "spell": {
+     "description": "Name of the missile in the bin file",
+     "type": "string"
+    },
+    "speed": {
+     "description": "Units per second. For a missile that speeds up or slows down, the speed it starts at",
+     "type": "number"
+    },
+    "minSpeed": {
+     "description": "The slowest and fastest it can get",
+     "type": "number"
+    },
+    "maxSpeed": {
+     "description": "The slowest and fastest it can get",
+     "type": "number"
+    },
+    "acceleration": {
+     "description": "How much the speed changes every second. Below zero it slows down",
+     "type": "number"
+    },
+    "travelTime": {
+     "description": "In place of a speed: the seconds it always takes, near or far",
+     "type": "number"
+    },
+    "width": {
+     "description": "How wide it is",
+     "type": "number"
+    },
+    "movement": {
+     "description": "How it flies when that is not straight and even: `accelerating`, `slowing`, `time` (always the same time), `curve`, `circle`, `wall` (along a wall), `guided` (follows the mouse), `physics` or `variable`",
+     "type": "string",
+     "enum": [
+      "accelerating",
+      "slowing",
+      "time",
+      "curve",
+      "circle",
+      "wall",
+      "guided",
+      "physics",
+      "variable"
+     ]
+    }
+   },
+   "required": [
+    "spell"
    ]
   },
   "LeagueAbilityLevelUp": {
@@ -499,6 +620,24 @@
       "type": "number"
      }
     },
+    "castTime": {
+     "description": "Seconds before the ability goes off. `0` is at once. Left out when it follows attack speed",
+     "type": "number"
+    },
+    "channel": {
+     "description": "Seconds the champion channels or charges at most, per rank",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "missiles": {
+     "description": "What the ability shoots",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueAbilityMissile"
+     }
+    },
     "levelUp": {
      "description": "What the game lists when you can learn the next rank: `name` (\"Damage\") and `text` (\"35/60/85/110/135\")",
      "type": "array",
@@ -545,6 +684,70 @@
     "description",
     "ranks"
    ]
+  },
+  "LeagueChampionPosition": {
+   "description": "Lanes. See https://www.communitydragon.org/docs/league/ability-numbers#lanes",
+   "type": "object",
+   "properties": {
+    "position": {
+     "description": "`TOP`, `JUNGLE`, `MIDDLE`, `BOTTOM` or `UTILITY` (support), the same words as in Riot's match data",
+     "type": "string",
+     "enum": [
+      "TOP",
+      "JUNGLE",
+      "MIDDLE",
+      "BOTTOM",
+      "UTILITY"
+     ]
+    },
+    "share": {
+     "description": "How many of all picks in that lane are this champion: `0.05` is every 20th",
+     "type": "number"
+    }
+   },
+   "required": [
+    "position"
+   ]
+  },
+  "LeagueChampionStrengths": {
+   "description": "A champion. See https://www.communitydragon.org/docs/league/ability-numbers#a-champion",
+   "type": "object",
+   "properties": {
+    "damage": {
+     "description": "`1` to `3`, as in the client. One without a mark is left out",
+     "type": "number"
+    },
+    "durability": {
+     "description": "`1` to `3`, as in the client. One without a mark is left out",
+     "type": "number"
+    },
+    "crowdControl": {
+     "description": "`1` to `3`, as in the client. One without a mark is left out",
+     "type": "number"
+    },
+    "mobility": {
+     "description": "`1` to `3`, as in the client. One without a mark is left out",
+     "type": "number"
+    },
+    "utility": {
+     "description": "`1` to `3`, as in the client. One without a mark is left out",
+     "type": "number"
+    }
+   }
+  },
+  "LeagueAttack": {
+   "description": "Cast times and missiles. See https://www.communitydragon.org/docs/league/ability-numbers#cast-times-and-missiles",
+   "type": "object",
+   "properties": {
+    "castTime": {
+     "description": "Seconds before the attack leaves. More attack speed makes it shorter",
+     "type": "number"
+    },
+    "missileSpeed": {
+     "description": "Units per second. Left out when it hits at once",
+     "type": "number"
+    }
+   }
   }
  }
 }

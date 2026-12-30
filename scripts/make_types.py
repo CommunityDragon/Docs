@@ -61,6 +61,7 @@ LANGUAGES = {"lol": ("en_us", "zh_cn"), "tft": ("en_us", "zh_cn"), "val": ("en_u
 # Files with another form: what they are, and the name of their type.
 OTHERS = {
     "lol/champion": "LeagueChampion",
+    "lol/summary": "LeagueChampionsSummary",
     "lol/history-champion": "LeagueChampionHistory",
     "lol/history-item": "LeagueItemHistory",
     "lol/history-rune": "LeagueRuneHistory",
@@ -92,6 +93,13 @@ LISTS = {"tft/changes-champions": "TftChangesChampions", "all/changes-index": "C
 # Names of types that parent and field do not give: LeagueChampion + stats is LeagueChampionStats.
 NAMES = {
     "LeagueChampion.abilities": "LeagueAbility",
+    "LeagueChampion.attack": "LeagueAttack",
+    "LeagueAbilityShape.missiles": "LeagueAbilityMissile",
+    "LeagueChampionsSummary.champions": "LeagueChampionSummary",
+    "LeagueChampionSummary.stats": "LeagueChampionStats",
+    "LeagueChampionSummary.attack": "LeagueAttack",
+    "LeagueChampionSummary.strengths": "LeagueChampionStrengths",
+    "LeagueChampionSummary.positions": "LeagueChampionPosition",
     "LeagueAbilityShape.levelUp": "LeagueAbilityLevelUp",
     "LeagueAbilityShape.modes": "LeagueAbilityMode",
     "LeagueChampionHistoryData.abilities": "LeagueAbilityHistory",
@@ -156,7 +164,7 @@ MAPS = {"values", "formulas", "modes", "recordings", "ValorantVoiceLine.text", "
 
 # Types without a table of their own that have the fields of another one.
 LIKE = {
-    "LeagueAbilityShape": "LeagueAbility", "LeagueAbilityMode": "LeagueAbility",
+    "LeagueChampionSummary": "LeagueChampion", "LeagueAbilityShape": "LeagueAbility", "LeagueAbilityMode": "LeagueAbility",
     "LeagueAbilityHistory": "LeagueAbility", "LeagueChampionHistoryData": "LeagueChampion",
     "LeagueItemMode": "LeagueItem", "LeagueItemHistoryData": "LeagueItem",
     "LeagueRuneMode": "LeagueRune", "LeagueRuneHistoryData": "LeagueRune",
@@ -216,6 +224,7 @@ def kind_of(url):
             (rf"{RAW}latest/cdragon/history/(\w+?)s/{language}/\w+\.json", r"lol/history-\1"),
             (rf"{RAW}[^/]+/cdragon/tft/rules\.json", "tft/rules"),
             (rf"{RAW}[^/]+/cdragon/tft/(\w+)/{language}\.json", r"tft/\1"),
+            (rf"{RAW}[^/]+/cdragon/champions/summary/{language}\.json", "lol/summary"),
             (rf"{RAW}[^/]+/cdragon/champions/{language}/\w+\.json", "lol/champion"),
             (rf"{RAW}[^/]+/cdragon/models/characters\.json", "lol/models"),
             (rf"{RAW}[^/]+/cdragon/models/(?:\d+|\w+/\d+)\.json(?:\?form=\w+)?", "lol/model"),
@@ -290,6 +299,8 @@ def addresses(live, count):
     """The files to look at: several versions of each game, two languages, every kind."""
     games = live.json(STATIC + "versions.json")["games"]
     urls = [STATIC + "versions.json"]
+    urls += [f"{RAW}{version}/cdragon/champions/summary/{language}.json"
+             for version in ("latest", "pbe") for language in LANGUAGES["lol"]]
 
     def number(version):
         return [int(part) for part in version.split(".")]

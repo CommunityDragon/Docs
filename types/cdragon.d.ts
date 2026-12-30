@@ -28,6 +28,24 @@ export interface LeagueChampion {
   stats: LeagueChampionStats;
   /** Always five: passive, Q, W, E, R */
   abilities: LeagueAbility[];
+  /** The lanes the champion is played in, the most common one first */
+  positions?: LeagueChampionPosition[];
+  /** `melee` or `ranged` */
+  attackType?: "melee" | "ranged";
+  /** `physical`, `magic` or `mixed` */
+  damageType?: "physical" | "magic" | "mixed";
+  /** `1` to `3`, as in the client */
+  difficulty?: number;
+  /** What the champion is good at */
+  strengths?: LeagueChampionStrengths;
+  /** `1` to `10`: `1` fights with basic attacks, `10` with abilities */
+  style?: number;
+  /** The basic attack of a ranged champion */
+  attack?: LeagueAttack;
+  /** "Mobile", "Burst". Translated. Since `15.13` */
+  tags?: string[];
+  /** The patch the champion came with, such as `7.23`. Left out for those from before 2017 */
+  since?: string;
 }
 
 /** Base stats. See https://www.communitydragon.org/docs/league/ability-numbers#base-stats */
@@ -106,6 +124,12 @@ export interface LeagueAbility {
   charges?: number[];
   /** Seconds until the next one is stored, per rank */
   recharge?: number[];
+  /** Seconds before the ability goes off. `0` is at once. Left out when it follows attack speed */
+  castTime?: number;
+  /** Seconds the champion channels or charges at most, per rank */
+  channel?: number[];
+  /** What the ability shoots */
+  missiles?: LeagueAbilityMissile[];
   /** What the game lists when you can learn the next rank: `name` ("Damage") and `text` ("35/60/85/110/135") */
   levelUp?: LeagueAbilityLevelUp[];
   /** All named numbers of the ability, per rank */
@@ -118,6 +142,26 @@ export interface LeagueAbility {
   shapes?: LeagueAbilityShape[];
   /** Placeholders only the running game can fill, such as how many stacks you have. They are still in the text, as `@f1@` */
   live?: string[];
+}
+
+/** A missile. See https://www.communitydragon.org/docs/league/ability-numbers#cast-times-and-missiles */
+export interface LeagueAbilityMissile {
+  /** Name of the missile in the bin file */
+  spell: string;
+  /** Units per second. For a missile that speeds up or slows down, the speed it starts at */
+  speed?: number;
+  /** The slowest and fastest it can get */
+  minSpeed?: number;
+  /** The slowest and fastest it can get */
+  maxSpeed?: number;
+  /** How much the speed changes every second. Below zero it slows down */
+  acceleration?: number;
+  /** In place of a speed: the seconds it always takes, near or far */
+  travelTime?: number;
+  /** How wide it is */
+  width?: number;
+  /** How it flies when that is not straight and even: `accelerating`, `slowing`, `time` (always the same time), `curve`, `circle`, `wall` (along a wall), `guided` (follows the mouse), `physics` or `variable` */
+  movement?: "accelerating" | "slowing" | "time" | "curve" | "circle" | "wall" | "guided" | "physics" | "variable";
 }
 
 /** What the game lists when you can learn the next rank: `name` ("Damage") and `text` ("35/60/85/110/135") */
@@ -196,6 +240,12 @@ export interface LeagueAbilityShape {
   charges?: number[];
   /** Seconds until the next one is stored, per rank */
   recharge?: number[];
+  /** Seconds before the ability goes off. `0` is at once. Left out when it follows attack speed */
+  castTime?: number;
+  /** Seconds the champion channels or charges at most, per rank */
+  channel?: number[];
+  /** What the ability shoots */
+  missiles?: LeagueAbilityMissile[];
   /** What the game lists when you can learn the next rank: `name` ("Damage") and `text` ("35/60/85/110/135") */
   levelUp?: LeagueAbilityLevelUp[];
   /** All named numbers of the ability, per rank */
@@ -206,6 +256,36 @@ export interface LeagueAbilityShape {
   modes?: Record<string, LeagueAbilityMode>;
   /** Placeholders only the running game can fill, such as how many stacks you have. They are still in the text, as `@f1@` */
   live?: string[];
+}
+
+/** Lanes. See https://www.communitydragon.org/docs/league/ability-numbers#lanes */
+export interface LeagueChampionPosition {
+  /** `TOP`, `JUNGLE`, `MIDDLE`, `BOTTOM` or `UTILITY` (support), the same words as in Riot's match data */
+  position: "TOP" | "JUNGLE" | "MIDDLE" | "BOTTOM" | "UTILITY";
+  /** How many of all picks in that lane are this champion: `0.05` is every 20th */
+  share?: number;
+}
+
+/** A champion. See https://www.communitydragon.org/docs/league/ability-numbers#a-champion */
+export interface LeagueChampionStrengths {
+  /** `1` to `3`, as in the client. One without a mark is left out */
+  damage?: number;
+  /** `1` to `3`, as in the client. One without a mark is left out */
+  durability?: number;
+  /** `1` to `3`, as in the client. One without a mark is left out */
+  crowdControl?: number;
+  /** `1` to `3`, as in the client. One without a mark is left out */
+  mobility?: number;
+  /** `1` to `3`, as in the client. One without a mark is left out */
+  utility?: number;
+}
+
+/** Cast times and missiles. See https://www.communitydragon.org/docs/league/ability-numbers#cast-times-and-missiles */
+export interface LeagueAttack {
+  /** Seconds before the attack leaves. More attack speed makes it shorter */
+  castTime?: number;
+  /** Units per second. Left out when it hits at once */
+  missileSpeed?: number;
 }
 
 /** Every item of every mode. See https://www.communitydragon.org/docs/league/item-numbers */
@@ -228,6 +308,20 @@ export interface LeagueItem {
   price: number;
   /** Cost of everything */
   priceTotal: number;
+  /** The gold you get back. Left out for items the shop does not take */
+  sell?: number;
+  /** Items that do not go together */
+  limits?: LeagueItemLimit[];
+  /** `starter`, `basic`, `epic`, `legendary`, `mythic`, `prismatic` or `anvil` */
+  tier?: "starter" | "basic" | "epic" | "legendary" | "mythic" | "prismatic" | "anvil";
+  /** Only there when it is `true` */
+  boots?: boolean;
+  /** Only there when it is `true` */
+  consumable?: boolean;
+  /** Only there when it is `true` */
+  trinket?: boolean;
+  /** The only champion that can buy it, by its internal name */
+  requires?: string;
   /** Ids of the parts */
   from: number[];
   /** Ids of what it builds into */
@@ -254,6 +348,14 @@ export interface LeagueItem {
   formulas?: Record<string, LeagueFormula>;
   /** What is different in a mode: the `values` and `formulas` that change there, and a `description` and `markup` when the text changes */
   modes?: Record<string, LeagueItemMode>;
+}
+
+/** Items that do not go together. See https://www.communitydragon.org/docs/league/item-numbers#items-that-do-not-go-together */
+export interface LeagueItemLimit {
+  /** The group's name in the game files. The same for all items in it */
+  group: string;
+  /** How many items of the group fit in one inventory */
+  most: number;
 }
 
 /** Items. See https://www.communitydragon.org/docs/league/item-numbers#items */
@@ -2563,6 +2665,48 @@ export interface RuneterraEncounterBattle {
   powers: string[];
   /** Items on the enemy's cards: `card` and `item` */
   items: RuneterraItemOnCard[];
+}
+
+/** All champions without their abilities, about 140 KB: names, lanes, roles and base stats. See https://www.communitydragon.org/docs/league/ability-numbers */
+export interface LeagueChampionsSummary {
+  champions: LeagueChampionSummary[];
+}
+
+export interface LeagueChampionSummary {
+  /** Champion id, the same as in the client's files */
+  id: number;
+  /** Internal name. Wukong is `MonkeyKing` */
+  alias: string;
+  /** The champion's own name. Translated */
+  name: string;
+  /** "the Nine-Tailed Fox". Translated */
+  title: string;
+  /** The same as in the client's files */
+  roles: string[];
+  /** Path of the square portrait in the patch folder */
+  icon: string;
+  /** What the champion casts with: "Mana", "Energy", "Fury". Left out when abilities are free */
+  resource?: string;
+  /** Base stats */
+  stats: LeagueChampionStats;
+  /** The lanes the champion is played in, the most common one first */
+  positions: LeagueChampionPosition[];
+  /** `melee` or `ranged` */
+  attackType: "melee" | "ranged";
+  /** `physical`, `magic` or `mixed` */
+  damageType: "physical" | "magic" | "mixed";
+  /** `1` to `3`, as in the client */
+  difficulty: number;
+  /** What the champion is good at */
+  strengths: LeagueChampionStrengths;
+  /** `1` to `10`: `1` fights with basic attacks, `10` with abilities */
+  style: number;
+  /** The basic attack of a ranged champion */
+  attack?: LeagueAttack;
+  /** "Mobile", "Burst". Translated. Since `15.13` */
+  tags?: string[];
+  /** The patch the champion came with, such as `7.23`. Left out for those from before 2017 */
+  since?: string;
 }
 
 /** Fields. See https://www.communitydragon.org/docs/league/history#fields */

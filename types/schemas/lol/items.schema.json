@@ -45,6 +45,46 @@
      "description": "Cost of everything",
      "type": "integer"
     },
+    "sell": {
+     "description": "The gold you get back. Left out for items the shop does not take",
+     "type": "number"
+    },
+    "limits": {
+     "description": "Items that do not go together",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueItemLimit"
+     }
+    },
+    "tier": {
+     "description": "`starter`, `basic`, `epic`, `legendary`, `mythic`, `prismatic` or `anvil`",
+     "type": "string",
+     "enum": [
+      "starter",
+      "basic",
+      "epic",
+      "legendary",
+      "mythic",
+      "prismatic",
+      "anvil"
+     ]
+    },
+    "boots": {
+     "description": "Only there when it is `true`",
+     "type": "boolean"
+    },
+    "consumable": {
+     "description": "Only there when it is `true`",
+     "type": "boolean"
+    },
+    "trinket": {
+     "description": "Only there when it is `true`",
+     "type": "boolean"
+    },
+    "requires": {
+     "description": "The only champion that can buy it, by its internal name",
+     "type": "string"
+    },
     "from": {
      "description": "Ids of the parts",
      "type": "array",
@@ -138,6 +178,24 @@
     "playedIn",
     "stats",
     "description"
+   ]
+  },
+  "LeagueItemLimit": {
+   "description": "Items that do not go together. See https://www.communitydragon.org/docs/league/item-numbers#items-that-do-not-go-together",
+   "type": "object",
+   "properties": {
+    "group": {
+     "description": "The group's name in the game files. The same for all items in it",
+     "type": "string"
+    },
+    "most": {
+     "description": "How many items of the group fit in one inventory",
+     "type": "number"
+    }
+   },
+   "required": [
+    "group",
+    "most"
    ]
   },
   "LeagueItemStats": {
