@@ -6,10 +6,20 @@ order: 3
 
 # Skins and chromas
 
-> [!TIP]
-> [Skins and everything players collect](collection.md) has all of this finished in one file: paths that work as they are, the names of the skin lines, and the patch each skin came with. This page is about Riot's own files.
+[`cdragon/skins/en_us.json`](collection.md#skins) has every skin finished in one file: put `https://raw.communitydragon.org/latest/` in front of its paths and you have the pictures.
 
-Skins are in two places with the same fields:
+| In Riot's files | In the finished file |
+| --- | --- |
+| `loadScreenPath` | `loading` |
+| `splashPath`, `uncenteredSplashPath` | `centered`, `splash` |
+| `tilePath` | `tile` |
+| `rarity`: `kEpic` | `rarity`: `epic` |
+| `skinLines`, and the names in `skinlines.json` | `lines`, and the names in [`cdragon/lines`](collection.md#skin-lines) |
+| `chromaPath` of a chroma | `picture` in `chromas`. With only an id, use cdn: [`chroma/266004`](https://cdn.communitydragon.org/latest/chroma/266004) |
+| The skin a chroma belongs to | `skins.find((skin) => skin.chromas.some((chroma) => chroma.id === 266004))` |
+| The release patch: not there | `since`: `"8.21"` for K/DA Ahri |
+
+The rest of this page is about Riot's own files. Skins are in two places with the same fields:
 
 - in `skins` of [`v1/champions/{id}.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champions/266.json), for one champion (small),
 - in [`v1/skins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/skins.json), for all champions (several MB). This file is an object with the skin id as key, not a list.

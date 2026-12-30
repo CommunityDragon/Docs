@@ -65,7 +65,7 @@ These fields mean the same in all of them:
 | --- | --- |
 | `"16.24"` | It came with this patch. Riot calls it [26.24](../getting-started/patches.md) |
 | `"pbe"` | Only the test server has it. Only in the files of `pbe` |
-| `null` | It is as old as our oldest list, or older: `7.1` for skins, chromas and wards, `7.2` for icons, `7.23` for skin lines and `13.1` for banners of the profile |
+| `null` | It is as old as our oldest list, or older: `7.1` for skins, chromas and wards, `7.2` for icons, `7.23` for skin lines and `13.1` for banners of the profile. Riot's list of skin lines starts with `7.20`, but until `7.22` its numbers meant other lines, so we count from `7.23` |
 
 The patches in the files are the same whether you read them in `latest` or in an old patch.
 

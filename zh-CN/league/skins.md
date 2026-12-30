@@ -6,10 +6,20 @@ order: 3
 
 # 皮肤和炫彩
 
-> [!TIP]
-> [皮肤和全部收藏品](collection.md)把这些内容整理成了一个文件：路径可以直接使用，带有皮肤系列的名称，以及每款皮肤首次出现的版本。本页介绍的是拳头自己的文件。
+[`cdragon/skins/zh_cn.json`](collection.md#皮肤) 把所有皮肤整理在一个文件里：在路径前面加上 `https://raw.communitydragon.org/latest/`，就能得到图片。
 
-皮肤数据在两个地方，字段相同：
+| 拳头的文件里 | 整理好的文件里 |
+| --- | --- |
+| `loadScreenPath` | `loading` |
+| `splashPath`、`uncenteredSplashPath` | `centered`、`splash` |
+| `tilePath` | `tile` |
+| `rarity`：`kEpic` | `rarity`：`epic` |
+| `skinLines`，名称在 `skinlines.json` 里 | `lines`，名称在 [`cdragon/lines`](collection.md#皮肤系列) 里 |
+| 炫彩的 `chromaPath` | `chromas` 里的 `picture`。只有 id 时用 cdn：[`chroma/266004`](https://cdn.communitydragon.org/latest/chroma/266004) |
+| 炫彩属于哪款皮肤 | `skins.find((skin) => skin.chromas.some((chroma) => chroma.id === 266004))` |
+| 上线版本：没有 | `since`：K/DA 阿狸是 `"8.21"` |
+
+下面介绍拳头自己的文件。皮肤数据在两个地方，字段相同：
 
 - [`v1/champions/{id}.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/champions/266.json) 的 `skins` 里，只有一个英雄的皮肤（文件小）；
 - [`v1/skins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/skins.json)，包含所有英雄的皮肤（几 MB）。这个文件是以皮肤 id 为键的对象，不是列表。
