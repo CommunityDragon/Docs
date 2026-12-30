@@ -36,7 +36,7 @@ order: 2
 
 **符文大地传说**
 
-- [宠物、牌桌、卡背、表情和头像](games/runeterra-collectibles.md)：16 种语言的名称、价格、推出日期和图片。[图片压缩包](getting-started/bulk-downloads.md#下载一类图片)里也有。
+- [宠物、牌桌、卡背、表情和头像](games/runeterra-collectibles.md)：16 种语言的名称、价格、推出日期和图片。[图片压缩包](getting-started/bulk-downloads.md#下载一类图片)里也有，cdn 上还有[短链接](cdn.md#宠物牌桌和其他收藏品)：[`guardian/gloomtooth`](https://cdn.communitydragon.org/lor/latest/guardian/gloomtooth)。
 
 **所有游戏**
 

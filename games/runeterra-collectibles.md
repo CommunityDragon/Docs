@@ -76,3 +76,5 @@ One zip has [all pictures of a kind](../getting-started/bulk-downloads.md#downlo
 ```bash
 curl -O https://explore.communitydragon.org/zip/lor/latest/pictures/card-backs.zip
 ```
+
+For one picture you do not need the list: cdn has [short links](../cdn.md#guardians-boards-and-more) with the name, such as [`/lor/latest/guardian/gloomtooth`](https://cdn.communitydragon.org/lor/latest/guardian/gloomtooth).

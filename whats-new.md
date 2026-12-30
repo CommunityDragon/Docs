@@ -36,7 +36,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 **Legends of Runeterra**
 
-- [Guardians, boards, card backs, emotes and icons](games/runeterra-collectibles.md) with names in 16 languages, prices, release dates and pictures. The [zips of pictures](getting-started/bulk-downloads.md#download-all-pictures-of-one-kind) have them too.
+- [Guardians, boards, card backs, emotes and icons](games/runeterra-collectibles.md) with names in 16 languages, prices, release dates and pictures. The [zips of pictures](getting-started/bulk-downloads.md#download-all-pictures-of-one-kind) have them too, and cdn has [short links](cdn.md#guardians-boards-and-more): [`guardian/gloomtooth`](https://cdn.communitydragon.org/lor/latest/guardian/gloomtooth).
 
 **For all games**
 

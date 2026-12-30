@@ -76,3 +76,5 @@ new URL(taliyah.picture, base).href;      // 卡背的图片
 ```bash
 curl -O https://explore.communitydragon.org/zip/lor/latest/pictures/card-backs.zip
 ```
+
+只需要一张图片时，不用先读列表：cdn 有按名称的[短链接](../cdn.md#宠物牌桌和其他收藏品)，例如 [`/lor/latest/guardian/gloomtooth`](https://cdn.communitydragon.org/lor/latest/guardian/gloomtooth)。

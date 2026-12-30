@@ -367,6 +367,18 @@ The links start with `/lor/latest/`, and the data is from [these files](games/ru
 
 `…/data` works for each of them. Lists are at [`champions`](https://cdn.communitydragon.org/lor/latest/champions), [`relics`](https://cdn.communitydragon.org/lor/latest/relics), [`powers`](https://cdn.communitydragon.org/lor/latest/powers), [`items`](https://cdn.communitydragon.org/lor/latest/items), [`runes`](https://cdn.communitydragon.org/lor/latest/runes), [`adventures`](https://cdn.communitydragon.org/lor/latest/adventures) and [`encounters`](https://cdn.communitydragon.org/lor/latest/encounters).
 
+### Guardians, boards and more
+
+| Link | Gives |
+| --- | --- |
+| [`guardian/{guardian}`](https://cdn.communitydragon.org/lor/latest/guardian/gloomtooth) | Guardian. Add `/portrait` for the large picture and `/background` for what is behind it |
+| [`board/{board}`](https://cdn.communitydragon.org/lor/latest/board/hextech-lab) | Board. Add `/background` for the loading screen |
+| [`cardback/{cardback}`](https://cdn.communitydragon.org/lor/latest/cardback/ionia-card-back) | Card back |
+| [`emote/{emote}`](https://cdn.communitydragon.org/lor/latest/emote/sad-poro) | Emote |
+| [`icon/{icon}`](https://cdn.communitydragon.org/lor/latest/icon/dravens-biggest-fan) | Profile icon |
+
+The data is from [these files](games/runeterra-collectibles.md), and `…/data` works for each of them. Lists are at [`guardians`](https://cdn.communitydragon.org/lor/latest/guardians), [`boards`](https://cdn.communitydragon.org/lor/latest/boards), [`cardbacks`](https://cdn.communitydragon.org/lor/latest/cardbacks), [`emotes`](https://cdn.communitydragon.org/lor/latest/emotes) and [`icons`](https://cdn.communitydragon.org/lor/latest/icons).
+
 ## Options
 
 - **Language.** Add `?lang=de_de` to data and voice lines. English is the default. An unknown language gives a 400 with the list of valid ones. Pictures are the same in every language; for the other games `?lang=` lets you use names of that language there.

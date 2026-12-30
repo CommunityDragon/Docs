@@ -367,6 +367,18 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 
 每一种都可以加上 `/data`。列表是 [`champions`](https://cdn.communitydragon.org/lor/latest/champions?lang=zh_cn)、[`relics`](https://cdn.communitydragon.org/lor/latest/relics?lang=zh_cn)、[`powers`](https://cdn.communitydragon.org/lor/latest/powers?lang=zh_cn)、[`items`](https://cdn.communitydragon.org/lor/latest/items?lang=zh_cn)、[`runes`](https://cdn.communitydragon.org/lor/latest/runes?lang=zh_cn)、[`adventures`](https://cdn.communitydragon.org/lor/latest/adventures?lang=zh_cn) 和 [`encounters`](https://cdn.communitydragon.org/lor/latest/encounters?lang=zh_cn)。
 
+### 宠物、牌桌和其他收藏品
+
+| 链接 | 内容 |
+| --- | --- |
+| [`guardian/{guardian}`](https://cdn.communitydragon.org/lor/latest/guardian/gloomtooth) | 宠物。加 `/portrait` 得到大图，加 `/background` 得到背景 |
+| [`board/{board}`](https://cdn.communitydragon.org/lor/latest/board/hextech-lab) | 牌桌。加 `/background` 得到加载画面 |
+| [`cardback/{cardback}`](https://cdn.communitydragon.org/lor/latest/cardback/ionia-card-back) | 卡背 |
+| [`emote/{emote}`](https://cdn.communitydragon.org/lor/latest/emote/sad-poro) | 表情 |
+| [`icon/{icon}`](https://cdn.communitydragon.org/lor/latest/icon/dravens-biggest-fan) | 头像 |
+
+数据来自[这些文件](games/runeterra-collectibles.md)，每一种都可以加 `/data`。列表在 [`guardians`](https://cdn.communitydragon.org/lor/latest/guardians)、[`boards`](https://cdn.communitydragon.org/lor/latest/boards)、[`cardbacks`](https://cdn.communitydragon.org/lor/latest/cardbacks)、[`emotes`](https://cdn.communitydragon.org/lor/latest/emotes) 和 [`icons`](https://cdn.communitydragon.org/lor/latest/icons)。
+
 ## 选项
 
 - **语言**。数据和语音可以加 `?lang=zh_cn`，默认是英文。语言写错会得到 400，并列出可用的语言。图片不分语言；对其他游戏的图片，`?lang=` 的作用是让链接里可以写那种语言的名称。
