@@ -29,6 +29,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 **For all games**
 
+- [All pictures of one kind in one zip](getting-started/bulk-downloads.md#download-all-pictures-of-one-kind): icons of champions, abilities, items and agents, splash arts, weapon skins, card art and more, with readable file names and a list that says what each one is.
 - The page with voice lines on explore is there for [VALORANT](https://explore.communitydragon.org/val/latest/?view=sounds), [2XKO](https://explore.communitydragon.org/2xko/latest/?view=sounds) and [Teamfight Tactics](https://explore.communitydragon.org/tft/latest/?view=sounds) too. Listen, compare two languages, and download one sound or all of them. Conversations play as a whole.
 
 ## 29 December 2026

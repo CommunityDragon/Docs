@@ -75,6 +75,45 @@ curl -O https://explore.communitydragon.org/zip/lol/latest/game/assets/items/ico
 
 With `.json` instead of `.zip` you get its size first: `{"bytes":13984091,"files":836,"name":"icons2d.zip"}`. It works for all games, up to 10,000 files or 2 GB. A bigger folder answers with status 413: take the folders inside it one by one.
 
+## Download all pictures of one kind
+
+One zip has the icons of all champions, another one every weapon skin of VALORANT. You need no paths and no program of your own:
+
+```bash
+curl -O https://explore.communitydragon.org/zip/lol/latest/pictures/ability-icons.zip
+```
+
+The files in it have readable names, such as `ahri_q.png`. A `list.json` beside them says what each picture is.
+
+| Game | Kinds |
+| --- | --- |
+| [`lol`](https://explore.communitydragon.org/zip/lol/latest/pictures.json) | `champion-icons`, `ability-icons`, `item-icons`, `rune-icons`, `augment-icons`, `augment-icons-large`, `splashes`, `splashes-centered`, `tiles`, `loading-screens`, `chromas`, `profile-icons`, `emotes`, `wards` |
+| [`tft`](https://explore.communitydragon.org/zip/tft/latest/pictures.json) | `champion-icons`, `champion-portraits`, `champion-splashes`, `ability-icons`, `trait-icons`, `item-icons`, `augment-icons` |
+| [`val`](https://explore.communitydragon.org/zip/val/latest/pictures.json) | `agent-icons`, `agent-portraits`, `ability-icons`, `weapons`, `weapon-skins`, `weapon-skin-colours`, `buddies`, `cards`, `cards-wide`, `cards-small`, `sprays`, `maps`, `minimaps`, `ranks` |
+| [`2xko`](https://explore.communitydragon.org/zip/2xko/latest/pictures.json) | `fighter-icons`, `fighter-portraits`, `skins`, `stages` |
+| [`lor`](https://explore.communitydragon.org/zip/lor/latest/pictures.json) | `card-art`, `card-art-others`, `champions`, `relics`, `regions`, `keywords` |
+
+- The links in the table are the same lists for programs, with a sentence about each kind.
+- With `.json` instead of `.zip` you get the size and the whole list, and download nothing yet.
+- `?lang=de_de` gives the names in the list in another language.
+- Instead of `latest` you can write a version, such as `14.10`.
+- The largest are the splash arts of League (391 MB) and the card art of Runeterra (1.6 GB).
+
+The `pictures` in the list of ability icons:
+
+<!-- check https://explore.communitydragon.org/zip/lol/latest/pictures/ability-icons.json pictures[] -->
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `file` | string | Name of the picture in the zip |
+| `id` | number | Id of the champion |
+| `alias` | string | Code name of the champion |
+| `slot` | string | `P`, `Q`, `W`, `E` or `R` |
+| `name` | string | Name in the game, in the language you asked for |
+| `source` | string | Where the picture is on [raw](asset-paths.md), inside the version |
+| `bytes` | number | Size |
+
+The other kinds have the same fields, without `slot`. `id` is the id of the item, skin or card then, which is text in the other games. Some use `key` for the code name, and chromas say their `champion`.
+
 ## Download many files
 
 ```python

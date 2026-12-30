@@ -29,6 +29,7 @@ order: 2
 
 **所有游戏**
 
+- [一个 zip 下载一类图片](getting-started/bulk-downloads.md#下载一类图片)：英雄、技能和装备图标、原画、武器皮肤、卡牌原画等等。文件名一看就懂，还附有说明每张图片的列表。
 - explore 上的语音页面现在也有[无畏契约](https://explore.communitydragon.cn/val/latest/?view=sounds)、[2XKO](https://explore.communitydragon.cn/2xko/latest/?view=sounds) 和[云顶之弈](https://explore.communitydragon.cn/tft/latest/?view=sounds)。可以试听、对比两种语言，下载一个声音或全部下载。对话会完整播放。
 
 ## 2026 年 12 月 29 日

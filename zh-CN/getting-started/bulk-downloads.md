@@ -75,6 +75,45 @@ curl -O https://explore.communitydragon.org/zip/lol/latest/game/assets/items/ico
 
 把 `.zip` 换成 `.json`，可以先看看有多大：`{"bytes":13984091,"files":836,"name":"icons2d.zip"}`。所有游戏都可以用，上限是 10,000 个文件或 2 GB。更大的文件夹会返回状态码 413，请逐个下载里面的子文件夹。
 
+## 下载一类图片
+
+一个 zip 里就有全部英雄的图标，另一个里有无畏契约的全部武器皮肤。不需要知道路径，也不需要自己写程序：
+
+```bash
+curl -O https://explore.communitydragon.org/zip/lol/latest/pictures/ability-icons.zip
+```
+
+里面的文件名一看就懂，比如 `ahri_q.png`。旁边的 `list.json` 说明了每张图片是什么。
+
+| 游戏 | 种类 |
+| --- | --- |
+| [`lol`](https://explore.communitydragon.org/zip/lol/latest/pictures.json) | `champion-icons`、`ability-icons`、`item-icons`、`rune-icons`、`augment-icons`、`augment-icons-large`、`splashes`、`splashes-centered`、`tiles`、`loading-screens`、`chromas`、`profile-icons`、`emotes`、`wards` |
+| [`tft`](https://explore.communitydragon.org/zip/tft/latest/pictures.json) | `champion-icons`、`champion-portraits`、`champion-splashes`、`ability-icons`、`trait-icons`、`item-icons`、`augment-icons` |
+| [`val`](https://explore.communitydragon.org/zip/val/latest/pictures.json) | `agent-icons`、`agent-portraits`、`ability-icons`、`weapons`、`weapon-skins`、`weapon-skin-colours`、`buddies`、`cards`、`cards-wide`、`cards-small`、`sprays`、`maps`、`minimaps`、`ranks` |
+| [`2xko`](https://explore.communitydragon.org/zip/2xko/latest/pictures.json) | `fighter-icons`、`fighter-portraits`、`skins`、`stages` |
+| [`lor`](https://explore.communitydragon.org/zip/lor/latest/pictures.json) | `card-art`、`card-art-others`、`champions`、`relics`、`regions`、`keywords` |
+
+- 表格里的链接是给程序用的同一份列表，每个种类都附有一句说明。
+- 把 `.zip` 换成 `.json`，可以先看大小和完整的列表，不会下载图片。
+- 加上 `?lang=zh_cn`，列表里的名称就是中文。
+- `latest` 可以换成具体的版本，比如 `14.10`。
+- 最大的是英雄联盟的原画（391 MB）和符文大地传说的卡牌原画（1.6 GB）。
+
+技能图标列表里的 `pictures`：
+
+<!-- check https://explore.communitydragon.org/zip/lol/latest/pictures/ability-icons.json pictures[] -->
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `file` | string | 图片在 zip 里的文件名 |
+| `id` | number | 英雄的 id |
+| `alias` | string | 英雄的代号 |
+| `slot` | string | `P`、`Q`、`W`、`E` 或 `R` |
+| `name` | string | 游戏里的名称，使用你指定的语言 |
+| `source` | string | 图片在 [raw](asset-paths.md) 上的位置，从版本文件夹内部开始写 |
+| `bytes` | number | 大小 |
+
+其他种类的字段相同，只是没有 `slot`。这时 `id` 是装备、皮肤或卡牌的 id，在其他游戏里是文本。有些种类用 `key` 表示代号，炫彩还会用 `champion` 写明所属的英雄。
+
 ## 下载大量文件
 
 ```python
