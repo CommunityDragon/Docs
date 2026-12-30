@@ -243,6 +243,14 @@ TFT was part of the League client until patch `16.18`. The links from that time 
 
 The links start with `/val/latest/`, and the data is from [these files](games/valorant-agents.md). All pictures are PNG.
 
+The ids that Riot uses in matches and in what a player owns work in every link too, in capitals or not: [`agent/e370fa57-4757-3604-3648-499e1f642d3f/square`](https://cdn.communitydragon.org/val/latest/agent/e370fa57-4757-3604-3648-499e1f642d3f/square) is Gekko. When you do not know what an id is of, ask with `uuid`:
+
+| Link | Gives |
+| --- | --- |
+| [`uuid/{uuid}`](https://cdn.communitydragon.org/val/latest/uuid/9928d119-4f2b-0412-fcc0-389c367d1989) | The picture of whatever has this id: an agent, an ability, a weapon, a card, a level or colour of a skin |
+| [`uuid/{uuid}/data`](https://cdn.communitydragon.org/val/latest/uuid/9928d119-4f2b-0412-fcc0-389c367d1989/data) | Its data. For a part of something, such as a colour of a skin, you get the whole thing |
+| [`uuids`](https://cdn.communitydragon.org/val/latest/uuids) | What every id is of, since `13.11` |
+
 ### Agents
 
 | Link | Gives |
@@ -294,7 +302,7 @@ Lists are at [`cards`](https://cdn.communitydragon.org/val/latest/cards), [`spra
 
 | Link | Gives |
 | --- | --- |
-| [`map/{map}`](https://cdn.communitydragon.org/val/latest/map/ascent) | Picture of the map |
+| [`map/{map}`](https://cdn.communitydragon.org/val/latest/map/ascent) | Picture of the map. The last word of its path in a match works too: `Triad` is Haven |
 | [`map/{map}/background`](https://cdn.communitydragon.org/val/latest/map/ascent/background) | Background |
 | [`map/{map}/preview`](https://cdn.communitydragon.org/val/latest/map/ascent/preview) | Small preview |
 | [`map/{map}/minimap`](https://cdn.communitydragon.org/val/latest/map/ascent/minimap) | The map from above |
@@ -310,6 +318,18 @@ Lists are at [`cards`](https://cdn.communitydragon.org/val/latest/cards), [`spra
 | [`names`](https://cdn.communitydragon.org/val/latest/names) | The names of everything |
 
 Lists are at [`maps`](https://cdn.communitydragon.org/val/latest/maps), [`modes`](https://cdn.communitydragon.org/val/latest/modes), [`ranks`](https://cdn.communitydragon.org/val/latest/ranks), [`shields`](https://cdn.communitydragon.org/val/latest/shields) and [`currencies`](https://cdn.communitydragon.org/val/latest/currencies). `…/data` works for each of them.
+
+### Seasons, passes and bundles
+
+| Link | Gives |
+| --- | --- |
+| [`season/{season}/data`](https://cdn.communitydragon.org/val/latest/season/v26-act-vi/data) | A season or an act with its dates. `{season}` is the title, the id or the uuid |
+| [`pass/{pass}/data`](https://cdn.communitydragon.org/val/latest/pass/gekko-gear/data) | A battle pass, an event pass or the gear of an agent, with its rewards |
+| [`event/{event}/data`](https://cdn.communitydragon.org/val/latest/event/2022-recall-pass/data) | An event with its dates |
+| [`mission/{mission}/data`](https://cdn.communitydragon.org/val/latest/mission/abilitiesmission/data) | A mission. Most have the same names, so use the id |
+| [`bundle/{bundle}`](https://cdn.communitydragon.org/val/latest/bundle/prime) | Picture of a bundle in the store. Add `/featured` for the one at the front of the store, and `/logo` for the team of [a bundle of a team](https://cdn.communitydragon.org/val/latest/bundle/vct-x-g2/logo) |
+
+Lists are at [`seasons`](https://cdn.communitydragon.org/val/latest/seasons), [`passes`](https://cdn.communitydragon.org/val/latest/passes), [`events`](https://cdn.communitydragon.org/val/latest/events), [`missions`](https://cdn.communitydragon.org/val/latest/missions) and [`bundles`](https://cdn.communitydragon.org/val/latest/bundles).
 
 ## 2XKO
 

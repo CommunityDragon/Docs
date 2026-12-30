@@ -243,6 +243,14 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 
 链接以 `/val/latest/` 开头，数据来自[这些文件](games/valorant-agents.md)。图片都是 PNG。
 
+对局数据和玩家数据里的 ID 也可以直接写进任何链接，不区分大小写：[`agent/e370fa57-4757-3604-3648-499e1f642d3f/square`](https://cdn.communitydragon.org/val/latest/agent/e370fa57-4757-3604-3648-499e1f642d3f/square) 就是盖可。如果不知道一个 ID 是什么，可以用 `uuid` 查：
+
+| 链接 | 内容 |
+| --- | --- |
+| [`uuid/{uuid}`](https://cdn.communitydragon.org/val/latest/uuid/9928d119-4f2b-0412-fcc0-389c367d1989) | 这个 ID 对应的图片：英雄、技能、武器、卡面、皮肤的等级或炫彩等 |
+| [`uuid/{uuid}/data`](https://cdn.communitydragon.org/val/latest/uuid/9928d119-4f2b-0412-fcc0-389c367d1989/data?lang=zh_cn) | 对应的数据。如果 ID 只是某样东西的一部分，例如皮肤的一种炫彩，得到的是完整的皮肤 |
+| [`uuids`](https://cdn.communitydragon.org/val/latest/uuids) | 每个 ID 对应什么，从 `13.11` 开始 |
+
 ### 英雄
 
 | 链接 | 内容 |
@@ -294,7 +302,7 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 
 | 链接 | 内容 |
 | --- | --- |
-| [`map/{map}`](https://cdn.communitydragon.org/val/latest/map/ascent) | 地图图片 |
+| [`map/{map}`](https://cdn.communitydragon.org/val/latest/map/ascent) | 地图图片。也可以写对局数据中地图路径的最后一段：`Triad` 就是隐世修所 |
 | [`map/{map}/background`](https://cdn.communitydragon.org/val/latest/map/ascent/background) | 背景图 |
 | [`map/{map}/preview`](https://cdn.communitydragon.org/val/latest/map/ascent/preview) | 小预览图 |
 | [`map/{map}/minimap`](https://cdn.communitydragon.org/val/latest/map/ascent/minimap) | 俯视的小地图 |
@@ -310,6 +318,18 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 | [`names`](https://cdn.communitydragon.org/val/latest/names?lang=zh_cn) | 以上所有内容的名称 |
 
 列表是 [`maps`](https://cdn.communitydragon.org/val/latest/maps?lang=zh_cn)、[`modes`](https://cdn.communitydragon.org/val/latest/modes?lang=zh_cn)、[`ranks`](https://cdn.communitydragon.org/val/latest/ranks?lang=zh_cn)、[`shields`](https://cdn.communitydragon.org/val/latest/shields?lang=zh_cn) 和 [`currencies`](https://cdn.communitydragon.org/val/latest/currencies?lang=zh_cn)，每一种都可以加上 `/data`。
+
+### 赛季、通行证和皮肤套装
+
+| 链接 | 内容 |
+| --- | --- |
+| [`season/{season}/data`](https://cdn.communitydragon.org/val/latest/season/v26-act-vi/data?lang=zh_cn) | 赛季或其中一幕，带起止时间。`{season}` 是标题、id 或 UUID |
+| [`pass/{pass}/data`](https://cdn.communitydragon.org/val/latest/pass/gekko-gear/data?lang=zh_cn) | 战斗通行证、活动通行证或英雄装备，带全部奖励 |
+| [`event/{event}/data`](https://cdn.communitydragon.org/val/latest/event/2022-recall-pass/data?lang=zh_cn) | 活动，带起止时间 |
+| [`mission/{mission}/data`](https://cdn.communitydragon.org/val/latest/mission/abilitiesmission/data?lang=zh_cn) | 任务。很多任务的名称相同，请用 id |
+| [`bundle/{bundle}`](https://cdn.communitydragon.org/val/latest/bundle/prime) | 商店里皮肤套装的图片。加上 `/featured` 是商店主推位的图片，[战队套装](https://cdn.communitydragon.org/val/latest/bundle/vct-x-g2/logo)加上 `/logo` 是队标 |
+
+列表是 [`seasons`](https://cdn.communitydragon.org/val/latest/seasons?lang=zh_cn)、[`passes`](https://cdn.communitydragon.org/val/latest/passes?lang=zh_cn)、[`events`](https://cdn.communitydragon.org/val/latest/events?lang=zh_cn)、[`missions`](https://cdn.communitydragon.org/val/latest/missions?lang=zh_cn) 和 [`bundles`](https://cdn.communitydragon.org/val/latest/bundles?lang=zh_cn)。
 
 ## 2XKO
 
