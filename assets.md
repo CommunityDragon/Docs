@@ -93,6 +93,7 @@ The client first looks for a file made for its own region and language, and then
 | Loading screen backgrounds | [`game/assets/ux/loadingscreen/`](https://raw.communitydragon.org/latest/game/assets/ux/loadingscreen/) |
 | Announcements in the game | [`game/assets/ux/announcements/`](https://raw.communitydragon.org/latest/game/assets/ux/announcements/) |
 | Cursors | [`game/assets/ux/cursors/`](https://raw.communitydragon.org/latest/game/assets/ux/cursors/) |
+| Fonts | [`game/assets/ux/fonts/`](https://raw.communitydragon.org/latest/game/assets/ux/fonts/) of the game, [`rcp-fe-lol-typekit`](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-typekit/global/default/fonts/) of the client: Beaufort and Spiegel. Click one on explore to see its letters and its licence |
 | Pictures of past events | [universe.communitydragon.org/events](https://universe.communitydragon.org/events/), by year |
 
 ## Teamfight Tactics

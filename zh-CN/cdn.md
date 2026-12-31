@@ -148,7 +148,7 @@ https://cdn.communitydragon.org/{patch}/{link}
 
 | 链接 | 内容 |
 | --- | --- |
-| [`rank/{rank}`](https://cdn.communitydragon.org/latest/rank/gold) | 段位徽章，PNG。`{rank}` 是 `IRON` 到 `CHALLENGER`，或 `unranked`。徽章四周有很宽的空白，`unranked` 的没有 |
+| [`rank/{rank}`](https://cdn.communitydragon.org/latest/rank/gold) | 段位徽章，PNG。`{rank}` 是 `IRON` 到 `CHALLENGER`，或 `unranked`。徽章四周有很宽的空白，`unranked` 的没有。有些是 2,560 × 1,440 像素，有些是 1,280 × 720，显示时请统一宽度 |
 | [`rank/{rank}/crest`](https://cdn.communitydragon.org/latest/rank/gold/crest) | 段位的小图标，SVG |
 | [`mastery/{level}`](https://cdn.communitydragon.org/latest/mastery/10) | 英雄成就等级的徽章，PNG。等级超过最高的徽章时，得到的是最高的那个 |
 | [`challenge/{challenge}/level/{level}`](https://cdn.communitydragon.org/latest/challenge/101104/level/gold) | 挑战的徽章，PNG。`{level}` 是 `IRON` 到 `CHALLENGER`，很多挑战没有其中的某些等级 |

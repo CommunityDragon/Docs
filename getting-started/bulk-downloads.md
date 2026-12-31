@@ -87,7 +87,7 @@ With `.json` instead of `.zip` you get its size first: `{"bytes":13984091,"files
 
 ## Download all pictures of one kind
 
-One zip has the icons of all champions, another one every weapon skin of VALORANT. On explore the button **Pictures** offers them, for example [for League](https://explore.communitydragon.org/lol/latest/?view=skins), [Teamfight Tactics](https://explore.communitydragon.org/tft/latest/?view=tftset), [VALORANT](https://explore.communitydragon.org/val/latest/?view=agents), [2XKO](https://explore.communitydragon.org/2xko/latest/?view=fighters) and [Legends of Runeterra](https://explore.communitydragon.org/lor/latest/?view=cards). A program needs one address:
+One zip has the icons of all champions, another one every weapon skin of VALORANT. On explore the button **Pictures** offers them, for example [for League](https://explore.communitydragon.org/lol/latest/?view=skins), [Teamfight Tactics](https://explore.communitydragon.org/tft/latest/?view=tftset), [VALORANT](https://explore.communitydragon.org/val/latest/?view=agents), [2XKO](https://explore.communitydragon.org/2xko/latest/?view=fighters) and [Legends of Runeterra](https://explore.communitydragon.org/lor/latest/?view=cards). When a list is filtered or one thing is open, **Shown here** packs only that. A program needs one address:
 
 ```bash
 curl -O https://explore.communitydragon.org/zip/lol/latest/pictures/ability-icons.zip
@@ -103,9 +103,10 @@ The files in it have readable names, such as `ahri_q.png`. A `list.json` beside 
 | [`2xko`](https://explore.communitydragon.org/zip/2xko/latest/pictures.json) | `fighter-icons`, `fighter-portraits`, `skins`, `stages` |
 | [`lor`](https://explore.communitydragon.org/zip/lor/latest/pictures.json) | `card-art`, `card-art-others`, `champions`, `relics`, `regions`, `keywords`, `guardian-icons`, `guardian-portraits`, `board-icons`, `board-backgrounds`, `card-backs`, `emotes`, `profile-icons` |
 
-- The links in the table are the same lists for programs, with a sentence about each kind.
+- The links in the table are the same lists for programs, with a sentence about each kind. `?lang=zh_cn` says it in Chinese.
 - With `.json` instead of `.zip` you get the size and the whole list, and download nothing yet. `?only=size` leaves out the list.
 - `?lang=de_de` gives the names in the list in another language.
+- `?ids=ahri,103014` takes only the pictures of these things: ids, code names, or the champion that skins belong to. The skin `103014` brings its chromas along, the card `01FR024` its levels.
 - Instead of `latest` you can write a version, such as `14.10`.
 - The largest are the splash arts of League (391 MB) and the card art of Runeterra (1.6 GB).
 

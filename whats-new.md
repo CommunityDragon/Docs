@@ -19,6 +19,9 @@ This page is about our own files and addresses. For what a patch changed in the 
 - Pictures from raw, explore and static now arrive byte for byte as they are in the game, with the size that the [folder listing](getting-started/hosts.md#folder-listings-as-json) says. Until now Cloudflare packed them again, about 2% smaller. Copies it still keeps of numbered patches can be like that for a while.
 - Every answer of [the short links](cdn.md) says in `X-Version` which version it is from, and every 404 names the version too.
 - A missing file now says so to scripts on other websites. Browsers used to report a blocked request (CORS) instead of the 404.
+- [Only the pictures you want in one zip](getting-started/bulk-downloads.md#download-all-pictures-of-one-kind): filter a list on explore and press **Pictures**, or add `?ids=` to the address.
+- A font on explore now shows its letters and its licence, such as [Beaufort](https://explore.communitydragon.org/lol/latest/plugins/rcp-fe-lol-typekit/global/default/fonts/beaufort/).
+- Voice lines that you save from the sounds pages have the language in their name.
 - Animations, parts and pictures of one 3D model without the list of all of them, by its key: [`/tft/latest/model/yuumicat/data`](https://cdn.communitydragon.org/tft/latest/model/yuumicat/data), and the same for VALORANT, 2XKO and Legends of Runeterra.
 
 **League of Legends**

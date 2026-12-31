@@ -93,6 +93,7 @@ order: 60
 | 载入界面的背景 | [`game/assets/ux/loadingscreen/`](https://raw.communitydragon.cn/latest/game/assets/ux/loadingscreen/) |
 | 游戏里的播报 | [`game/assets/ux/announcements/`](https://raw.communitydragon.cn/latest/game/assets/ux/announcements/) |
 | 鼠标指针 | [`game/assets/ux/cursors/`](https://raw.communitydragon.cn/latest/game/assets/ux/cursors/) |
+| 字体 | 游戏的 [`game/assets/ux/fonts/`](https://raw.communitydragon.cn/latest/game/assets/ux/fonts/)，客户端的 [`rcp-fe-lol-typekit`](https://raw.communitydragon.cn/latest/plugins/rcp-fe-lol-typekit/global/default/fonts/)（Beaufort 和 Spiegel）。在 explore 上点开字体，可以看到字形和许可信息 |
 | 往期活动的图片 | [universe.communitydragon.org/events](https://universe.communitydragon.org/events/)，按年份整理，页面是英文 |
 
 ## 云顶之弈

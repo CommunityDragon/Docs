@@ -19,6 +19,9 @@ order: 2
 - raw、explore 和 static 上的图片现在和游戏里的文件逐字节相同，大小也和[文件夹列表](getting-started/hosts.md#用-json-获取文件夹内容)一致。以前 Cloudflare 会重新压缩，大约小 2%。数字版本里，Cloudflare 已经保留的副本可能还会这样持续一段时间。
 - [短链接](cdn.md)的每个返回结果都用 `X-Version` 写明来自哪个版本，404 的说明里也都有版本。
 - 网页脚本请求不存在的文件时，现在能读到 404。以前浏览器只会提示请求被拦截（CORS）。
+- [只打包你需要的图片](getting-started/bulk-downloads.md#下载一类图片)：在 explore 上筛选列表后点击**图片**，或在地址后面加上 `?ids=`。
+- 在 explore 上点开字体文件，现在可以看到字形和许可信息，例如 [Beaufort](https://explore.communitydragon.cn/lol/latest/plugins/rcp-fe-lol-typekit/global/default/fonts/beaufort/)。
+- 从声音页面保存的语音，文件名里现在带有语言。
 - 不必下载整个列表，按 key 就能得到单个 3D 模型的动画、部件和贴图信息：[`/tft/latest/model/yuumicat/data`](https://cdn.communitydragon.org/tft/latest/model/yuumicat/data)，无畏契约、2XKO 和符文大地传说的写法相同。
 
 **英雄联盟**

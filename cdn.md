@@ -148,7 +148,7 @@ The icons are there since `10.18`, the portraits since `12.22` and the team colo
 
 | Link | Gives |
 | --- | --- |
-| [`rank/{rank}`](https://cdn.communitydragon.org/latest/rank/gold) | Emblem of a rank, PNG. `{rank}` is `IRON` to `CHALLENGER`, or `unranked`. The emblems have a wide empty border, that of `unranked` has none |
+| [`rank/{rank}`](https://cdn.communitydragon.org/latest/rank/gold) | Emblem of a rank, PNG. `{rank}` is `IRON` to `CHALLENGER`, or `unranked`. The emblems have a wide empty border, that of `unranked` has none. Some are 2,560 × 1,440 pixels and some 1,280 × 720: show them all at the same width |
 | [`rank/{rank}/crest`](https://cdn.communitydragon.org/latest/rank/gold/crest) | The small crest, SVG |
 | [`mastery/{level}`](https://cdn.communitydragon.org/latest/mastery/10) | Crest of a champion mastery level, PNG. A level above the last crest has the last crest |
 | [`challenge/{challenge}/level/{level}`](https://cdn.communitydragon.org/latest/challenge/101104/level/gold) | Token of a challenge, PNG. `{level}` is `IRON` to `CHALLENGER`; many challenges skip some |
