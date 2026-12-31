@@ -13,6 +13,26 @@ order: 60
 > [!TIP]
 > 这里没有列出？请在 [explore](https://explore.communitydragon.cn/lol/latest/) 上搜索，或者在某个版本的[完整文件清单](https://raw.communitydragon.org/latest/cdragon/files.exported.txt)里查找。要下载整个文件夹，见[批量下载](getting-started/bulk-downloads.md)。
 
+## 查找图片
+
+有图标或截图吗？把要找的部分裁下来，直接放在请求正文里发给 explore。支持 PNG、JPEG、WebP、AVIF 和 GIF，文件最大 4 MB，图片最多 4000 万像素。上传的图片只用于这次查找。
+
+```sh
+curl --data-binary @icon.png 'https://explore.communitydragon.cn/find?game=lol&limit=5'
+```
+
+也可以用自己的语言描述记得的画面。
+
+```sh
+curl -G --data-urlencode 'q=带翅膀的蓝色宝剑' 'https://explore.communitydragon.cn/find'
+```
+
+要找相似的图片，把 `q` 换成 `like`，例如 `like=lol/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/103.png`。
+
+默认搜索各游戏的最新版本，最多返回 10 条结果。可把 `limit` 设为 1 到 50，或用 `game` 限定游戏（`lol`、`tft`、`val`、`2xko` 或 `lor`）。
+
+`found` 中的每一项都有游戏 `game`、版本 `version`、路径 `path`、宽度 `width` 和高度 `height`。打开 `https://explore.communitydragon.cn/{game}/{version}/{path}` 就能看到文件。同一张图的其他路径列在 `same` 里。同一张图的其他尺寸或格式列在 `copies` 里，最大的一张排在最前面。用 `like` 查找时，`asked` 里是你给出的那张图片的信息。上传图片时，`match` 达到 0.88 通常表示找到了原图。分数较低的结果和文字搜索的结果供你查找相似图片。
+
 ## 常用图片的短链接
 
 如果你的代码是用 id 或名称拼路径，请改用 [cdn 短链接](cdn.md)。它直接接受[对局数据](league/riot-api.md#每个字段对应的短链接)里的 id 和名称，拳头移动文件后也仍然有效。

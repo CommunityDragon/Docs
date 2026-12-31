@@ -42,6 +42,7 @@ curl https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/
 | 自己从游戏文件里计算数值 | [bin 文件](binfile.md)和[技能描述](league/tooltips.md) |
 | 在 TypeScript、C#、Python、Go 等语言里使用现成的类型 | [各种编程语言的类型](types.md) |
 | 下载大量文件 | [批量下载](getting-started/bulk-downloads.md) |
+| 知道一张图片是哪个文件 | [以图搜图](getting-started/find-a-picture.md) |
 | 找现成的工具 | [工具](tools.md) |
 | 让 Claude、ChatGPT、Cursor 等 AI 助手查询游戏文件 | [AI 助手](assistants.md) |
 | 让 AI 工具读取这份文档 | [llms.txt](https://www.communitydragon.cn/llms.txt)。每个页面的地址后面加上 `.md`，就是它的 Markdown 版本 |

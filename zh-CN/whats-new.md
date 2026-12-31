@@ -12,6 +12,7 @@ order: 2
 
 **所有游戏**
 
+- [以图搜图](getting-started/find-a-picture.md)：在 [explore](https://explore.communitydragon.cn/?view=find) 上粘贴截图或图标，或者用文字描述，就能知道是哪个文件。[程序也可以调用](assets.md#查找图片)。
 - 五款游戏的[名称文件](league/names.md)新增了可选的 `search` 字段。现在可以用“狐狸”找阿狸，用 `jin kesi` 找金克丝，也可以在英文版里用 `ie` 找无尽之刃。
 - [在你的网页里嵌入 3D 展示](getting-started/embed.md)：一行 HTML 就能展示五款游戏里任意一款的英雄、皮肤、模型或地图。在 [explore](https://explore.communitydragon.cn/) 的 3D 页面上点击**嵌入**即可获得代码。
 - [透明背景的 3D 模型图片](getting-started/3d-models.md#模型的图片)：在 explore 的 3D 页面上点击**下载**，可以把当前画面保存为透明背景的 PNG，也可以把动画保存为透明背景的动态图片。

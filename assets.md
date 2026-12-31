@@ -13,6 +13,26 @@ Riot moves files now and then. In a program, take the path from a JSON file wher
 > [!TIP]
 > Not in the list? Search on [explore](https://explore.communitydragon.org/lol/latest/), or in the [list of all files](https://raw.communitydragon.org/latest/cdragon/files.exported.txt) of a patch. To download a whole folder, see [Bulk downloads](getting-started/bulk-downloads.md).
 
+## Find a picture
+
+Have an icon or a piece of a screenshot? Send just that part as the body of a request to explore. Use PNG, JPEG, WebP, AVIF or GIF, up to 4 MB and 40 million pixels. The picture is used only for this request.
+
+```sh
+curl --data-binary @icon.png 'https://explore.communitydragon.org/find?game=lol&limit=5'
+```
+
+You can also describe what you remember in your language.
+
+```sh
+curl -G --data-urlencode 'q=blue sword with wings' 'https://explore.communitydragon.org/find'
+```
+
+To find similar pictures, pass `like` in place of `q`, for example `like=lol/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/103.png`.
+
+By default you get up to 10 results across the newest versions. Set `limit` to 1 through 50 or narrow the search with `game` (`lol`, `tft`, `val`, `2xko` or `lor`).
+
+Each entry in `found` gives the `game`, `version`, `path`, `width` and `height`. Open `https://explore.communitydragon.org/{game}/{version}/{path}` to see the file. Other paths for the same picture are in `same`. The same picture in other sizes or formats is in `copies`, and the largest one comes first. An answer to `like` also describes the picture you asked about, in `asked`. For an upload, a `match` of 0.88 or more usually means you found the file. Lower scores and searches in words suggest pictures that look similar.
+
 ## Short links for the common pictures
 
 If your code builds a path from an id or a name, use a [short link on cdn](cdn.md) in its place. It takes the ids and words of [match data](league/riot-api.md#short-links-for-every-field), and it still works when Riot moves the file.
