@@ -32,6 +32,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 **2XKO and Legends of Runeterra**
 
 - [Runeterra in Simplified Chinese](games/runeterra-cards.md#languages) without gaps: relics, powers, items and new cards had English texts there, because Riot stopped translating them.
+- [2XKO in Simplified Chinese](games/2xko-fighters.md#languages) (`zh_cn`), in every file and [short link](cdn.md#2xko). The game itself has none: ours is made from its Traditional Chinese texts, with the names that Riot uses in China.
 - [Who drew each card](games/runeterra-cards.md#cards) of Runeterra, in `artist`.
 - [What 2XKO calls its rarities](games/2xko-fighters.md), from the most common to the rarest, in `words` at the top of the lists.
 - [The names of the kinds of encounters](games/runeterra-cards.md#regions-sets-and-words) in Runeterra's `words`, and that of the rarity `legendary`.

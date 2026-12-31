@@ -459,7 +459,7 @@ The data is from [these files](games/runeterra-collectibles.md), and `…/data` 
 
 - **Language.** Add `?lang=de_de` to data and voice lines. English is the default. An unknown language gives a 400 with the list of valid ones. Pictures are the same in every language; for the other games `?lang=` lets you use names of that language there.
 - **File endings.** You may add the right one, for programs that insist on it: [`item/3089.png`](https://cdn.communitydragon.org/latest/item/3089.png).
-- **Chinese.** On `https://cdn.communitydragon.cn/` data and voice lines are Chinese without `?lang=`, and Chinese names work in links. 2XKO has no simplified Chinese, so there it is `zh_tw`.
+- **Chinese.** On `https://cdn.communitydragon.cn/` data and voice lines are Chinese without `?lang=`, and Chinese names work in links. For 2XKO that is [our own Simplified Chinese](games/2xko-fighters.md#languages).
 - **Other websites.** Every answer may be read by scripts of any website (CORS).
 
 ## Errors

@@ -376,15 +376,15 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 
 ## 2XKO
 
-链接以 `/2xko/latest/` 开头，数据来自[这些文件](games/2xko-fighters.md)。图片都是 PNG。游戏没有简体中文，中文数据请用 `zh_tw`。
+链接以 `/2xko/latest/` 开头，数据来自[这些文件](games/2xko-fighters.md)。图片都是 PNG。中文数据请用 `zh_cn`，游戏本身没有简体中文，[内容由繁体中文转换而来](games/2xko-fighters.md#语言)。
 
 | 链接 | 内容 |
 | --- | --- |
 | [`fighter/{fighter}/square`](https://cdn.communitydragon.org/2xko/latest/fighter/ahri/square) | 方形头像 |
 | [`fighter/{fighter}/portrait`](https://cdn.communitydragon.org/2xko/latest/fighter/ahri/portrait) | 立绘。加上 `/grey`、`/wide`、`/screen` 或 `/talking` 可以得到其他几种 |
-| [`fighter/{fighter}/data`](https://cdn.communitydragon.org/2xko/latest/fighter/ahri/data?lang=zh_tw) | 角色和全部招式 |
+| [`fighter/{fighter}/data`](https://cdn.communitydragon.org/2xko/latest/fighter/ahri/data?lang=zh_cn) | 角色和全部招式 |
 | [`fighter/{fighter}/model`](https://cdn.communitydragon.org/2xko/latest/fighter/ahri/model) | 角色的 [3D 模型](games/2xko-models.md)，带动画和全部炫彩，GLB。皮肤的模型是 `skin/{skin}/model`：[例子](https://cdn.communitydragon.org/2xko/latest/skin/snow-moon-ahri/model) |
-| [`fighters`](https://cdn.communitydragon.org/2xko/latest/fighters?lang=zh_tw) | 全部角色 |
+| [`fighters`](https://cdn.communitydragon.org/2xko/latest/fighters?lang=zh_cn) | 全部角色 |
 | [`skin/{skin}`](https://cdn.communitydragon.org/2xko/latest/skin/snow-moon-ahri) | 皮肤 |
 | [`taunt/{taunt}`](https://cdn.communitydragon.org/2xko/latest/taunt/tea-time) | 嘲讽 |
 | [`finisher/{finisher}`](https://cdn.communitydragon.org/2xko/latest/finisher/arcade-game-over) | 终结特效 |
@@ -393,7 +393,7 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 | [`card/{card}`](https://cdn.communitydragon.org/2xko/latest/card/pool-party-senna) | 玩家卡面 |
 | [`card/{card}/icon`](https://cdn.communitydragon.org/2xko/latest/card/pool-party-senna/icon) | 卡面图标 |
 | [`card/{card}/background`](https://cdn.communitydragon.org/2xko/latest/card/high-arcana-vi/background) | 动态卡面的背景，前景是 `foreground`。动态卡面没有完整的单张图片 |
-| [`title/{title}/data`](https://cdn.communitydragon.org/2xko/latest/title/local-legend/data?lang=zh_tw) | 称号，没有图片 |
+| [`title/{title}/data`](https://cdn.communitydragon.org/2xko/latest/title/local-legend/data?lang=zh_cn) | 称号，没有图片 |
 | [`avatar/{avatar}`](https://cdn.communitydragon.org/2xko/latest/avatar/arctic-fox-tail) | 虚拟形象的部件 |
 | [`emote/{emote}`](https://cdn.communitydragon.org/2xko/latest/emote/peace-out) | 表情动作 |
 | [`fuse/{fuse}`](https://cdn.communitydragon.org/2xko/latest/fuse/double-down) | 引信 |
@@ -402,9 +402,9 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 | [`model/{key}`](https://cdn.communitydragon.org/2xko/latest/model/akalibase_kunai) | 角色所用道具的 3D 模型，GLB |
 | [`model/{key}/data`](https://cdn.communitydragon.org/2xko/latest/model/jinxbase/data) | 列表里关于某一个模型的内容：动画、部件和贴图 |
 | [`models`](https://cdn.communitydragon.org/2xko/latest/models) | 全部模型和它们的代号（`key`），从 `1.3.3` 开始。场景的列表是 [`models/maps`](https://cdn.communitydragon.org/2xko/latest/models/maps) |
-| [`names`](https://cdn.communitydragon.org/2xko/latest/names?lang=zh_tw) | 以上所有内容的名称 |
+| [`names`](https://cdn.communitydragon.org/2xko/latest/names?lang=zh_cn) | 以上所有内容的名称 |
 
-每一种都可以加上 `/data`，例如 [`skin/snow-moon-ahri/data`](https://cdn.communitydragon.org/2xko/latest/skin/snow-moon-ahri/data?lang=zh_tw)。列表是 [`skins`](https://cdn.communitydragon.org/2xko/latest/skins?lang=zh_tw)、[`taunts`](https://cdn.communitydragon.org/2xko/latest/taunts?lang=zh_tw)、[`finishers`](https://cdn.communitydragon.org/2xko/latest/finishers?lang=zh_tw)、[`stickers`](https://cdn.communitydragon.org/2xko/latest/stickers?lang=zh_tw)、[`cards`](https://cdn.communitydragon.org/2xko/latest/cards?lang=zh_tw)、[`titles`](https://cdn.communitydragon.org/2xko/latest/titles?lang=zh_tw)、[`avatar`](https://cdn.communitydragon.org/2xko/latest/avatar?lang=zh_tw)、[`emotes`](https://cdn.communitydragon.org/2xko/latest/emotes?lang=zh_tw)、[`fuses`](https://cdn.communitydragon.org/2xko/latest/fuses?lang=zh_tw) 和 [`stages`](https://cdn.communitydragon.org/2xko/latest/stages?lang=zh_tw)。
+每一种都可以加上 `/data`，例如 [`skin/snow-moon-ahri/data`](https://cdn.communitydragon.org/2xko/latest/skin/snow-moon-ahri/data?lang=zh_cn)。列表是 [`skins`](https://cdn.communitydragon.org/2xko/latest/skins?lang=zh_cn)、[`taunts`](https://cdn.communitydragon.org/2xko/latest/taunts?lang=zh_cn)、[`finishers`](https://cdn.communitydragon.org/2xko/latest/finishers?lang=zh_cn)、[`stickers`](https://cdn.communitydragon.org/2xko/latest/stickers?lang=zh_cn)、[`cards`](https://cdn.communitydragon.org/2xko/latest/cards?lang=zh_cn)、[`titles`](https://cdn.communitydragon.org/2xko/latest/titles?lang=zh_cn)、[`avatar`](https://cdn.communitydragon.org/2xko/latest/avatar?lang=zh_cn)、[`emotes`](https://cdn.communitydragon.org/2xko/latest/emotes?lang=zh_cn)、[`fuses`](https://cdn.communitydragon.org/2xko/latest/fuses?lang=zh_cn) 和 [`stages`](https://cdn.communitydragon.org/2xko/latest/stages?lang=zh_cn)。
 
 ## 符文大地传说
 
@@ -458,7 +458,7 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 ## 选项
 
 - **语言**。数据和语音可以加 `?lang=zh_cn`，默认是英文。语言写错会得到 400，并列出可用的语言。图片不分语言；对其他游戏的图片，`?lang=` 的作用是让链接里可以写那种语言的名称。
-- **中文版**。在 `https://cdn.communitydragon.cn/` 下，数据和语音不加 `?lang=` 也是中文（2XKO 没有简体中文，所以是 `zh_tw`），链接里还可以直接写中文名：[`/latest/champion/齐天大圣/square`](https://cdn.communitydragon.cn/latest/champion/%E9%BD%90%E5%A4%A9%E5%A4%A7%E5%9C%A3/square)。
+- **中文版**。在 `https://cdn.communitydragon.cn/` 下，数据和语音不加 `?lang=` 也是简体中文，链接里还可以直接写中文名：[`/latest/champion/齐天大圣/square`](https://cdn.communitydragon.cn/latest/champion/%E9%BD%90%E5%A4%A9%E5%A4%A7%E5%9C%A3/square)。
 - **文件扩展名**。有些程序要求链接带扩展名，可以加上正确的那个：[`item/3089.png`](https://cdn.communitydragon.org/latest/item/3089.png)。
 - **跨域访问**。任何网站的脚本都可以读取返回的内容（CORS）。
 

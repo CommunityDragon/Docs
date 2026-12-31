@@ -1,6 +1,6 @@
 ---
 title: 2XKO fighters and collectibles
-description: Fighters with their moves, skins and colours, and everything players collect in 2XKO, with finished texts, pictures and videos in 12 languages.
+description: Fighters with their moves, skins and colours, and everything players collect in 2XKO, with finished texts, pictures and videos in 13 languages.
 order: 3.5
 ---
 
@@ -66,7 +66,9 @@ The makers of the game renamed a few things from one version to the next. To fol
 
 ## Languages
 
-There are 12, written [as in League](../getting-started/locales.md): `ar_ae`, `de_de`, `en_us`, `es_es`, `es_mx`, `fr_fr`, `ja_jp`, `ko_kr`, `pt_br`, `th_th`, `tr_tr` and `zh_tw`. `0.5.1` has no `zh_tw`, and the game has no Simplified Chinese. What is not translated is in English. In Thai those are most of the names.
+There are 13, written [as in League](../getting-started/locales.md): `ar_ae`, `de_de`, `en_us`, `es_es`, `es_mx`, `fr_fr`, `ja_jp`, `ko_kr`, `pt_br`, `th_th`, `tr_tr`, `zh_cn` and `zh_tw`. What is not translated is in English. In Thai those are most of the names.
+
+The game itself has no **Simplified Chinese** (`zh_cn`). Ours is made from its Traditional Chinese texts (`zh_tw`): in simplified characters, with the names and words that Riot uses in China. Ahri is 阿狸 there and not 阿璃, and a skin or move that League has too is named as in League. We convert it by program, so a sentence can read a little differently from how Riot would write it. `0.5.1` has no Chinese at all.
 
 The game writes some names only in capitals, such as `SKULLCRACK`. When it writes the same name normally anywhere else, you get that one. The others stay in capitals.
 

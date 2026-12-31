@@ -41,7 +41,7 @@ The names differ a little from one fighter to the next, so take the paths from `
 
 ## Texts
 
-[`lion/content/localization/game/en-us/game.json`](https://static.communitydragon.org/2xko/latest/lion/content/localization/game/en-us/game.json) holds the texts of the game in 12 languages. Simplified Chinese is not one of them. The file is an object of groups, and each group is an object of keys and texts. Most fighters have a group named `CHAMPS_` and their name:
+[`lion/content/localization/game/en-us/game.json`](https://static.communitydragon.org/2xko/latest/lion/content/localization/game/en-us/game.json) holds the texts of the game in 12 languages. Simplified Chinese is not one of them, but [our finished files](2xko-fighters.md#languages) have it. The file is an object of groups, and each group is an object of keys and texts. Most fighters have a group named `CHAMPS_` and their name:
 
 ```js
 const url = "https://static.communitydragon.org/2xko/latest/lion/content/localization/game/en-us/game.json";

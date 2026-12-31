@@ -41,7 +41,7 @@ order: 3
 
 ## 文本
 
-[`lion/content/localization/game/en-us/game.json`](https://static.communitydragon.org/2xko/latest/lion/content/localization/game/en-us/game.json) 里是游戏的文本，一共 12 种语言。其中没有简体中文，但有[繁体中文 `zh-tw`](https://static.communitydragon.org/2xko/latest/lion/content/localization/game/zh-tw/game.json)。文件是由分组组成的对象，每个分组又是由键和文本组成的对象。大多数角色的分组名是 `CHAMPS_` 加上名字：
+[`lion/content/localization/game/en-us/game.json`](https://static.communitydragon.org/2xko/latest/lion/content/localization/game/en-us/game.json) 里是游戏的文本，一共 12 种语言。其中没有简体中文，但有[繁体中文 `zh-tw`](https://static.communitydragon.org/2xko/latest/lion/content/localization/game/zh-tw/game.json)。需要简体中文，请用[整理好的文件](2xko-fighters.md#语言)。这个文件是由分组组成的对象，每个分组又是由键和文本组成的对象。大多数角色的分组名是 `CHAMPS_` 加上名字：
 
 ```js
 const url = "https://static.communitydragon.org/2xko/latest/lion/content/localization/game/en-us/game.json";

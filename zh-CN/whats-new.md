@@ -32,6 +32,7 @@ order: 2
 **2XKO 和符文大地传说**
 
 - [符文大地传说的简体中文](games/runeterra-cards.md#语言)不再有空缺：圣物、能力、道具和新卡牌以前在这里显示英文，因为拳头停止了翻译。
+- [2XKO 的简体中文](games/2xko-fighters.md#语言)（`zh_cn`），所有文件和[短链接](cdn.md#2xko)都有。游戏本身没有简体中文，这些内容由它的繁体中文文本转换而来，并换成拳头在国服使用的名称。
 - 符文大地传说每张卡牌的[画师](games/runeterra-cards.md#卡牌)，字段是 `artist`。
 - [2XKO 各个稀有度的名称](games/2xko-fighters.md)，从最常见到最稀有，在各个列表开头的 `words` 里。
 - 符文大地传说的 `words` 里新增[遭遇种类的名称](games/runeterra-cards.md#阵营系列和词语)和稀有度 `legendary` 的名称。

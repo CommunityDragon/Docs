@@ -322,7 +322,7 @@ There is no `pbe.json` and no list of files. The words in `kind` are mostly the 
 | --- | --- | --- |
 | `id` | number | Only its place in the list. Use the `key` |
 | `key` | string | The `id` in the finished files |
-| `name` | object | `en` and `zh`. For 2XKO `zh` is Traditional Chinese, the only one the game has |
+| `name` | object | `en` and `zh`. For 2XKO `zh` is [our own Simplified Chinese](../games/2xko-fighters.md#languages) |
 | `picture` | string, optional | Path below the folder of the version on `https://static.communitydragon.org/`, such as `lor/7.11.16/` |
 | `about` | object, optional | What it belongs to, in `en` and `zh`: the weapon of a skin, the fighter of a taunt, the region of a card |
 | `pictureOf` | string, optional | The version that has the picture, when this one does not |

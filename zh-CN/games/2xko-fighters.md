@@ -1,6 +1,6 @@
 ---
 title: 2XKO 角色与收藏品
-description: 2XKO 的角色、招式、皮肤和炫彩，以及玩家可以收集的全部内容，文本、图片和视频都已整理好，共 12 种语言。
+description: 2XKO 的角色、招式、皮肤和炫彩，以及玩家可以收集的全部内容，文本、图片和视频都已整理好，共 13 种语言。
 order: 3.5
 ---
 
@@ -14,16 +14,16 @@ order: 3.5
 
 | [`2xko/latest/`](https://explore.communitydragon.cn/2xko/latest/) 里的文件 | 内容 |
 | --- | --- |
-| [`cdragon/fighters/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/fighters/zh_tw.json) | 角色，带故事、头像、招式和视频 |
-| [`cdragon/skins/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/skins/zh_tw.json) | 皮肤和它们的炫彩 |
-| [`cdragon/taunts/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/taunts/zh_tw.json) | 嘲讽 |
-| [`cdragon/stickers/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/stickers/zh_tw.json) | 贴纸 |
-| [`cdragon/cards/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/cards/zh_tw.json)、[`titles`](https://static.communitydragon.org/2xko/latest/cdragon/titles/zh_tw.json) | 玩家卡面和称号 |
-| [`cdragon/avatar/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/avatar/zh_tw.json)、[`emotes`](https://static.communitydragon.org/2xko/latest/cdragon/emotes/zh_tw.json) | 虚拟形象的服装和表情动作 |
-| [`cdragon/finishers/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/finishers/zh_tw.json) | 终结特效，带视频 |
-| [`cdragon/stages/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/stages/zh_tw.json) | 场景 |
-| [`cdragon/fuses/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/fuses/zh_tw.json) | 引信（Fuse），也就是两名角色的组队方式 |
-| [`cdragon/names/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/names/zh_tw.json) | 只有所有内容的名称，适合搜索框 |
+| [`cdragon/fighters/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/fighters/zh_cn.json) | 角色，带故事、头像、招式和视频 |
+| [`cdragon/skins/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/skins/zh_cn.json) | 皮肤和它们的炫彩 |
+| [`cdragon/taunts/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/taunts/zh_cn.json) | 嘲讽 |
+| [`cdragon/stickers/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/stickers/zh_cn.json) | 贴纸 |
+| [`cdragon/cards/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/cards/zh_cn.json)、[`titles`](https://static.communitydragon.org/2xko/latest/cdragon/titles/zh_cn.json) | 玩家卡面和称号 |
+| [`cdragon/avatar/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/avatar/zh_cn.json)、[`emotes`](https://static.communitydragon.org/2xko/latest/cdragon/emotes/zh_cn.json) | 虚拟形象的服装和表情动作 |
+| [`cdragon/finishers/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/finishers/zh_cn.json) | 终结特效，带视频 |
+| [`cdragon/stages/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/stages/zh_cn.json) | 场景 |
+| [`cdragon/fuses/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/fuses/zh_cn.json) | 引信（Fuse），也就是两名角色的组队方式 |
+| [`cdragon/names/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/names/zh_cn.json) | 只有所有内容的名称，适合搜索框 |
 | [`cdragon/translations/{类别}.json`](https://static.communitydragon.org/2xko/latest/cdragon/translations/fighters.json) | 某一类的名称，[所有语言在一个文件里](../league/names.md#所有语言在一个文件里) |
 
 **里面没有帧数和伤害数据**，因为我们能得到的游戏文件里没有。
@@ -34,7 +34,7 @@ order: 3.5
 
 ```js
 const base = "https://static.communitydragon.org/2xko/latest/";
-const load = async (kind) => (await (await fetch(`${base}cdragon/${kind}/zh_tw.json`)).json())[kind];
+const load = async (kind) => (await (await fetch(`${base}cdragon/${kind}/zh_cn.json`)).json())[kind];
 const [fighters, skins] = await Promise.all([load("fighters"), load("skins")]);
 
 const ahri = fighters.find(({ id }) => id === "ahri");
@@ -44,7 +44,7 @@ move.name;     // "魅火焚心"
 move.input;    // "S1"
 new URL(move.video, base).href; // 招式视频
 
-skins.filter(({ fighter }) => fighter === "ahri").map(({ name }) => name); // ["電玩女神 阿璃", "命運祕儀 阿璃", …]
+skins.filter(({ fighter }) => fighter === "ahri").map(({ name }) => name); // ["电玩女神 阿狸", "魅惑之月 阿狸", …]
 ```
 
 每个文件都是一个对象，包含版本号 `version` 和列表。每个版本、每种语言都有全部字段，游戏里没有的内容是 `[]`、`""` 或 `null`。
@@ -66,13 +66,15 @@ skins.filter(({ fighter }) => fighter === "ahri").map(({ name }) => name); // ["
 
 ## 语言
 
-一共有 12 种，写法[和英雄联盟一样](../getting-started/locales.md)：`ar_ae`、`de_de`、`en_us`、`es_es`、`es_mx`、`fr_fr`、`ja_jp`、`ko_kr`、`pt_br`、`th_th`、`tr_tr` 和 `zh_tw`。游戏**没有简体中文**，只有繁体中文（`zh_tw`），而 `0.5.1` 连繁体中文也没有。没有翻译的内容是英文，泰语里大部分名称都是这样。
+一共有 13 种，写法[和英雄联盟一样](../getting-started/locales.md)：`ar_ae`、`de_de`、`en_us`、`es_es`、`es_mx`、`fr_fr`、`ja_jp`、`ko_kr`、`pt_br`、`th_th`、`tr_tr`、`zh_cn` 和 `zh_tw`。没有翻译的内容是英文，泰语里大部分名称都是这样。
+
+游戏本身没有**简体中文**（`zh_cn`）。这里的简体中文由游戏的繁体中文文本（`zh_tw`）转换而来，并换成拳头在国服使用的名称和用语：阿璃写作阿狸，皮肤和招式在英雄联盟里有同名内容的，也用国服的名称。转换由程序完成，个别句子的说法可能和拳头自己的翻译略有不同。`0.5.1` 没有任何中文。
 
 有些名称在游戏里只有全大写的写法，例如 `SKULLCRACK`。如果游戏在别处有同一名称的正常写法，这里就用正常写法，其余的保持全大写。
 
 ## 角色
 
-<!-- check https://static.communitydragon.org/2xko/latest/cdragon/fighters/zh_tw.json fighters[] -->
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/fighters/zh_cn.json fighters[] -->
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
@@ -87,7 +89,7 @@ skins.filter(({ fighter }) => fighter === "ahri").map(({ name }) => name); // ["
 | `videos` | object[] | 出招表里的全部视频 |
 | `augments` | object[] | 这名角色在生存模式里可以获得的强化：`id`、`name` 和 `description`。从 `1.2.3` 开始 |
 
-<!-- check https://static.communitydragon.org/2xko/latest/cdragon/fighters/zh_tw.json fighters[].portraits -->
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/fighters/zh_cn.json fighters[].portraits -->
 
 | 头像 | 说明 |
 | --- | --- |
@@ -101,7 +103,7 @@ skins.filter(({ fighter }) => fighter === "ahri").map(({ name }) => name); // ["
 
 ### 招式
 
-<!-- check https://static.communitydragon.org/2xko/latest/cdragon/fighters/zh_tw.json fighters[].moves[] -->
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/fighters/zh_cn.json fighters[].moves[] -->
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
@@ -120,7 +122,7 @@ skins.filter(({ fighter }) => fighter === "ahri").map(({ name }) => name); // ["
 
 没有对应招式的视频仍然在 `videos` 里：
 
-<!-- check https://static.communitydragon.org/2xko/latest/cdragon/fighters/zh_tw.json fighters[].videos[] -->
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/fighters/zh_cn.json fighters[].videos[] -->
 
 | 视频的字段 | 类型 | 含义 |
 | --- | --- | --- |
@@ -148,7 +150,7 @@ skins.filter(({ fighter }) => fighter === "ahri").map(({ name }) => name); // ["
 
 ## 皮肤
 
-<!-- check https://static.communitydragon.org/2xko/latest/cdragon/skins/zh_tw.json skins[] -->
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/skins/zh_cn.json skins[] -->
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
@@ -159,7 +161,7 @@ skins.filter(({ fighter }) => fighter === "ahri").map(({ name }) => name); // ["
 | `picture` | string | |
 | `colours` | object[] | 同一款皮肤的其他颜色，见下一个表格 |
 
-<!-- check https://static.communitydragon.org/2xko/latest/cdragon/skins/zh_tw.json skins[].colours[] -->
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/skins/zh_cn.json skins[].colours[] -->
 
 | 炫彩的字段 | 类型 | 含义 |
 | --- | --- | --- |
@@ -174,7 +176,7 @@ skins.filter(({ fighter }) => fighter === "ahri").map(({ name }) => name); // ["
 
 嘲讽、贴纸、玩家卡面、称号、服装、表情动作、终结特效和场景都有这些字段：
 
-<!-- check https://static.communitydragon.org/2xko/latest/cdragon/titles/zh_tw.json titles[] -->
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/titles/zh_cn.json titles[] -->
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
@@ -197,7 +199,7 @@ skins.filter(({ fighter }) => fighter === "ahri").map(({ name }) => name); // ["
 
 ## 引信
 
-<!-- check https://static.communitydragon.org/2xko/latest/cdragon/fuses/zh_tw.json fuses[] -->
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/fuses/zh_cn.json fuses[] -->
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
@@ -207,7 +209,7 @@ skins.filter(({ fighter }) => fighter === "ahri").map(({ name }) => name); // ["
 
 ## 名称
 
-<!-- check https://static.communitydragon.org/2xko/latest/cdragon/names/zh_tw.json names[] -->
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/names/zh_cn.json names[] -->
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |

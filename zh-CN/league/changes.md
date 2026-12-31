@@ -324,7 +324,7 @@ for line in urllib.request.urlopen(request).read().decode().splitlines():
 | --- | --- | --- |
 | `id` | number | 只是列表里的序号，请使用 `key` |
 | `key` | string | 整理好的文件里的 `id` |
-| `name` | object | `en` 和 `zh`。2XKO 的 `zh` 是繁体中文，因为游戏只有繁体中文 |
+| `name` | object | `en` 和 `zh`。2XKO 的 `zh` 是[由繁体中文转换而来的简体中文](../games/2xko-fighters.md#语言) |
 | `picture` | string, optional | 在 `https://static.communitydragon.org/` 上版本文件夹下的路径，例如 `lor/7.11.16/` |
 | `about` | object, optional | 它属于什么，有 `en` 和 `zh`：皮肤对应的武器、嘲讽动作对应的角色、卡牌所属的地区 |
 | `pictureOf` | string, optional | 这个版本没有图片时，写明哪个版本有这张图片 |

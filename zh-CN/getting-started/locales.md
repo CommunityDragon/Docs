@@ -15,7 +15,7 @@ order: 4
 | 游戏的[文本](../league/tooltips.md#文本表) | `en_us` | `zh_cn` | [`cdragon/texts/lol/zh_cn.json`](https://raw.communitydragon.org/latest/cdragon/texts/lol/zh_cn.json) |
 | cdn | 不写 | `?lang=zh_cn` | [`…/champion/103/data?lang=zh_cn`](https://cdn.communitydragon.org/latest/champion/103/data?lang=zh_cn) |
 | 云顶之弈客户端、无畏契约 | `en-us` | `zh-cn` | `shootergame/content/localization/game/zh-cn/game.json` |
-| 2XKO | `en-us` | 没有，只有 `zh-tw` | `lion/content/localization/game/zh-tw/game.json` |
+| 2XKO | `en-us` | 没有，只有 `zh-tw`（我们整理的文件有 `zh_cn`） | `lion/content/localization/game/zh-tw/game.json` |
 | 符文大地传说 | `en_us` | `zh_cn` | `gameplaydata/localizedtext_zh_cn.json` |
 
 客户端数据里，美式英语叫 **`default`**，没有 `global/en_us` 这个文件夹。我们整理的文件里，英文叫 **`en_us`**，`cdragon/items/default.json` 会返回 404。
