@@ -12,7 +12,7 @@ The big [TFT data file](tft.md#the-data-file) has most sets and leaves filling t
 Transform into Spider Form, gaining 280/330/400 (AP) Health.
 ```
 
-They are in `cdragon/` of every version from `19.1` on, and of `18.7`. [Sets 4 to 17](#earlier-sets) have them too, at another address. [TFT champions and traits](https://explore.communitydragon.org/tft/latest/?view=tftset) on explore shows what is in them.
+They are in `cdragon/` of every version from `19.1` on, and of `18.7`. [Sets 4 to 17](#earlier-sets) have them too, at another address. [TFT champions and traits](https://explore.communitydragon.org/tft/latest/?view=tftset) on explore shows what is in them, and [its table](https://explore.communitydragon.org/tft/latest/?view=tftset&as=table) sorts the champions by their numbers at 1, 2 or 3 stars, and can be copied into a spreadsheet.
 
 For one picture or entry by its name there are [short links](../cdn.md#teamfight-tactics): [`cdn.communitydragon.org/tft/latest/champion/ahri/square`](https://cdn.communitydragon.org/tft/latest/champion/ahri/square).
 

@@ -14,6 +14,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 - The [name lists](league/names.md) for all five games now have an optional `search` field. Try `ie` for Infinity Edge in English, or 狐狸 for Ahri and `jin kesi` for Jinx in Chinese.
 - [3D views on your own page](getting-started/embed.md): one line of HTML shows a champion, a skin, a model or a map of any of the five games. Press **Embed** in a 3D viewer on [explore](https://explore.communitydragon.org/) to get it.
+- [Pictures of a 3D model without a background](getting-started/3d-models.md#pictures-of-a-model): the 3D viewers on explore save what you see as a transparent PNG, and an animation as a transparent moving picture. Press **Download**.
 - [JSON files are a half to a third of yesterday's size on their way](getting-started/caching.md#smaller-downloads) to a program that asks for Brotli, as browsers do. The files themselves are the same.
 - Our own files of old patches are now [kept for an hour instead of a year](getting-started/caching.md#how-long-files-are-kept) by browsers and Cloudflare, so a correction reaches you. If you saved files from the `cdragon/` folder of a numbered patch in the last days, load them again: some have more fields now.
 - Pictures from raw, explore and static now arrive byte for byte as they are in the game, with the size that the [folder listing](getting-started/hosts.md#folder-listings-as-json) says. Until now Cloudflare packed them again, about 2% smaller. Copies it still keeps of numbered patches can be like that for a while.
@@ -34,6 +35,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 - League's [short links](cdn.md) now work with `lol` in front too, like those of the other games: [`/lol/latest/champion/ahri/square`](https://cdn.communitydragon.org/lol/latest/champion/ahri/square).
 - [The names of the modes](league/item-numbers.md#names-of-the-modes) in every language, in `words` at the top of the items, the augments and the champions: `CHERRY` is "Arena", `RUBY` is "Doom Bots".
 - [The gem of each rarity](league/collection.md#skins) in `words` at the top of the skins.
+- [All champions in one table](https://explore.communitydragon.org/lol/latest/?view=numbers&as=table) on explore: sort them by any stat, at any level, or put a few [side by side](https://explore.communitydragon.org/lol/latest/?view=numbers&as=side&compare=ahri,akali,garen). The same for [items](https://explore.communitydragon.org/lol/latest/?view=numbers&show=items&as=table) and [TFT champions](https://explore.communitydragon.org/tft/latest/?view=tftset&as=table), and for old patches. **Copy table** puts one into Excel or Google Sheets, that of [VALORANT's weapons](https://explore.communitydragon.org/val/latest/?view=agents&show=numbers) too.
 
 **2XKO and Legends of Runeterra**
 

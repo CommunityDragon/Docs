@@ -8,7 +8,7 @@ order: 4
 
 [`v1/items.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/items.json) is a list with every item of every mode, 863 at 16.24. It is enough for names, prices, recipes and icons. For the stats as numbers and the items of one mode, take [`cdragon/items/en_us.json`](item-numbers.md#items).
 
-To look an item up, open [Items](https://explore.communitydragon.org/lol/latest/?view=numbers&show=items) on explore.
+To look an item up, open [Items](https://explore.communitydragon.org/lol/latest/?view=numbers&show=items) on explore. [The table](https://explore.communitydragon.org/lol/latest/?view=numbers&show=items&as=table) sorts them by price, by any stat and by what their stats are worth in gold. **Copy table** takes it along, with the ids, to paste into Excel or Google Sheets.
 
 <!-- check v1/items.json [] -->
 

@@ -14,6 +14,7 @@ order: 2
 
 - 五款游戏的[名称文件](league/names.md)新增了可选的 `search` 字段。现在可以用“狐狸”找阿狸，用 `jin kesi` 找金克丝，也可以在英文版里用 `ie` 找无尽之刃。
 - [在你的网页里嵌入 3D 展示](getting-started/embed.md)：一行 HTML 就能展示五款游戏里任意一款的英雄、皮肤、模型或地图。在 [explore](https://explore.communitydragon.cn/) 的 3D 页面上点击**嵌入**即可获得代码。
+- [透明背景的 3D 模型图片](getting-started/3d-models.md#模型的图片)：在 explore 的 3D 页面上点击**下载**，可以把当前画面保存为透明背景的 PNG，也可以把动画保存为透明背景的动态图片。
 - 支持 Brotli 的程序（例如浏览器）[下载 JSON 文件](getting-started/caching.md#减少下载量)时，下载量只有昨天的一半到三分之一。文件内容没有变化。
 - 旧版本里我们自己的文件，浏览器和 Cloudflare 现在[只缓存一小时，不再是一年](getting-started/caching.md#文件会缓存多久)，所以修正能及时生效。如果你最近几天保存过数字版本 `cdragon/` 文件夹里的文件，请重新下载：有些文件增加了字段。
 - raw、explore 和 static 上的图片现在和游戏里的文件逐字节相同，大小也和[文件夹列表](getting-started/hosts.md#用-json-获取文件夹内容)一致。以前 Cloudflare 会重新压缩，大约小 2%。数字版本里，Cloudflare 已经保留的副本可能还会这样持续一段时间。
@@ -34,6 +35,7 @@ order: 2
 - 英雄联盟的[短链接](cdn.md)前面现在也可以加上 `lol`，和其他游戏的写法一样：[`/lol/latest/champion/ahri/square`](https://cdn.communitydragon.org/lol/latest/champion/ahri/square)。
 - 装备、强化符文和英雄文件开头的 `words` 里有[各个模式的名称](league/item-numbers.md#模式的名称)，每种语言都有：`CHERRY` 是“斗魂竞技场”。
 - 皮肤文件开头的 `words` 里有[各个稀有度的宝石图标](league/collection.md#皮肤)。
+- explore 上可以用[一张表格查看全部英雄](https://explore.communitydragon.cn/lol/latest/?view=numbers&as=table)：按任意属性排序，可选任意等级，也可以选几个[并排对比](https://explore.communitydragon.cn/lol/latest/?view=numbers&as=side&compare=ahri,akali,garen)。[装备](https://explore.communitydragon.cn/lol/latest/?view=numbers&show=items&as=table)和[云顶之弈弈子](https://explore.communitydragon.cn/tft/latest/?view=tftset&as=table)也有同样的表格，旧版本同样可用。点击**复制表格**可以粘贴到 Excel 或 WPS 表格里，[无畏契约的武器表格](https://explore.communitydragon.cn/val/latest/?view=agents&show=numbers)也可以。
 
 **2XKO 和符文大地传说**
 

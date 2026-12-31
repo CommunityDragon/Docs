@@ -20,6 +20,18 @@ The addresses in the third column are [short links](../cdn.md) on `https://cdn.c
 
 On explore you can look at the models of [League](https://explore.communitydragon.org/lol/latest/?view=skins), [Teamfight Tactics](https://explore.communitydragon.org/tft/latest/?view=models), [VALORANT](https://explore.communitydragon.org/val/latest/?view=models), [2XKO](https://explore.communitydragon.org/2xko/latest/?view=models) and [Runeterra](https://explore.communitydragon.org/lor/latest/?view=models), and save the ones you like.
 
+## Pictures of a model
+
+For a thumbnail, a sticker or a video, let explore draw the model for you. Turn it, choose an animation and a colour, hide the parts you do not want, and press **Download**. All of these have a transparent background:
+
+| | What you get |
+| --- | --- |
+| **Picture** | A PNG of what you see, 2,048 pixels on its longer side |
+| **Moving picture** | The animation once round, as a WebP that never stops, 512 pixels on its longer side. Safari makes a PNG that moves, with 384 pixels. A very long animation ends after about 16 seconds, in Safari after 10 |
+| **Pictures for a video** | Each picture of the animation as a PNG, in a zip whose name says how many there are in a second. Video programs read them as an image sequence |
+
+Glows look as in the game on a dark background, and pale on a white one.
+
 ## Put one on a page
 
 [`<model-viewer>`](https://modelviewer.dev) shows a model without any code of your own:

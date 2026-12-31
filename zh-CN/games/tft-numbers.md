@@ -12,7 +12,7 @@ order: 1.5
 变为蜘蛛形态，获得280/330/400 (法术加成)生命值。
 ```
 
-`19.1` 起的每个版本以及 `18.7` 的 `cdragon/` 里都有这些文件。[第 4 至 17 赛季](#以前的赛季)也有，但地址不同。explore 上的[云顶之弈英雄与羁绊](https://explore.communitydragon.cn/tft/latest/?view=tftset)可以直接查看这些内容。
+`19.1` 起的每个版本以及 `18.7` 的 `cdragon/` 里都有这些文件。[第 4 至 17 赛季](#以前的赛季)也有，但地址不同。explore 上的[云顶之弈英雄与羁绊](https://explore.communitydragon.cn/tft/latest/?view=tftset)可以直接查看这些内容，[弈子表格](https://explore.communitydragon.cn/tft/latest/?view=tftset&as=table)可以按 1、2、3 星的数值排序，也可以复制到电子表格里。
 
 只需要一张图片或一个条目时，可以用名称组成[短链接](../cdn.md#云顶之弈)：[`cdn.communitydragon.org/tft/latest/champion/ahri/square`](https://cdn.communitydragon.org/tft/latest/champion/ahri/square)。
 

@@ -20,6 +20,18 @@ order: 7
 
 在 explore 上可以直接查看[英雄联盟](https://explore.communitydragon.cn/lol/latest/?view=skins)、[云顶之弈](https://explore.communitydragon.cn/tft/latest/?view=models)、[无畏契约](https://explore.communitydragon.cn/val/latest/?view=models)、[2XKO](https://explore.communitydragon.cn/2xko/latest/?view=models) 和[符文大地传说](https://explore.communitydragon.cn/lor/latest/?view=models)的模型，喜欢的可以保存下来。
 
+## 模型的图片
+
+需要缩略图、表情包或视频素材时，可以直接让 explore 画出来。转到你想要的角度，选好动画和颜色，隐藏不需要的部件，然后点击**下载**。以下几种都是透明背景：
+
+| | 得到的文件 |
+| --- | --- |
+| **图片** | 当前画面的 PNG，长边 2048 像素 |
+| **动态图片** | 完整播放一遍并无限循环的 WebP，长边 512 像素。Safari 会生成动态 PNG，长边 384 像素。特别长的动画只保留前 16 秒左右，Safari 为 10 秒 |
+| **视频用的图片** | 动画的每一帧都是一张 PNG，打包成 zip，文件名写明每秒多少帧。视频软件可以把它们作为图像序列导入 |
+
+光效在深色背景上和游戏里一样，在白色背景上会显得很淡。
+
 ## 放到网页上
 
 用 [`<model-viewer>`](https://modelviewer.dev) 显示模型，不需要自己写代码：

@@ -8,7 +8,7 @@ order: 4
 
 [`v1/items.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/items.json) 是一个列表，包含所有模式的全部装备，16.24 有 863 件。要名称、价格、合成路线和图标，这个文件就够了。需要数字形式的属性，或者某个模式的装备，请用 [`cdragon/items/zh_cn.json`](item-numbers.md#装备)。
 
-只想查看某件装备，请打开 explore 上的[装备](https://explore.communitydragon.cn/lol/latest/?view=numbers&show=items)。
+只想查看某件装备，请打开 explore 上的[装备](https://explore.communitydragon.cn/lol/latest/?view=numbers&show=items)。[装备表格](https://explore.communitydragon.cn/lol/latest/?view=numbers&show=items&as=table)可以按价格、任意属性以及属性折合的金币排序。点击**复制表格**，就能连同 ID 一起粘贴到 Excel 或 WPS 表格里。
 
 <!-- check v1/items.json [] -->
 
