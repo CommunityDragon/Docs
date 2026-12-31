@@ -29,6 +29,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 **League of Legends**
 
+- [What each skin has of its own](league/collection.md#what-a-skin-has-of-its-own): voice lines, sounds, a recall, other animations and effects, for every patch since `8.2`. The skins have a new field `own`, and `cdragon/skin-assets/{champion}.json` names the files and the skin they are from. [Skins with a recall of their own](https://explore.communitydragon.org/lol/latest/?view=skins&own=recall) are one press away on explore.
 - [Real ranges and how to aim](league/ability-numbers.md#aiming-and-movement) of every ability: `castRange` next to the `displayRange` that the game shows, `targeting`, `queueThreshold`, and what can be cancelled. Missiles have a `castRange` too. `range` and `width` keep their meaning, and the page now says that `width` is half the width.
 - [The size of champions](league/ability-numbers.md#base-stats): `gameplayRadius`, `collisionRadius`, `selectionRadius`, `selectionHeight` and `acquisitionRange`, also for [other units](league/units.md#stats) and in [what a patch changed](league/changes.md#the-numbers-of-a-patch).
 - [Every basic attack](league/ability-numbers.md#attack-variants) of a champion in `attacks`, with critical and extra ones, their times and speeds.

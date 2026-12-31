@@ -77,6 +77,7 @@ OTHERS = {
     "lol/interface-screen": "LeagueInterfaceScreen",
     "lol/interface-changes": "LeagueInterfaceChanges",
     "lol/map-areas": "LeagueMapAreas",
+    "lol/skin-assets": "LeagueSkinAssets",
     "tft/rules": "TftRules",
     "tft/data": "TftData",
     "tft/teamplanner": "TftTeamPlannerUnit",
@@ -143,6 +144,12 @@ NAMES = {
     "LeagueMapVersion.bounds": "LeagueMapBounds",
     "LeagueMapVersion.minimaps": "LeagueMinimap",
     "LeagueMapPlaces.places": "LeagueMapPlace",
+    "LeagueSkinAssets.skins": "LeagueSkinOwn",
+    "LeagueSkinOwn.voice": "LeagueSkinBank",
+    "LeagueSkinOwn.sounds": "LeagueSkinBank",
+    "LeagueSkinOwn.animations": "LeagueSkinAnimation",
+    "LeagueSkinOwn.effects": "LeagueSkinEffects",
+    "LeagueSkinOwn.borrowed": "LeagueSkinBorrowed",
     "LeagueUnit.variants": "LeagueUnitStats",
     "LeagueMapPlace.monsters": "LeagueCampMonster",
     "LeagueMapPlace.spawns": "LeagueMapSpawn",
@@ -282,12 +289,13 @@ for _kind in ("Champion", "Item", "Rune"):
 SAME_FIELDS = {"games/valorant-seasons.md": "games/valorant-agents.md"}
 
 # Words that another field explains.
-SAME_WORDS = {"TwoXkoName.tier": "TwoXkoSkin.rarity"}
+SAME_WORDS = {"TwoXkoName.tier": "TwoXkoSkin.rarity", "LeagueSkinBorrowed.parts": "LeagueSkin.own"}
 
 # Lists of words that can grow with any patch, although the page names all there are today.
 # Lists that already have a word the page does not name are found by themselves.
 OPEN = {"LeagueInterfaceElement.kind", "LeagueInterfaceElement.state", "LeagueInterfaceSummary.mode",
-        "LeagueInterfacePicture.mode", "playedIn", "modes", "TftVoiceLine.moment", "ValorantVoiceLine.moment"} | {
+        "LeagueInterfacePicture.mode", "playedIn", "modes", "TftVoiceLine.moment", "ValorantVoiceLine.moment",
+        "LeagueSkin.own", "LeagueSkinOwn.own", "LeagueSkinBorrowed.parts"} | {
     f"Tft{kind}.rarity" for kind in ("Legend", "Arena", "Boom", "Portal", "Emote", "Icon")}
 
 # Numbers that count or name something. The others can get a fraction with any patch,
@@ -338,6 +346,7 @@ def kind_of(url):
             (rf"{RAW}[^/]+/cdragon/interface/screens/[\w/-]+\.json", "lol/interface-screen"),
             (rf"{RAW}[^/]+/cdragon/interface/changes\.json", "lol/interface-changes"),
             (rf"{RAW}[^/]+/cdragon/maps/areas\.json", "lol/map-areas"),
+            (rf"{RAW}[^/]+/cdragon/skin-assets/\w+\.json", "lol/skin-assets"),
             (rf"{RAW}[^/]+/cdragon/models/(?:\d+|\w+/\d+)\.json(?:\?form=\w+)?", "lol/model"),
             (rf"{RAW}[^/]+/cdragon/(\w+)/{language}\.json", r"lol/\1"),
             (rf"{STATIC}versions\.json", "all/versions"),
@@ -501,6 +510,9 @@ def addresses(live, count):
     # Positions are there since 9.7, areas since 10.9, camps since 15.1, and only 15.x has a camp with two places.
     urls += [f"{RAW}{version}/cdragon/maps/{name}.json" for version in ("latest", "pbe", "15.10", "10.9", "9.7", "8.16")
              for name in ("en_us", "places", "areas")]
+    # Before 9.7 the game says nothing about animations and effects. Only Aphelios has icons.
+    urls += [f"{RAW}{version}/cdragon/skin-assets/{champion}.json" for version in ("latest", "pbe", "10.1", "9.6")
+             for champion in ("ahri", "aphelios", "kaisa", "lux")]
     val = f"{STATIC}val/latest/cdragon/"
     urls.append(val + "uuids.json")
     changes = val + "history/changes/en_us.json"

@@ -13,6 +13,7 @@ order: 2.9
 | [`latest/`](https://raw.communitydragon.org/latest/) 里的文件 | 内容 | 起始版本 |
 | --- | --- | --- |
 | [`cdragon/skins/{语言}.json`](https://raw.communitydragon.org/latest/cdragon/skins/zh_cn.json) | 皮肤，带炫彩和图片 | `7.1` |
+| [`cdragon/skin-assets/{英雄}.json`](https://raw.communitydragon.org/latest/cdragon/skin-assets/yorick.json) | 英雄的每款皮肤有哪些[专属内容](#皮肤的专属内容)：语音、回城动画等。不分语言 | `8.2` |
 | [`cdragon/lines/{语言}.json`](https://raw.communitydragon.org/latest/cdragon/lines/zh_cn.json) | 皮肤系列（例如“星之守护者”）和所属的宇宙 | `7.20` |
 | [`cdragon/icons/{语言}.json`](https://raw.communitydragon.org/latest/cdragon/icons/zh_cn.json) | 召唤师图标（头像） | `7.2` |
 | [`cdragon/emotes/{语言}.json`](https://raw.communitydragon.org/latest/cdragon/emotes/zh_cn.json) | 表情 | `7.17` |
@@ -90,6 +91,7 @@ skins.filter(({ since }) => since === "16.24").map(({ name }) => name); // 16.24
 | `since` | string, null | |
 | `lines` | number[] | 皮肤系列的 `id` |
 | `features` | string[] | 皮肤的特色。只有很少的皮肤写明 |
+| `own` | string[] | [皮肤的专属内容](#皮肤的专属内容)：`voice`、`sounds`、`recall`、`animations`、`effects`、`icons`。默认外观是空的，8.2 之前也是空的 |
 | `splash` | string | 完整的原画，大多数皮肤是 1215 × 717 |
 | `centered` | string | 英雄居中的原画，大多数皮肤是 1280 × 720，裁切方式和 `splash` 不同 |
 | `tile` | string | 方形的局部图 |
@@ -153,6 +155,87 @@ skins.filter(({ since }) => since === "16.24").map(({ name }) => name); // 16.24
 | `borders` | string[] | 同上 |
 | `animated` | object, null | 同上 |
 | `folder` | string | 同上 |
+
+## 皮肤的专属内容
+
+新的回城动画、新的语音、新的音效：英雄没有这款皮肤时没有的内容，都在皮肤的 `own` 里各写成一个词。这些信息是我们从游戏文件里读出来的。
+
+| 词 | 皮肤拥有 |
+| --- | --- |
+| `voice` | 专属语音。有些皮肤只是在原有语音之外增加几句，见下文的 `events` |
+| `sounds` | 专属音效 |
+| `recall` | 专属回城动画 |
+| `animations` | 专属动画，包括回城和其他任何动画 |
+| `effects` | 专属特效。几乎每款皮肤都有 |
+| `icons` | 专属技能图标。目前只有厄斐琉斯的皮肤有 |
+
+```js
+skins.filter(({ own }) => own.includes("recall")).length; // 16.24 的 1971 款皮肤里有 1375 款
+```
+
+在 explore 上点一下就能看到[这些皮肤](https://explore.communitydragon.cn/lol/latest/?view=skins&own=recall)，皮肤的页面上可以打开每个动画的 3D 展示。
+
+具体是哪些文件，写在每个英雄各自的文件里，文件名是小写的英雄名称：[`cdragon/skin-assets/yorick.json`](https://raw.communitydragon.org/latest/cdragon/skin-assets/yorick.json)。它不分语言，也没有 `version`，因为多个版本会共用同一个文件。
+
+```js
+const yorick = await (await fetch(`${base}cdragon/skin-assets/yorick.json`)).json();
+const santa = yorick.skins.find(({ id }) => id === 83059);
+
+santa.own;              // ["sounds", "recall", "animations", "effects"]
+santa.voice[0].skin;    // 83000：圣诞老公公 约里克用的是原有语音
+santa.animations.find(({ name }) => name === "Recall").file;
+// "game/assets/characters/yorick/skins/skin59/animations/recall.anm"
+```
+
+`skins` 包含这个英雄除默认外观以外的所有皮肤，以及可变化皮肤的各种形态。
+
+<!-- check cdragon/skin-assets/kaisa.json skins[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id` | number | 皮肤或形态 |
+| `own` | string[] | 和皮肤的 `own` 里的词相同 |
+| `borrowed` | object[] | 从其他皮肤取用的内容，不包括英雄自己的默认外观 |
+| `voice`、`sounds` | object[] | 语音和音效所在的音频包，也包括默认外观的 |
+| `animations` | object[], optional | 默认外观没有的动画。`9.7` 之前没有这个字段 |
+| `effects` | object[], optional | 用了哪些皮肤的特效。`9.7` 之前没有这个字段 |
+| `icons` | array | 专属技能图标的路径 |
+
+很多皮肤共用文件。至臻 K/DA ALL OUT 卡莎（`145027`）只有特效是专属的，`borrowed` 写明其余内容来自 `145026`：
+
+<!-- check cdragon/skin-assets/kaisa.json skins[].borrowed[] -->
+
+| 取用内容的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `skin` | number | 另一款皮肤的 id，也可能属于别的英雄 |
+| `parts` | string[] | 和 `own` 里的词相同 |
+
+<!-- check cdragon/skin-assets/kaisa.json skins[].voice[] -->
+
+| 音频包的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `name` | string | 游戏文件里的名称：`Yorick_Skin59_SFX` |
+| `skin` | number, null | 所属皮肤的 id。`83000` 是约里克的默认外观 |
+| `events` | number | 有多少个不同的事件会播放里面的声音。灵魂莲华 永恩有两个音频包：原有的有 46 个，专属的有 2 个 |
+
+<!-- check cdragon/skin-assets/kaisa.json skins[].animations[] -->
+
+| 动画的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `name` | string | 游戏里这段动画的名称：`Recall`、`Dance_Loop`。没有人知道名称时是 `{36eede9f}` 这样的形式 |
+| `file` | string | `.anm` 文件的路径 |
+| `replaces` | string, null | 没有这款皮肤时，英雄在这里播放的文件。没有时是 `null` |
+| `skin` | number, null | 文件所属皮肤的 id |
+| `playedBy` | string[] | 会播放这段动画的其他动画：`Dance` 会播放 `Dance_Intro` 和 `Dance_Loop` |
+
+<!-- check cdragon/skin-assets/kaisa.json skins[].effects[] -->
+
+| 特效的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `skin` | number, null | 特效所属皮肤的 id |
+| `count` | number | 用了多少个 |
+
+文件没有说明属于哪款皮肤时，`skin` 是 `null`。有些皮肤只是给原有语音加了变声效果，例如魔女 伊莉丝。文件里看不出来，所以它们的 `own` 里没有 `voice`。炫彩没有单独的条目：它们的声音和动作与皮肤相同，只有特效的颜色可能不同。英雄的第二种形态，例如纳尔和伊莉丝的，不在这些文件里。
 
 ## 皮肤系列
 

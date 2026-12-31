@@ -29,6 +29,7 @@ order: 2
 
 **英雄联盟**
 
+- [每款皮肤的专属内容](league/collection.md#皮肤的专属内容)：语音、音效、回城和其他动画、特效，从 `8.2` 起的每个版本都有。皮肤文件新增了 `own` 字段，`cdragon/skin-assets/{英雄}.json` 写明具体是哪些文件、来自哪款皮肤。在 explore 上点一下就能看到[有专属回城的皮肤](https://explore.communitydragon.cn/lol/latest/?view=skins&own=recall)。
 - 每个技能的[真实距离和瞄准方式](league/ability-numbers.md#瞄准和移动)：施法距离 `castRange`、游戏里显示的距离 `displayRange`、瞄准方式 `targeting`、提前输入的时间 `queueThreshold`，以及哪些阶段可以取消。弹道也有自己的 `castRange`。`range` 和 `width` 的含义不变，文档现在写明 `width` 是半宽。
 - [英雄的体型](league/ability-numbers.md#基础属性)：`gameplayRadius`、`collisionRadius`、`selectionRadius`、`selectionHeight` 和 `acquisitionRange`。[其他单位](league/units.md#数值)也有，[版本改动](league/changes.md#一个版本的数值)里也会列出。
 - 英雄的[每一种普通攻击](league/ability-numbers.md#各种普通攻击)都在 `attacks` 里，包括暴击和额外攻击，以及它们的时间和速度。

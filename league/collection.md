@@ -13,6 +13,7 @@ They are in `cdragon/` of every patch since `7.1` and of `pbe`. [League skins](h
 | File in [`latest/`](https://raw.communitydragon.org/latest/) | What it holds | Since |
 | --- | --- | --- |
 | [`cdragon/skins/{language}.json`](https://raw.communitydragon.org/latest/cdragon/skins/en_us.json) | Skins with their chromas and pictures | `7.1` |
+| [`cdragon/skin-assets/{champion}.json`](https://raw.communitydragon.org/latest/cdragon/skin-assets/yorick.json) | [What each skin of a champion has of its own](#what-a-skin-has-of-its-own): voice lines, recall and more. No language | `8.2` |
 | [`cdragon/lines/{language}.json`](https://raw.communitydragon.org/latest/cdragon/lines/en_us.json) | Skin lines, such as Star Guardian, and their universes | `7.20` |
 | [`cdragon/icons/{language}.json`](https://raw.communitydragon.org/latest/cdragon/icons/en_us.json) | Summoner icons | `7.2` |
 | [`cdragon/emotes/{language}.json`](https://raw.communitydragon.org/latest/cdragon/emotes/en_us.json) | Emotes | `7.17` |
@@ -88,6 +89,7 @@ The patches in the files are the same whether you read them in `latest` or in an
 | `since` | string, null | |
 | `lines` | number[] | Ids of the skin lines |
 | `features` | string[] | What is new about it. The game says it for very few |
+| `own` | string[] | [What it has of its own](#what-a-skin-has-of-its-own): `voice`, `sounds`, `recall`, `animations`, `effects`, `icons`. Empty for the base skin and before 8.2 |
 | `splash` | string | The full splash art, 1215 × 717 for most skins |
 | `centered` | string | The champion in the middle, 1280 × 720 for most skins. It is cut differently from `splash` |
 | `tile` | string | A square part of it |
@@ -151,6 +153,87 @@ Four skins change in a game or can be upgraded, such as Risen Legend Ahri. `tier
 | `borders` | string[] | As above |
 | `animated` | object, null | As above |
 | `folder` | string | As above |
+
+## What a skin has of its own
+
+A new recall, new voice lines, new sounds: `own` of a skin has a word for each thing that the champion does not have without it. We read it from the game's files.
+
+| Word | The skin has |
+| --- | --- |
+| `voice` | Voice lines of its own. Some only add a few to the usual voice, see `events` below |
+| `sounds` | Sounds of its own |
+| `recall` | An animation of its own for the recall |
+| `animations` | Animations of its own, the recall or any other |
+| `effects` | Effects of its own. Nearly every skin has some |
+| `icons` | Ability icons of its own. So far only skins of Aphelios |
+
+```js
+skins.filter(({ own }) => own.includes("recall")).length; // 1375 of 1971 at 16.24
+```
+
+On explore, [these skins](https://explore.communitydragon.org/lol/latest/?view=skins&own=recall) are one press away, and the page of a skin leads to each animation in 3D.
+
+Which files they are is in a file for each champion, by the name in small letters: [`cdragon/skin-assets/yorick.json`](https://raw.communitydragon.org/latest/cdragon/skin-assets/yorick.json). It has no language and no `version`, as patches share it.
+
+```js
+const yorick = await (await fetch(`${base}cdragon/skin-assets/yorick.json`)).json();
+const santa = yorick.skins.find(({ id }) => id === 83059);
+
+santa.own;              // ["sounds", "recall", "animations", "effects"]
+santa.voice[0].skin;    // 83000: Santa Yorick has the usual voice
+santa.animations.find(({ name }) => name === "Recall").file;
+// "game/assets/characters/yorick/skins/skin59/animations/recall.anm"
+```
+
+`skins` has all skins of the champion but the base skin, and the forms of those that change.
+
+<!-- check cdragon/skin-assets/kaisa.json skins[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | number | The skin or the form |
+| `own` | string[] | The same words as in `own` of the skins |
+| `borrowed` | object[] | What it takes from other skins. The base skin of the champion is not among them |
+| `voice`, `sounds` | object[] | The banks with its voice lines and sounds, also those of the base skin |
+| `animations` | object[], optional | The animations that the base skin does not have. Not there before `9.7` |
+| `effects` | object[], optional | Whose effects it uses. Not there before `9.7` |
+| `icons` | array | Paths of its ability icons |
+
+Many skins share files. The prestige edition of K/DA ALL OUT Kai'Sa, `145027`, only has effects of its own. `borrowed` says that the rest is from `145026`:
+
+<!-- check cdragon/skin-assets/kaisa.json skins[].borrowed[] -->
+
+| Field of something borrowed | Type | Meaning |
+| --- | --- | --- |
+| `skin` | number | Id of the other skin. It can be one of another champion |
+| `parts` | string[] | The same words as in `own` |
+
+<!-- check cdragon/skin-assets/kaisa.json skins[].voice[] -->
+
+| Field of a bank | Type | Meaning |
+| --- | --- | --- |
+| `name` | string | The name in the game's files: `Yorick_Skin59_SFX` |
+| `skin` | number, null | Id of the skin that it belongs to. `83000` is Yorick without a skin |
+| `events` | number | How many different events play something from it. Spirit Blossom Yone has two banks: the usual one with 46, and his own with 2 |
+
+<!-- check cdragon/skin-assets/kaisa.json skins[].animations[] -->
+
+| Field of an animation | Type | Meaning |
+| --- | --- | --- |
+| `name` | string | What the game calls the clip: `Recall`, `Dance_Loop`. `{36eede9f}` when nobody knows its name |
+| `file` | string | Path of the `.anm` file |
+| `replaces` | string, null | The file that the champion plays for this clip without the skin. `null` when there is none |
+| `skin` | number, null | Id of the skin that the file belongs to |
+| `playedBy` | string[] | Other clips that play this one: `Dance` plays `Dance_Intro` and `Dance_Loop` |
+
+<!-- check cdragon/skin-assets/kaisa.json skins[].effects[] -->
+
+| Field of the effects | Type | Meaning |
+| --- | --- | --- |
+| `skin` | number, null | Id of the skin that they belong to |
+| `count` | number | How many of them it uses |
+
+`skin` is `null` when the files do not say whose something is. Some skins, such as Coven Elise, only have a filter over the usual voice. The files do not tell, so `own` has no `voice` there. Chromas have no entry: they sound and move like their skin, only the effects can have another colour. The second body of a champion, such as that of Gnar or Elise, is not in these files.
 
 ## Skin lines
 

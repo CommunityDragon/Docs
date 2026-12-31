@@ -18,6 +18,7 @@ order: 3
 | `chromaPath` of a chroma | `picture` in `chromas`. With only an id, use cdn: [`chroma/266004`](https://cdn.communitydragon.org/latest/chroma/266004) |
 | The skin a chroma belongs to | `skins.find((skin) => skin.chromas.some((chroma) => chroma.id === 266004))` |
 | The release patch: not there | `since`: `"8.21"` for K/DA Ahri |
+| New recall, voice lines or sounds: not there for most skins | `own`, and [which files they are](collection.md#what-a-skin-has-of-its-own) |
 
 The rest of this page is about Riot's own files. Skins are in two places with the same fields:
 

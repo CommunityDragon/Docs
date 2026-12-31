@@ -18,6 +18,7 @@ order: 3
 | 炫彩的 `chromaPath` | `chromas` 里的 `picture`。只有 id 时用 cdn：[`chroma/266004`](https://cdn.communitydragon.org/latest/chroma/266004) |
 | 炫彩属于哪款皮肤 | `skins.find((skin) => skin.chromas.some((chroma) => chroma.id === 266004))` |
 | 上线版本：没有 | `since`：K/DA 阿狸是 `"8.21"` |
+| 新的回城、语音或音效：大多数皮肤没有写明 | `own`，以及[具体是哪些文件](collection.md#皮肤的专属内容) |
 
 下面介绍拳头自己的文件。皮肤数据在两个地方，字段相同：
 

@@ -142,6 +142,7 @@ These files have another form:
 | [What is in a 3D model of League](league/models.md#what-is-in-a-model), and the list of all characters | `lol/model`, `lol/models` | `LeagueModel`, `LeagueModels` |
 | [The list of maps in 3D of League](league/maps.md#the-list-of-maps) | `lol/maps-3d` | `LeagueMapModels` |
 | [Where towers, camps and paths of League are](league/map-places.md#find-a-tower-a-camp-or-a-path), `places.json` | `lol/map-places` | `LeagueMapPlaces` |
+| [What each League skin has of its own](league/collection.md#what-a-skin-has-of-its-own) | `lol/skin-assets` | `LeagueSkinAssets` |
 | [Which part of a League map a position is in](league/map-places.md#say-where-a-kill-was), `areas.json` | `lol/map-areas` | `LeagueMapAreas` |
 | [TFT's big file](games/tft.md#the-data-file), and the list behind its [team planner codes](games/tft.md#team-planner-codes) | `tft/data`, `tft/teamplanner` | `TftData`, `TftTeamPlanner` |
 | [TFT's `rules.json`](games/tft-numbers.md#the-shop-levels-and-rounds) | `tft/rules` | `TftRules` |
