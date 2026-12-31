@@ -72,7 +72,12 @@ base + gromp.square;   // 头像地址
 | `experienceGiven`、`globalExperienceGiven` | number, optional | 附近英雄和全队每人得到的经验 |
 | `experienceRadius` | number, optional | 多近才能得到经验 |
 | `minionScore` | number, optional | 计入多少补刀数 |
-| `gameplayRadius`、`selectionRadius`、`collisionRadius`、`sightRadius` | number, optional | 对技能、对鼠标、对挡路的其他单位来说它有多大，以及它能看多远 |
+| `collisionRadius` | number, optional | 寻路时的碰撞半径，单位为码 |
+| `gameplayRadius` | number, optional | 游戏单独指定的判定碰撞半径，单位为码。使用默认值时省略 |
+| `selectionRadius` | number, optional | 可选取区域的半径，单位为码 |
+| `selectionHeight` | number, optional | 可选取区域的高度，单位为码 |
+| `acquisitionRange` | number, optional | 自动寻找目标的距离，单位为码 |
+| `sightRadius` | number, optional | 视野半径，单位为码 |
 
 以 `PerLevel` 结尾的字段是每升一级增加的数值，例如 `healthPerLevel`。攻击速度的成长以百分比表示。
 

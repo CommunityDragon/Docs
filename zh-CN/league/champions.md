@@ -97,7 +97,7 @@ const champions = summary.filter((c) => c.id > 0 && c.id < 60000);
 | `abilityVideoPath`, `abilityVideoImagePath` | string | 演示视频和它的封面，见下文 |
 | `cooldownCoefficients` | number[] | 每级的冷却时间，总是六个数 |
 | `costCoefficients` | number[] | 每级的消耗，总是六个数 |
-| `range` | number[] | 每级的施法距离 |
+| `range` | number[] | 客户端显示的每级距离。技能文件中的[施法距离和显示距离](ability-numbers.md#瞄准和移动)可能不同 |
 | `cost`, `cooldown` | string | 文本模板，不是数字 |
 | `coefficients`, `effectAmounts`, `ammo` | object | 旧的数值字段，大多是 0 |
 | `maxLevel` | number | 总是 0 |

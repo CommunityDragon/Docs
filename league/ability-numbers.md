@@ -19,9 +19,9 @@ CommunityDragon makes them from the game files for every patch since 11.1 of Jan
 
 | File | What it holds |
 | --- | --- |
-| [`cdragon/champions/{language}.json`](https://raw.communitydragon.org/latest/cdragon/champions/en_us.json) | All champions in one file, about 2 MB: `{ "champions": [ … ] }` |
+| [`cdragon/champions/{language}.json`](https://raw.communitydragon.org/latest/cdragon/champions/en_us.json) | All champions in one file, about 2.8 MB: `{ "champions": [ … ] }` |
 | [`cdragon/champions/{language}/{alias}.json`](https://raw.communitydragon.org/latest/cdragon/champions/en_us/ahri.json) | One champion, about 10 KB. The alias is in lower case. By id or name: [`champion/ahri/numbers`](https://cdn.communitydragon.org/latest/champion/ahri/numbers) on cdn |
-| [`cdragon/champions/summary/{language}.json`](https://raw.communitydragon.org/latest/cdragon/champions/summary/en_us.json) | All champions without their abilities, about 140 KB: names, lanes, roles and base stats |
+| [`cdragon/champions/summary/{language}.json`](https://raw.communitydragon.org/latest/cdragon/champions/summary/en_us.json) | All champions without abilities or attack variants, about 160 KB: names, lanes, roles and base stats |
 
 The [languages](../getting-started/locales.md) have the same names as elsewhere, except that English is `en_us` here and not `default`. The champions of the Classic Rift mode have a file of their own (`jade_ahri.json`) and are not in the file with all champions.
 
@@ -50,7 +50,7 @@ Put a patch in the place of `latest` for the numbers of that time: `14.1/cdragon
 | `title` | string | "the Nine-Tailed Fox". Translated |
 | `roles` | string[] | The same as in the client's files |
 | `icon` | string | Path of the square portrait in the patch folder |
-| `resource` | string, optional | What the champion casts with: "Mana", "Energy", "Fury". Left out when abilities are free |
+| `resource` | string, optional | Translated name of the primary bar, such as Kled's Courage. Omitted for a hidden bar or an unknown name. Read `costText` for what an ability costs |
 | `stats` | object | Base stats, see below |
 | `abilities` | object[] | Always five: passive, Q, W, E, R |
 | `positions` | object[], optional | The lanes the champion is played in, the most common one first, see [below](#lanes) |
@@ -60,6 +60,7 @@ Put a patch in the place of `latest` for the numbers of that time: `14.1/cdragon
 | `strengths` | object, optional | What the champion is good at, see the next table |
 | `style` | number, optional | `1` to `10`: `1` fights with basic attacks, `10` with abilities |
 | `attack` | object, optional | The basic attack of a ranged champion, see [below](#cast-times-and-missiles) |
+| `attacks` | object[], optional | [Attack variants](#attack-variants) listed for melee and ranged champions. Omitted from the summary |
 | `tags` | string[], optional | "Mobile", "Burst". Translated. Since `15.13` |
 | `since` | string, optional | The patch the champion came with, such as `7.23`. Left out for those from before 2017 |
 
@@ -98,16 +99,23 @@ Riot's client only lists a lane when the champion is played there often. Each pa
 
 <!-- check cdragon/champions/en_us.json champions[].stats -->
 
-| Stat | Good to know |
-| --- | --- |
-| `health`, `attackDamage`, `armor`, `magicResist`, `moveSpeed`, `attackRange` | As the game shows it |
-| `mana` | The length of the bar, whatever the resource is |
-| `healthRegen`, `manaRegen` | Per **second**. The game shows it per 5 seconds |
-| `attackSpeed` | Attacks per second |
-| `attackSpeedRatio` | Bonus attack speed is multiplied with it |
-| `critDamage` | `2` is twice the damage |
-| `healthPerLevel`, `manaPerLevel`, `healthRegenPerLevel`, `manaRegenPerLevel`, `attackDamagePerLevel`, `armorPerLevel`, `magicResistPerLevel` | What each level adds. Left out when the stat never grows |
-| `attackSpeedPerLevel` | What each level adds, in percent |
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `health`, `attackDamage`, `armor`, `magicResist`, `moveSpeed`, `attackRange` | number | As the game shows it |
+| `mana` | number, optional | Base length of the primary resource bar, even when it holds something other than mana |
+| `healthRegen` | number | Per **second**. The game shows it per 5 seconds |
+| `manaRegen` | number, optional | Per **second**. The game shows it per 5 seconds |
+| `attackSpeed` | number | Attacks per second |
+| `attackSpeedRatio` | number | Bonus attack speed is multiplied with it |
+| `critDamage` | number, optional | `2` is twice the damage |
+| `healthPerLevel` | number | What each level adds. Left out when the stat never grows |
+| `manaPerLevel`, `healthRegenPerLevel`, `manaRegenPerLevel`, `attackDamagePerLevel`, `armorPerLevel`, `magicResistPerLevel` | number, optional | What each level adds. Left out when the stat never grows |
+| `attackSpeedPerLevel` | number, optional | What each level adds, in percent |
+| `collisionRadius` | number, optional | Radius used for pathfinding, in game units |
+| `gameplayRadius` | number, optional | Explicit override for the gameplay collision radius, in game units. Omitted when the game uses its default |
+| `selectionRadius` | number, optional | Radius of the area you can select, in game units |
+| `selectionHeight` | number, optional | Height of the area you can select, in game units |
+| `acquisitionRange` | number, optional | How far the unit looks for a target, in game units |
 
 Stats do not grow in even steps. At level `n` the champion has `base + perLevel × (n − 1) × (0.7025 + 0.0175 × (n − 1))`.
 
@@ -126,7 +134,16 @@ Stats do not grow in even steps. At level `n` the champion has `base + perLevel 
 | `markup` | string, optional | `description` with the game's own tags, such as `<magicDamage>`, for colours, and a tag around [every number](#numbers-inside-a-text) |
 | `icon` | string | Path of the picture in the patch folder |
 | `ranks` | number | How many ranks it has: 1 for passives |
-| `cooldown`, `cost`, `range` | number[], optional | Per rank. Left out when there is none |
+| `cooldown`, `cost` | number[], optional | Cooldown in seconds and cost per rank |
+| `range` | number[], optional | Display override when given, otherwise the cast range, in game units per rank |
+| `castRange` | number[], optional | Cast range in the spell record, in game units per rank |
+| `displayRange` | number[], optional | Separate range to show the player, in game units per rank. Only present for a display override |
+| `queueThreshold` | number, optional | Seconds before a cooldown or seal ends that the spell record allows an input to queue. Can be zero |
+| `targeting` | string, optional | [How to aim](#aiming-and-movement). `self`, `aroundSelf`, `target`, `location`, `area`, `direction`, `cone`, `targetOrLocation`, `clampedLocation`, `clampedArea`, `dragDirection`, `terrainLocation`, `terrainType`, `wallDetection` |
+| `isChannel` | boolean, optional | `true` when the game tags the spell as a channel |
+| `canMoveWhileChanneling` | boolean, optional | Whether the spell allows movement during a channel |
+| `canCancelChannel` | boolean, optional | Whether the channel can be cancelled |
+| `canCancelWindup` | boolean, optional | Whether the cast can be cancelled before the spell goes off |
 | `costText` | string, optional | "55/65/75/85/95 Mana" |
 | `charges` | number[], optional | How many can be stored, per rank |
 | `recharge` | number[], optional | Seconds until the next one is stored, per rank |
@@ -148,6 +165,29 @@ at(ahri.abilities[1].cost, 3);     // 75
 at(ahri.abilities[1].cooldown, 3); // 7
 ```
 
+## Aiming and movement
+
+In 16.24 Ezreal's Q has `castRange: [1200]` and `displayRange: [1150]`. The older `range` field keeps the displayed 1150. Its `queueThreshold` is 0.05 seconds. These are settings in the spell file. Neither range tells you exactly how far a hit will land.
+
+The game gives some spells a `Trait_ChannelSpell` tag and some a `channel` duration. They can occur separately. The movement flag applies during a channel. The cancellation flags say which part of the cast can be cancelled. They do not say whether you can start casting as you move or whether a move command cancels the spell. An absent flag means the record leaves it open.
+
+| `targeting` | How to aim |
+| --- | --- |
+| `self` | The caster |
+| `aroundSelf` | An area around the caster |
+| `target` | A unit |
+| `location` | A point |
+| `area` | An area placed at a point |
+| `direction` | A direction from the caster |
+| `cone` | A cone facing the chosen direction |
+| `targetOrLocation` | A unit or a point |
+| `clampedLocation` | A point limited to cast range |
+| `clampedArea` | An area with its center limited to cast range |
+| `dragDirection` | A starting point and a direction set by dragging |
+| `terrainLocation` | A point on terrain |
+| `terrainType` | A kind of terrain |
+| `wallDetection` | Aim with a check for a wall |
+
 ## Cast times and missiles
 
 Ahri's charm takes a quarter of a second to cast and then flies at 1550 units per second:
@@ -155,22 +195,25 @@ Ahri's charm takes a quarter of a second to cast and then flies at 1550 units pe
 ```json
 "castTime": 0.25,
 "missiles": [
-  { "spell": "AhriEMissile", "speed": 1550, "width": 60 }
+  { "spell": "AhriEMissile", "speed": 1550, "width": 60, "castRange": [1000] }
 ]
 ```
 
 An ability that shoots several things has them all. Her orb is one missile on the way out and another one on the way back.
 
+Charm's 60 is half the width. The two edges are 120 units apart. The missile has a cast range of 1000, while the ability shows 975.
+
 <!-- check cdragon/champions/en_us.json champions[].abilities[].missiles[] -->
 
-| Field of a missile | Type | Meaning |
+| Field | Type | Meaning |
 | --- | --- | --- |
 | `spell` | string | Name of the missile in the [bin file](../binfile.md) |
 | `speed` | number, optional | Units per second. For a missile that speeds up or slows down, the speed it starts at |
 | `minSpeed`, `maxSpeed` | number, optional | The slowest and fastest it can get |
 | `acceleration` | number, optional | How much the speed changes every second. Below zero it slows down |
 | `travelTime` | number, optional | In place of a speed: the seconds it always takes, near or far |
-| `width` | number, optional | How wide it is |
+| `width` | number, optional | Half-width in game units, from the center line to one edge. Double it for the full width |
+| `castRange` | number[], optional | The missile spell's own cast range in game units per rank |
 | `movement` | string, optional | How it flies when that is not straight and even: `accelerating`, `slowing`, `time` (always the same time), `curve`, `circle`, `wall` (along a wall), `guided` (follows the mouse), `physics` or `variable` |
 
 `attack` is the same for the basic attack of a ranged champion, at base attack speed:
@@ -180,9 +223,27 @@ An ability that shoots several things has them all. Her orb is one missile on th
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `castTime` | number, optional | Seconds before the attack leaves. More attack speed makes it shorter |
-| `missileSpeed` | number, optional | Units per second. Left out when it hits at once |
+| `missileSpeed` | number, optional | Speed of the basic shot in units per second. Instant hits omit it. A spell speed alone cannot establish that the attack fires a missile |
 
 **A field that is missing means the files do not say it, not that it is zero.** The numbers are from Riot's files. The running game can change some of them: Jinx's rocket gets faster on its way, and the cast time of her zap goes down with attack speed.
+
+## Attack variants
+
+In 16.24 Graves has `GravesBasicAttack` at 3000 units per second and `GravesBasicAttackSpread` at 3800. The single `attack` keeps 3000. Smolder's basic attack has `spellSpeed` 1800 and `missileSpeed` 1600. The game files give both numbers. A spell can have a speed even for a melee attack.
+
+The list follows the champion's basic, critical and extra attack slots. It also includes extra spells named for basic or critical attacks. The same spell can occur in two slots with different timing.
+
+<!-- check cdragon/champions/en_us.json champions[].attacks[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `kind` | string | `basic`, `critical` or `extra` |
+| `spell` | string, optional | Spell name when the slot names one or the basic attack spell can be found |
+| `probability` | number, optional | Probability recorded for this slot. `0.5` means 50%. This is separate from the chance to deal a critical hit |
+| `castTime` | number, optional | Seconds before release in the attack slot, before adjustments for attack speed |
+| `totalTime` | number, optional | Seconds for the whole attack in the slot |
+| `spellSpeed` | number, optional | The spell's own `missileSpeed` in units per second |
+| `missileSpeed` | number, optional | Starting speed from the missile's movement record in units per second |
 
 ## Formulas
 

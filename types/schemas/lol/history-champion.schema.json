@@ -106,7 +106,7 @@
      "type": "number"
     },
     "mana": {
-     "description": "The length of the bar, whatever the resource is",
+     "description": "Base length of the primary resource bar, even when it holds something other than mana",
      "type": "number"
     },
     "healthRegen": {
@@ -160,6 +160,26 @@
     "attackSpeedPerLevel": {
      "description": "What each level adds, in percent",
      "type": "number"
+    },
+    "collisionRadius": {
+     "description": "Radius used for pathfinding, in game units",
+     "type": "number"
+    },
+    "gameplayRadius": {
+     "description": "Explicit override for the gameplay collision radius, in game units. Omitted when the game uses its default",
+     "type": "number"
+    },
+    "selectionRadius": {
+     "description": "Radius of the area you can select, in game units",
+     "type": "number"
+    },
+    "selectionHeight": {
+     "description": "Height of the area you can select, in game units",
+     "type": "number"
+    },
+    "acquisitionRange": {
+     "description": "How far the unit looks for a target, in game units",
+     "type": "number"
     }
    },
    "required": [
@@ -211,21 +231,35 @@
      "type": "integer"
     },
     "cooldown": {
-     "description": "Per rank. Left out when there is none",
+     "description": "Cooldown in seconds and cost per rank",
      "type": "array",
      "items": {
       "type": "number"
      }
     },
     "cost": {
-     "description": "Per rank. Left out when there is none",
+     "description": "Cooldown in seconds and cost per rank",
      "type": "array",
      "items": {
       "type": "integer"
      }
     },
     "range": {
-     "description": "Per rank. Left out when there is none",
+     "description": "Display override when given, otherwise the cast range, in game units per rank",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "castRange": {
+     "description": "Cast range in the spell record, in game units per rank",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "displayRange": {
+     "description": "Separate range to show the player, in game units per rank. Only present for a display override",
      "type": "array",
      "items": {
       "type": "number"
@@ -252,6 +286,13 @@
     "castTime": {
      "description": "Seconds before the ability goes off. `0` is at once. Left out for passives and when it follows attack speed",
      "type": "number"
+    },
+    "channel": {
+     "description": "Seconds the champion channels or charges at most, per rank",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
     },
     "missiles": {
      "description": "What the ability shoots",
@@ -288,13 +329,32 @@
      "description": "Units per second. For a missile that speeds up or slows down, the speed it starts at",
      "type": "number"
     },
+    "minSpeed": {
+     "description": "The slowest and fastest it can get",
+     "type": "number"
+    },
+    "maxSpeed": {
+     "description": "The slowest and fastest it can get",
+     "type": "number"
+    },
+    "acceleration": {
+     "description": "How much the speed changes every second. Below zero it slows down",
+     "type": "number"
+    },
     "travelTime": {
      "description": "In place of a speed: the seconds it always takes, near or far",
      "type": "number"
     },
     "width": {
-     "description": "How wide it is",
+     "description": "Half-width in game units, from the center line to one edge. Double it for the full width",
      "type": "number"
+    },
+    "castRange": {
+     "description": "The missile spell's own cast range in game units per rank",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
     },
     "movement": {
      "description": "How it flies when that is not straight and even: `accelerating`, `slowing`, `time` (always the same time), `curve`, `circle`, `wall` (along a wall), `guided` (follows the mouse), `physics` or `variable`",
@@ -325,14 +385,10 @@
      "type": "number"
     },
     "missileSpeed": {
-     "description": "Units per second. Left out when it hits at once",
+     "description": "Speed of the basic shot in units per second. Instant hits omit it. A spell speed alone cannot establish that the attack fires a missile",
      "type": "number"
     }
-   },
-   "required": [
-    "castTime",
-    "missileSpeed"
-   ]
+   }
   }
  }
 }

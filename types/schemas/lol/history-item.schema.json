@@ -56,11 +56,11 @@
      "type": "string"
     },
     "price": {
-     "description": "Cost of the last step",
+     "description": "Cost of the last step, the combine cost",
      "type": "integer"
     },
     "priceTotal": {
-     "description": "Cost of everything",
+     "description": "Total gold, parts included",
      "type": "integer"
     },
     "inStore": {

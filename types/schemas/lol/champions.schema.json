@@ -2,11 +2,11 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://static.communitydragon.org/types/schemas/lol/champions.schema.json",
  "title": "LeagueChampionsFile",
- "description": "All champions in one file, about 2 MB. See https://www.communitydragon.org/docs/league/ability-numbers",
+ "description": "All champions in one file, about 2.8 MB. See https://www.communitydragon.org/docs/league/ability-numbers",
  "type": "object",
  "properties": {
   "champions": {
-   "description": "All champions in one file, about 2 MB",
+   "description": "All champions in one file, about 2.8 MB",
    "type": "array",
    "items": {
     "$ref": "#/$defs/LeagueChampion"
@@ -55,7 +55,7 @@
      "type": "string"
     },
     "resource": {
-     "description": "What the champion casts with: \"Mana\", \"Energy\", \"Fury\". Left out when abilities are free",
+     "description": "Translated name of the primary bar, such as Kled's Courage. Omitted for a hidden bar or an unknown name. Read `costText` for what an ability costs",
      "type": "string"
     },
     "stats": {
@@ -108,6 +108,13 @@
     "attack": {
      "description": "The basic attack of a ranged champion",
      "$ref": "#/$defs/LeagueAttack"
+    },
+    "attacks": {
+     "description": "Attack variants listed for melee and ranged champions. Omitted from the summary",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueAttackSlot"
+     }
     },
     "tags": {
      "description": "\"Mobile\", \"Burst\". Translated. Since `15.13`",
@@ -167,7 +174,7 @@
      "type": "number"
     },
     "mana": {
-     "description": "The length of the bar, whatever the resource is",
+     "description": "Base length of the primary resource bar, even when it holds something other than mana",
      "type": "number"
     },
     "healthRegen": {
@@ -220,6 +227,26 @@
     },
     "attackSpeedPerLevel": {
      "description": "What each level adds, in percent",
+     "type": "number"
+    },
+    "collisionRadius": {
+     "description": "Radius used for pathfinding, in game units",
+     "type": "number"
+    },
+    "gameplayRadius": {
+     "description": "Explicit override for the gameplay collision radius, in game units. Omitted when the game uses its default",
+     "type": "number"
+    },
+    "selectionRadius": {
+     "description": "Radius of the area you can select, in game units",
+     "type": "number"
+    },
+    "selectionHeight": {
+     "description": "Height of the area you can select, in game units",
+     "type": "number"
+    },
+    "acquisitionRange": {
+     "description": "How far the unit looks for a target, in game units",
      "type": "number"
     }
    },
@@ -284,25 +311,79 @@
      "type": "integer"
     },
     "cooldown": {
-     "description": "Per rank. Left out when there is none",
+     "description": "Cooldown in seconds and cost per rank",
      "type": "array",
      "items": {
       "type": "number"
      }
     },
     "cost": {
-     "description": "Per rank. Left out when there is none",
+     "description": "Cooldown in seconds and cost per rank",
      "type": "array",
      "items": {
       "type": "integer"
      }
     },
     "range": {
-     "description": "Per rank. Left out when there is none",
+     "description": "Display override when given, otherwise the cast range, in game units per rank",
      "type": "array",
      "items": {
       "type": "number"
      }
+    },
+    "castRange": {
+     "description": "Cast range in the spell record, in game units per rank",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "displayRange": {
+     "description": "Separate range to show the player, in game units per rank. Only present for a display override",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "queueThreshold": {
+     "description": "Seconds before a cooldown or seal ends that the spell record allows an input to queue. Can be zero",
+     "type": "number"
+    },
+    "targeting": {
+     "description": "How to aim. `self`, `aroundSelf`, `target`, `location`, `area`, `direction`, `cone`, `targetOrLocation`, `clampedLocation`, `clampedArea`, `dragDirection`, `terrainLocation`, `terrainType`, `wallDetection`",
+     "type": "string",
+     "enum": [
+      "self",
+      "aroundSelf",
+      "target",
+      "location",
+      "area",
+      "direction",
+      "cone",
+      "targetOrLocation",
+      "clampedLocation",
+      "clampedArea",
+      "dragDirection",
+      "terrainLocation",
+      "terrainType",
+      "wallDetection"
+     ]
+    },
+    "isChannel": {
+     "description": "`true` when the game tags the spell as a channel",
+     "type": "boolean"
+    },
+    "canMoveWhileChanneling": {
+     "description": "Whether the spell allows movement during a channel",
+     "type": "boolean"
+    },
+    "canCancelChannel": {
+     "description": "Whether the channel can be cancelled",
+     "type": "boolean"
+    },
+    "canCancelWindup": {
+     "description": "Whether the cast can be cancelled before the spell goes off",
+     "type": "boolean"
     },
     "costText": {
      "description": "\"55/65/75/85/95 Mana\"",
@@ -396,7 +477,7 @@
    ]
   },
   "LeagueAbilityMissile": {
-   "description": "A missile. See https://www.communitydragon.org/docs/league/ability-numbers#cast-times-and-missiles",
+   "description": "Cast times and missiles. See https://www.communitydragon.org/docs/league/ability-numbers#cast-times-and-missiles",
    "type": "object",
    "properties": {
     "spell": {
@@ -424,8 +505,15 @@
      "type": "number"
     },
     "width": {
-     "description": "How wide it is",
+     "description": "Half-width in game units, from the center line to one edge. Double it for the full width",
      "type": "number"
+    },
+    "castRange": {
+     "description": "The missile spell's own cast range in game units per rank",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
     },
     "movement": {
      "description": "How it flies when that is not straight and even: `accelerating`, `slowing`, `time` (always the same time), `curve`, `circle`, `wall` (along a wall), `guided` (follows the mouse), `physics` or `variable`",
@@ -610,25 +698,79 @@
      "type": "integer"
     },
     "cooldown": {
-     "description": "Per rank. Left out when there is none",
+     "description": "Cooldown in seconds and cost per rank",
      "type": "array",
      "items": {
       "type": "number"
      }
     },
     "cost": {
-     "description": "Per rank. Left out when there is none",
+     "description": "Cooldown in seconds and cost per rank",
      "type": "array",
      "items": {
       "type": "integer"
      }
     },
     "range": {
-     "description": "Per rank. Left out when there is none",
+     "description": "Display override when given, otherwise the cast range, in game units per rank",
      "type": "array",
      "items": {
       "type": "number"
      }
+    },
+    "castRange": {
+     "description": "Cast range in the spell record, in game units per rank",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "displayRange": {
+     "description": "Separate range to show the player, in game units per rank. Only present for a display override",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "queueThreshold": {
+     "description": "Seconds before a cooldown or seal ends that the spell record allows an input to queue. Can be zero",
+     "type": "number"
+    },
+    "targeting": {
+     "description": "How to aim. `self`, `aroundSelf`, `target`, `location`, `area`, `direction`, `cone`, `targetOrLocation`, `clampedLocation`, `clampedArea`, `dragDirection`, `terrainLocation`, `terrainType`, `wallDetection`",
+     "type": "string",
+     "enum": [
+      "self",
+      "aroundSelf",
+      "target",
+      "location",
+      "area",
+      "direction",
+      "cone",
+      "targetOrLocation",
+      "clampedLocation",
+      "clampedArea",
+      "dragDirection",
+      "terrainLocation",
+      "terrainType",
+      "wallDetection"
+     ]
+    },
+    "isChannel": {
+     "description": "`true` when the game tags the spell as a channel",
+     "type": "boolean"
+    },
+    "canMoveWhileChanneling": {
+     "description": "Whether the spell allows movement during a channel",
+     "type": "boolean"
+    },
+    "canCancelChannel": {
+     "description": "Whether the channel can be cancelled",
+     "type": "boolean"
+    },
+    "canCancelWindup": {
+     "description": "Whether the cast can be cancelled before the spell goes off",
+     "type": "boolean"
     },
     "costText": {
      "description": "\"55/65/75/85/95 Mana\"",
@@ -772,10 +914,52 @@
      "type": "number"
     },
     "missileSpeed": {
-     "description": "Units per second. Left out when it hits at once",
+     "description": "Speed of the basic shot in units per second. Instant hits omit it. A spell speed alone cannot establish that the attack fires a missile",
      "type": "number"
     }
    }
+  },
+  "LeagueAttackSlot": {
+   "description": "Attack variants. See https://www.communitydragon.org/docs/league/ability-numbers#attack-variants",
+   "type": "object",
+   "properties": {
+    "kind": {
+     "description": "`basic`, `critical` or `extra`",
+     "type": "string",
+     "enum": [
+      "basic",
+      "critical",
+      "extra"
+     ]
+    },
+    "spell": {
+     "description": "Spell name when the slot names one or the basic attack spell can be found",
+     "type": "string"
+    },
+    "probability": {
+     "description": "Probability recorded for this slot. `0.5` means 50%. This is separate from the chance to deal a critical hit",
+     "type": "number"
+    },
+    "castTime": {
+     "description": "Seconds before release in the attack slot, before adjustments for attack speed",
+     "type": "number"
+    },
+    "totalTime": {
+     "description": "Seconds for the whole attack in the slot",
+     "type": "number"
+    },
+    "spellSpeed": {
+     "description": "The spell's own `missileSpeed` in units per second",
+     "type": "number"
+    },
+    "missileSpeed": {
+     "description": "Starting speed from the missile's movement record in units per second",
+     "type": "number"
+    }
+   },
+   "required": [
+    "kind"
+   ]
   },
   "LeagueWord": {
    "description": "Names of the modes. See https://www.communitydragon.org/docs/league/item-numbers#names-of-the-modes",

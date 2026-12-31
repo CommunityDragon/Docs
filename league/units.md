@@ -72,7 +72,12 @@ base + gromp.square;   // its portrait
 | `experienceGiven`, `globalExperienceGiven` | number, optional | For champions nearby and for everyone in the team |
 | `experienceRadius` | number, optional | How near they have to be |
 | `minionScore` | number, optional | What it adds to the creep score |
-| `gameplayRadius`, `selectionRadius`, `collisionRadius`, `sightRadius` | number, optional | How large it is for abilities, for the mouse and for others in its way, and how far it sees |
+| `collisionRadius` | number, optional | Radius used for pathfinding, in game units |
+| `gameplayRadius` | number, optional | Explicit override for the gameplay collision radius, in game units. Omitted when the game uses its default |
+| `selectionRadius` | number, optional | Radius of the area you can select, in game units |
+| `selectionHeight` | number, optional | Height of the area you can select, in game units |
+| `acquisitionRange` | number, optional | How far the unit looks for a target, in game units |
+| `sightRadius` | number, optional | How far the unit sees, in game units |
 
 A field with `PerLevel` at its end, such as `healthPerLevel`, is what one level adds. For attack speed it is in percent.
 

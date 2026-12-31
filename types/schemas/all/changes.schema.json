@@ -317,7 +317,7 @@
    ]
   },
   "Change": {
-   "description": "A change. See https://www.communitydragon.org/docs/league/changes#the-numbers-of-a-patch",
+   "description": "The numbers of a patch. See https://www.communitydragon.org/docs/league/changes#the-numbers-of-a-patch",
    "type": "object",
    "properties": {
     "what": {
@@ -325,7 +325,7 @@
      "type": "string"
     },
     "from": {
-     "description": "The value before and after. `null` when it is new or gone",
+     "description": "The value before and after. `null` when it is new or gone. Recipes also use lists of items (`object[]`).",
      "anyOf": [
       {
        "type": "array",
@@ -348,7 +348,7 @@
      ]
     },
     "to": {
-     "description": "The value before and after. `null` when it is new or gone",
+     "description": "The value before and after. `null` when it is new or gone. Recipes also use lists of items (`object[]`).",
      "anyOf": [
       {
        "type": "array",
@@ -382,6 +382,10 @@
      "description": "`true` when the game shows a share as a percentage: `0.15` is 15%",
      "type": "boolean"
     },
+    "label": {
+     "description": "English (`en`) and Chinese (`zh`) names of the size or range that changed",
+     "$ref": "#/$defs/ChangesText"
+    },
     "per": {
      "description": "What several numbers are for: `star` for one, two and three stars, or `units` for how many champions of a trait there are",
      "type": "string",
@@ -405,7 +409,7 @@
    ]
   },
   "ChangesListedThing": {
-   "description": "The value before and after. `null` when it is new or gone",
+   "description": "The value before and after. `null` when it is new or gone. Recipes also use lists of items (`object[]`).",
    "type": "object",
    "properties": {
     "id": {

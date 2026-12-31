@@ -29,6 +29,10 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 **League of Legends**
 
+- [Real ranges and how to aim](league/ability-numbers.md#aiming-and-movement) of every ability: `castRange` next to the `displayRange` that the game shows, `targeting`, `queueThreshold`, and what can be cancelled. Missiles have a `castRange` too. `range` and `width` keep their meaning, and the page now says that `width` is half the width.
+- [The size of champions](league/ability-numbers.md#base-stats): `gameplayRadius`, `collisionRadius`, `selectionRadius`, `selectionHeight` and `acquisitionRange`, also for [other units](league/units.md#stats) and in [what a patch changed](league/changes.md#the-numbers-of-a-patch).
+- [Every basic attack](league/ability-numbers.md#attack-variants) of a champion in `attacks`, with critical and extra ones, their times and speeds.
+- Corrected: the [resource](league/ability-numbers.md#a-champion) of Kled is Courage, of Vladimir Crimson Rush, of Rek'Sai Fury and of Sett Grit. Viego and Bel'Veth no longer have mana. Draven's attack now has its missile speed.
 - [The game's interface](league/interface.md), of League and Teamfight Tactics: every icon, frame and button as a PNG of its own, such as the [Need Vision ping](https://raw.communitydragon.org/16.24/cdragon/interface/assets/ux/menu/radialwheel/pingicon_wheel_needvision.png), and every screen from the shop to the scoreboard as data, with the place, picture and text of each part. Every patch since 12.12 has them. [Explore](https://explore.communitydragon.org/lol/latest/?view=interface) searches the pictures by name and draws the screens.
 - [What a patch did to the interface](league/interface.md#what-a-patch-changed): which pictures and screens are new, redrawn or gone. [The file of the test server](https://raw.communitydragon.org/pbe/cdragon/interface/changes.json) shows what is on the way.
 - [Monsters, minions and turrets](league/units.md): health, damage, gold, experience, pictures, camps and 3D model of everything on the map that is not a champion, for every patch since 8.2. [Explore](https://explore.communitydragon.org/lol/latest/?view=numbers&show=units) shows them with what each patch changed.
@@ -75,7 +79,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 - [Every map in 3D](league/maps.md) as a `.glb` file: Summoner's Rift as each dragon leaves it, the Howling Abyss, Arena and 160 boards of Teamfight Tactics.
 - [Names](league/names.md) of patches before `13.18` have their items too, and [every item](league/item-numbers.md#items) of these patches says which modes had it, in `playedIn`.
 - [The list of files](league/changes.md#the-list-of-files) of the test server now has the files that are different from the live game too, not only new and removed ones.
-- [Cast times, channels and missiles](league/ability-numbers.md#cast-times-and-missiles) of every ability: how long it takes, how fast it flies and how wide it is. Also the windup and missile speed of basic attacks. On [a champion's page on explore](https://explore.communitydragon.org/lol/latest/?view=numbers&champion=ahri) too.
+- [Cast times, channels and missiles](league/ability-numbers.md#cast-times-and-missiles) of every ability: how long it takes, how fast it flies and its half-width. Also the windup and missile speed of basic attacks. On [a champion's page on explore](https://explore.communitydragon.org/lol/latest/?view=numbers&champion=ahri) too.
 - [Lanes](league/ability-numbers.md#lanes), damage type, difficulty, strengths and first patch of every champion, and [a short list](https://raw.communitydragon.org/latest/cdragon/champions/summary/en_us.json) of all champions without their abilities.
 - [Items that do not go together](league/item-numbers.md#items-that-do-not-go-together), sell prices, and whether an item is boots, a consumable or a trinket.
 

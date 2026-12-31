@@ -2,7 +2,7 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://static.communitydragon.org/types/schemas/lol/summary.schema.json",
  "title": "LeagueChampionsSummary",
- "description": "All champions without their abilities, about 140 KB: names, lanes, roles and base stats. See https://www.communitydragon.org/docs/league/ability-numbers",
+ "description": "All champions without abilities or attack variants, about 160 KB: names, lanes, roles and base stats. See https://www.communitydragon.org/docs/league/ability-numbers",
  "type": "object",
  "properties": {
   "champions": {
@@ -47,7 +47,7 @@
      "type": "string"
     },
     "resource": {
-     "description": "What the champion casts with: \"Mana\", \"Energy\", \"Fury\". Left out when abilities are free",
+     "description": "Translated name of the primary bar, such as Kled's Courage. Omitted for a hidden bar or an unknown name. Read `costText` for what an ability costs",
      "type": "string"
     },
     "stats": {
@@ -151,7 +151,7 @@
      "type": "number"
     },
     "mana": {
-     "description": "The length of the bar, whatever the resource is",
+     "description": "Base length of the primary resource bar, even when it holds something other than mana",
      "type": "number"
     },
     "healthRegen": {
@@ -204,6 +204,26 @@
     },
     "attackSpeedPerLevel": {
      "description": "What each level adds, in percent",
+     "type": "number"
+    },
+    "collisionRadius": {
+     "description": "Radius used for pathfinding, in game units",
+     "type": "number"
+    },
+    "gameplayRadius": {
+     "description": "Explicit override for the gameplay collision radius, in game units. Omitted when the game uses its default",
+     "type": "number"
+    },
+    "selectionRadius": {
+     "description": "Radius of the area you can select, in game units",
+     "type": "number"
+    },
+    "selectionHeight": {
+     "description": "Height of the area you can select, in game units",
+     "type": "number"
+    },
+    "acquisitionRange": {
+     "description": "How far the unit looks for a target, in game units",
      "type": "number"
     }
    },
@@ -279,7 +299,7 @@
      "type": "number"
     },
     "missileSpeed": {
-     "description": "Units per second. Left out when it hits at once",
+     "description": "Speed of the basic shot in units per second. Instant hits omit it. A spell speed alone cannot establish that the attack fires a missile",
      "type": "number"
     }
    }

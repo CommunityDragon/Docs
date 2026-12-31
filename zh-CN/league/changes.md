@@ -119,19 +119,23 @@ for (const champion of champions?.entries ?? []) {
 
 <!-- check https://explore.communitydragon.org/changes/lol/16.21.json numbers[].entries[].parts[].changes[] -->
 
-| 每个改动的字段 | 含义 |
-| --- | --- |
-| `what` | 哪个数值或哪段文字变了，见下文 |
-| `from`、`to` | 改动前后的值。新增或被删除时，其中一个是 `null` |
-| `by` | 数值与哪个属性相乘 |
-| `mode` | 只在某个模式里有效时，写明是哪个模式：`ARAM`（极地大乱斗）、`CHERRY`（斗魂竞技场）、`KIWI`（海克斯大乱斗）、`URF`（无限火力）、`RUBY`（末日人工智能）等 |
-| `percent` | 游戏里以百分比显示时为 `true`：`0.15` 就是 15% |
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `what` | string | 哪个数值或哪段文字变了，见下文 |
+| `from`、`to` | number[], object, null | 改动前后的值。新增或被删除时，其中一个是 `null`。装备配方还会用到装备列表（`object[]`） |
+| `by` | string, optional | 数值与哪个属性相乘 |
+| `mode` | string, optional | 只在某个模式里有效时，写明是哪个模式：`ARAM`（极地大乱斗）、`CHERRY`（斗魂竞技场）、`KIWI`（海克斯大乱斗）、`URF`（无限火力）、`RUBY`（末日人工智能）等 |
+| `percent` | boolean, optional | 游戏里以百分比显示时为 `true`：`0.15` 就是 15% |
+| `name` | object, optional | 尺寸或距离发生变化时给出的英文（`en`）和中文（`zh`）名称 |
 
 `what` 里最常见的名称：
 
 | `what` | 含义 |
 | --- | --- |
 | `stat.armor` | 英雄或装备的属性，这里是护甲 |
+| `stat.collisionRadius`、`stat.gameplayRadius`、`stat.selectionRadius`、`stat.selectionHeight`、`stat.acquisitionRange` | 英雄和单位的[尺寸和自动寻找目标的距离](ability-numbers.md#基础属性)。单独指定的判定碰撞半径也可能新增或移除 |
+| `range` | 这里始终指技能文件里的施法距离 `castRange` |
+| `displayRange` | 单独指定的显示距离 |
 | `value.BaseDamage` | 技能的一个数值，名称是拳头起的 |
 | `ratio.TotalDamage.bonus ad` | 数值的加成，这里是额外攻击力加成 |
 | `cooldown`、`cost`、`recharge` | 技能的冷却时间、消耗和充能时间 |

@@ -56,8 +56,8 @@ The fields are those of [Abilities with their numbers](ability-numbers.md) and [
 
 | Kind | Fields |
 | --- | --- |
-| Champion | `name`, `stats` and `abilities` |
-| Ability | `slot`, `spell`, `name`, `ranks`, `cooldown`, `cost`, `costText`, `charges`, `recharge`, `range`, `description`, `details` and `shapes` |
+| Champion | `name`, `stats`, `abilities` and `attack` |
+| Ability | `slot`, `spell`, `name`, `ranks`, `cooldown`, `cost`, `costText`, `charges`, `recharge`, `range`, `castRange`, `displayRange`, `castTime`, `channel`, `missiles`, `description`, `details` and `shapes` |
 | Item | `name`, `price`, `priceTotal`, `parts`, `inStore`, `stats`, `description` and `details` |
 | Rune | `name`, `description` and `details` |
 | Augment | `name`, `rarity`, `description` and `details` |

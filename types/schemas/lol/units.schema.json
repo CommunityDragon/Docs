@@ -224,11 +224,11 @@
      "type": "number"
     },
     "healthRegen": {
-     "description": "Per second. The game shows five times as much",
+     "description": "Per second. The game shows five times as much, the HP5 and MP5 of a wiki",
      "type": "number"
     },
     "manaRegen": {
-     "description": "Per second. The game shows five times as much",
+     "description": "Per second. The game shows five times as much, the HP5 and MP5 of a wiki",
      "type": "number"
     },
     "attackDamage": {
@@ -292,20 +292,28 @@
      "description": "What it adds to the creep score",
      "type": "number"
     },
+    "collisionRadius": {
+     "description": "Radius used for pathfinding, in game units",
+     "type": "number"
+    },
     "gameplayRadius": {
-     "description": "How large it is for abilities, for the mouse and for others in its way, and how far it sees",
+     "description": "Explicit override for the gameplay collision radius, in game units. Omitted when the game uses its default",
      "type": "number"
     },
     "selectionRadius": {
-     "description": "How large it is for abilities, for the mouse and for others in its way, and how far it sees",
+     "description": "Radius of the area you can select, in game units",
      "type": "number"
     },
-    "collisionRadius": {
-     "description": "How large it is for abilities, for the mouse and for others in its way, and how far it sees",
+    "selectionHeight": {
+     "description": "Height of the area you can select, in game units",
+     "type": "number"
+    },
+    "acquisitionRange": {
+     "description": "How far the unit looks for a target, in game units",
      "type": "number"
     },
     "sightRadius": {
-     "description": "How large it is for abilities, for the mouse and for others in its way, and how far it sees",
+     "description": "How far the unit sees, in game units",
      "type": "number"
     }
    }

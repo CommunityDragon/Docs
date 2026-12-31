@@ -56,8 +56,8 @@ for (const { patch, data } of versions) {
 
 | 类型 | 字段 |
 | --- | --- |
-| 英雄 | `name`、`stats` 和 `abilities` |
-| 技能 | `slot`、`spell`、`name`、`ranks`、`cooldown`、`cost`、`costText`、`charges`、`recharge`、`range`、`description`、`details` 和 `shapes` |
+| 英雄 | `name`、`stats`、`abilities` 和 `attack` |
+| 技能 | `slot`、`spell`、`name`、`ranks`、`cooldown`、`cost`、`costText`、`charges`、`recharge`、`range`、`castRange`、`displayRange`、`castTime`、`channel`、`missiles`、`description`、`details` 和 `shapes` |
 | 装备 | `name`、`price`、`priceTotal`、`parts`、`inStore`、`stats`、`description` 和 `details` |
 | 符文 | `name`、`description` 和 `details` |
 | 强化符文 | `name`、`rarity`、`description` 和 `details` |

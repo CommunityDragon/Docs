@@ -127,6 +127,7 @@ NAMES = {
     "LeagueInterfaceElement.slices": "LeagueInterfacePictureSlices",
     "LeagueChampion.abilities": "LeagueAbility",
     "LeagueChampion.attack": "LeagueAttack",
+    "LeagueChampion.attacks": "LeagueAttackSlot",
     "LeagueAbilityShape.missiles": "LeagueAbilityMissile",
     "LeagueChampionsSummary.champions": "LeagueChampionSummary",
     "LeagueChampionSummary.stats": "LeagueChampionStats",

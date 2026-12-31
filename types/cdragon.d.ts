@@ -2,9 +2,9 @@
 // How to use them: https://www.communitydragon.org/docs/types
 // Made by scripts/make_types.py from the field tables of the documentation and the live files.
 
-/** All champions in one file, about 2 MB. See https://www.communitydragon.org/docs/league/ability-numbers */
+/** All champions in one file, about 2.8 MB. See https://www.communitydragon.org/docs/league/ability-numbers */
 export interface LeagueChampionsFile {
-  /** All champions in one file, about 2 MB */
+  /** All champions in one file, about 2.8 MB */
   champions: LeagueChampion[];
   words?: LeagueWord[];
 }
@@ -23,7 +23,7 @@ export interface LeagueChampion {
   roles: string[];
   /** Path of the square portrait in the patch folder */
   icon: string;
-  /** What the champion casts with: "Mana", "Energy", "Fury". Left out when abilities are free */
+  /** Translated name of the primary bar, such as Kled's Courage. Omitted for a hidden bar or an unknown name. Read `costText` for what an ability costs */
   resource?: string;
   /** Base stats */
   stats: LeagueChampionStats;
@@ -43,6 +43,8 @@ export interface LeagueChampion {
   style?: number;
   /** The basic attack of a ranged champion */
   attack?: LeagueAttack;
+  /** Attack variants listed for melee and ranged champions. Omitted from the summary */
+  attacks?: LeagueAttackSlot[];
   /** "Mobile", "Burst". Translated. Since `15.13` */
   tags?: string[];
   /** The patch the champion came with, such as `7.23`. Left out for those from before 2017 */
@@ -64,7 +66,7 @@ export interface LeagueChampionStats {
   moveSpeed: number;
   /** As the game shows it */
   attackRange: number;
-  /** The length of the bar, whatever the resource is */
+  /** Base length of the primary resource bar, even when it holds something other than mana */
   mana?: number;
   /** Per second. The game shows it per 5 seconds */
   healthRegen: number;
@@ -92,6 +94,16 @@ export interface LeagueChampionStats {
   magicResistPerLevel?: number;
   /** What each level adds, in percent */
   attackSpeedPerLevel?: number;
+  /** Radius used for pathfinding, in game units */
+  collisionRadius?: number;
+  /** Explicit override for the gameplay collision radius, in game units. Omitted when the game uses its default */
+  gameplayRadius?: number;
+  /** Radius of the area you can select, in game units */
+  selectionRadius?: number;
+  /** Height of the area you can select, in game units */
+  selectionHeight?: number;
+  /** How far the unit looks for a target, in game units */
+  acquisitionRange?: number;
 }
 
 /** An ability. See https://www.communitydragon.org/docs/league/ability-numbers#an-ability */
@@ -114,12 +126,28 @@ export interface LeagueAbility {
   icon: string;
   /** How many ranks it has: 1 for passives */
   ranks: number;
-  /** Per rank. Left out when there is none */
+  /** Cooldown in seconds and cost per rank */
   cooldown?: number[];
-  /** Per rank. Left out when there is none */
+  /** Cooldown in seconds and cost per rank */
   cost?: number[];
-  /** Per rank. Left out when there is none */
+  /** Display override when given, otherwise the cast range, in game units per rank */
   range?: number[];
+  /** Cast range in the spell record, in game units per rank */
+  castRange?: number[];
+  /** Separate range to show the player, in game units per rank. Only present for a display override */
+  displayRange?: number[];
+  /** Seconds before a cooldown or seal ends that the spell record allows an input to queue. Can be zero */
+  queueThreshold?: number;
+  /** How to aim. `self`, `aroundSelf`, `target`, `location`, `area`, `direction`, `cone`, `targetOrLocation`, `clampedLocation`, `clampedArea`, `dragDirection`, `terrainLocation`, `terrainType`, `wallDetection` */
+  targeting?: "self" | "aroundSelf" | "target" | "location" | "area" | "direction" | "cone" | "targetOrLocation" | "clampedLocation" | "clampedArea" | "dragDirection" | "terrainLocation" | "terrainType" | "wallDetection";
+  /** `true` when the game tags the spell as a channel */
+  isChannel?: boolean;
+  /** Whether the spell allows movement during a channel */
+  canMoveWhileChanneling?: boolean;
+  /** Whether the channel can be cancelled */
+  canCancelChannel?: boolean;
+  /** Whether the cast can be cancelled before the spell goes off */
+  canCancelWindup?: boolean;
   /** "55/65/75/85/95 Mana" */
   costText?: string;
   /** How many can be stored, per rank */
@@ -146,7 +174,7 @@ export interface LeagueAbility {
   live?: string[];
 }
 
-/** A missile. See https://www.communitydragon.org/docs/league/ability-numbers#cast-times-and-missiles */
+/** Cast times and missiles. See https://www.communitydragon.org/docs/league/ability-numbers#cast-times-and-missiles */
 export interface LeagueAbilityMissile {
   /** Name of the missile in the bin file */
   spell: string;
@@ -160,8 +188,10 @@ export interface LeagueAbilityMissile {
   acceleration?: number;
   /** In place of a speed: the seconds it always takes, near or far */
   travelTime?: number;
-  /** How wide it is */
+  /** Half-width in game units, from the center line to one edge. Double it for the full width */
   width?: number;
+  /** The missile spell's own cast range in game units per rank */
+  castRange?: number[];
   /** How it flies when that is not straight and even: `accelerating`, `slowing`, `time` (always the same time), `curve`, `circle`, `wall` (along a wall), `guided` (follows the mouse), `physics` or `variable` */
   movement?: "accelerating" | "slowing" | "time" | "curve" | "circle" | "wall" | "guided" | "physics" | "variable";
 }
@@ -230,12 +260,28 @@ export interface LeagueAbilityShape {
   icon?: string;
   /** How many ranks it has: 1 for passives */
   ranks: number;
-  /** Per rank. Left out when there is none */
+  /** Cooldown in seconds and cost per rank */
   cooldown?: number[];
-  /** Per rank. Left out when there is none */
+  /** Cooldown in seconds and cost per rank */
   cost?: number[];
-  /** Per rank. Left out when there is none */
+  /** Display override when given, otherwise the cast range, in game units per rank */
   range?: number[];
+  /** Cast range in the spell record, in game units per rank */
+  castRange?: number[];
+  /** Separate range to show the player, in game units per rank. Only present for a display override */
+  displayRange?: number[];
+  /** Seconds before a cooldown or seal ends that the spell record allows an input to queue. Can be zero */
+  queueThreshold?: number;
+  /** How to aim. `self`, `aroundSelf`, `target`, `location`, `area`, `direction`, `cone`, `targetOrLocation`, `clampedLocation`, `clampedArea`, `dragDirection`, `terrainLocation`, `terrainType`, `wallDetection` */
+  targeting?: "self" | "aroundSelf" | "target" | "location" | "area" | "direction" | "cone" | "targetOrLocation" | "clampedLocation" | "clampedArea" | "dragDirection" | "terrainLocation" | "terrainType" | "wallDetection";
+  /** `true` when the game tags the spell as a channel */
+  isChannel?: boolean;
+  /** Whether the spell allows movement during a channel */
+  canMoveWhileChanneling?: boolean;
+  /** Whether the channel can be cancelled */
+  canCancelChannel?: boolean;
+  /** Whether the cast can be cancelled before the spell goes off */
+  canCancelWindup?: boolean;
   /** "55/65/75/85/95 Mana" */
   costText?: string;
   /** How many can be stored, per rank */
@@ -286,7 +332,25 @@ export interface LeagueChampionStrengths {
 export interface LeagueAttack {
   /** Seconds before the attack leaves. More attack speed makes it shorter */
   castTime?: number;
-  /** Units per second. Left out when it hits at once */
+  /** Speed of the basic shot in units per second. Instant hits omit it. A spell speed alone cannot establish that the attack fires a missile */
+  missileSpeed?: number;
+}
+
+/** Attack variants. See https://www.communitydragon.org/docs/league/ability-numbers#attack-variants */
+export interface LeagueAttackSlot {
+  /** `basic`, `critical` or `extra` */
+  kind: "basic" | "critical" | "extra";
+  /** Spell name when the slot names one or the basic attack spell can be found */
+  spell?: string;
+  /** Probability recorded for this slot. `0.5` means 50%. This is separate from the chance to deal a critical hit */
+  probability?: number;
+  /** Seconds before release in the attack slot, before adjustments for attack speed */
+  castTime?: number;
+  /** Seconds for the whole attack in the slot */
+  totalTime?: number;
+  /** The spell's own `missileSpeed` in units per second */
+  spellSpeed?: number;
+  /** Starting speed from the missile's movement record in units per second */
   missileSpeed?: number;
 }
 
@@ -317,9 +381,9 @@ export interface LeagueItem {
   icon: string;
   /** Translated */
   summary?: string;
-  /** Cost of the last step */
+  /** Cost of the last step, the combine cost */
   price: number;
-  /** Cost of everything */
+  /** Total gold, parts included */
   priceTotal: number;
   /** The gold you get back. Left out for items the shop does not take */
   sell?: number;
@@ -713,9 +777,9 @@ export interface LeagueUnitStats {
   manaRegenPerLevel?: number;
   health?: number;
   mana?: number;
-  /** Per second. The game shows five times as much */
+  /** Per second. The game shows five times as much, the HP5 and MP5 of a wiki */
   healthRegen?: number;
-  /** Per second. The game shows five times as much */
+  /** Per second. The game shows five times as much, the HP5 and MP5 of a wiki */
   manaRegen?: number;
   attackDamage?: number;
   armor?: number;
@@ -746,13 +810,17 @@ export interface LeagueUnitStats {
   experienceRadius?: number;
   /** What it adds to the creep score */
   minionScore?: number;
-  /** How large it is for abilities, for the mouse and for others in its way, and how far it sees */
-  gameplayRadius?: number;
-  /** How large it is for abilities, for the mouse and for others in its way, and how far it sees */
-  selectionRadius?: number;
-  /** How large it is for abilities, for the mouse and for others in its way, and how far it sees */
+  /** Radius used for pathfinding, in game units */
   collisionRadius?: number;
-  /** How large it is for abilities, for the mouse and for others in its way, and how far it sees */
+  /** Explicit override for the gameplay collision radius, in game units. Omitted when the game uses its default */
+  gameplayRadius?: number;
+  /** Radius of the area you can select, in game units */
+  selectionRadius?: number;
+  /** Height of the area you can select, in game units */
+  selectionHeight?: number;
+  /** How far the unit looks for a target, in game units */
+  acquisitionRange?: number;
+  /** How far the unit sees, in game units */
   sightRadius?: number;
 }
 
@@ -3990,7 +4058,7 @@ export interface RuneterraIcon {
   region: string | null;
 }
 
-/** All champions without their abilities, about 140 KB: names, lanes, roles and base stats. See https://www.communitydragon.org/docs/league/ability-numbers */
+/** All champions without abilities or attack variants, about 160 KB: names, lanes, roles and base stats. See https://www.communitydragon.org/docs/league/ability-numbers */
 export interface LeagueChampionsSummary {
   champions: LeagueChampionSummary[];
 }
@@ -4008,7 +4076,7 @@ export interface LeagueChampionSummary {
   roles: string[];
   /** Path of the square portrait in the patch folder */
   icon: string;
-  /** What the champion casts with: "Mana", "Energy", "Fury". Left out when abilities are free */
+  /** Translated name of the primary bar, such as Kled's Courage. Omitted for a hidden bar or an unknown name. Read `costText` for what an ability costs */
   resource?: string;
   /** Base stats */
   stats: LeagueChampionStats;
@@ -4074,12 +4142,16 @@ export interface LeagueAbilityHistory {
   details?: string;
   /** How many ranks it has: 1 for passives */
   ranks: number;
-  /** Per rank. Left out when there is none */
+  /** Cooldown in seconds and cost per rank */
   cooldown?: number[];
-  /** Per rank. Left out when there is none */
+  /** Cooldown in seconds and cost per rank */
   cost?: number[];
-  /** Per rank. Left out when there is none */
+  /** Display override when given, otherwise the cast range, in game units per rank */
   range?: number[];
+  /** Cast range in the spell record, in game units per rank */
+  castRange?: number[];
+  /** Separate range to show the player, in game units per rank. Only present for a display override */
+  displayRange?: number[];
   /** "55/65/75/85/95 Mana" */
   costText?: string;
   /** How many can be stored, per rank */
@@ -4088,6 +4160,8 @@ export interface LeagueAbilityHistory {
   recharge?: number[];
   /** Seconds before the ability goes off. `0` is at once. Left out for passives and when it follows attack speed */
   castTime?: number;
+  /** Seconds the champion channels or charges at most, per rank */
+  channel?: number[];
   /** What the ability shoots */
   missiles?: LeagueAbilityHistoryMissile[];
   /** The same key in another form: Nidalee as a cougar, Hwei's nine spells */
@@ -4100,10 +4174,18 @@ export interface LeagueAbilityHistoryMissile {
   spell: string;
   /** Units per second. For a missile that speeds up or slows down, the speed it starts at */
   speed?: number;
+  /** The slowest and fastest it can get */
+  minSpeed?: number;
+  /** The slowest and fastest it can get */
+  maxSpeed?: number;
+  /** How much the speed changes every second. Below zero it slows down */
+  acceleration?: number;
   /** In place of a speed: the seconds it always takes, near or far */
   travelTime?: number;
-  /** How wide it is */
+  /** Half-width in game units, from the center line to one edge. Double it for the full width */
   width?: number;
+  /** The missile spell's own cast range in game units per rank */
+  castRange?: number[];
   /** How it flies when that is not straight and even: `accelerating`, `slowing`, `time` (always the same time), `curve`, `circle`, `wall` (along a wall), `guided` (follows the mouse), `physics` or `variable` */
   movement?: "accelerating" | "slowing" | "time" | "curve" | "circle" | "wall" | "guided" | "physics" | "variable";
 }
@@ -4111,9 +4193,9 @@ export interface LeagueAbilityHistoryMissile {
 /** The basic attack of a ranged champion */
 export interface LeagueChampionHistoryDataAttack {
   /** Seconds before the attack leaves. More attack speed makes it shorter */
-  castTime: number;
-  /** Units per second. Left out when it hits at once */
-  missileSpeed: number;
+  castTime?: number;
+  /** Speed of the basic shot in units per second. Instant hits omit it. A spell speed alone cannot establish that the attack fires a missile */
+  missileSpeed?: number;
 }
 
 /** An item. See https://www.communitydragon.org/docs/league/history */
@@ -4136,9 +4218,9 @@ export interface LeagueItemHistoryVersion {
 export interface LeagueItemHistoryData {
   /** Translated */
   name: string;
-  /** Cost of the last step */
+  /** Cost of the last step, the combine cost */
   price: number;
-  /** Cost of everything */
+  /** Total gold, parts included */
   priceTotal: number;
   /** Can be bought in at least one mode */
   inStore: boolean;
@@ -6293,13 +6375,13 @@ export interface ChangesPart {
   fate?: "added" | "removed";
 }
 
-/** A change. See https://www.communitydragon.org/docs/league/changes#the-numbers-of-a-patch */
+/** The numbers of a patch. See https://www.communitydragon.org/docs/league/changes#the-numbers-of-a-patch */
 export interface Change {
   /** The number or text that is different */
   what: string;
-  /** The value before and after. `null` when it is new or gone */
+  /** The value before and after. `null` when it is new or gone. Recipes also use lists of items (`object[]`). */
   from: number[] | ChangesListedThing[] | ChangesText | null;
-  /** The value before and after. `null` when it is new or gone */
+  /** The value before and after. `null` when it is new or gone. Recipes also use lists of items (`object[]`). */
   to: number[] | ChangesListedThing[] | ChangesText | null;
   /** The stat a number is multiplied with */
   by?: string;
@@ -6307,13 +6389,15 @@ export interface Change {
   mode?: string;
   /** `true` when the game shows a share as a percentage: `0.15` is 15% */
   percent?: boolean;
+  /** English (`en`) and Chinese (`zh`) names of the size or range that changed */
+  label?: ChangesText;
   /** What several numbers are for: `star` for one, two and three stars, or `units` for how many champions of a trait there are */
   per?: "star" | "units";
   /** These numbers of champions, such as `[2, 4, 6]` */
   units?: number[];
 }
 
-/** The value before and after. `null` when it is new or gone */
+/** The value before and after. `null` when it is new or gone. Recipes also use lists of items (`object[]`). */
 export interface ChangesListedThing {
   /** The id in the client's files. See skins, items and other cosmetics. It is 0 for what has a `key` */
   id: number;

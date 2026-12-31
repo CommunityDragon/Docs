@@ -29,6 +29,10 @@ order: 2
 
 **英雄联盟**
 
+- 每个技能的[真实距离和瞄准方式](league/ability-numbers.md#瞄准和移动)：施法距离 `castRange`、游戏里显示的距离 `displayRange`、瞄准方式 `targeting`、提前输入的时间 `queueThreshold`，以及哪些阶段可以取消。弹道也有自己的 `castRange`。`range` 和 `width` 的含义不变，文档现在写明 `width` 是半宽。
+- [英雄的体型](league/ability-numbers.md#基础属性)：`gameplayRadius`、`collisionRadius`、`selectionRadius`、`selectionHeight` 和 `acquisitionRange`。[其他单位](league/units.md#数值)也有，[版本改动](league/changes.md#一个版本的数值)里也会列出。
+- 英雄的[每一种普通攻击](league/ability-numbers.md#各种普通攻击)都在 `attacks` 里，包括暴击和额外攻击，以及它们的时间和速度。
+- 更正：克烈的[资源](league/ability-numbers.md#英雄)是勇气，弗拉基米尔是猩红冲刺，瑟提是豪意。佛耶戈和卑尔维斯不再有法力值。德莱文的普攻现在有弹道速度。
 - 英雄联盟和云顶之弈的[游戏界面](league/interface.md)：每个图标、边框和按钮都有单独的 PNG，例如[请求视野信号](https://raw.communitydragon.org/16.24/cdragon/interface/assets/ux/menu/radialwheel/pingicon_wheel_needvision.png)；从商店到记分板，每个界面也都有数据文件，写明各部分的位置、图片和文字。12.12 以来的每个版本都有。在 [explore](https://explore.communitydragon.cn/lol/latest/?view=interface) 上可以按名称查找图片，还能看到画出来的界面。
 - [版本对游戏界面的改动](league/interface.md#版本改动)：哪些图片和界面是新增、改动或移除的。从[测试服的文件](https://raw.communitydragon.org/pbe/cdragon/interface/changes.json)可以看到即将上线的内容。
 - [野怪、小兵和防御塔](league/units.md)：地图上除英雄以外所有单位的生命值、攻击力、金币、经验、图片、营地和 3D 模型，8.2 以来的每个版本都有。[explore](https://explore.communitydragon.cn/lol/latest/?view=numbers&show=units) 上还能看到每个版本改了什么。
@@ -75,7 +79,7 @@ order: 2
 - [每张地图的 3D 模型](league/maps.md)，也是 `.glb` 文件：被各种元素龙改变后的召唤师峡谷、嚎哭深渊、斗魂竞技场，还有 160 个云顶之弈棋盘。
 - `13.18` 之前的版本，[名称文件](league/names.md)里现在也有装备了，[每件装备](league/item-numbers.md#装备)的 `playedIn` 也写明了它出现在哪些模式里。
 - 测试服的[文件列表](league/changes.md#文件列表)现在也包含与正式服内容不同的文件，不再只有新增和删除的文件。
-- 每个技能的[施法时间、引导时间和弹道](league/ability-numbers.md#施法时间和弹道)：要多久、飞多快、有多宽，还有普通攻击的前摇和弹道速度。[explore 的英雄页面](https://explore.communitydragon.cn/lol/latest/?view=numbers&champion=ahri)上也能看到。
+- 每个技能的[施法时间、引导时间和弹道](league/ability-numbers.md#施法时间和弹道)：要多久、飞多快、半宽是多少，还有普通攻击的前摇和弹道速度。[explore 的英雄页面](https://explore.communitydragon.cn/lol/latest/?view=numbers&champion=ahri)上也能看到。
 - 每个英雄的[分路](league/ability-numbers.md#分路)、伤害类型、难度、长处和推出版本，以及[不含技能的英雄简表](https://raw.communitydragon.org/latest/cdragon/champions/summary/zh_cn.json)。
 - [不能同时拥有的装备](league/item-numbers.md#不能同时拥有的装备)、出售价格，以及装备是不是鞋子、消耗品或饰品。
 

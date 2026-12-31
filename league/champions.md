@@ -94,7 +94,7 @@ Each entry of `spells` has these fields. `passive` has only the name, the descri
 | `abilityVideoPath`, `abilityVideoImagePath` | string | Preview video and its still. See below |
 | `cooldownCoefficients` | number[] | Cooldown per rank, always six numbers |
 | `costCoefficients` | number[] | Cost per rank, always six numbers |
-| `range` | number[] | Range per rank |
+| `range` | number[] | Range shown by the client per rank. See the [cast and display ranges](ability-numbers.md#aiming-and-movement) for the spell settings |
 | `cost`, `cooldown` | string | Text templates, not numbers |
 | `coefficients`, `effectAmounts`, `ammo` | object | Old number fields, mostly zero |
 | `maxLevel` | number | Always 0 |

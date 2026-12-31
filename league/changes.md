@@ -117,19 +117,23 @@ for (const champion of champions?.entries ?? []) {
 
 <!-- check https://explore.communitydragon.org/changes/lol/16.21.json numbers[].entries[].parts[].changes[] -->
 
-| Field of a change | Meaning |
-| --- | --- |
-| `what` | The number or text that is different, see below |
-| `from`, `to` | The value before and after. `null` when it is new or gone |
-| `by` | The stat a number is multiplied with |
-| `mode` | The game mode, when the number counts only there: `ARAM`, `CHERRY` (Arena), `KIWI` (ARAM: Mayhem), `URF`, `RUBY` (Doom Bots)… |
-| `percent` | `true` when the game shows a share as a percentage: `0.15` is 15% |
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `what` | string | The number or text that is different, see below |
+| `from`, `to` | number[], object, null | The value before and after. `null` when it is new or gone. Recipes also use lists of items (`object[]`). |
+| `by` | string, optional | The stat a number is multiplied with |
+| `mode` | string, optional | The game mode, when the number counts only there: `ARAM`, `CHERRY` (Arena), `KIWI` (ARAM: Mayhem), `URF`, `RUBY` (Doom Bots)… |
+| `percent` | boolean, optional | `true` when the game shows a share as a percentage: `0.15` is 15% |
+| `name` | object, optional | English (`en`) and Chinese (`zh`) names of the size or range that changed |
 
 The most common words in `what`:
 
 | `what` | Meaning |
 | --- | --- |
 | `stat.armor` | A stat of a champion or an item, here armor |
+| `stat.collisionRadius`, `stat.gameplayRadius`, `stat.selectionRadius`, `stat.selectionHeight`, `stat.acquisitionRange` | [Dimensions and target acquisition](ability-numbers.md#base-stats) of champions and units. A gameplay radius override can be added or removed |
+| `range` | Cast range. In this feed it always means `castRange` in the ability file |
+| `displayRange` | The separate display override |
 | `value.BaseDamage` | A number of an ability, under the name Riot gave it |
 | `ratio.TotalDamage.bonus ad` | How much of a stat is added to a number, here bonus attack damage |
 | `cooldown`, `cost`, `recharge` | Of an ability |
