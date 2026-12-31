@@ -206,7 +206,7 @@
      ]
     },
     "artist": {
-     "description": "Who drew the picture, such as `SIXMOREVODKA`. `null` for some cards that a match creates",
+     "description": "Who drew the picture, such as `SIXMOREVODKA`. `null` where the game names nobody: for some cards that a match creates, and seldom for one you can collect",
      "type": [
       "string",
       "null"

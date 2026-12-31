@@ -86,7 +86,7 @@ cdn 的短链接认识每种野怪的名称：[`objective/raptor`](https://cdn.c
 
 ## 发现错误或缺少内容，去哪里报告？
 
-可以在 [KOOK](https://kook.vip/q4dute) 上告诉我们，也可以在 GitHub 上提 issue：文档的问题在 [Docs](https://github.com/CommunityDragon/Docs/issues)，工具箱的问题在 [CDTB](https://github.com/CommunityDragon/CDTB/issues)。请附上文件的完整链接。
+可以在 [KOOK](https://www.kookapp.cn/app/invite/q4dute) 上告诉我们，也可以在 GitHub 上提 issue：文档的问题在 [Docs](https://github.com/CommunityDragon/Docs/issues)，工具箱的问题在 [CDTB](https://github.com/CommunityDragon/CDTB/issues)。请附上文件的完整链接。
 
 ## 我能帮什么忙？
 

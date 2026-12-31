@@ -168,6 +168,10 @@
      "description": "\"Site\"",
      "type": "string"
     },
+    "english": {
+     "description": "In the files of the other languages: the whole place in English, \"A Site\". Left out where it would be the same text",
+     "type": "string"
+    },
     "area": {
      "description": "The part of the map it is in: `id` and `name`, such as \"A\" or \"Mid\"",
      "$ref": "#/$defs/ValorantMapCalloutArea"

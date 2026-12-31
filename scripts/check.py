@@ -40,7 +40,7 @@ TYPES = {"number", "string", "boolean", "object", "array", "null",
          "number[]", "string[]", "object[]", "number[][]", "string[][]"}
 
 # Sites that answer scripts with an error although the page works in a browser.
-SKIP = ("https://discord.gg/", "https://kook.vip/")
+SKIP = ("https://discord.gg/", "https://www.kookapp.cn/")
 # addresses a program sends something to: opening them is refused with 405
 POSTED = ("https://www.communitydragon.org/mcp", "https://www.communitydragon.cn/mcp")
 # Only the start of an address. There is no page at the address itself.

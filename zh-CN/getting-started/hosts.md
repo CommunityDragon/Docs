@@ -87,6 +87,6 @@ cdn 会在 raw 或 static 上找到对应的文件再发给你，所以即使拳
 
 每个域名都有中文版，把 `.org` 换成 `.cn` 即可，例如 [`https://raw.communitydragon.cn/latest/`](https://raw.communitydragon.cn/latest/)。页面是中文的，文件则完全相同，所以程序里用哪一个都可以。唯一的区别在 cdn：`https://cdn.communitydragon.cn/` 下的数据和语音默认是中文。以前路径里带 `/cn/` 的地址会自动跳转到新域名。
 
-## 服务是不是挂了？
+## 如何查看服务状态？
 
 [uptime.communitydragon.org](https://uptime.communitydragon.org/) 会显示各项服务能否正常访问（页面为英文）。

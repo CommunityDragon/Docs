@@ -261,4 +261,4 @@ Q.markup.replace(/<number of="([^"]+)"[^>]*>([^<]*)<\/number>/g, (tag, name, tex
 
 数值是按[技能描述](tooltips.md)一页的方法，从英雄的 bin 文件里算出来的。需要 11.1 之前的版本，或者这些文件里没有的内容时，请看那一页。“强化后”这类条件只写在描述里，公式里没有。
 
-如果发现数值有误，请在 [KOOK 频道](https://kook.vip/q4dute)里告诉我们。
+如果发现数值有误，请在 [KOOK 频道](https://www.kookapp.cn/app/invite/q4dute)里告诉我们。

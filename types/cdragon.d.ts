@@ -789,9 +789,9 @@ export interface LeagueSkin {
   lines: number[];
   /** What is new about it. The game says it for very few */
   features: string[];
-  /** The full splash art */
+  /** The full splash art, 1215 × 717 for most skins */
   splash: string | null;
-  /** The splash art with the champion in the middle */
+  /** The champion in the middle, 1280 × 720 for most skins. It is cut differently from `splash` */
   centered: string | null;
   /** A square part of it */
   tile: string | null;
@@ -1354,7 +1354,7 @@ export interface TftTrait {
 export interface TftTraitLevel {
   /** Placeholders only a running match can fill, such as damage that grows with the stage. They are still in the text, as `@Name@` */
   live?: string[];
-  /** How many it takes. The highest number can be there twice: the prismatic level asks for something more, which its text or the game says */
+  /** How many it takes. The highest number can be there twice: the prismatic level asks for something more, which its text or the game says. A trait with two sides has the levels of both, one side after the other: True Damage has 3, 5, 5, 3, 5, 5 */
   units: number;
   /** The last number before the next level, `null` for the highest */
   upTo: number | null;
@@ -2363,6 +2363,8 @@ export interface ValorantMapOffset {
 export interface ValorantMapCallout {
   /** "Site" */
   name: string;
+  /** In the files of the other languages: the whole place in English, "A Site". Left out where it would be the same text */
+  english?: string;
   /** The part of the map it is in: `id` and `name`, such as "A" or "Mid" */
   area: ValorantMapCalloutArea;
   /** `x`, `y` and `z` as in a match */
@@ -3306,7 +3308,7 @@ export interface RuneterraCard {
   championSpell: string | null;
   /** The path of its picture */
   picture: string | null;
-  /** Who drew the picture, such as `SIXMOREVODKA`. `null` for some cards that a match creates */
+  /** Who drew the picture, such as `SIXMOREVODKA`. `null` where the game names nobody: for some cards that a match creates, and seldom for one you can collect */
   artist?: string | null;
 }
 
@@ -5902,7 +5904,7 @@ export interface GameVersions {
   latest: GameVersion;
   /** The test server, with the same fields. `null` for games without one */
   pbe: GameVersion | null;
-  /** All versions with a folder, newest first: `version` (such as `16.24`) and `date` (the day its files came here, `null` when we do not know it) */
+  /** All versions with a folder, the one of the test server too, newest first: `version` (such as `16.24`) and `date` (the day its files came here, `null` when we do not know it) */
   versions: GameVersionDate[];
 }
 
@@ -5920,7 +5922,7 @@ export interface GameVersion {
   finished: string | null;
 }
 
-/** All versions with a folder, newest first: `version` (such as `16.24`) and `date` (the day its files came here, `null` when we do not know it) */
+/** All versions with a folder, the one of the test server too, newest first: `version` (such as `16.24`) and `date` (the day its files came here, `null` when we do not know it) */
 export interface GameVersionDate {
   /** such as `16.24` */
   version: string;

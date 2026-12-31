@@ -158,4 +158,4 @@ for path in paths:
 - 一次下载一个文件，中间稍微停一下就够了。不要同时开几十个连接。
 - 已经有的文件就跳过。
 - `quote` 会处理[特殊字符](asset-paths.md#特殊字符)。
-- 想要整个版本（几十万个文件），请先在 [KOOK](https://kook.vip/q4dute) 上问一下。往往有更好的办法，比如用 [CDTB](../tools.md) 解包你自己电脑上的游戏文件。
+- 想要整个版本（几十万个文件），请先在 [KOOK](https://www.kookapp.cn/app/invite/q4dute) 上问一下。往往有更好的办法，比如用 [CDTB](../tools.md) 解包你自己电脑上的游戏文件。

@@ -58,7 +58,7 @@ curl https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/
 
 ## 有问题或者发现错误
 
-可以在 [KOOK 频道](https://kook.vip/q4dute)里提问，也可以先看看[常见问题](faq.md)。文档的源文件在 [GitHub](https://github.com/CommunityDragon/Docs) 上，如果有写错或缺少的内容，欢迎提 issue 或 pull request。
+可以在 [KOOK 频道](https://www.kookapp.cn/app/invite/q4dute)里提问，也可以先看看[常见问题](faq.md)。文档的源文件在 [GitHub](https://github.com/CommunityDragon/Docs) 上，如有错漏，欢迎反馈问题或提交修改。
 
 修改页面时，请编辑 `zh-CN/` 里的 Markdown 文件，英文页面是上一级文件夹里的同名文件。改完后运行 `python3 scripts/check.py`，它会检查所有链接，并把字段表和线上的文件比较。改动字段表之后，还要运行 `python3 scripts/make_types.py`，重新生成[类型](types.md)。
 

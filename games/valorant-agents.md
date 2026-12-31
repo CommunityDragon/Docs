@@ -210,15 +210,16 @@ One card and one spray (`playercard_cnyear3` and `spray_cnyear3`) have a picture
 
 All maps are in the list, those of Team Deathmatch and Skirmish too.
 
-<!-- check https://static.communitydragon.org/val/latest/cdragon/maps/en_us.json maps[].callouts[] -->
+<!-- check https://static.communitydragon.org/val/latest/cdragon/maps/zh_cn.json maps[].callouts[] -->
 
 | Field of a callout | Type | Meaning |
 | --- | --- | --- |
 | `name` | string | "Site" |
+| `english` | string, optional | In the files of the other languages: the whole place in English, "A Site". Left out where it would be the same text |
 | `area` | object | The part of the map it is in: `id` and `name`, such as "A" or "Mid" |
 | `place` | object | `x`, `y` and `z` as in a match |
 
-Their order is different in every language. For metres and a 3D model of the map, see [Maps in 3D](valorant-models.md#maps).
+Their order is different in every language; `english` is the same in all of them. For metres and a 3D model of the map, see [Maps in 3D](valorant-models.md#maps).
 
 <!-- check https://static.communitydragon.org/val/latest/cdragon/modes/en_us.json modes[] -->
 

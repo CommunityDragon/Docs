@@ -215,10 +215,11 @@ skins.filter(({ theme }) => theme === oni.theme).length; // “般若假面”�
 | 报点的字段 | 类型 | 含义 |
 | --- | --- | --- |
 | `name` | string | 例如“部署区” |
+| `english` | string, optional | 完整的英文名称，例如“A Site”。英文文件里没有；和英文写法相同时也会省略 |
 | `area` | object | 所在的区域：`id` 和 `name`，例如“A区”或“中区” |
 | `place` | object | `x`、`y` 和 `z`，和对局数据一致 |
 
-每种语言里报点的顺序不同。想要以米为单位的位置和地图的 3D 模型，见[3D 地图](valorant-models.md#地图)。
+每种语言里报点的顺序不同，`english` 在各语言里都一样。想要以米为单位的位置和地图的 3D 模型，见[3D 地图](valorant-models.md#地图)。
 
 <!-- check https://static.communitydragon.org/val/latest/cdragon/modes/zh_cn.json modes[] -->
 

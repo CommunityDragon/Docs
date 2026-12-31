@@ -121,14 +121,14 @@
      }
     },
     "splash": {
-     "description": "The full splash art",
+     "description": "The full splash art, 1215 × 717 for most skins",
      "type": [
       "string",
       "null"
      ]
     },
     "centered": {
-     "description": "The splash art with the champion in the middle",
+     "description": "The champion in the middle, 1280 × 720 for most skins. It is cut differently from `splash`",
      "type": [
       "string",
       "null"

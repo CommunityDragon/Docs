@@ -42,6 +42,7 @@ order: 2
 **无畏契约**
 
 - explore 上可以查看本幕[每周的任务](https://explore.communitydragon.cn/val/latest/?view=agents&show=missions)，包括经验奖励和开始时间。
+- 其他语言的文件里，[地图报点](games/valorant-agents.md#地图和模式)现在带有英文名称（`english`），方便在各语言之间对应同一个位置。
 - 无畏契约的[类型文件](types.md)更准确地标明了哪些字段一定存在，编辑器不会再要求多余的检查。
 
 ## 2026 年 12 月 30 日
