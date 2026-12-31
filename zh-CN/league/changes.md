@@ -19,7 +19,7 @@ order: 15
 | [`words/16.24/de_de.json`](https://explore.communitydragon.org/changes/lol/words/16.24/de_de.json) | 一个版本的名称和句子的[其他语言](#其他语言的名称和句子) |
 | [`16.24.files.txt`](https://explore.communitydragon.org/changes/lol/16.24.files.txt)、[`pbe.files.txt`](https://explore.communitydragon.org/changes/lol/pbe.files.txt) | [所有新增、不同、移动或删除的文件](#文件列表) |
 
-这些内容来自游戏文件，而不是拳头的版本公告。所以这里也有没有公布过的改动；反过来，如果某个机制变了，但数值和描述都没有变，这里就看不到。新版本的文件夹在 raw 上准备好之后，大约一小时内就会出现在这里。
+这些内容来自游戏文件，而不是拳头的版本公告。所以这里也有没有公布过的改动；反过来，如果某个机制变了，但数值和描述都没有变，这里就看不到。新版本的文件夹在 raw 上准备好之后，大约一小时内就会出现在这里。版本是哪天发布的，见 [`versions.json`](../getting-started/patches.md#怎样知道新版本已经准备好) 里每个版本的 `date`。
 
 装备、符文、强化符文等也有各自的历史，放在以 `kind` 命名的文件夹里：[`history/items/3153.json`](https://explore.communitydragon.org/changes/lol/history/items/3153.json) 就是破败王者之刃。想链接到 explore 上的页面，把同样的名称写在 `of=` 后面：[`?view=changes&of=items/3153`](https://explore.communitydragon.cn/lol/latest/?view=changes&of=items/3153)。如果我们收录的版本都没有改动过它，就没有历史文件。
 

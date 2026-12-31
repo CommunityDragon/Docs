@@ -51,7 +51,7 @@ A program can read the same sounds. The addresses start with `https://explore.co
 | [`latest/`](https://explore.communitydragon.org/sounds/latest/) | Champions, languages and shared sounds (`game`) of a patch |
 | [`latest/en_us/ahri/14`](https://explore.communitydragon.org/sounds/latest/en_us/ahri/14) | All sounds of skin 14 of Ahri, by the event that plays them |
 | [`latest/en_us/ahri/14/966552668.ogg`](https://explore.communitydragon.org/sounds/latest/en_us/ahri/14/966552668.ogg) | One of them. With `.wav` at the end you get WAV |
-| `latest/en_us/ahri/14/voice.zip` | All voice lines of the skin. `effects.zip` has the other sounds |
+| `latest/en_us/ahri/14/voice.zip` | All voice lines of the skin, each named after its event. `effects.zip` has the other sounds |
 | [`latest/en_us/game/announcer_global_ahri_vo`](https://explore.communitydragon.org/sounds/latest/en_us/game/announcer_global_ahri_vo) | Shared sounds: announcers, music and so on, by their `id` from the first address |
 
 Champions are written as in the paths of the game (`monkeyking`), and skins with their number inside the champion: 103014 is `ahri/14`.
@@ -59,10 +59,12 @@ Champions are written as in the paths of the game (`monkeyking`), and skins with
 ```js
 const sounds = "https://explore.communitydragon.org/sounds/latest/en_us/ahri/14";
 const { banks } = await (await fetch(sounds)).json();
-const voice = banks.find((bank) => bank.kind === "voice");
-const event = voice.events[0]; // { name, label, sounds: [{ id, seconds, file }] }
+const voices = banks.filter((bank) => bank.kind === "voice"); // some skins have two
+const event = voices[0].events[0]; // { name, label, sounds: [{ id, seconds, file }] }
 new Audio(`${sounds}/${event.sounds[0].file}`).play();
 ```
+
+`label` is the short form of the event's name and says when the game plays it, such as `Attack2DBaron`. We know of no file of League with the words that a champion says. For VALORANT [a few lines have them](#voice-lines).
 
 [`sounds/`](https://explore.communitydragon.org/sounds/) lists the patches. Only the newest ones are there, `latest` and `pbe` among them, and old patches go away. Keep a copy of what your project needs. For older patches, take the sounds from your own copy of the game: [CDTB](https://github.com/CommunityDragon/CDTB) unpacks the archives, and [bnk-extract](https://github.com/Morilli/bnk-extract) reads the sound files.
 

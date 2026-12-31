@@ -117,7 +117,7 @@ Riot translated only a part into **Simplified Chinese** (`zh_cn`): most cards, b
 | `baseCard` | string, null | The card this one is a version of |
 | `championSpell` | string, null | The champion's own spell |
 | `picture` | string, null | The path of its [picture](#pictures) |
-| `artist` | string, null | Who drew the picture, such as `SIXMOREVODKA`. `null` for some cards that a match creates |
+| `artist` | string, null | Who drew the picture, such as `SIXMOREVODKA`. `null` where the game names nobody: for some cards that a match creates, and seldom for one you can collect |
 
 The list also has cards that never came out. Filter by `isCollectible` for the ones people own.
 

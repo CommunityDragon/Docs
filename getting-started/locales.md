@@ -57,6 +57,6 @@ const icon = DATA + "default/" + deathcap.iconPath.toLowerCase().replace("/lol-g
 ```
 
 > [!TIP]
-> In Chinese (`zh_cn`, `zh_tw`) a champion's `name` is the title and `title` or `description` is the name: for Ahri, `name` is 九尾妖狐 and `title` is 阿狸.
+> In Simplified Chinese (`zh_cn`) a champion's `name` is the title, and `title` or `description` is the name: for Ahri, `name` is 九尾妖狐 and `title` is 阿狸. In `zh_tw` and `zh_my` they are as in every other language: `name` is 阿璃. This is so in the client's files in `v1/`. [Our own files](../league/ability-numbers.md) always have the name in `name`.
 
 Folders such as `kr`, `tw` or `euw` next to `global` are regions, not languages. They hold a few pictures that differ in that region.

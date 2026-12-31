@@ -29,7 +29,7 @@ https://cdn.communitydragon.org/{patch}/{link}
 
 版本前面也可以加上 `lol/`，写法和其他游戏一样，结果相同。
 
-版本更新当天，新版本的文件夹可能会晚几个小时。在那之前，新版本号得到的是 `latest`，所以刚打完的对局也有图片。
+版本更新当天，新版本的文件夹可能会晚几个小时。在那之前，新版本号得到的是 `latest`，所以刚打完的对局也有图片。每个返回结果的响应头 `X-Version` 都写明了它来自哪个版本：链接里是 `/16.25/`，而 `X-Version` 是 `16.24`，就是这种情况。
 
 [`names`](https://cdn.communitydragon.org/latest/names?lang=zh_cn) 里有英雄联盟[所有内容的名称](league/names.md)，适合做搜索框或菜单。
 
@@ -472,6 +472,13 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 
 ```json
 { "statusCode": 404, "error": "Not Found", "message": "No item '99999' in patch latest" }
+```
+
+```js
+const answer = await fetch("https://cdn.communitydragon.org/latest/champion/ahri/numbers?lang=zh_cn");
+if (!answer.ok) throw new Error((await answer.json()).message); // 缺少的是什么，在哪个版本里
+answer.headers.get("x-version"); // "16.24"
+const ahri = await answer.json();
 ```
 
 ## 给程序使用

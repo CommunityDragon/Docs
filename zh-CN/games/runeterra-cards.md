@@ -117,7 +117,7 @@ new URL(card.picture, base).href;      // 卡图
 | `baseCard` | string, null | 原本的卡牌 |
 | `championSpell` | string, null | 英雄的专属法术 |
 | `picture` | string, null | [图片](#图片)的路径 |
-| `artist` | string, null | 画师，例如 `SIXMOREVODKA`。对局中生成的部分卡牌为 `null` |
+| `artist` | string, null | 画师，例如 `SIXMOREVODKA`。游戏没有写明时为 `null`：多为对局中生成的卡牌，个别可以收集的卡牌也是这样 |
 
 列表里也有从未推出的卡牌。只需要玩家能拥有的卡牌时，请用 `isCollectible` 筛选。
 

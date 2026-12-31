@@ -34,11 +34,11 @@ order: 5
 
 所以能用数字版本时就用数字版本，这样访问者每张图片只需要加载一次。
 
-数字版本里，拳头的文件不会再变。`cdragon/` 文件夹里的文件是我们制作的，版本过去很久之后也可能会增加字段或修正错误。
+下一个版本发布之后，数字版本里拳头的文件就不会再变，[在那之前也很少变](patches.md#带数字的文件夹会变吗)。`cdragon/` 文件夹里的文件是我们制作的，版本过去很久之后也可能会增加字段或修正错误。
 
 ## 文件有没有变？
 
-每个文件都有 `ETag`。把它发回来，如果你手上的已经是最新的，就会得到不带内容的 `304 Not Modified`：
+文件带有 `ETag`。把它发回来，如果你手上的已经是最新的，就会得到不带内容的 `304 Not Modified`：
 
 ```python
 import requests
@@ -48,6 +48,8 @@ first = requests.get(url, timeout=30)
 again = requests.get(url, headers={"If-None-Match": first.headers["ETag"]}, timeout=30)
 print(again.status_code)  # 304
 ```
+
+图片没有 `ETag`，但有 `Last-Modified`：用 `If-Modified-Since` 把它发回来，效果相同。下载中断后可以用 `Range` 继续：每个文件的大小就是[文件夹列表](hosts.md#用-json-获取文件夹内容)里写的大小。
 
 如果想知道整个版本有没有变，只看一个小文件更简单：[`latest/content-metadata.json`](https://raw.communitydragon.org/latest/content-metadata.json) 里有版本号。它没变，拳头的文件就都没变。`cdragon/` 里我们自己的文件，请用 `ETag` 来判断。
 

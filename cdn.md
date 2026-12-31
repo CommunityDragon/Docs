@@ -29,7 +29,7 @@ https://cdn.communitydragon.org/{patch}/{link}
 
 With `lol/` in front of the patch, as for the other games, the links are the same.
 
-On the day of a patch its folder can be a few hours late. Until then the number of that patch gives you `latest`, so new matches have pictures too.
+On the day of a patch its folder can be a few hours late. Until then the number of that patch gives you `latest`, so new matches have pictures too. The header `X-Version` of every answer says which version it is from: a link with `/16.25/` that comes with `X-Version: 16.24` is one of these.
 
 [`names`](https://cdn.communitydragon.org/latest/names) has the [names of everything](league/names.md) in League, for a search box or a menu.
 
@@ -472,6 +472,13 @@ The data is from [these files](games/runeterra-collectibles.md), and `…/data` 
 
 ```json
 { "statusCode": 404, "error": "Not Found", "message": "No item '99999' in patch latest" }
+```
+
+```js
+const answer = await fetch("https://cdn.communitydragon.org/latest/champion/ahri/numbers");
+if (!answer.ok) throw new Error((await answer.json()).message); // which thing is missing, and in which version
+answer.headers.get("x-version"); // "16.24"
+const ahri = await answer.json();
 ```
 
 ## For programs

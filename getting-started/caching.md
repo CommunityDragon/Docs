@@ -34,7 +34,7 @@ Browsers and Cloudflare keep a copy for this long:
 
 So use numbered patches where you can: your visitors then load each picture once.
 
-Riot's files in a numbered patch never change. The ones in its `cdragon/` folder are ours, and they sometimes get a new field or a correction long after the patch.
+Riot's files in a numbered patch do not change once the next patch is out, and [seldom before](patches.md#can-a-numbered-folder-change). The ones in its `cdragon/` folder are ours, and they sometimes get a new field or a correction long after the patch.
 
 ## Has the file changed?
 
@@ -48,6 +48,8 @@ first = requests.get(url, timeout=30)
 again = requests.get(url, headers={"If-None-Match": first.headers["ETag"]}, timeout=30)
 print(again.status_code)  # 304
 ```
+
+Pictures have no `ETag` but a `Last-Modified`: send that back as `If-Modified-Since`, with the same effect. A download that broke off can go on with `Range`: every file is as large as the [folder listing](hosts.md#folder-listings-as-json) says.
 
 For a whole patch it is simpler to look at one small file: [`latest/content-metadata.json`](https://raw.communitydragon.org/latest/content-metadata.json) has the version. If it has not changed, none of Riot's files has. For our own in `cdragon/`, ask with the `ETag`.
 

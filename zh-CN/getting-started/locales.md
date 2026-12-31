@@ -58,6 +58,6 @@ const icon = DATA + "default/" + deathcap.iconPath.toLowerCase().replace("/lol-g
 ```
 
 > [!IMPORTANT]
-> 在中文数据（`zh_cn`、`zh_tw`）里，英雄的 `name` 是称号，`title` 或 `description` 才是名字。以阿狸为例，`name` 是“九尾妖狐”，`title` 是“阿狸”。
+> 在客户端 `v1/` 的简体中文数据（`zh_cn`）里，英雄的 `name` 是称号，`title` 或 `description` 才是名字。以阿狸为例，`name` 是“九尾妖狐”，`title` 是“阿狸”。繁体中文（`zh_tw`、`zh_my`）和其他语言一样，`name` 就是名字“阿璃”。[我们整理的文件](../league/ability-numbers.md)里，`name` 始终是名字。
 
 `global` 旁边的 `kr`、`tw`、`euw` 等文件夹是地区，不是语言，里面只有少量在该地区不同的图片。

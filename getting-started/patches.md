@@ -52,7 +52,7 @@ Check again every few minutes or every hour, as you like. When the number change
 | `name` | string | The name of the game |
 | `latest` | object | The live game, see the next table |
 | `pbe` | object, null | The test server, with the same fields. `null` for games without one |
-| `versions` | object[] | All versions with a folder, newest first: `version` (such as `16.24`) and `date` (the day its files came here, `null` when we do not know it) |
+| `versions` | object[] | All versions with a folder, the one of the test server too, newest first: `version` (such as `16.24`) and `date` (the day its files came here, `null` when we do not know it) |
 
 For League since `9.21`, `date` is mostly the day the patch came out. The patches before that were added later and have a day in 2019.
 

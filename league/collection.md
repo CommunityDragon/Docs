@@ -88,8 +88,8 @@ The patches in the files are the same whether you read them in `latest` or in an
 | `since` | string, null | |
 | `lines` | number[] | Ids of the skin lines |
 | `features` | string[] | What is new about it. The game says it for very few |
-| `splash` | string | The full splash art |
-| `centered` | string | The splash art with the champion in the middle |
+| `splash` | string | The full splash art, 1215 × 717 for most skins |
+| `centered` | string | The champion in the middle, 1280 × 720 for most skins. It is cut differently from `splash` |
 | `tile` | string | A square part of it |
 | `loading` | string | The tall picture of the loading screen |
 | `loadingOld` | string, null | The same with the old border |

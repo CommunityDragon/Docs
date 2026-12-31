@@ -36,7 +36,7 @@ ahri.abilities[1].cooldown;    // [7]
 base + ahri.abilities[1].icon; // the picture
 ```
 
-Put a patch in the place of `latest` for the numbers of that time: `14.1/cdragon/champions/en_us/ahri.json`. The fields are the same in every patch, and stats have today's names. Arabic starts with 13.20 and Indonesian with 15.1.
+Put a patch in the place of `latest` for the numbers of that time: `14.1/cdragon/champions/en_us/ahri.json`. The fields are the same in every patch, and stats have today's names. Arabic starts with 13.20 and Indonesian with 15.5.
 
 ## A champion
 

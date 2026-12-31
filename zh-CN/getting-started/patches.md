@@ -52,7 +52,7 @@ const items = `${url}plugins/rcp-be-lol-game-data/global/zh_cn/v1/items.json`;
 | `name` | string | 游戏的名称 |
 | `latest` | object | 正式服，见下一个表格 |
 | `pbe` | object, null | 测试服，字段和正式服一样。没有测试服的游戏是 `null` |
-| `versions` | object[] | 所有有文件夹的版本，最新的在前：`version`（例如 `16.24`）和 `date`（文件来到这里的日期，不知道时是 `null`） |
+| `versions` | object[] | 所有有文件夹的版本，包括测试服的版本，最新的在前：`version`（例如 `16.24`）和 `date`（文件来到这里的日期，不知道时是 `null`） |
 
 英雄联盟从 `9.21` 起，`date` 大多就是版本发布的日期；更早的版本是后来补上的，日期都在 2019 年。
 

@@ -164,7 +164,7 @@ for (const { name, unlock } of champions) {
 
 | 每一档的字段 | 类型 | 含义 |
 | --- | --- | --- |
-| `units` | number | 需要的数量。最高的数量可能出现两次：棱彩等级还有别的条件，说明文字或游戏里会写明 |
+| `units` | number | 需要的数量。最高的数量可能出现两次：棱彩等级还有别的条件，说明文字或游戏里会写明。有两面的羁绊会先后列出两面的等级：真实伤害是 3、5、5、3、5、5 |
 | `upTo` | number, null | 到下一档之前的最大数量，最高一档为 `null` |
 | `counts` | string | `champions`；如果羁绊计算的是弈子的星级总和，则为 `stars` |
 | `style` | string | `bronze`、`silver`、`gold`、`prismatic` 或 `unique` |

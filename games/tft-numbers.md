@@ -165,7 +165,7 @@ The other fields let a program check or group them.
 
 | Field of a level | Type | Meaning |
 | --- | --- | --- |
-| `units` | number | How many it takes. The highest number can be there twice: the prismatic level asks for something more, which its text or the game says |
+| `units` | number | How many it takes. The highest number can be there twice: the prismatic level asks for something more, which its text or the game says. A trait with two sides has the levels of both, one side after the other: True Damage has 3, 5, 5, 3, 5, 5 |
 | `upTo` | number, null | The last number before the next level, `null` for the highest |
 | `counts` | string | `champions`, or `stars` for a trait that counts the stars of its champions |
 | `style` | string | `bronze`, `silver`, `gold`, `prismatic` or `unique` |

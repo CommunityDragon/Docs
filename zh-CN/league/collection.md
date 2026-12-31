@@ -90,8 +90,8 @@ skins.filter(({ since }) => since === "16.24").map(({ name }) => name); // 16.24
 | `since` | string, null | |
 | `lines` | number[] | 皮肤系列的 `id` |
 | `features` | string[] | 皮肤的特色。只有很少的皮肤写明 |
-| `splash` | string | 完整的原画 |
-| `centered` | string | 英雄居中的原画 |
+| `splash` | string | 完整的原画，大多数皮肤是 1215 × 717 |
+| `centered` | string | 英雄居中的原画，大多数皮肤是 1280 × 720，裁切方式和 `splash` 不同 |
 | `tile` | string | 方形的局部图 |
 | `loading` | string | 加载界面的竖图 |
 | `loadingOld` | string, null | 带旧边框的加载界面竖图 |

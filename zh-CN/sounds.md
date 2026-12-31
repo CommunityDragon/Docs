@@ -51,7 +51,7 @@ function playPick(championId, language = "zh_cn") {
 | [`latest/`](https://explore.communitydragon.org/sounds/latest/) | 一个版本里的英雄、语言和公用声音（`game`） |
 | [`latest/zh_cn/ahri/14`](https://explore.communitydragon.org/sounds/latest/zh_cn/ahri/14) | 阿狸 14 号皮肤的所有声音，按触发它们的事件排列 |
 | [`latest/en_us/ahri/14/966552668.ogg`](https://explore.communitydragon.org/sounds/latest/en_us/ahri/14/966552668.ogg) | 其中一个声音。结尾换成 `.wav` 就得到 WAV |
-| `latest/zh_cn/ahri/14/voice.zip` | 这款皮肤的全部语音。`effects.zip` 是其余的音效 |
+| `latest/zh_cn/ahri/14/voice.zip` | 这款皮肤的全部语音，文件名来自对应的事件。`effects.zip` 是其余的音效 |
 | [`latest/zh_cn/game/announcer_global_ahri_vo`](https://explore.communitydragon.org/sounds/latest/zh_cn/game/announcer_global_ahri_vo) | 公用声音：播报员、音乐等，`id` 来自第一个地址 |
 
 英雄的写法和游戏路径里一样（孙悟空是 `monkeyking`），皮肤用它在英雄里的编号：103014 就是 `ahri/14`。
@@ -59,10 +59,12 @@ function playPick(championId, language = "zh_cn") {
 ```js
 const sounds = "https://explore.communitydragon.org/sounds/latest/zh_cn/ahri/14";
 const { banks } = await (await fetch(sounds)).json();
-const voice = banks.find((bank) => bank.kind === "voice");
-const event = voice.events[0]; // { name, label, sounds: [{ id, seconds, file }] }
+const voices = banks.filter((bank) => bank.kind === "voice"); // 有的皮肤有两组语音
+const event = voices[0].events[0]; // { name, label, sounds: [{ id, seconds, file }] }
 new Audio(`${sounds}/${event.sounds[0].file}`).play();
 ```
+
+`label` 是事件名称的简写，表示游戏在什么时候播放，例如 `Attack2DBaron`。据我们所知，英雄联盟的文件里没有英雄台词的文字。无畏契约里[少数语音有文字](#语音)。
 
 [`sounds/`](https://explore.communitydragon.org/sounds/) 列出了现有的版本。这里只保留最新的几个，包括 `latest` 和 `pbe`，旧版本会被移除，所以项目需要的声音请自己保存一份。更早的版本要从自己安装的游戏里提取：[CDTB](https://github.com/CommunityDragon/CDTB) 负责解包，[bnk-extract](https://github.com/Morilli/bnk-extract) 负责读取声音文件。
 

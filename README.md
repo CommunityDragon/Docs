@@ -38,7 +38,7 @@ That is the list of League champions of the newest patch. [Getting started](gett
 | Read VALORANT's agents, skins, maps or collectibles | [VALORANT agents, skins and collectibles](games/valorant-agents.md) |
 | Name the ids in a VALORANT match, or come from valorant-api.com | [VALORANT match data](games/valorant-match-data.md) |
 | Put the kills of a match on the minimap | [League](league/map-places.md), [VALORANT](games/valorant-match-data.md#kills-on-the-minimap) |
-| Read 2XKO's fighters, moves, skins or collectibles | [2XKO fighters and collectibles](games/2xko-fighters.md) |
+| Read 2XKO's fighters, moves (inputs and videos, no damage or frame data), skins or collectibles | [2XKO fighters and collectibles](games/2xko-fighters.md) |
 | Work out numbers from the game files yourself | [Bin files](binfile.md) and [tooltips](league/tooltips.md) |
 | Have types for TypeScript, C#, Python, Go or another language | [Types for your language](types.md) |
 | Download many files | [Bulk downloads](getting-started/bulk-downloads.md) |

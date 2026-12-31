@@ -19,7 +19,7 @@ The addresses start with `https://explore.communitydragon.org/changes/lol/`:
 | [`words/16.24/de_de.json`](https://explore.communitydragon.org/changes/lol/words/16.24/de_de.json) | The names and sentences of a patch in [another language](#names-and-sentences-in-other-languages) |
 | [`16.24.files.txt`](https://explore.communitydragon.org/changes/lol/16.24.files.txt), [`pbe.files.txt`](https://explore.communitydragon.org/changes/lol/pbe.files.txt) | [Every file](#the-list-of-files) that is new, different, moved or gone |
 
-They are made from the files of the game, not from Riot's patch notes. So they also have changes nobody announced, and they miss changes in how something works that no number or text shows. A new patch is there within about an hour after its folder on raw is ready.
+They are made from the files of the game, not from Riot's patch notes. So they also have changes nobody announced, and they miss changes in how something works that no number or text shows. A new patch is there within about an hour after its folder on raw is ready. When a patch came out is in [`versions.json`](../getting-started/patches.md#know-when-a-new-version-is-ready), as the `date` of each version.
 
 Items, runes, augments and the rest have a history too, in the folder of their `kind`: [`history/items/3153.json`](https://explore.communitydragon.org/changes/lol/history/items/3153.json) is Blade of the Ruined King. To link to it on explore, put the same name behind `of=`: [`?view=changes&of=items/3153`](https://explore.communitydragon.org/lol/latest/?view=changes&of=items/3153). Something no patch we have changed has no history file.
 

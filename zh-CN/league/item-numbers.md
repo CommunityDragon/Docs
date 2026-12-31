@@ -33,6 +33,8 @@ trinity.stats;       // { abilityHaste: 15, attackDamage: 36, attackSpeed: 0.3, 
 trinity.description; // 带数值的说明
 ```
 
+`inStore` 表示商店里有这件装备，不代表有金币就能买。例如“星界据守”的 `price` 为 0，由 `from` 里的“异世珍藏”（3867）合成，而商店不出售“异世珍藏”：它是由“云游图鉴”在对局中升级而来的。另外四件辅助装备也是这样。
+
 只需要其中一个时，可以用[短链接](../cdn.md)：[`/latest/item/3078/numbers`](https://cdn.communitydragon.org/latest/item/3078/numbers?lang=zh_cn)，符文和强化符文同样可以写成 `perk/{id}` 和 `augment/{id}`。id 和名称都可以用，语言用 `?lang=zh_cn` 指定。
 
 ## 文本和数值
