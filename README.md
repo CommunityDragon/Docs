@@ -34,6 +34,7 @@ That is the list of League champions of the newest patch. [Getting started](gett
 | Read Runeterra's cards, or the champions, relics and powers of The Path of Champions | [Runeterra cards and The Path of Champions](games/runeterra-cards.md) |
 | Read League's skins, chromas, skin lines, icons, emotes or wards | [Skins and everything players collect](league/collection.md) |
 | Show a champion, skin, agent, gun or monster in 3D | [3D models](getting-started/3d-models.md) of all five games |
+| Put a 3D view on your own page with one line of HTML | [3D views on your page](getting-started/embed.md) |
 | Read VALORANT's agents, skins, maps or collectibles | [VALORANT agents, skins and collectibles](games/valorant-agents.md) |
 | Name the ids in a VALORANT match, or come from valorant-api.com | [VALORANT match data](games/valorant-match-data.md) |
 | Put the kills of a match on the minimap | [League](league/map-places.md), [VALORANT](games/valorant-match-data.md#kills-on-the-minimap) |

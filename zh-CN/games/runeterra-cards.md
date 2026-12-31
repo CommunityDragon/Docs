@@ -48,7 +48,7 @@ const [champions, cards] = await Promise.all([load("champions"), load("cards")])
 
 const jinx = champions.find(({ id }) => id === "Jinx");
 jinx.name;                      // "金克丝"
-jinx.starPowers[1].name;        // "Wreak Havoc"，简体中文没有翻译
+jinx.starPowers[1].name;        // "大闹一场"
 const card = cards.find(({ id }) => id === jinx.card);
 [card.cost, card.attack, card.health]; // [4, 4, 3]
 new URL(card.picture, base).href;      // 卡图
@@ -76,7 +76,7 @@ new URL(card.picture, base).href;      // 卡图
 
 一共有 16 种，写法[和英雄联盟一样](../getting-started/locales.md)：`de_de`、`en_us`、`es_es`、`es_mx`、`fr_fr`、`it_it`、`ja_jp`、`ko_kr`、`pl_pl`、`pt_br`、`ru_ru`、`th_th`、`tr_tr`、`vi_vn`、`zh_cn` 和 `zh_tw`。最早的几个版本没有越南语，`zh_cn` 从 `3.17.28` 开始。
 
-拳头只翻译了一部分**简体中文**（`zh_cn`）：大部分卡牌有中文，圣物完全没有，能力和道具只有一部分。没有翻译的内容在这个文件里是英文。繁体中文（`zh_tw`）是完整的。
+拳头只翻译了一部分**简体中文**（`zh_cn`）：大部分卡牌有中文，圣物完全没有，能力和道具只有一部分。其余内容由拳头的繁体中文文本（`zh_tw`）转换为简体，并换成拳头在国服使用的名称和用语。转换由程序完成，个别句子的说法可能和拳头自己的翻译略有不同。
 
 ## 说明
 

@@ -76,7 +76,7 @@ Every field is in every version. What an older version did not have yet is `[]`,
 
 There are 16, written [as in League](../getting-started/locales.md): `de_de`, `en_us`, `es_es`, `es_mx`, `fr_fr`, `it_it`, `ja_jp`, `ko_kr`, `pl_pl`, `pt_br`, `ru_ru`, `th_th`, `tr_tr`, `vi_vn`, `zh_cn` and `zh_tw`. The earliest versions have no Vietnamese, and `zh_cn` starts with `3.17.28`.
 
-Riot translated only a part into **Simplified Chinese** (`zh_cn`): most cards, but no relic and only some powers and items. The rest is in English in that file. Traditional Chinese (`zh_tw`) has everything.
+Riot translated only a part into **Simplified Chinese** (`zh_cn`): most cards, but no relic and only some powers and items. The rest in that file is Riot's Traditional Chinese text (`zh_tw`) in simplified characters, with the names and words that Riot uses in China. We convert it by program, so a sentence can read a little differently from Riot's own.
 
 ## Texts
 

@@ -25,7 +25,7 @@
      "type": "string"
     },
     "name": {
-     "description": "Searchable name",
+     "description": "Searchable name. Where several pictures would have the same one, it starts with the part they belong to, such as `Radiant Item Hover`",
      "type": "string"
     },
     "sheet": {

@@ -152,7 +152,7 @@ for (const champion of champions?.entries ?? []) {
 
 | 每组的字段 | 类型 | 含义 |
 | --- | --- | --- |
-| `kind` | string | `champions`、`skins`（皮肤）、`chromas`（炫彩）、`items`、`runes`、`augments`（强化符文）、`icons`（图标）、`emotes`（表情）、`wards`（守卫皮肤）、`companions`（小小英雄）等 |
+| `kind` | string | `champions`、`skins`（皮肤）、`chromas`（炫彩）、`items`、`runes`、`augments`（强化符文）、`icons`（图标）、`emotes`（表情）、`wards`（守卫皮肤）、`companions`（小小英雄）、`screens` 和 `interfacePictures`（[游戏界面](interface.md)及其图片）等 |
 | `list` | object[] | 新增的内容，见下一个表格 |
 | `gone` | number, optional | 被移除的数量 |
 | `removed` | object[], optional | 被移除的内容，字段和 `list` 里的一样。英雄联盟和云顶之弈只有数量 |
@@ -161,13 +161,14 @@ for (const champion of champions?.entries ?? []) {
 
 | 新增内容的字段 | 类型 | 含义 |
 | --- | --- | --- |
-| `id` | number | 客户端文件里的 id，见[皮肤](skins.md)、[装备](items.md)和[其他外观](cosmetics.md) |
-| `name` | object | `en` 和 `zh` |
+| `id` | number | 客户端文件里的 id，见[皮肤](skins.md)、[装备](items.md)和[其他外观](cosmetics.md)。有 `key` 的内容为 0 |
+| `key` | string, optional | 界面或界面图片的 id，或者游戏模式在文件里的名称 |
+| `name` | object | `en` 和 `zh`。界面和界面图片只有 `en` |
 | `picture` | string, optional | raw 上该版本文件夹下的路径 |
 | `champion` | string, optional | 皮肤属于哪个英雄 |
 | `rarity` | string, optional | 例如 `epic` |
 | `count` | number, optional | 炫彩：这款皮肤新增了几个。卡牌：外观相同的有几张 |
-| `modes` | string[], optional | 强化符文出现在哪些模式 |
+| `modes` | string[], optional | 强化符文或界面出现在哪些模式 |
 
 ## 其他语言的名称和句子
 

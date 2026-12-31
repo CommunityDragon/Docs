@@ -77,7 +77,7 @@
    "type": "object",
    "properties": {
     "kind": {
-     "description": "`champions`, `skins`, `chromas`, `items`, `runes`, `augments`, `icons`, `emotes`, `wards`, `companions` (Little Legends)…",
+     "description": "`champions`, `skins`, `chromas`, `items`, `runes`, `augments`, `icons`, `emotes`, `wards`, `companions` (Little Legends), `screens` and `interfacePictures` (the game's interface)…",
      "type": "string"
     },
     "list": {
@@ -109,11 +109,15 @@
    "type": "object",
    "properties": {
     "id": {
-     "description": "The id in the client's files. See skins, items and other cosmetics",
+     "description": "The id in the client's files. See skins, items and other cosmetics. It is 0 for what has a `key`",
      "type": "integer"
     },
+    "key": {
+     "description": "The id of a screen or a picture of the interface, or the name of a game mode in the files",
+     "type": "string"
+    },
     "name": {
-     "description": "`en` and `zh`",
+     "description": "`en` and `zh`. Screens and pictures of the interface only have `en`",
      "$ref": "#/$defs/ChangesName"
     },
     "picture": {
@@ -133,7 +137,7 @@
      "type": "integer"
     },
     "modes": {
-     "description": "The modes an augment is in",
+     "description": "The modes an augment or a screen is in",
      "type": "array",
      "items": {
       "type": "string",
@@ -142,10 +146,6 @@
        "KIWI"
       ]
      }
-    },
-    "key": {
-     "description": "The name of its file in `history/`",
-     "type": "string"
     },
     "cost": {
      "description": "What a new champion costs in gold",
@@ -166,15 +166,15 @@
    ]
   },
   "ChangesName": {
-   "description": "`en` and `zh`",
+   "description": "`en` and `zh`. Screens and pictures of the interface only have `en`",
    "type": "object",
    "properties": {
     "en": {
-     "description": "`en` and `zh`",
+     "description": "`en` and `zh`. Screens and pictures of the interface only have `en`",
      "type": "string"
     },
     "zh": {
-     "description": "`en` and `zh`",
+     "description": "`en` and `zh`. Screens and pictures of the interface only have `en`",
      "type": "string"
     }
    }
@@ -225,6 +225,10 @@
      "description": "The id used everywhere else. `units` have none",
      "type": "integer"
     },
+    "key": {
+     "description": "The name of a champion or a unit in the files, such as `MonkeyKing`. In small letters it is the name of the file in `history/`. The others have their `id` there",
+     "type": "string"
+    },
     "name": {
      "description": "`en` and `zh`. `zh` is left out when it is the same, and both when the game's files have no name for it. The other form of a champion has it in brackets, such as `Nidalee (Cougar)`",
      "$ref": "#/$defs/ChangesName"
@@ -243,10 +247,6 @@
        "KIWI"
       ]
      }
-    },
-    "key": {
-     "description": "The name of a champion or a unit in the files, such as `MonkeyKing`. In small letters it is the name of the file in `history/`. The others have their `id` there",
-     "type": "string"
     },
     "about": {
      "description": "What it belongs to, in `en` and `zh`: the weapon of a skin, the fighter of a taunt, the region of a card",
@@ -409,11 +409,15 @@
    "type": "object",
    "properties": {
     "id": {
-     "description": "The id in the client's files. See skins, items and other cosmetics",
+     "description": "The id in the client's files. See skins, items and other cosmetics. It is 0 for what has a `key`",
      "type": "integer"
     },
+    "key": {
+     "description": "The id of a screen or a picture of the interface, or the name of a game mode in the files",
+     "type": "string"
+    },
     "name": {
-     "description": "`en` and `zh`",
+     "description": "`en` and `zh`. Screens and pictures of the interface only have `en`",
      "$ref": "#/$defs/ChangesText"
     },
     "picture": {
@@ -423,10 +427,6 @@
     "count": {
      "description": "For chromas, how many new ones the skin has. For cards, how many look the same",
      "type": "integer"
-    },
-    "key": {
-     "description": "The name of its file in `history/`",
-     "type": "string"
     }
    },
    "required": [

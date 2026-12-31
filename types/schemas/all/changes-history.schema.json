@@ -178,11 +178,15 @@
    "type": "object",
    "properties": {
     "id": {
-     "description": "The id in the client's files. See skins, items and other cosmetics",
+     "description": "The id in the client's files. See skins, items and other cosmetics. It is 0 for what has a `key`",
      "type": "integer"
     },
+    "key": {
+     "description": "The id of a screen or a picture of the interface, or the name of a game mode in the files",
+     "type": "string"
+    },
     "name": {
-     "description": "`en` and `zh`",
+     "description": "`en` and `zh`. Screens and pictures of the interface only have `en`",
      "$ref": "#/$defs/ChangesText"
     },
     "picture": {
@@ -192,10 +196,6 @@
     "count": {
      "description": "For chromas, how many new ones the skin has. For cards, how many look the same",
      "type": "integer"
-    },
-    "key": {
-     "description": "The name of its file in `history/`",
-     "type": "string"
     }
    },
    "required": [

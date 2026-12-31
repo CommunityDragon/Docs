@@ -34,6 +34,7 @@ curl https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/
 | 读取符文大地传说的卡牌，或英雄之路的英雄、圣物和能力 | [符文大地传说卡牌与英雄之路](games/runeterra-cards.md) |
 | 读取英雄联盟的皮肤、炫彩、皮肤系列、头像、表情或守卫 | [皮肤和全部收藏品](league/collection.md) |
 | 用 3D 展示英雄、皮肤、武器或野怪 | 五款游戏的 [3D 模型](getting-started/3d-models.md) |
+| 用一行 HTML 在自己的网页里放 3D 画面 | [在你的网页里嵌入 3D 展示](getting-started/embed.md) |
 | 读取无畏契约的英雄、皮肤、地图或收藏品 | [无畏契约英雄、皮肤与收藏品](games/valorant-agents.md) |
 | 给无畏契约对局里的 id 配上名称，或从 valorant-api.com 迁移 | [无畏契约对局数据](games/valorant-match-data.md) |
 | 把对局里的击杀画到小地图上 | [英雄联盟](league/map-places.md)、[无畏契约](games/valorant-match-data.md#把击杀画到小地图上) |

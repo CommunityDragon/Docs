@@ -4374,7 +4374,7 @@ export interface LeagueInterfacePictures {
 export interface LeagueInterfacePicture {
   /** Original path without the extension, or the sheet path followed by an element name. Several elements can use the same picture */
   id: string;
-  /** Searchable name */
+  /** Searchable name. Where several pictures would have the same one, it starts with the part they belong to, such as `Radiant Item Hover` */
   name: string;
   /** PNG path from the patch folder, including `game/` */
   sheet: string;
@@ -4512,6 +4512,33 @@ export interface LeagueInterfaceElement {
   size?: number[];
   /** Bar fill ids, tip ids, fill direction code and starting percentage */
   direction?: number;
+}
+
+/** What a patch changed. See https://www.communitydragon.org/docs/league/interface#what-a-patch-changed */
+export interface LeagueInterfaceChanges {
+  /** The patch it is compared with */
+  before: string;
+  /** Lists of picture ids: `new`, `changed` and `gone` */
+  pictures: LeagueInterfaceChangesPictures;
+  /** The same lists for screen ids */
+  screens: LeagueInterfaceChangesScreens;
+}
+
+/** Lists of picture ids: `new`, `changed` and `gone` */
+export interface LeagueInterfaceChangesPictures {
+  /** Lists of picture ids: `new`, `changed` and `gone` */
+  new: string[];
+  /** Lists of picture ids: `new`, `changed` and `gone` */
+  changed: string[];
+  /** Lists of picture ids: `new`, `changed` and `gone` */
+  gone: unknown[];
+}
+
+/** The same lists for screen ids */
+export interface LeagueInterfaceChangesScreens {
+  new: string[];
+  changed: string[];
+  gone: unknown[];
 }
 
 /** Which part of the map each spot belongs to: a lane, the river, a jungle, a pit. One file for all languages. See https://www.communitydragon.org/docs/league/map-places */
@@ -6089,7 +6116,7 @@ export interface ChangesFileCounts {
 
 /** A group. See https://www.communitydragon.org/docs/league/changes#new-things */
 export interface ChangesNewGroup {
-  /** `champions`, `skins`, `chromas`, `items`, `runes`, `augments`, `icons`, `emotes`, `wards`, `companions` (Little Legends)… */
+  /** `champions`, `skins`, `chromas`, `items`, `runes`, `augments`, `icons`, `emotes`, `wards`, `companions` (Little Legends), `screens` and `interfacePictures` (the game's interface)… */
   kind: string;
   /** The new things */
   list: ChangesNewThing[];
@@ -6101,9 +6128,11 @@ export interface ChangesNewGroup {
 
 /** A new thing. See https://www.communitydragon.org/docs/league/changes#new-things */
 export interface ChangesNewThing {
-  /** The id in the client's files. See skins, items and other cosmetics */
+  /** The id in the client's files. See skins, items and other cosmetics. It is 0 for what has a `key` */
   id: number;
-  /** `en` and `zh` */
+  /** The id of a screen or a picture of the interface, or the name of a game mode in the files */
+  key?: string;
+  /** `en` and `zh`. Screens and pictures of the interface only have `en` */
   name: ChangesName;
   /** Path below the folder of the patch on raw */
   picture?: string;
@@ -6113,10 +6142,8 @@ export interface ChangesNewThing {
   rarity?: string;
   /** For chromas, how many new ones the skin has. For cards, how many look the same */
   count?: number;
-  /** The modes an augment is in */
+  /** The modes an augment or a screen is in */
   modes?: ("CHERRY" | "KIWI" | (string & {}))[];
-  /** The name of its file in `history/` */
-  key?: string;
   /** What a new champion costs in gold */
   cost?: number;
   /** What it belongs to, in `en` and `zh`: the weapon of a skin, the fighter of a taunt, the region of a card */
@@ -6125,11 +6152,11 @@ export interface ChangesNewThing {
   pictureOf?: string;
 }
 
-/** `en` and `zh` */
+/** `en` and `zh`. Screens and pictures of the interface only have `en` */
 export interface ChangesName {
-  /** `en` and `zh` */
+  /** `en` and `zh`. Screens and pictures of the interface only have `en` */
   en?: string;
-  /** `en` and `zh` */
+  /** `en` and `zh`. Screens and pictures of the interface only have `en` */
   zh?: string;
 }
 
@@ -6145,14 +6172,14 @@ export interface ChangesNumbersGroup {
 export interface ChangesEntry {
   /** The id used everywhere else. `units` have none */
   id?: number;
+  /** The name of a champion or a unit in the files, such as `MonkeyKing`. In small letters it is the name of the file in `history/`. The others have their `id` there */
+  key?: string;
   /** `en` and `zh`. `zh` is left out when it is the same, and both when the game's files have no name for it. The other form of a champion has it in brackets, such as `Nidalee (Cougar)` */
   name: ChangesName;
   /** Path below the folder of the patch on raw */
   picture?: string;
   /** The modes an augment is in: `CHERRY` is Arena and `KIWI` is ARAM: Mayhem */
   modes?: ("CHERRY" | "KIWI" | (string & {}))[];
-  /** The name of a champion or a unit in the files, such as `MonkeyKing`. In small letters it is the name of the file in `history/`. The others have their `id` there */
-  key?: string;
   /** What it belongs to, in `en` and `zh`: the weapon of a skin, the fighter of a taunt, the region of a card */
   about?: ChangesText;
   /** The version that has the picture, when this one does not */
@@ -6201,16 +6228,16 @@ export interface Change {
 
 /** The value before and after. `null` when it is new or gone */
 export interface ChangesListedThing {
-  /** The id in the client's files. See skins, items and other cosmetics */
+  /** The id in the client's files. See skins, items and other cosmetics. It is 0 for what has a `key` */
   id: number;
-  /** `en` and `zh` */
+  /** The id of a screen or a picture of the interface, or the name of a game mode in the files */
+  key?: string;
+  /** `en` and `zh`. Screens and pictures of the interface only have `en` */
   name: ChangesText;
   /** Path below the folder of the patch on raw */
   picture?: string;
   /** For chromas, how many new ones the skin has. For cards, how many look the same */
   count?: number;
-  /** The name of its file in `history/` */
-  key?: string;
 }
 
 /** What is in a file. See https://www.communitydragon.org/docs/league/changes#what-is-in-a-file */

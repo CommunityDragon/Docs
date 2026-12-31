@@ -18,6 +18,7 @@ Use the same patch for all the files. The first layouts appear in 12.12. Most ea
 | `cdragon/interface/{id}.png` | One picture at its original size |
 | [`cdragon/interface/screens.json`](https://raw.communitydragon.org/latest/cdragon/interface/screens.json) | `screens`, one entry per layout |
 | `cdragon/interface/screens/{id}.json` | One layout with its `size` and `scenes` |
+| [`cdragon/interface/changes.json`](https://raw.communitydragon.org/pbe/cdragon/interface/changes.json) | [What the patch did](#what-a-patch-changed) to the pictures and screens |
 | [`cdragon/interface/{language}.json`](https://raw.communitydragon.org/latest/cdragon/interface/en_us.json) | `texts`, a dictionary from text key to wording in that [language](../getting-started/locales.md) |
 
 This shows one icon from the minimap in a web page.
@@ -38,7 +39,7 @@ document.body.append(image);
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `id` | string | Original path without the extension, or the sheet path followed by an element name. Several elements can use the same picture |
-| `name` | string | Searchable name |
+| `name` | string | Searchable name. Where several pictures would have the same one, it starts with the part they belong to, such as `Radiant Item Hover` |
 | `sheet` | string | PNG path from the patch folder, including `game/` |
 | `box` | number[], optional | Left, top, width and height in pixels of the sheet. Absent for a whole file |
 | `width`, `height` | number | Size of the PNG in pixels |
@@ -89,3 +90,17 @@ Draw the scenes in file order, then the elements within each scene in file order
 | `state`, `states` | Initial state and a dictionary of element ids to show in each state. Hide the other states' parts |
 | `fill`, `tips`, `direction`, `start` | Bar fill ids, tip ids, fill direction code and starting percentage |
 | `clip` | Scene to clip to the region |
+
+## What a patch changed
+
+`changes.json` lists what is different from the patch before. The test server is compared with the newest live patch, so its file shows what is on the way: [the one of `pbe`](https://raw.communitydragon.org/pbe/cdragon/interface/changes.json). It starts with 12.13.
+
+<!-- check cdragon/interface/changes.json . -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `before` | string | The patch it is compared with |
+| `pictures` | object | Lists of picture ids: `new`, `changed` and `gone` |
+| `screens` | object | The same lists for screen ids |
+
+A picture is in `changed` when a visible point of it is different. One that only moved to another sheet, or whose real name was found, is in no list. What is `gone` still has its files in the patch named by `before`.

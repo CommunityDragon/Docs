@@ -150,7 +150,7 @@ More names can appear with any patch. Show the ones you do not know as they are.
 
 | Field of a group | Type | Meaning |
 | --- | --- | --- |
-| `kind` | string | `champions`, `skins`, `chromas`, `items`, `runes`, `augments`, `icons`, `emotes`, `wards`, `companions` (Little Legends)… |
+| `kind` | string | `champions`, `skins`, `chromas`, `items`, `runes`, `augments`, `icons`, `emotes`, `wards`, `companions` (Little Legends), `screens` and `interfacePictures` (the [game's interface](interface.md))… |
 | `list` | object[] | The new things, see the next table |
 | `gone` | number, optional | How many were taken out |
 | `removed` | object[], optional | What was taken out, with the same fields as in `list`. League and TFT only count them |
@@ -159,13 +159,14 @@ More names can appear with any patch. Show the ones you do not know as they are.
 
 | Field of a new thing | Type | Meaning |
 | --- | --- | --- |
-| `id` | number | The id in the client's files. See [skins](skins.md), [items](items.md) and [other cosmetics](cosmetics.md) |
-| `name` | object | `en` and `zh` |
+| `id` | number | The id in the client's files. See [skins](skins.md), [items](items.md) and [other cosmetics](cosmetics.md). It is 0 for what has a `key` |
+| `key` | string, optional | The id of a screen or a picture of the interface, or the name of a game mode in the files |
+| `name` | object | `en` and `zh`. Screens and pictures of the interface only have `en` |
 | `picture` | string, optional | Path below the folder of the patch on raw |
 | `champion` | string, optional | Whose skin it is |
 | `rarity` | string, optional | Such as `epic` |
 | `count` | number, optional | For chromas, how many new ones the skin has. For cards, how many look the same |
-| `modes` | string[], optional | The modes an augment is in |
+| `modes` | string[], optional | The modes an augment or a screen is in |
 
 ## Names and sentences in other languages
 

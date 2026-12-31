@@ -75,6 +75,7 @@ OTHERS = {
     "lol/interface-pictures": "LeagueInterfacePictures",
     "lol/interface-screens": "LeagueInterfaceScreens",
     "lol/interface-screen": "LeagueInterfaceScreen",
+    "lol/interface-changes": "LeagueInterfaceChanges",
     "lol/map-areas": "LeagueMapAreas",
     "tft/rules": "TftRules",
     "tft/data": "TftData",
@@ -329,6 +330,7 @@ def kind_of(url):
             (rf"{RAW}[^/]+/cdragon/interface/pictures\.json", "lol/interface-pictures"),
             (rf"{RAW}[^/]+/cdragon/interface/screens\.json", "lol/interface-screens"),
             (rf"{RAW}[^/]+/cdragon/interface/screens/[\w/-]+\.json", "lol/interface-screen"),
+            (rf"{RAW}[^/]+/cdragon/interface/changes\.json", "lol/interface-changes"),
             (rf"{RAW}[^/]+/cdragon/maps/areas\.json", "lol/map-areas"),
             (rf"{RAW}[^/]+/cdragon/models/(?:\d+|\w+/\d+)\.json(?:\?form=\w+)?", "lol/model"),
             (rf"{RAW}[^/]+/cdragon/(\w+)/{language}\.json", r"lol/\1"),
@@ -484,7 +486,7 @@ def addresses(live, count):
     urls += [f"{RAW}{version}/cdragon/models/maps.json" for version in ("latest", "pbe")]
     for version in ("latest", "pbe"):
         folder = f"{RAW}{version}/cdragon/interface/"
-        urls += [folder + name for name in ("pictures.json", "screens.json")]
+        urls += [folder + name for name in ("pictures.json", "screens.json", "changes.json")]
         index = version == "latest" and live.json(folder + "screens.json")
         if index:
             urls += [folder + "screens/" + screen["id"] + ".json" for screen in index["screens"]]

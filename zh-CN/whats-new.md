@@ -12,6 +12,7 @@ order: 2
 
 **所有游戏**
 
+- [在你的网页里嵌入 3D 展示](getting-started/embed.md)：一行 HTML 就能展示五款游戏里任意一款的英雄、皮肤、模型或地图。在 [explore](https://explore.communitydragon.cn/) 的 3D 页面上点击**嵌入**即可获得代码。
 - 支持 Brotli 的程序（例如浏览器）[下载 JSON 文件](getting-started/caching.md#减少下载量)时，下载量只有昨天的一半到三分之一。文件内容没有变化。
 - 旧版本里我们自己的文件，浏览器和 Cloudflare 现在[只缓存一小时，不再是一年](getting-started/caching.md#文件会缓存多久)，所以修正能及时生效。如果你最近几天保存过数字版本 `cdragon/` 文件夹里的文件，请重新下载：有些文件增加了字段。
 - 不必下载整个列表，按 key 就能得到单个 3D 模型的动画、部件和贴图信息：[`/tft/latest/model/yuumicat/data`](https://cdn.communitydragon.org/tft/latest/model/yuumicat/data)，无畏契约、2XKO 和符文大地传说的写法相同。
@@ -19,6 +20,7 @@ order: 2
 **英雄联盟**
 
 - 英雄联盟和云顶之弈的[游戏界面](league/interface.md)：每个图标、边框和按钮都有单独的 PNG，例如[请求视野信号](https://raw.communitydragon.org/16.24/cdragon/interface/assets/ux/menu/radialwheel/pingicon_wheel_needvision.png)；从商店到记分板，每个界面也都有数据文件，写明各部分的位置、图片和文字。文件从 12.12 开始，旧版本会在今天内陆续补上。在 [explore](https://explore.communitydragon.cn/lol/latest/?view=interface) 上可以按名称查找图片，还能看到画出来的界面。
+- [版本对游戏界面的改动](league/interface.md#版本改动)：哪些图片和界面是新增、改动或移除的。从[测试服的文件](https://raw.communitydragon.org/pbe/cdragon/interface/changes.json)可以看到即将上线的内容。
 - [野怪、小兵和防御塔](league/units.md)：地图上除英雄以外所有单位的生命值、攻击力、金币、经验、图片、营地和 3D 模型，8.2 以来的每个版本都有。[explore](https://explore.communitydragon.cn/lol/latest/?view=numbers&show=units) 上还能看到每个版本改了什么。
 - 每个单位都有[短链接](league/units.md#单个单位)，例如 [`/latest/unit/baron/data`](https://cdn.communitydragon.org/latest/unit/baron/data)。
 - 单个[装备](https://cdn.communitydragon.org/latest/item/3078/numbers?lang=zh_cn)、[英雄](https://cdn.communitydragon.org/latest/champion/ahri/numbers?lang=zh_cn)、[符文](https://cdn.communitydragon.org/latest/perk/8112/numbers?lang=zh_cn)和[强化符文](https://cdn.communitydragon.org/latest/augment/1141/numbers?lang=zh_cn)的真实数值也有短链接，例如 `/latest/item/3078/numbers`。
@@ -28,6 +30,7 @@ order: 2
 
 **2XKO 和符文大地传说**
 
+- [符文大地传说的简体中文](games/runeterra-cards.md#语言)不再有空缺：圣物、能力、道具和新卡牌以前在这里显示英文，因为拳头停止了翻译。
 - [2XKO 各个稀有度的名称](games/2xko-fighters.md)，从最常见到最稀有，在各个列表开头的 `words` 里。
 - 符文大地传说的 `words` 里新增[遭遇种类的名称](games/runeterra-cards.md#阵营系列和词语)和稀有度 `legendary` 的名称。
 

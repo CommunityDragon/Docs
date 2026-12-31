@@ -1,0 +1,85 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lol/interface-changes.schema.json",
+ "title": "LeagueInterfaceChanges",
+ "description": "What a patch changed. See https://www.communitydragon.org/docs/league/interface#what-a-patch-changed",
+ "type": "object",
+ "properties": {
+  "before": {
+   "description": "The patch it is compared with",
+   "type": "string"
+  },
+  "pictures": {
+   "description": "Lists of picture ids: `new`, `changed` and `gone`",
+   "$ref": "#/$defs/LeagueInterfaceChangesPictures"
+  },
+  "screens": {
+   "description": "The same lists for screen ids",
+   "$ref": "#/$defs/LeagueInterfaceChangesScreens"
+  }
+ },
+ "required": [
+  "before",
+  "pictures",
+  "screens"
+ ],
+ "$defs": {
+  "LeagueInterfaceChangesPictures": {
+   "description": "Lists of picture ids: `new`, `changed` and `gone`",
+   "type": "object",
+   "properties": {
+    "new": {
+     "description": "Lists of picture ids: `new`, `changed` and `gone`",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "changed": {
+     "description": "Lists of picture ids: `new`, `changed` and `gone`",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "gone": {
+     "description": "Lists of picture ids: `new`, `changed` and `gone`",
+     "type": "array",
+     "items": {}
+    }
+   },
+   "required": [
+    "new",
+    "changed",
+    "gone"
+   ]
+  },
+  "LeagueInterfaceChangesScreens": {
+   "description": "The same lists for screen ids",
+   "type": "object",
+   "properties": {
+    "new": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "changed": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "gone": {
+     "type": "array",
+     "items": {}
+    }
+   },
+   "required": [
+    "new",
+    "changed",
+    "gone"
+   ]
+  }
+ }
+}
