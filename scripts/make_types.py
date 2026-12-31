@@ -698,9 +698,10 @@ def cells(row):
 
 
 def words_in(text):
-    """The words of a list such as `a`, `b` or `c`. Nothing when it ends with …"""
+    """The words of a list such as `a`, `b` or `c`. Nothing when it ends with …, and no names of linked lists."""
     if re.search(r"[`)]…", text):
         return []
+    text = re.sub(r"\bin \[`[^`]+`\]\([^)]*\)", "", text)
     return [word for word in dict.fromkeys(re.findall(r"`([^`]+)`", text)) if word not in ("null", "true", "false")]
 
 
@@ -917,7 +918,7 @@ class Schemas:
             if field in rows and page and (self.pages.page_of(other) or " ")[0] == page[0]:
                 lists.append(words_in(rows[field][0]))
         for words in lists:
-            if len(words) < 2 or live and len(live & set(words)) < len(words) / 2 and not live <= set(words):
+            if len(words) < 2 or live and len(live & set(words)) <= len(words) / 2 and not live <= set(words):
                 continue
             unknown = sorted((live or set()) - set(words))
             if unknown:

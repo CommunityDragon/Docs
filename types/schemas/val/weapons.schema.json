@@ -75,6 +75,7 @@
    },
    "required": [
     "id",
+    "uuid",
     "name",
     "asset",
     "class",

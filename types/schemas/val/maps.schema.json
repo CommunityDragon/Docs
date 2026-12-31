@@ -110,13 +110,18 @@
    },
    "required": [
     "id",
+    "uuid",
     "name",
     "asset",
+    "path",
     "coordinates",
     "picture",
     "background",
     "preview",
-    "minimap"
+    "minimap",
+    "scale",
+    "offset",
+    "callouts"
    ]
   },
   "ValorantMapScale": {

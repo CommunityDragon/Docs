@@ -73,11 +73,13 @@
    },
    "required": [
     "id",
+    "uuid",
     "name",
     "asset",
     "large",
     "wide",
-    "small"
+    "small",
+    "theme"
    ]
   }
  }

@@ -66,9 +66,12 @@
    },
    "required": [
     "id",
+    "uuid",
     "name",
     "asset",
-    "picture"
+    "picture",
+    "levels",
+    "theme"
    ]
   },
   "ValorantBuddyLevel": {

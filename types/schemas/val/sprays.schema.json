@@ -73,9 +73,13 @@
    },
    "required": [
     "id",
+    "uuid",
     "name",
     "asset",
-    "picture"
+    "picture",
+    "levels",
+    "theme",
+    "type"
    ]
   },
   "ValorantSprayLevel": {

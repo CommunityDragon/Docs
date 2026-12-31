@@ -48,16 +48,17 @@
     },
     "theme": {
      "description": "The id of the skin line in `themes`",
-     "type": [
-      "string",
-      "null"
-     ]
+     "type": "string"
     },
     "tier": {
      "description": "The edition, such as `premium` or `exclusive`: an id in `tiers`. `null` for the skins the weapons come with",
      "type": [
       "string",
       "null"
+     ],
+     "examples": [
+      "premium",
+      "exclusive"
      ]
     },
     "isStandard": {
@@ -88,10 +89,12 @@
    },
    "required": [
     "id",
+    "uuid",
     "name",
     "asset",
     "weapon",
     "theme",
+    "tier",
     "isStandard",
     "picture",
     "levels",
@@ -147,11 +150,13 @@
    },
    "required": [
     "id",
+    "uuid",
     "name",
     "asset",
     "level",
     "description",
-    "picture"
+    "picture",
+    "video"
    ]
   },
   "ValorantSkinLevelVideo": {
@@ -228,12 +233,14 @@
    },
    "required": [
     "id",
+    "uuid",
     "name",
     "asset",
     "colour",
     "isStandard",
     "picture",
-    "swatch"
+    "swatch",
+    "video"
    ]
   },
   "ValorantSkinColourVideo": {

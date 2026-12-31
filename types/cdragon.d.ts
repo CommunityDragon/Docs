@@ -1778,7 +1778,7 @@ export interface ValorantAgent {
   /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
   id: string;
   /** The id in the Riot API and on valorant-api.com, in small letters. Ranks have none */
-  uuid?: string;
+  uuid: string;
   /** Translated */
   name: string;
   /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
@@ -1790,13 +1790,13 @@ export interface ValorantAgent {
   /** Paths of four pictures: `full`, `icon`, `minimap` and `killfeed` */
   portraits: ValorantAgentPortraits;
   /** Four colours for the background of the portrait, as `#rrggbbaa` */
-  background?: string[];
+  background: string[];
   /** Words for how they play. Only few agents have any */
-  tags?: string[];
+  tags: string[];
   /** One of the five that every player has from the start */
-  isFree?: boolean;
+  isFree: boolean;
   /** When they came: `2026-10-13T00:00:00Z`. The game says it only for those since `10.00` */
-  released?: string | null;
+  released: string | null;
   /** Four or five */
   abilities: ValorantAgentAbility[];
 }
@@ -1806,7 +1806,7 @@ export interface ValorantAgentRole {
   /** `duelist`, `initiator`, `sentinel` or `controller` */
   id: "duelist" | "initiator" | "sentinel" | "controller";
   /** The id in the Riot API and on valorant-api.com, in small letters. Ranks have none */
-  uuid?: string;
+  uuid: string;
   /** Translated */
   name: string;
   /** Translated */
@@ -1832,7 +1832,7 @@ export interface ValorantAgentAbility {
   /** The key players press at first: `C`, `Q`, `E` or `X`. An ability that works by itself is `passive`. Matches have other words for it */
   slot: "C" | "Q" | "E" | "X" | "passive";
   /** The id in the Riot API and on valorant-api.com, in small letters. Ranks have none */
-  uuid?: string | null;
+  uuid: string | null;
   /** Translated */
   name: string;
   /** Translated */
@@ -1880,7 +1880,7 @@ export interface ValorantWeapon {
   /** A match has the `uuid` in capitals */
   id: string;
   /** A match has the `uuid` in capitals */
-  uuid?: string;
+  uuid: string;
   /** A match has the `uuid` in capitals */
   name: string;
   /** A match has the `uuid` in capitals */
@@ -2032,7 +2032,7 @@ export interface ValorantSkin {
   /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
   id: string;
   /** The id in the Riot API and on valorant-api.com, in small letters. Ranks have none */
-  uuid?: string;
+  uuid: string;
   /** Translated */
   name: string;
   /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
@@ -2040,9 +2040,9 @@ export interface ValorantSkin {
   /** The id of the weapon */
   weapon: string;
   /** The id of the skin line in `themes` */
-  theme: string | null;
+  theme: string;
   /** The edition, such as `premium` or `exclusive`: an id in `tiers`. `null` for the skins the weapons come with */
-  tier?: string | null;
+  tier: "premium" | "exclusive" | (string & {}) | null;
   /** The one a weapon comes with */
   isStandard: boolean;
   /** Path of a picture */
@@ -2058,7 +2058,7 @@ export interface ValorantSkinLevel {
   /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
   id: string;
   /** The id in the Riot API and on valorant-api.com, in small letters. Ranks have none */
-  uuid?: string;
+  uuid: string;
   /** Translated */
   name: string;
   /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
@@ -2070,7 +2070,7 @@ export interface ValorantSkinLevel {
   /** `null` for most levels after the first, which only add an effect */
   picture: string | null;
   /** The `uuid` and the `asset` of the game's video of it. We do not have the video */
-  video?: ValorantSkinLevelVideo | null;
+  video: ValorantSkinLevelVideo | null;
 }
 
 /** The `uuid` and the `asset` of the game's video of it. We do not have the video */
@@ -2086,7 +2086,7 @@ export interface ValorantSkinColour {
   /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
   id: string;
   /** The id in the Riot API and on valorant-api.com, in small letters. Ranks have none */
-  uuid?: string;
+  uuid: string;
   /** Translated */
   name: string;
   /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
@@ -2100,7 +2100,7 @@ export interface ValorantSkinColour {
   /** A small picture to choose the colour with. A skin with only one colour has none */
   swatch: string | null;
   /** As in a level */
-  video?: ValorantSkinColourVideo | null;
+  video: ValorantSkinColourVideo | null;
 }
 
 /** As in a level */
@@ -2150,7 +2150,7 @@ export interface ValorantCard {
   /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
   id: string;
   /** The id in the Riot API and on valorant-api.com, in small letters. Ranks have none */
-  uuid?: string;
+  uuid: string;
   /** Translated */
   name: string;
   /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
@@ -2162,7 +2162,7 @@ export interface ValorantCard {
   /** Tall, wide and square. A few moving cards have no `large` */
   small: string | null;
   /** The id in `themes`. `null` for most */
-  theme?: string | null;
+  theme: string | null;
 }
 
 /** Player cards, titles and level borders. See https://www.communitydragon.org/docs/games/valorant-agents */
@@ -2224,7 +2224,7 @@ export interface ValorantSpray {
   /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
   id: string;
   /** The id in the Riot API and on valorant-api.com, in small letters. Ranks have none */
-  uuid?: string;
+  uuid: string;
   /** Translated */
   name: string;
   /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
@@ -2232,11 +2232,11 @@ export interface ValorantSpray {
   /** Path of a picture */
   picture: string | null;
   /** What a player owns is a level, with its own `id` and `uuid`. Each has one today */
-  levels?: ValorantSprayLevel[];
+  levels: ValorantSprayLevel[];
   /** The id in `themes`. `null` for most */
-  theme?: string | null;
+  theme: string | null;
   /** `contextual` for a spray that looks different before and after a round, otherwise `null` */
-  type?: string | null;
+  type: string | null;
 }
 
 /** What a player owns is a level, with its own `id` and `uuid`. Each has one today */
@@ -2261,7 +2261,7 @@ export interface ValorantBuddy {
   /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
   id: string;
   /** The id in the Riot API and on valorant-api.com, in small letters. Ranks have none */
-  uuid?: string;
+  uuid: string;
   /** Translated */
   name: string;
   /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
@@ -2269,9 +2269,9 @@ export interface ValorantBuddy {
   /** Path of a picture */
   picture: string | null;
   /** What a player owns is a level, with its own `id` and `uuid`. Each has one today */
-  levels?: ValorantBuddyLevel[];
+  levels: ValorantBuddyLevel[];
   /** The id in `themes`. `null` for most */
-  theme?: string | null;
+  theme: string | null;
 }
 
 /** What a player owns is a level, with its own `id` and `uuid`. Each has one today */
@@ -2318,13 +2318,13 @@ export interface ValorantMap {
   /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
   id: string;
   /** The id in the Riot API and on valorant-api.com, in small letters. Ranks have none */
-  uuid?: string;
+  uuid: string;
   /** Translated */
   name: string;
   /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
   asset: string;
   /** `mapId` in a match: `/Game/Maps/Ascent/Ascent` */
-  path?: string;
+  path: string;
   /** As on the loading screen. Empty for the small maps */
   coordinates: string;
   /** The loading screen */
@@ -2336,11 +2336,11 @@ export interface ValorantMap {
   /** The map from above */
   minimap: string | null;
   /** `x` and `y`, to put kills on the minimap. Only the 13 maps with sites have them */
-  scale?: ValorantMapScale | null;
+  scale: ValorantMapScale | null;
   /** `x` and `y`, to put kills on the minimap. Only the 13 maps with sites have them */
-  offset?: ValorantMapOffset | null;
+  offset: ValorantMapOffset | null;
   /** The names of the places */
-  callouts?: ValorantMapCallout[];
+  callouts: ValorantMapCallout[];
 }
 
 /** `x` and `y`, to put kills on the minimap. Only the 13 maps with sites have them */
@@ -2400,19 +2400,19 @@ export interface ValorantMode {
   /** The game's own name for it, in small letters and the same in every language. The files name each other by it */
   id: string;
   /** The id in the Riot API and on valorant-api.com, in small letters. Ranks have none */
-  uuid?: string;
+  uuid: string;
   /** Translated */
   name: string;
   /** The place in the game. It is the `assetPath` of valorant-api.com, but write both in lower case before you compare them */
   asset: string;
   /** `gameMode` in a match */
-  path?: string;
+  path: string;
   /** Translated */
   description: string;
   /** How long a match takes: "30-40 MINS". Empty for the training modes */
-  duration?: string;
+  duration: string;
   /** Only few modes say it */
-  roundsPerHalf?: number | null;
+  roundsPerHalf: number | null;
   /** Path of a picture */
   icon: string | null;
   /** Path of a picture */

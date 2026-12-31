@@ -89,11 +89,16 @@
    },
    "required": [
     "id",
+    "uuid",
     "name",
     "asset",
     "description",
     "role",
     "portraits",
+    "background",
+    "tags",
+    "isFree",
+    "released",
     "abilities"
    ]
   },
@@ -133,6 +138,7 @@
    },
    "required": [
     "id",
+    "uuid",
     "name",
     "description",
     "icon"
@@ -267,6 +273,7 @@
    },
    "required": [
     "slot",
+    "uuid",
     "name",
     "description",
     "picture"

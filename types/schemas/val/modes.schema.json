@@ -78,9 +78,13 @@
    },
    "required": [
     "id",
+    "uuid",
     "name",
     "asset",
+    "path",
     "description",
+    "duration",
+    "roundsPerHalf",
     "icon",
     "picture"
    ]
