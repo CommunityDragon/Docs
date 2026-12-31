@@ -65,7 +65,7 @@ order: 60
 | 属性碎片 | [`v1/perk-images/statmods/`](https://raw.communitydragon.cn/latest/plugins/rcp-be-lol-game-data/global/default/v1/perk-images/statmods/) |
 | 召唤师图标 | [`v1/profile-icons/`](https://raw.communitydragon.cn/latest/plugins/rcp-be-lol-game-data/global/default/v1/profile-icons/) |
 | 增益、减益和召唤师技能 | [`game/data/spells/icons2d/`](https://raw.communitydragon.cn/latest/game/data/spells/icons2d/) |
-| 位置图标 | [PNG](https://raw.communitydragon.cn/latest/plugins/rcp-fe-lol-clash/global/default/assets/images/position-selector/positions/)、[SVG](https://raw.communitydragon.cn/latest/plugins/rcp-fe-lol-static-assets/global/default/svg/)，都有多种颜色 |
+| 位置（分路）图标 | [PNG](https://raw.communitydragon.cn/latest/plugins/rcp-fe-lol-clash/global/default/assets/images/position-selector/positions/)、[SVG](https://raw.communitydragon.cn/latest/plugins/rcp-fe-lol-static-assets/global/default/svg/)，都有多种颜色 |
 | 金币、补刀等对局记录图标 | [`rcp-fe-lol-match-history`](https://raw.communitydragon.cn/latest/plugins/rcp-fe-lol-match-history/global/default/)，例如[金币](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-match-history/global/default/icon_gold.png)和[补刀](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-match-history/global/default/icon_minions.png) |
 
 ## 段位、挑战和英雄成就

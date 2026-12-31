@@ -65,7 +65,7 @@ The client first looks for a file made for its own region and language, and then
 | Stat shards | [`v1/perk-images/statmods/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/perk-images/statmods/) |
 | Summoner icons | [`v1/profile-icons/`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/profile-icons/) |
 | Buffs, debuffs and summoner spells | [`game/data/spells/icons2d/`](https://raw.communitydragon.org/latest/game/data/spells/icons2d/) |
-| Position icons: top, jungle and so on | [PNG](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-clash/global/default/assets/images/position-selector/positions/), [SVG](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/svg/), both in several colours |
+| Position and lane icons: top, jungle and so on | [PNG](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-clash/global/default/assets/images/position-selector/positions/), [SVG](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/svg/), both in several colours |
 | Gold, minions and other match history icons | [`rcp-fe-lol-match-history`](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-match-history/global/default/), such as [gold](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-match-history/global/default/icon_gold.png) and [minions](https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-match-history/global/default/icon_minions.png) |
 
 ## Ranks, mastery and challenges
