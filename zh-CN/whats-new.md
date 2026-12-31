@@ -22,7 +22,7 @@ order: 2
 
 **英雄联盟**
 
-- 英雄联盟和云顶之弈的[游戏界面](league/interface.md)：每个图标、边框和按钮都有单独的 PNG，例如[请求视野信号](https://raw.communitydragon.org/16.24/cdragon/interface/assets/ux/menu/radialwheel/pingicon_wheel_needvision.png)；从商店到记分板，每个界面也都有数据文件，写明各部分的位置、图片和文字。文件从 12.12 开始，旧版本会在今天内陆续补上。在 [explore](https://explore.communitydragon.cn/lol/latest/?view=interface) 上可以按名称查找图片，还能看到画出来的界面。
+- 英雄联盟和云顶之弈的[游戏界面](league/interface.md)：每个图标、边框和按钮都有单独的 PNG，例如[请求视野信号](https://raw.communitydragon.org/16.24/cdragon/interface/assets/ux/menu/radialwheel/pingicon_wheel_needvision.png)；从商店到记分板，每个界面也都有数据文件，写明各部分的位置、图片和文字。12.12 以来的每个版本都有。在 [explore](https://explore.communitydragon.cn/lol/latest/?view=interface) 上可以按名称查找图片，还能看到画出来的界面。
 - [版本对游戏界面的改动](league/interface.md#版本改动)：哪些图片和界面是新增、改动或移除的。从[测试服的文件](https://raw.communitydragon.org/pbe/cdragon/interface/changes.json)可以看到即将上线的内容。
 - [野怪、小兵和防御塔](league/units.md)：地图上除英雄以外所有单位的生命值、攻击力、金币、经验、图片、营地和 3D 模型，8.2 以来的每个版本都有。[explore](https://explore.communitydragon.cn/lol/latest/?view=numbers&show=units) 上还能看到每个版本改了什么。
 - 每个单位都有[短链接](league/units.md#单个单位)，例如 [`/latest/unit/baron/data`](https://cdn.communitydragon.org/latest/unit/baron/data)。
