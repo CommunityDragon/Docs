@@ -6,6 +6,8 @@ order: 2
 
 # 英雄
 
+只想查看某个英雄，请打开 explore 上的[英雄](https://explore.communitydragon.cn/lol/latest/?view=numbers)。要用程序读取：
+
 | 文件 | 内容 |
 | --- | --- |
 | [`v1/champion-summary.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/champion-summary.json) | 每个英雄一个简短条目：id、名称、定位、头像。约 60 KB |

@@ -6,7 +6,7 @@ order: 3
 
 # 皮肤和炫彩
 
-[`cdragon/skins/zh_cn.json`](collection.md#皮肤) 把所有皮肤整理在一个文件里：在路径前面加上 `https://raw.communitydragon.org/latest/`，就能得到图片。
+[`cdragon/skins/zh_cn.json`](collection.md#皮肤) 把所有皮肤整理在一个文件里：在路径前面加上 `https://raw.communitydragon.org/latest/`，就能得到图片。只想查看某个皮肤，请打开 explore 上的[皮肤](https://explore.communitydragon.cn/lol/latest/?view=skins)。
 
 | 拳头的文件里 | 整理好的文件里 |
 | --- | --- |

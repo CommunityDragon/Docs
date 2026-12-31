@@ -6,7 +6,7 @@ order: 5
 
 # Runes
 
-In the files, runes are called perks and rune trees are called styles.
+In the files, runes are called perks and rune trees are called styles. To look a rune up, open [Runes](https://explore.communitydragon.org/lol/latest/?view=numbers&show=runes) on explore.
 
 | File | What it holds |
 | --- | --- |

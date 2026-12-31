@@ -6,7 +6,9 @@ order: 7
 
 # 强化符文
 
-这里说的是斗魂竞技场和海克斯大乱斗里的强化符文。云顶之弈的强化符文见[云顶之弈](../games/tft.md)。相关文件有四个：
+这里说的是斗魂竞技场和海克斯大乱斗里的强化符文。云顶之弈的强化符文见[云顶之弈](../games/tft.md)。
+
+只想查看的话，请直接打开 explore 上的列表：[海克斯大乱斗](https://explore.communitydragon.cn/lol/latest/?view=numbers&show=augments&mode=KIWI)、[斗魂竞技场](https://explore.communitydragon.cn/lol/latest/?view=numbers&show=augments&mode=CHERRY)。要用程序读取，相关文件有四个：
 
 | 文件 | 内容 |
 | --- | --- |
@@ -106,7 +108,9 @@ fill(augments.find((a) => a.apiName === "Typhoon"));
 
 ## 海克斯大乱斗
 
-海克斯大乱斗的内部代号是“kiwi”。`playedIn` 里有 `KIWI` 的就是它的强化符文，16.24 有 242 个。整理好的文件从 16.2 开始写明这一点。更早的版本里，它们的名称、稀有度和图标在 `cherry-augments.json` 里，但没有写明模式。
+explore 上有[海克斯大乱斗的全部强化符文](https://explore.communitydragon.cn/lol/latest/?view=numbers&show=augments&mode=KIWI)，每个都带说明和数值。
+
+在文件里，海克斯大乱斗的内部代号是“kiwi”。`playedIn` 里有 `KIWI` 的就是它的强化符文，16.24 有 242 个。整理好的文件从 16.2 开始写明这一点。更早的版本里，它们的名称、稀有度和图标在 `cherry-augments.json` 里，但没有写明模式。
 
 不要根据名称里的 `ARAM_` 来挑选：很多没有这个前缀，有这个前缀的也不一定在这个模式里。
 

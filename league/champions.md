@@ -6,6 +6,8 @@ order: 2
 
 # Champions
 
+To look a champion up, open [Champions](https://explore.communitydragon.org/lol/latest/?view=numbers) on explore. To read them with a program:
+
 | File | What it holds |
 | --- | --- |
 | [`v1/champion-summary.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-summary.json) | One short entry per champion: id, name, roles, portrait. About 60 KB |

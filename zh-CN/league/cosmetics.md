@@ -8,7 +8,7 @@ order: 9
 
 英雄皮肤有[单独的一页](skins.md)，其他可以拥有或展示的内容都在这里。所有名称和描述都有翻译。
 
-头像、表情、守卫、旗帜、奖杯和终结特效也有[整理好的文件](collection.md)，并写明首次出现的版本。
+头像、表情、守卫、旗帜、奖杯和终结特效也有[整理好的文件](collection.md)，并写明首次出现的版本。只想查看的话，请打开 explore 上的[头像](https://explore.communitydragon.cn/lol/latest/?view=skins&show=icons)、[表情](https://explore.communitydragon.cn/lol/latest/?view=skins&show=emotes)或[守卫](https://explore.communitydragon.cn/lol/latest/?view=skins&show=wards)。
 
 | 内容 | 文件 | 16.24 的条目数 |
 | --- | --- | --- |

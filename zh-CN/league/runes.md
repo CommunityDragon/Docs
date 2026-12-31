@@ -6,7 +6,7 @@ order: 5
 
 # 符文
 
-在文件里，符文叫 perk，符文系叫 style。
+在文件里，符文叫 perk，符文系叫 style。只想查看某个符文，请打开 explore 上的[符文](https://explore.communitydragon.cn/lol/latest/?view=numbers&show=runes)。
 
 | 文件 | 内容 |
 | --- | --- |

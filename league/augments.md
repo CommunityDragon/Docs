@@ -6,7 +6,9 @@ order: 7
 
 # Augments
 
-Augments are the upgrades of Arena and ARAM: Mayhem. (For TFT's augments, see [Teamfight Tactics](../games/tft.md).) Four files matter:
+Augments are the upgrades of Arena and ARAM: Mayhem. (For TFT's augments, see [Teamfight Tactics](../games/tft.md).)
+
+To look one up, open the list of [ARAM: Mayhem](https://explore.communitydragon.org/lol/latest/?view=numbers&show=augments&mode=KIWI) or [Arena](https://explore.communitydragon.org/lol/latest/?view=numbers&show=augments&mode=CHERRY) on explore. To read them with a program, four files matter:
 
 | File | What it holds |
 | --- | --- |
@@ -107,7 +109,9 @@ fill(augments.find((a) => a.apiName === "Typhoon"));
 
 ## ARAM: Mayhem
 
-The code name of Mayhem is "kiwi". Its augments are those with `KIWI` in `playedIn`, 242 at 16.24. The finished files say so since 16.2. In the patches before that, the names, rarity and icons of Mayhem's augments are in `cherry-augments.json`, without the mode.
+[All augments of Mayhem](https://explore.communitydragon.org/lol/latest/?view=numbers&show=augments&mode=KIWI) are on explore, each with its text and numbers.
+
+In the files, the code name of Mayhem is "kiwi". Its augments are those with `KIWI` in `playedIn`, 242 at 16.24. The finished files say so since 16.2. In the patches before that, the names, rarity and icons of Mayhem's augments are in `cherry-augments.json`, without the mode.
 
 Do not pick them by the `ARAM_` in their name. Many do not have it, and some that have it are not in the mode.
 
