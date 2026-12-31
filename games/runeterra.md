@@ -98,4 +98,4 @@ Riot publishes card lists and art for developers under the name Data Dragon, suc
 
 ## Sounds
 
-The sounds are `.ogg` files with numbers as names. See [Sounds](../sounds.md#legends-of-runeterra).
+The sounds are `.ogg` files with numbers as names. [Lists in `cdragon/sounds/`](../sounds.md#legends-of-runeterra) say what each one is: which card says it, when and to whom.

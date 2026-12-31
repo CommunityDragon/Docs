@@ -96,6 +96,9 @@ OTHERS = {
     "tft/sounds-index": "TftSoundsIndex",
     "2xko/sounds": "TwoXkoSounds",
     "2xko/sounds-index": "TwoXkoSoundsIndex",
+    "lor/sounds": "RuneterraSounds",
+    "lor/sounds-index": "RuneterraSoundsIndex",
+    "lor/sounds-names": "RuneterraSoundNames",
     "val/sounds": "ValorantSounds",
     "val/sounds-index": "ValorantSoundsIndex",
     "val/effects": "ValorantEffects",
@@ -188,6 +191,12 @@ NAMES = {
     "TwoXkoSounds.music": "TwoXkoSound",
     "TwoXkoVoiceLine.recordings": "TwoXkoRecording",
     "TwoXkoSound.recordings": "TwoXkoRecording",
+    "RuneterraSounds.voice": "RuneterraVoiceLine",
+    "RuneterraSounds.effects": "RuneterraSound",
+    "RuneterraSounds.music": "RuneterraSound",
+    "RuneterraSounds.skins": "RuneterraVoiceSkin",
+    "RuneterraVoiceLine.recordings": "RuneterraRecording",
+    "RuneterraSound.recordings": "RuneterraRecording",
     "LeagueModel.animations": "LeagueAnimation",
     "LeagueModels.characters": "LeagueModelCharacter",
     "ValorantSounds.voice": "ValorantVoiceLine",
@@ -244,9 +253,10 @@ NAMES["PictureKinds.pictures"], NAMES["Pictures.pictures"] = "PictureKind", "Pic
 NAMES["GameVersions.latest"] = NAMES["GameVersions.pbe"] = "GameVersion"
 NAMES["LeagueSkinsFile.words"], NAMES["LeagueChampion.words"] = "LeagueSkinWord", "LeagueWord"
 
-# Objects whose keys are names, ids or languages.
+# Objects whose keys are names, ids or languages, and with {} at the end those in such an object.
 MAPS = {"LeagueInterfaceFile.texts", "LeagueInterfaceElement.states",
         "values", "formulas", "modes", "roundIcons", "recordings", "ValorantVoiceLine.text",
+        "RuneterraVoiceLine.text", "RuneterraSoundNames.names", "RuneterraSoundNames.names{}", "RuneterraVoiceSkin.name",
         "ValorantSoundsIndex.commands", "Texts.entries", "ChangesWords.names", "ChangesWords.texts",
         "TextChanges.added", "TextChanges.changed", "TextChanges.removed", "ChangesIndexEntry.changed",
         "ChangesIndexEntry.new", "Translation.names",
@@ -267,6 +277,7 @@ LIKE = {
     "ChangesText": "ChangesName", "ChangesListedThing": "ChangesNewThing",
     "ChangesEntry": "ChangesNewThing",
     "TwoXkoSound": "TwoXkoVoiceLine",
+    "RuneterraVoiceLine": "RuneterraVoiceLineMore", "RuneterraSound": "RuneterraVoiceLine", "RuneterraSounds": "RuneterraSoundsIndexList",
     "TftSound": "TftVoiceLine", "TftSounds": "TftSoundsIndexList",
     "TftDataSetByNumber": "TftDataSet",
     "ValorantSounds": "ValorantSoundsIndexList", "ValorantEffects": "ValorantEffectsIndexList",
@@ -295,6 +306,7 @@ SAME_WORDS = {"TwoXkoName.tier": "TwoXkoSkin.rarity", "LeagueSkinBorrowed.parts"
 # Lists that already have a word the page does not name are found by themselves.
 OPEN = {"LeagueInterfaceElement.kind", "LeagueInterfaceElement.state", "LeagueInterfaceSummary.mode",
         "LeagueInterfacePicture.mode", "playedIn", "modes", "TftVoiceLine.moment", "ValorantVoiceLine.moment",
+        "RuneterraVoiceLine.moment", "RuneterraSounds.kind", "RuneterraSoundsIndexList.kind",
         "LeagueSkin.own", "LeagueSkinOwn.own", "LeagueSkinBorrowed.parts"} | {
     f"Tft{kind}.rarity" for kind in ("Legend", "Arena", "Boom", "Portal", "Emote", "Icon")}
 
@@ -358,10 +370,11 @@ def kind_of(url):
             (rf"{STATIC}val/latest/cdragon/history/(weapon|agent)s/{language}/\w+\.json", r"val/history-\1"),
             (rf"{STATIC}val/latest/cdragon/history/changes/{language}\.json", "val/history-changes"),
             (rf"{STATIC}(\w+)/[^/]+/cdragon/(\w+)/{language}\.json", r"\1/\2"),
-            (rf"{STATIC}(tft|2xko|val)/[^/]+/cdragon/sounds/index\.json", r"\1/sounds-index"),
+            (rf"{STATIC}(tft|2xko|val|lor)/[^/]+/cdragon/sounds/index\.json", r"\1/sounds-index"),
+            (rf"{STATIC}lor/[^/]+/cdragon/sounds/names\.json", "lor/sounds-names"),
             (rf"{STATIC}val/[^/]+/cdragon/sounds/effects\.json", "val/effects-index"),
             (rf"{STATIC}val/[^/]+/cdragon/sounds/effects_\w+\.json", "val/effects"),
-            (rf"{STATIC}(tft|2xko|val)/[^/]+/cdragon/sounds/\w+\.json", r"\1/sounds"),
+            (rf"{STATIC}(tft|2xko|val|lor)/[^/]+/cdragon/sounds/\w+\.json", r"\1/sounds"),
             (rf"{ZIPS}\w+/[^/]+/pictures\.json", "all/picture-kinds"),
             (rf"{ZIPS}\w+/[^/]+/pictures/[\w-]+\.json", "all/pictures"),
             (rf"{CHANGES}lol/files/.+", "lol/changes-file"),
@@ -525,6 +538,15 @@ def addresses(live, count):
     for version in ("latest", "0.5.1"):
         urls += [f"{STATIC}2xko/{version}/cdragon/sounds/{name}.json"
                  for name in ("index", "ahri", "blitzcrank", "announcer", "music", "others")]
+    # Recordings have a length since 6.11.43. Before, they are .wem files.
+    for version in ("latest", "2.10.20", "1.15.79"):
+        folder = f"{STATIC}lor/{version}/cdragon/sounds/"
+        lists = live.json(folder + "index.json")
+        kinds = {}
+        for one in lists["lists"] if lists else []:
+            kinds.setdefault((one["kind"], *one), []).append(one["id"])
+        urls += [folder + "index.json", folder + "names.json"]
+        urls += [f"{folder}{name}.json" for ids in kinds.values() for name in spread(ids, 2)]
     for version in ("latest", "10.09.00.3470802", "07.06.00.983570"):
         urls += [f"{STATIC}val/{version}/cdragon/sounds/{name}.json"
                  for name in ("index", "breach", "vampire", "announcer", "map_juliett", "protocol", "training", "others")]
@@ -644,7 +666,7 @@ class Model:
     def learn(self, shape, value, parent, field, in_list=False, many=False):
         shape.count += 1
         if isinstance(value, dict):
-            if not in_list and not many and (field in MAPS or f"{parent}.{field}" in MAPS):
+            if not in_list and (field in MAPS and not many or parent + "." + field + "{}" * many in MAPS):
                 shape.map = shape.map or Shape()
                 for inner in value.values():
                     self.learn(shape.map, inner, parent, field, many=True)

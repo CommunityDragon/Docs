@@ -1,0 +1,377 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lor/sounds.schema.json",
+ "title": "RuneterraSounds",
+ "type": "object",
+ "properties": {
+  "id": {
+   "description": "The name of the list's file: the code of its first card, or a name such as `guardian_anivia`",
+   "type": "string"
+  },
+  "kind": {
+   "description": "`champion`, `unit`, `spell`, `landmark`, `equipment`, `trap`, `guardian`, `board`, `interface`, `shared`, `others` or `unnamed`. A new type of card has its own word",
+   "type": "string",
+   "examples": [
+    "champion",
+    "unit",
+    "spell",
+    "landmark",
+    "equipment",
+    "trap",
+    "guardian",
+    "board",
+    "interface",
+    "shared",
+    "others",
+    "unnamed"
+   ]
+  },
+  "cards": {
+   "description": "The cards it belongs to",
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "skins": {
+   "description": "The skins with a voice of their own",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/RuneterraVoiceSkin"
+   }
+  },
+  "guardians": {
+   "description": "The guardians or boards it belongs to",
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "boards": {
+   "description": "The guardians or boards it belongs to",
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "voice": {
+   "description": "How many sounds the list has. In the list itself, the sounds",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/RuneterraVoiceLine"
+   }
+  },
+  "effects": {
+   "description": "How many sounds the list has. In the list itself, the sounds",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/RuneterraSound"
+   }
+  },
+  "music": {
+   "description": "How many sounds the list has. In the list itself, the sounds",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/RuneterraSound"
+   }
+  },
+  "version": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "id",
+  "kind",
+  "version"
+ ],
+ "$defs": {
+  "RuneterraVoiceSkin": {
+   "description": "Legends of Runeterra. See https://www.communitydragon.org/docs/sounds#legends-of-runeterra",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The same as `skin` of a line",
+     "type": "string"
+    },
+    "name": {
+     "description": "Language to name",
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "picture": {
+     "description": "Its art, from the address of the version on",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "picture"
+   ]
+  },
+  "RuneterraVoiceLine": {
+   "description": "Legends of Runeterra. See https://www.communitydragon.org/docs/sounds#legends-of-runeterra",
+   "type": "object",
+   "properties": {
+    "with": {
+     "description": "The other card, when the line is about one. A champion of any level is the code of the first level",
+     "type": "string"
+    },
+    "withSkin": {
+     "description": "The skin that the other card has to wear",
+     "type": "string"
+    },
+    "side": {
+     "description": "Whether the other card is an `ally` or an `enemy`",
+     "type": "string",
+     "enum": [
+      "ally",
+      "enemy"
+     ]
+    },
+    "speaks": {
+     "description": "`first` or `second`: who opens the conversation",
+     "type": "string",
+     "enum": [
+      "first",
+      "second"
+     ]
+    },
+    "reply": {
+     "description": "The `id` of the other half of the conversation, in the list of the other card",
+     "type": "string"
+    },
+    "id": {
+     "description": "The game's name for it, the same in every version",
+     "type": "string"
+    },
+    "moment": {
+     "description": "`pick`, `summon`, `meet` (another card is there), `attack`, `challenge`, `block`, `strike`, `damage` (it deals some), `hurt` (it takes some), `ability`, `spell`, `levelup`, `transform`, `imbue`, `draw`, `discard`, `round`, `idle` (a player takes long), `trap`, `fallen` (another card dies), `death`, `victory`, `defeat`, `remove`, `comic` or `tutorial`. A few lines have a word of their own, such as `warcry`",
+     "type": "string",
+     "examples": [
+      "pick",
+      "summon",
+      "meet",
+      "attack",
+      "challenge",
+      "block",
+      "strike",
+      "damage",
+      "hurt",
+      "ability",
+      "spell",
+      "levelup",
+      "transform",
+      "imbue",
+      "draw",
+      "discard",
+      "round",
+      "idle",
+      "trap",
+      "fallen",
+      "death",
+      "victory",
+      "defeat",
+      "remove",
+      "comic",
+      "tutorial",
+      "warcry"
+     ]
+    },
+    "also": {
+     "description": "More moments at which the game plays it",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "detail": {
+     "description": "What exactly: `day`, `night`, `plunder` or `nexus`, and for a line of a comic whose comic it is, such as `jinx`. `token` is for effects",
+     "type": "string"
+    },
+    "cards": {
+     "description": "The cards that say it",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "more": {
+     "description": "Further cards that the same line is about",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/RuneterraVoiceLineMore"
+     }
+    },
+    "weight": {
+     "description": "How often the game picks it next to the others of the moment, when that is not the same for all",
+     "type": "number"
+    },
+    "recordings": {
+     "description": "Language to recordings. The game picks one of them",
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/RuneterraRecording"
+      }
+     }
+    },
+    "skin": {
+     "description": "The `id` of the skin that says it, one of `skins`",
+     "type": "string"
+    },
+    "text": {
+     "description": "Language to words",
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "recordings"
+   ]
+  },
+  "RuneterraVoiceLineMore": {
+   "description": "Legends of Runeterra. See https://www.communitydragon.org/docs/sounds#legends-of-runeterra",
+   "type": "object",
+   "properties": {
+    "with": {
+     "description": "The other card",
+     "type": "string"
+    },
+    "withSkin": {
+     "description": "The skin that the other card has to wear",
+     "type": "string"
+    },
+    "side": {
+     "description": "`ally` or `enemy`",
+     "type": "string",
+     "enum": [
+      "ally",
+      "enemy"
+     ]
+    },
+    "speaks": {
+     "description": "As in the line",
+     "type": "string",
+     "enum": [
+      "first",
+      "second"
+     ]
+    },
+    "reply": {
+     "description": "As in the line",
+     "type": "string"
+    }
+   }
+  },
+  "RuneterraRecording": {
+   "description": "Legends of Runeterra. See https://www.communitydragon.org/docs/sounds#legends-of-runeterra",
+   "type": "object",
+   "properties": {
+    "file": {
+     "description": "The file, from the address of the version on",
+     "type": "string"
+    },
+    "seconds": {
+     "description": "How long it is. Only of `.ogg` files",
+     "type": "number"
+    }
+   },
+   "required": [
+    "file"
+   ]
+  },
+  "RuneterraSound": {
+   "description": "How many sounds the list has. In the list itself, the sounds",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The game's name for it, the same in every version",
+     "type": "string"
+    },
+    "moment": {
+     "description": "`pick`, `summon`, `meet` (another card is there), `attack`, `challenge`, `block`, `strike`, `damage` (it deals some), `hurt` (it takes some), `ability`, `spell`, `levelup`, `transform`, `imbue`, `draw`, `discard`, `round`, `idle` (a player takes long), `trap`, `fallen` (another card dies), `death`, `victory`, `defeat`, `remove`, `comic` or `tutorial`. A few lines have a word of their own, such as `warcry`",
+     "type": "string",
+     "enum": [
+      "pick",
+      "summon",
+      "meet",
+      "attack",
+      "challenge",
+      "block",
+      "strike",
+      "damage",
+      "hurt",
+      "ability",
+      "spell",
+      "levelup",
+      "transform",
+      "imbue",
+      "draw",
+      "discard",
+      "round",
+      "idle",
+      "trap",
+      "fallen",
+      "death",
+      "victory",
+      "defeat",
+      "remove",
+      "comic",
+      "tutorial",
+      "warcry"
+     ]
+    },
+    "also": {
+     "description": "More moments at which the game plays it",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "detail": {
+     "description": "What exactly: `day`, `night`, `plunder` or `nexus`, and for a line of a comic whose comic it is, such as `jinx`. `token` is for effects",
+     "type": "string",
+     "enum": [
+      "day",
+      "night",
+      "plunder",
+      "nexus",
+      "jinx",
+      "token"
+     ]
+    },
+    "cards": {
+     "description": "The cards that say it",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "recordings": {
+     "description": "Language to recordings. The game picks one of them",
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/RuneterraRecording"
+      }
+     }
+    }
+   },
+   "required": [
+    "id",
+    "recordings"
+   ]
+  }
+ }
+}

@@ -280,11 +280,112 @@ When an event has several recordings, the game picks one. Version `1.0.1` has no
 
 ## Legends of Runeterra
 
-[`audio/`](https://explore.communitydragon.org/lor/latest/audio/) has these folders:
+Champions, followers and a few spells of Runeterra speak, in 12 languages. The recordings have numbers for names, and [`cdragon/sounds/`](https://explore.communitydragon.org/lor/latest/cdragon/sounds/) says what they are: which card says a line, when, about which other card, and what that card answers. [Sounds on explore](https://explore.communitydragon.org/lor/latest/?view=sounds) plays it all, conversations as a whole.
 
-| Folder | Holds |
+| What | Where |
 | --- | --- |
-| `stage0/`, `stage1/` | Music and effects |
-| `english(us)_stage1/`, `japanese(japan)_stage1/` and ten more | Voices in one language |
+| Voice lines and effects of a Runeterra card, by its code | [`cdragon/sounds/01PZ040.json`](https://static.communitydragon.org/lor/latest/cdragon/sounds/01PZ040.json) |
+| Which cards, guardians and boards have sounds | [`cdragon/sounds/index.json`](https://static.communitydragon.org/lor/latest/cdragon/sounds/index.json) |
+| The names of these lists in every language, for a search box | [`cdragon/sounds/names.json`](https://static.communitydragon.org/lor/latest/cdragon/sounds/names.json) |
+| The recordings themselves, with numbers as names | [`audio/`](https://explore.communitydragon.org/lor/latest/audio/) |
 
-All of them are `.ogg` files with the Opus codec, and their names are numbers. There is no list of what is what, and a line has a different number in every language.
+All forms of a champion share one list: both levels, their spells and skins. So look for the card in `index.json`. What Jinx says when she meets Caitlyn on the other side, and what Caitlyn answers:
+
+```js
+const base = "https://static.communitydragon.org/lor/latest/";
+const load = async (name) => (await fetch(`${base}cdragon/sounds/${name}.json`)).json();
+const { lists } = await load("index");
+const listOf = (card) => load(lists.find(({ cards }) => cards?.includes(card)).id);
+
+const caitlyn = "05PZ006";
+const jinx = await listOf("01PZ040");
+const line = jinx.voice.find((one) => one.with === caitlyn && one.side === "enemy" && one.speaks === "first");
+const answer = (await listOf(caitlyn)).voice.find(({ id }) => id === line.reply);
+const files = [line, answer].map(({ recordings }) => base + recordings.en_us[0].file);
+// in a browser: play files[0], and files[1] when it has ended
+```
+
+An entry of `lists` in `index.json`:
+
+<!-- check https://static.communitydragon.org/lor/latest/cdragon/sounds/index.json lists[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | string | The name of the list's file: the code of its first card, or a name such as `guardian_anivia` |
+| `kind` | string | `champion`, `unit`, `spell`, `landmark`, `equipment`, `trap`, `guardian`, `board`, `interface`, `shared`, `others` or `unnamed`. A new type of card has its own word |
+| `cards` | string[], optional | The [cards](games/runeterra-cards.md#cards) it belongs to |
+| `forms` | string[], optional | Those of the cards with a voice of their own, when there are several: the levels of a champion |
+| `skins` | string[], optional | The skins with a voice of their own |
+| `guardians`, `boards` | string[], optional | The [guardians or boards](games/runeterra-collectibles.md) it belongs to |
+| `voice`, `effects`, `music` | number, optional | How many sounds the list has. In the list itself, the sounds |
+
+The list itself has `id`, `kind`, `cards`, `guardians` and `boards` too, the sounds in `voice`, `effects` and `music`, and in `skins` what the skins are called:
+
+<!-- check https://static.communitydragon.org/lor/latest/cdragon/sounds/03DE011.json skins[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | string | The same as `skin` of a line |
+| `name` | object | Language to name |
+| `picture` | string, null | Its art, from the address of the version on |
+
+A line in `voice`. Only `id` and `recordings` are always there:
+
+<!-- check https://static.communitydragon.org/lor/latest/cdragon/sounds/01PZ008.json voice[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | string | The game's name for it, the same in every version |
+| `moment` | string, optional | `pick`, `summon`, `meet` (another card is there), `attack`, `challenge`, `block`, `strike`, `damage` (it deals some), `hurt` (it takes some), `ability`, `spell`, `levelup`, `transform`, `imbue`, `draw`, `discard`, `round`, `idle` (a player takes long), `trap`, `fallen` (another card dies), `death`, `victory`, `defeat`, `remove`, `comic` or `tutorial`. A few lines have a word of their own, such as `warcry` |
+| `also` | string[], optional | More moments at which the game plays it |
+| `detail` | string, optional | What exactly: `day`, `night`, `plunder` or `nexus`, and for a line of a comic whose comic it is, such as `jinx`. `token` is for effects |
+| `cards` | string[], optional | The cards that say it |
+| `with` | string, optional | The other card, when the line is about one. A champion of any level is the code of the first level |
+| `side` | string, optional | Whether the other card is an `ally` or an `enemy` |
+| `speaks` | string, optional | `first` or `second`: who opens the conversation |
+| `reply` | string, optional | The `id` of the other half of the conversation, in the list of the other card |
+| `more` | object[], optional | Further cards that the same line is about |
+| `weight` | number, optional | How often the game picks it next to the others of the moment, when that is not the same for all |
+| `recordings` | object | Language to recordings. The game picks one of them |
+
+Some champions say other lines in a skin:
+
+<!-- check https://static.communitydragon.org/lor/latest/cdragon/sounds/03DE011.json voice[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `skin` | string, optional | The `id` of the skin that says it, one of `skins` |
+
+The lines of the comics and a few of the tutorials have their words. The game does not have the words of the other lines. The number at the end of the `id` of a line in a comic is its place there:
+
+<!-- check https://static.communitydragon.org/lor/latest/cdragon/sounds/01PZ040.json voice[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `text` | object, optional | Language to words |
+
+An entry of `more` has the fields about the other card. `withSkin` can be in the line itself too:
+
+<!-- check https://static.communitydragon.org/lor/latest/cdragon/sounds/01DE012.json voice[].more[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `with` | string, optional | The other card |
+| `withSkin` | string, optional | The skin that the other card has to wear |
+| `side` | string, optional | `ally` or `enemy` |
+| `speaks`, `reply` | string, optional | As in the line |
+
+A sound in `effects` or `music` has `id` and `recordings`, with `all` in place of a language, and some have `moment`, `also`, `detail` and `cards`. Where the files have no name for a sound, its `id` has the number of its event: `event_1348079615`. A recording:
+
+<!-- check https://static.communitydragon.org/lor/latest/cdragon/sounds/01PZ040.json voice[].recordings{}[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `file` | string | The file, from the address of the version on |
+| `seconds` | number, optional | How long it is. Only of `.ogg` files |
+
+- The lists are there for every version since `1.15.79`. Since `6.11.43` the recordings are `.ogg` files with the Opus codec, and a few effects with Vorbis. Older versions have only `.wem`, the game's own format, which browsers do not play. [vgmstream](https://github.com/vgmstream/vgmstream) can convert it.
+- [`names.json`](https://static.communitydragon.org/lor/latest/cdragon/sounds/names.json) has the names of each list by its `id` and the language: `names["01PZ040"].ja_jp` is `["ジンクス", "スーパーメガデスロケット！"]`, for Jinx and her spell. Lists of nothing with a name, such as `shared`, are not in it.
+- The languages are in `languages` of `index.json`. Simplified Chinese is there up to `2.0.12`.
+- Some 20 voice lines of each language have a file name that we cannot read. They are in `unnamed.json`, by language, so nothing is missing.
+- In TypeScript, the files are `RuneterraSoundsIndex`, `RuneterraSounds` and `RuneterraSoundNames`. [Types for your language](types.md) has them for others too.

@@ -1,0 +1,109 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lor/sounds-index.schema.json",
+ "title": "RuneterraSoundsIndex",
+ "type": "object",
+ "properties": {
+  "version": {
+   "type": "string"
+  },
+  "languages": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "lists": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/RuneterraSoundsIndexList"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "languages",
+  "lists"
+ ],
+ "$defs": {
+  "RuneterraSoundsIndexList": {
+   "description": "Legends of Runeterra. See https://www.communitydragon.org/docs/sounds#legends-of-runeterra",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The name of the list's file: the code of its first card, or a name such as `guardian_anivia`",
+     "type": "string"
+    },
+    "kind": {
+     "description": "`champion`, `unit`, `spell`, `landmark`, `equipment`, `trap`, `guardian`, `board`, `interface`, `shared`, `others` or `unnamed`. A new type of card has its own word",
+     "type": "string",
+     "examples": [
+      "champion",
+      "unit",
+      "spell",
+      "landmark",
+      "equipment",
+      "trap",
+      "guardian",
+      "board",
+      "interface",
+      "shared",
+      "others",
+      "unnamed"
+     ]
+    },
+    "cards": {
+     "description": "The cards it belongs to",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "forms": {
+     "description": "Those of the cards with a voice of their own, when there are several: the levels of a champion",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "skins": {
+     "description": "The skins with a voice of their own",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "guardians": {
+     "description": "The guardians or boards it belongs to",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "boards": {
+     "description": "The guardians or boards it belongs to",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "voice": {
+     "description": "How many sounds the list has. In the list itself, the sounds",
+     "type": "number"
+    },
+    "effects": {
+     "description": "How many sounds the list has. In the list itself, the sounds",
+     "type": "number"
+    },
+    "music": {
+     "description": "How many sounds the list has. In the list itself, the sounds",
+     "type": "number"
+    }
+   },
+   "required": [
+    "id",
+    "kind"
+   ]
+  }
+ }
+}

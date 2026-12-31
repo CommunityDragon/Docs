@@ -50,6 +50,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 **2XKO and Legends of Runeterra**
 
+- [What Runeterra's cards say](sounds.md#legends-of-runeterra), in 12 languages: every voice line with the card that says it, the moment, the card it is about and the answer, the comics with their words, and the effects of cards, guardians and boards. For every version since `1.15.79`. [Sounds on explore](https://explore.communitydragon.org/lor/latest/?view=sounds) plays them, conversations as a whole.
 - [Runeterra in Simplified Chinese](games/runeterra-cards.md#languages) without gaps: relics, powers, items and new cards had English texts there, because Riot stopped translating them.
 - [2XKO in Simplified Chinese](games/2xko-fighters.md#languages) (`zh_cn`), in every file and [short link](cdn.md#2xko). The game itself has none: ours is made from its Traditional Chinese texts, with the names that Riot uses in China.
 - [Who drew each card](games/runeterra-cards.md#cards) of Runeterra, in `artist`.

@@ -37,6 +37,8 @@ Guardians, boards, card backs, emotes and icons have [their own page](runeterra-
 | [`cdragon/adventures/{language}.json`](https://static.communitydragon.org/lor/latest/cdragon/adventures/en_us.json) | Adventures and monthly challenges with their difficulty and boss |
 | [`cdragon/encounters/{language}.json`](https://static.communitydragon.org/lor/latest/cdragon/encounters/en_us.json) | Fights, shops, healers and other stops |
 
+What the cards say, in every language, is in [`cdragon/sounds/`](../sounds.md#legends-of-runeterra).
+
 `latest` is the newest version, and `7.11.16` stays as it is.
 
 In TypeScript, these files are `RuneterraCardsFile`, `RuneterraChampionsFile` and so on. [Types for your language](../types.md) has them for C#, Python, Go and others too.

@@ -5948,6 +5948,145 @@ export interface TwoXkoSoundsIndexList {
   music?: number;
 }
 
+export interface RuneterraSounds {
+  /** The name of the list's file: the code of its first card, or a name such as `guardian_anivia` */
+  id: string;
+  /** `champion`, `unit`, `spell`, `landmark`, `equipment`, `trap`, `guardian`, `board`, `interface`, `shared`, `others` or `unnamed`. A new type of card has its own word */
+  kind: "champion" | "unit" | "spell" | "landmark" | "equipment" | "trap" | "guardian" | "board" | "interface" | "shared" | "others" | "unnamed" | (string & {});
+  /** The cards it belongs to */
+  cards?: string[];
+  /** The skins with a voice of their own */
+  skins?: RuneterraVoiceSkin[];
+  /** The guardians or boards it belongs to */
+  guardians?: string[];
+  /** The guardians or boards it belongs to */
+  boards?: string[];
+  /** How many sounds the list has. In the list itself, the sounds */
+  voice?: RuneterraVoiceLine[];
+  /** How many sounds the list has. In the list itself, the sounds */
+  effects?: RuneterraSound[];
+  /** How many sounds the list has. In the list itself, the sounds */
+  music?: RuneterraSound[];
+  version: string;
+}
+
+/** Legends of Runeterra. See https://www.communitydragon.org/docs/sounds#legends-of-runeterra */
+export interface RuneterraVoiceSkin {
+  /** The same as `skin` of a line */
+  id: string;
+  /** Language to name */
+  name: Record<string, string>;
+  /** Its art, from the address of the version on */
+  picture: string | null;
+}
+
+/** Legends of Runeterra. See https://www.communitydragon.org/docs/sounds#legends-of-runeterra */
+export interface RuneterraVoiceLine {
+  /** The other card, when the line is about one. A champion of any level is the code of the first level */
+  with?: string;
+  /** The skin that the other card has to wear */
+  withSkin?: string;
+  /** Whether the other card is an `ally` or an `enemy` */
+  side?: "ally" | "enemy";
+  /** `first` or `second`: who opens the conversation */
+  speaks?: "first" | "second";
+  /** The `id` of the other half of the conversation, in the list of the other card */
+  reply?: string;
+  /** The game's name for it, the same in every version */
+  id: string;
+  /** `pick`, `summon`, `meet` (another card is there), `attack`, `challenge`, `block`, `strike`, `damage` (it deals some), `hurt` (it takes some), `ability`, `spell`, `levelup`, `transform`, `imbue`, `draw`, `discard`, `round`, `idle` (a player takes long), `trap`, `fallen` (another card dies), `death`, `victory`, `defeat`, `remove`, `comic` or `tutorial`. A few lines have a word of their own, such as `warcry` */
+  moment?: "pick" | "summon" | "meet" | "attack" | "challenge" | "block" | "strike" | "damage" | "hurt" | "ability" | "spell" | "levelup" | "transform" | "imbue" | "draw" | "discard" | "round" | "idle" | "trap" | "fallen" | "death" | "victory" | "defeat" | "remove" | "comic" | "tutorial" | "warcry" | (string & {});
+  /** More moments at which the game plays it */
+  also?: string[];
+  /** What exactly: `day`, `night`, `plunder` or `nexus`, and for a line of a comic whose comic it is, such as `jinx`. `token` is for effects */
+  detail?: string;
+  /** The cards that say it */
+  cards?: string[];
+  /** Further cards that the same line is about */
+  more?: RuneterraVoiceLineMore[];
+  /** How often the game picks it next to the others of the moment, when that is not the same for all */
+  weight?: number;
+  /** Language to recordings. The game picks one of them */
+  recordings: Record<string, RuneterraRecording[]>;
+  /** The `id` of the skin that says it, one of `skins` */
+  skin?: string;
+  /** Language to words */
+  text?: Record<string, string>;
+}
+
+/** Legends of Runeterra. See https://www.communitydragon.org/docs/sounds#legends-of-runeterra */
+export interface RuneterraVoiceLineMore {
+  /** The other card */
+  with?: string;
+  /** The skin that the other card has to wear */
+  withSkin?: string;
+  /** `ally` or `enemy` */
+  side?: "ally" | "enemy";
+  /** As in the line */
+  speaks?: "first" | "second";
+  /** As in the line */
+  reply?: string;
+}
+
+/** Legends of Runeterra. See https://www.communitydragon.org/docs/sounds#legends-of-runeterra */
+export interface RuneterraRecording {
+  /** The file, from the address of the version on */
+  file: string;
+  /** How long it is. Only of `.ogg` files */
+  seconds?: number;
+}
+
+/** How many sounds the list has. In the list itself, the sounds */
+export interface RuneterraSound {
+  /** The game's name for it, the same in every version */
+  id: string;
+  /** `pick`, `summon`, `meet` (another card is there), `attack`, `challenge`, `block`, `strike`, `damage` (it deals some), `hurt` (it takes some), `ability`, `spell`, `levelup`, `transform`, `imbue`, `draw`, `discard`, `round`, `idle` (a player takes long), `trap`, `fallen` (another card dies), `death`, `victory`, `defeat`, `remove`, `comic` or `tutorial`. A few lines have a word of their own, such as `warcry` */
+  moment?: "pick" | "summon" | "meet" | "attack" | "challenge" | "block" | "strike" | "damage" | "hurt" | "ability" | "spell" | "levelup" | "transform" | "imbue" | "draw" | "discard" | "round" | "idle" | "trap" | "fallen" | "death" | "victory" | "defeat" | "remove" | "comic" | "tutorial" | "warcry";
+  /** More moments at which the game plays it */
+  also?: string[];
+  /** What exactly: `day`, `night`, `plunder` or `nexus`, and for a line of a comic whose comic it is, such as `jinx`. `token` is for effects */
+  detail?: "day" | "night" | "plunder" | "nexus" | "jinx" | "token";
+  /** The cards that say it */
+  cards?: string[];
+  /** Language to recordings. The game picks one of them */
+  recordings: Record<string, RuneterraRecording[]>;
+}
+
+export interface RuneterraSoundsIndex {
+  version: string;
+  languages: string[];
+  lists: RuneterraSoundsIndexList[];
+}
+
+/** Legends of Runeterra. See https://www.communitydragon.org/docs/sounds#legends-of-runeterra */
+export interface RuneterraSoundsIndexList {
+  /** The name of the list's file: the code of its first card, or a name such as `guardian_anivia` */
+  id: string;
+  /** `champion`, `unit`, `spell`, `landmark`, `equipment`, `trap`, `guardian`, `board`, `interface`, `shared`, `others` or `unnamed`. A new type of card has its own word */
+  kind: "champion" | "unit" | "spell" | "landmark" | "equipment" | "trap" | "guardian" | "board" | "interface" | "shared" | "others" | "unnamed" | (string & {});
+  /** The cards it belongs to */
+  cards?: string[];
+  /** Those of the cards with a voice of their own, when there are several: the levels of a champion */
+  forms?: string[];
+  /** The skins with a voice of their own */
+  skins?: string[];
+  /** The guardians or boards it belongs to */
+  guardians?: string[];
+  /** The guardians or boards it belongs to */
+  boards?: string[];
+  /** How many sounds the list has. In the list itself, the sounds */
+  voice?: number;
+  /** How many sounds the list has. In the list itself, the sounds */
+  effects?: number;
+  /** How many sounds the list has. In the list itself, the sounds */
+  music?: number;
+}
+
+export interface RuneterraSoundNames {
+  version: string;
+  names: Record<string, Record<string, string[]>>;
+}
+
 export interface ValorantSounds {
   /** The name of the list's file */
   id: string;

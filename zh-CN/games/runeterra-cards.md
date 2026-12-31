@@ -37,6 +37,8 @@ order: 4.5
 | [`cdragon/adventures/{语言}.json`](https://static.communitydragon.org/lor/latest/cdragon/adventures/zh_cn.json) | 冒险和每月挑战，带难度和首领 |
 | [`cdragon/encounters/{语言}.json`](https://static.communitydragon.org/lor/latest/cdragon/encounters/zh_cn.json) | 途中的战斗、商店、治疗者等 |
 
+卡牌在各种语言里说的话在 [`cdragon/sounds/`](../sounds.md#符文大地传说) 里。
+
 `latest` 是最新版本，`7.11.16` 这样的版本不会再变。
 
 在 TypeScript 里，这些文件是 `RuneterraCardsFile`、`RuneterraChampionsFile` 等。C#、Python、Go 等语言的类型见[各种编程语言的类型](../types.md)。

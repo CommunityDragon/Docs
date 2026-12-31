@@ -50,6 +50,7 @@ order: 2
 
 **2XKO 和符文大地传说**
 
+- [符文大地传说的卡牌语音](sounds.md#符文大地传说)，共十二种语言：每句语音是哪张卡牌说的、什么时候说、说到哪张卡牌、对方怎样回答，还有带文字的漫画语音，以及卡牌、宠物和牌桌的音效。从 `1.15.79` 起的每个版本都有。在 [explore](https://explore.communitydragon.cn/lor/latest/?view=sounds) 上可以直接试听，对话会完整播放。
 - [符文大地传说的简体中文](games/runeterra-cards.md#语言)不再有空缺：圣物、能力、道具和新卡牌以前在这里显示英文，因为拳头停止了翻译。
 - [2XKO 的简体中文](games/2xko-fighters.md#语言)（`zh_cn`），所有文件和[短链接](cdn.md#2xko)都有。游戏本身没有简体中文，这些内容由它的繁体中文文本转换而来，并换成拳头在国服使用的名称。
 - 符文大地传说每张卡牌的[画师](games/runeterra-cards.md#卡牌)，字段是 `artist`。

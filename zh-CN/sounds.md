@@ -280,11 +280,112 @@ const recording = new Blob([await answer.arrayBuffer()], { type: `audio/${type}`
 
 ## 符文大地传说
 
-[`audio/`](https://explore.communitydragon.cn/lor/latest/audio/) 里有这些文件夹：
+符文大地传说的英雄、随从和少数法术有语音，共十二种语言，现在的版本没有中文。录音的文件名是数字，[`cdragon/sounds/`](https://explore.communitydragon.cn/lor/latest/cdragon/sounds/) 写明了每个文件是什么：哪张卡牌说的、什么时候说、说到哪张卡牌，以及对方怎样回答。在 [explore](https://explore.communitydragon.cn/lor/latest/?view=sounds) 上可以直接试听，对话会完整播放。
 
-| 文件夹 | 内容 |
+| 内容 | 位置 |
 | --- | --- |
-| `stage0/`、`stage1/` | 音乐和音效 |
-| `english(us)_stage1/`、`japanese(japan)_stage1/` 等十二个 | 每个文件夹一种语言的语音，没有中文 |
+| 符文大地传说一张卡牌的语音和音效，按卡牌代码 | [`cdragon/sounds/01PZ040.json`](https://static.communitydragon.org/lor/latest/cdragon/sounds/01PZ040.json) |
+| 哪些卡牌、宠物和牌桌有声音 | [`cdragon/sounds/index.json`](https://static.communitydragon.org/lor/latest/cdragon/sounds/index.json) |
+| 这些列表在各种语言里的名称，适合做搜索框 | [`cdragon/sounds/names.json`](https://static.communitydragon.org/lor/latest/cdragon/sounds/names.json) |
+| 录音文件，文件名是数字 | [`audio/`](https://explore.communitydragon.cn/lor/latest/audio/) |
 
-全部是使用 Opus 编码的 `.ogg` 文件，文件名是数字，没有数字和内容的对照表，同一句语音在不同语言里的数字也不同。
+一个英雄的所有形态共用一个列表：各个等级、它们的法术和皮肤。所以先在 `index.json` 里查找卡牌。下面的例子是金克丝遇到敌方凯特琳时说的话，以及凯特琳的回答：
+
+```js
+const base = "https://static.communitydragon.org/lor/latest/";
+const load = async (name) => (await fetch(`${base}cdragon/sounds/${name}.json`)).json();
+const { lists } = await load("index");
+const listOf = (card) => load(lists.find(({ cards }) => cards?.includes(card)).id);
+
+const caitlyn = "05PZ006";
+const jinx = await listOf("01PZ040");
+const line = jinx.voice.find((one) => one.with === caitlyn && one.side === "enemy" && one.speaks === "first");
+const answer = (await listOf(caitlyn)).voice.find(({ id }) => id === line.reply);
+const files = [line, answer].map(({ recordings }) => base + recordings.en_us[0].file);
+// 在浏览器里：先播放 files[0]，结束后播放 files[1]
+```
+
+`index.json` 中 `lists` 的一项：
+
+<!-- check https://static.communitydragon.org/lor/latest/cdragon/sounds/index.json lists[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id` | string | 列表的文件名：第一张卡牌的代码，或者 `guardian_anivia` 这样的名称 |
+| `kind` | string | `champion`、`unit`、`spell`、`landmark`、`equipment`、`trap`、`guardian`、`board`、`interface`、`shared`、`others` 或 `unnamed`。新的卡牌类型会有自己的词 |
+| `cards` | string[], optional | 所属的[卡牌](games/runeterra-cards.md#卡牌) |
+| `forms` | string[], optional | 其中有自己语音的卡牌，只在不止一张时出现，例如英雄的各个等级 |
+| `skins` | string[], optional | 有自己语音的皮肤 |
+| `guardians`、`boards` | string[], optional | 所属的[宠物或牌桌](games/runeterra-collectibles.md) |
+| `voice`、`effects`、`music` | number, optional | 列表里各有多少个声音。在列表文件里，这里就是声音本身 |
+
+列表文件里同样有 `id`、`kind`、`cards`、`guardians` 和 `boards`，声音在 `voice`、`effects` 和 `music` 里，`skins` 里是皮肤的名称：
+
+<!-- check https://static.communitydragon.org/lor/latest/cdragon/sounds/03DE011.json skins[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id` | string | 与语音的 `skin` 相同 |
+| `name` | object | 语言到名称 |
+| `picture` | string, null | 皮肤的原画，从版本地址算起的路径 |
+
+`voice` 中的一句语音，只有 `id` 和 `recordings` 一定存在：
+
+<!-- check https://static.communitydragon.org/lor/latest/cdragon/sounds/01PZ008.json voice[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id` | string | 游戏内部的名称，在每个版本里都相同 |
+| `moment` | string, optional | `pick`（被选中）、`summon`（被召唤）、`meet`（遇到其他卡牌）、`attack`（攻击）、`challenge`（挑战）、`block`（格挡）、`strike`（打击）、`damage`（造成伤害）、`hurt`（受到伤害）、`ability`（技能）、`spell`（法术）、`levelup`（升级）、`transform`（幻化）、`imbue`（激发）、`draw`（被抽到）、`discard`（被弃置）、`round`（回合开始）、`idle`（玩家思考过久）、`trap`（陷阱）、`fallen`（其他卡牌阵亡）、`death`（阵亡）、`victory`（胜利）、`defeat`（失败）、`remove`（被移除）、`comic`（漫画）或 `tutorial`（新手教程）。少数语音有自己的词，例如 `warcry` |
+| `also` | string[], optional | 游戏还会在哪些时机播放它 |
+| `detail` | string, optional | 具体情况：`day`、`night`、`plunder` 或 `nexus`；漫画里的语音写的是谁的漫画，例如 `jinx`。`token` 只用于音效 |
+| `cards` | string[], optional | 说这句话的卡牌 |
+| `with` | string, optional | 说到的另一张卡牌。英雄无论在哪个等级，都写成一级卡牌的代码 |
+| `side` | string, optional | 另一张卡牌是友方 `ally` 还是敌方 `enemy` |
+| `speaks` | string, optional | `first` 或 `second`：对话由谁开始 |
+| `reply` | string, optional | 对话另一半的 `id`，在另一张卡牌的列表里 |
+| `more` | object[], optional | 同一句语音还说到的其他卡牌 |
+| `weight` | number, optional | 同一时机有多句语音时，这一句被选中的比重，只在各句不相同时出现 |
+| `recordings` | object | 语言到录音，游戏会选其中一个 |
+
+有些英雄使用皮肤时会说不同的话：
+
+<!-- check https://static.communitydragon.org/lor/latest/cdragon/sounds/03DE011.json voice[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `skin` | string, optional | 说这句话的皮肤的 `id`，也就是 `skins` 里的一个 |
+
+漫画里的语音和新手教程里的少数语音带有文字，其他语音的文字游戏里没有。漫画语音的 `id` 末尾的数字是它在漫画里的顺序：
+
+<!-- check https://static.communitydragon.org/lor/latest/cdragon/sounds/01PZ040.json voice[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `text` | object, optional | 语言到文字 |
+
+`more` 的每一项都是关于另一张卡牌的字段。`withSkin` 也可能直接写在语音里：
+
+<!-- check https://static.communitydragon.org/lor/latest/cdragon/sounds/01DE012.json voice[].more[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `with` | string, optional | 另一张卡牌 |
+| `withSkin` | string, optional | 另一张卡牌必须使用的皮肤 |
+| `side` | string, optional | `ally` 或 `enemy` |
+| `speaks`、`reply` | string, optional | 与语音里的含义相同 |
+
+`effects` 和 `music` 里的声音有 `id` 和 `recordings`，语言的位置写成 `all`，有些还有 `moment`、`also`、`detail` 和 `cards`。如果文件里没有声音的名称，`id` 里就是事件的数字，例如 `event_1348079615`。一段录音：
+
+<!-- check https://static.communitydragon.org/lor/latest/cdragon/sounds/01PZ040.json voice[].recordings{}[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `file` | string | 文件，从版本地址算起的路径 |
+| `seconds` | number, optional | 时长，只有 `.ogg` 文件有 |
+
+- 从 `1.15.79` 起的每个版本都有这些列表。从 `6.11.43` 起，录音是 `.ogg` 文件，大多使用 Opus 编码，少数音效使用 Vorbis。更早的版本只有游戏自己的 `.wem` 格式，浏览器无法播放，可以用 [vgmstream](https://github.com/vgmstream/vgmstream) 转换。
+- [`names.json`](https://static.communitydragon.org/lor/latest/cdragon/sounds/names.json) 按 `id` 和语言列出每个列表的名称：`names["01PZ040"].zh_cn` 是 `["金克丝", "超究极死神飞弹！"]`，也就是金克丝和她的法术。`shared` 这样没有对应名称的列表不在里面。
+- 有哪些语言，写在 `index.json` 的 `languages` 里。简体中文语音只到 `2.0.12` 为止。
+- 每种语言大约有 20 句语音，我们还读不出它们的名称。这些语音按语言列在 `unnamed.json` 里，所以不会缺少任何文件。
+- 在 TypeScript 里，这些文件是 `RuneterraSoundsIndex`、`RuneterraSounds` 和 `RuneterraSoundNames`。其他语言见[类型](types.md)。

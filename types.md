@@ -154,6 +154,7 @@ These files have another form:
 | [The list of Runeterra's 3D models](games/runeterra-models.md) | `lor/models` | `RuneterraModels` |
 | [TFT's sounds](sounds.md#teamfight-tactics) of a champion, an arena and so on, and their `index.json` | `tft/sounds`, `tft/sounds-index` | `TftSounds`, `TftSoundsIndex` |
 | [2XKO's sounds](sounds.md#2xko) of a fighter, and their `index.json` | `2xko/sounds`, `2xko/sounds-index` | `TwoXkoSounds`, `TwoXkoSoundsIndex` |
+| [Runeterra's sounds](sounds.md#legends-of-runeterra) of a card, a guardian and so on, their `index.json` and their `names.json` | `lor/sounds`, `lor/sounds-index`, `lor/sounds-names` | `RuneterraSounds`, `RuneterraSoundsIndex`, `RuneterraSoundNames` |
 | [VALORANT's voice lines](sounds.md#valorant) of an agent, a map and so on, and their `index.json` | `val/sounds`, `val/sounds-index` | `ValorantSounds`, `ValorantSoundsIndex` |
 | [VALORANT's effects and music](sounds.md#music-and-effects) of a weapon, an agent and so on, and their `effects.json` | `val/effects`, `val/effects-index` | `ValorantEffects`, `ValorantEffectsIndex` |
 | [What changed in a patch](league/changes.md), for all games | `all/changes` | `Changes` |
