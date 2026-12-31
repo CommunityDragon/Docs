@@ -23,6 +23,8 @@ order: 15
 
 装备、符文、强化符文等也有各自的历史，放在以 `kind` 命名的文件夹里：[`history/items/3153.json`](https://explore.communitydragon.org/changes/lol/history/items/3153.json) 就是破败王者之刃。想链接到 explore 上的页面，把同样的名称写在 `of=` 后面：[`?view=changes&of=items/3153`](https://explore.communitydragon.cn/lol/latest/?view=changes&of=items/3153)。如果我们收录的版本都没有改动过它，就没有历史文件。
 
+在 explore 上，云顶之弈的弈子、装备、强化符文和羁绊，符文大地传说的卡牌和英雄，以及 2XKO 和无畏契约的英雄，各自页面的末尾也会列出历史改动，例如[云顶之弈第 12 赛季的卡尔玛](https://explore.communitydragon.cn/lol/14.16/?view=tftset&champion=karma)。旧版本的页面只列到该版本为止。
+
 每条新增或不同的文本都在[另一个文件](tooltips.md#版本里的新文本)里，各种语言都有。
 
 这一页的前半部分讲的是英雄联盟。[云顶之弈](#云顶之弈)和[其他游戏](#无畏契约2xko-和符文大地传说)也有相同结构的文件。

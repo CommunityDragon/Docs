@@ -22,6 +22,7 @@ order: 2
 - [短链接](cdn.md)的每个返回结果都用 `X-Version` 写明来自哪个版本，404 的说明里也都有版本。
 - 网页脚本请求不存在的文件时，现在能读到 404。以前浏览器只会提示请求被拦截（CORS）。
 - [只打包你需要的图片](getting-started/bulk-downloads.md#下载一类图片)：在 explore 上筛选列表后点击**图片**，或在地址后面加上 `?ids=`。
+- 在 explore 上，云顶之弈的弈子、装备、强化符文和羁绊，符文大地传说的卡牌和英雄，以及 2XKO 和无畏契约的英雄，页面末尾现在会列出[各版本的改动](league/changes.md)，例如[符文大地传说的金克丝](https://explore.communitydragon.cn/lor/latest/?view=cards&champion=Jinx)。
 - 在 explore 上点开字体文件，现在可以看到字形和许可信息，例如 [Beaufort](https://explore.communitydragon.cn/lol/latest/plugins/rcp-fe-lol-typekit/global/default/fonts/beaufort/)。
 - 从声音页面保存的语音，文件名里现在带有语言。
 - 不必下载整个列表，按 key 就能得到单个 3D 模型的动画、部件和贴图信息：[`/tft/latest/model/yuumicat/data`](https://cdn.communitydragon.org/tft/latest/model/yuumicat/data)，无畏契约、2XKO 和符文大地传说的写法相同。

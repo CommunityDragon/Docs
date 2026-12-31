@@ -23,6 +23,8 @@ They are made from the files of the game, not from Riot's patch notes. So they a
 
 Items, runes, augments and the rest have a history too, in the folder of their `kind`: [`history/items/3153.json`](https://explore.communitydragon.org/changes/lol/history/items/3153.json) is Blade of the Ruined King. To link to it on explore, put the same name behind `of=`: [`?view=changes&of=items/3153`](https://explore.communitydragon.org/lol/latest/?view=changes&of=items/3153). Something no patch we have changed has no history file.
 
+On explore you also find the history at the end of a thing's own page: champions, items, augments and traits of TFT, cards and champions of Runeterra, 2XKO's fighters and VALORANT's agents. [Karma of TFT's set 12](https://explore.communitydragon.org/lol/14.16/?view=tftset&champion=karma) is one. A page of an older version stops at that version.
+
 Every new or different text, with all languages, is in [another file](tooltips.md#new-texts-in-a-patch).
 
 The first part of this page is about League. [TFT](#teamfight-tactics) and [the other games](#valorant-2xko-and-legends-of-runeterra) have files of the same shape.

@@ -22,6 +22,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 - Every answer of [the short links](cdn.md) says in `X-Version` which version it is from, and every 404 names the version too.
 - A missing file now says so to scripts on other websites. Browsers used to report a blocked request (CORS) instead of the 404.
 - [Only the pictures you want in one zip](getting-started/bulk-downloads.md#download-all-pictures-of-one-kind): filter a list on explore and press **Pictures**, or add `?ids=` to the address.
+- [What patches changed](league/changes.md) now also stands at the end of the pages on explore of TFT's champions, items, augments and traits, Runeterra's cards and champions, 2XKO's fighters and VALORANT's agents. See [Jinx in Runeterra](https://explore.communitydragon.org/lor/latest/?view=cards&champion=Jinx).
 - A font on explore now shows its letters and its licence, such as [Beaufort](https://explore.communitydragon.org/lol/latest/plugins/rcp-fe-lol-typekit/global/default/fonts/beaufort/).
 - Voice lines that you save from the sounds pages have the language in their name.
 - Animations, parts and pictures of one 3D model without the list of all of them, by its key: [`/tft/latest/model/yuumicat/data`](https://cdn.communitydragon.org/tft/latest/model/yuumicat/data), and the same for VALORANT, 2XKO and Legends of Runeterra.
