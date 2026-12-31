@@ -45,6 +45,7 @@ order: 2
 
 **无畏契约**
 
+- 从 07.06 起，可以按名称查找[武器和皮肤、技能、地图、界面等音效和音乐](sounds.md#音乐和音效)。在 [explore 上听狂徒的枪声](https://explore.communitydragon.cn/val/latest/?view=sounds&list=effects_weapon_ak)，或从 `cdragon/sounds/effects.json` 读取列表。
 - explore 上可以查看本幕[每周的任务](https://explore.communitydragon.cn/val/latest/?view=agents&show=missions)，包括经验奖励和开始时间。
 - 其他语言的文件里，[地图报点](games/valorant-agents.md#地图和模式)现在带有英文名称（`english`），方便在各语言之间对应同一个位置。
 - 无畏契约的[类型文件](types.md)更准确地标明了哪些字段一定存在，编辑器不会再要求多余的检查。

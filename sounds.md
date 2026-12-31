@@ -114,7 +114,7 @@ The `.bk2` videos are Bink 2 files. They do not play in a browser. The [RAD Vide
 
 ## VALORANT
 
-Every sound is there twice: as `.wem`, the original, and as `.ogg`, the one you want. The names are numbers, and a voice line has a different number in every language. For the voices, our lists say which number is what. [Voice lines on explore](https://explore.communitydragon.org/val/latest/?view=sounds) plays them.
+The recordings have numbers for names. The same voice line has a different number in each language. [Explore](https://explore.communitydragon.org/val/latest/?view=sounds) lets you find, play and download voices, music and effects by name. Use the `.ogg` for playback. The game uses `.wem`.
 
 ### Voice lines
 
@@ -182,7 +182,49 @@ About one recording in 200 is only in a zip:
 
 ### Music and effects
 
-There is no list of these. The way to find one is to listen to it on explore. They are in [`shootergame/content/wwiseaudio/`](https://explore.communitydragon.org/val/latest/shootergame/content/wwiseaudio/):
+To hear [how a Vandal fires](https://explore.communitydragon.org/val/latest/?view=sounds&list=effects_weapon_ak), choose a skin and look under **Fire**. One recording or all that you filtered can be saved, as a zip.
+
+Since `07.06`, versions have lists of these too. [`effects.json`](https://static.communitydragon.org/val/latest/cdragon/sounds/effects.json) names them all: one for every weapon, agent and map, and more for finishers, the interface and music. [`effects_weapon_ak.json`](https://static.communitydragon.org/val/latest/cdragon/sounds/effects_weapon_ak.json) is the Vandal's.
+
+How the Vandal sounds when it fires, for each skin:
+
+```js
+const base = "https://static.communitydragon.org/val/latest/";
+const vandal = await (await fetch(`${base}cdragon/sounds/effects_weapon_ak.json`)).json();
+const shots = vandal.effects.filter(({ action }) => action === "fire");
+for (const { skin, recordings } of shots) {
+  console.log(skin, base + recordings.all[0].file);
+}
+```
+
+An entry of `lists` in `effects.json`:
+
+<!-- check https://static.communitydragon.org/val/latest/cdragon/sounds/effects.json lists[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | string | The name of the list's file |
+| `kind` | string | `weapon`, `agent`, `map`, `weapons` (what several weapons share), `finishers`, `interface`, `music`, `ambience`, `movement`, `spike` or `other` |
+| `weapon`, `agent`, `map` | string, optional | The `id` of the [weapon, agent or map](games/valorant-agents.md) |
+| `effects`, `music` | number, optional | How many sounds the list has. In the list itself, the sounds |
+
+A sound in `effects` or `music`. Only `id` and `recordings` are always there:
+
+<!-- check https://static.communitydragon.org/val/latest/cdragon/sounds/effects_weapon_ak.json effects[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | string | The game's name for it, or a number where we do not know the name |
+| `event` | string, optional | The game's name for it |
+| `action` | string, optional | `fire`, `attack`, `reload`, `magout` and `magin` (the magazine), `equip`, `inspect`, `kill`, `finisher`, `cast`, `select` (in agent select), `move`, `footsteps` or `music` |
+| `detail` | string, optional | The words of the name that no other field says |
+| `perspective` | string, optional | `fp` for what you hear yourself, `3p` for what the others hear |
+| `weapon`, `skin`, `theme` | string, optional | The ids of the [weapon, skin and skin line](games/valorant-agents.md). A finisher that a whole skin line shares has only `theme` |
+| `recordings` | object | Always under `all`, with the same fields as those of a voice line. The game picks some of them and plays others together |
+
+The sounds of an agent also have `agent`, and `slot` for the key of the ability. Those of a map have `map`.
+
+The original files are in [`shootergame/content/wwiseaudio/`](https://explore.communitydragon.org/val/latest/shootergame/content/wwiseaudio/).
 
 | Folder or file | Holds |
 | --- | --- |

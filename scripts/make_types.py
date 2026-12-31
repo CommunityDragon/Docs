@@ -97,6 +97,8 @@ OTHERS = {
     "2xko/sounds-index": "TwoXkoSoundsIndex",
     "val/sounds": "ValorantSounds",
     "val/sounds-index": "ValorantSoundsIndex",
+    "val/effects": "ValorantEffects",
+    "val/effects-index": "ValorantEffectsIndex",
     "tft/changes-champions": "TftChangesChampion",
     "all/versions": "Versions",
     "all/texts": "Texts",
@@ -182,6 +184,9 @@ NAMES = {
     "LeagueModels.characters": "LeagueModelCharacter",
     "ValorantSounds.voice": "ValorantVoiceLine",
     "ValorantVoiceLine.recordings": "ValorantRecording",
+    "ValorantEffects.effects": "ValorantSound",
+    "ValorantEffects.music": "ValorantSound",
+    "ValorantSound.recordings": "ValorantRecording",
     "Versions.games": "VersionsGames",
     "Changes.files": "ChangesFileCounts",
     "ChangesIndexEntry.files": "ChangesFileCounts",
@@ -256,7 +261,7 @@ LIKE = {
     "TwoXkoSound": "TwoXkoVoiceLine",
     "TftSound": "TftVoiceLine", "TftSounds": "TftSoundsIndexList",
     "TftDataSetByNumber": "TftDataSet",
-    "ValorantSounds": "ValorantSoundsIndexList",
+    "ValorantSounds": "ValorantSoundsIndexList", "ValorantEffects": "ValorantEffectsIndexList",
     "ValorantAgentHistory": "ValorantWeaponHistory", "ValorantChanges": "ValorantWeaponHistory",
     "ValorantAgentHistoryVersion": "ValorantWeaponHistoryVersion", "ValorantChangesVersion": "ValorantWeaponHistoryVersion",
     "ValorantAgentHistoryDataAbility": "ValorantAgentAbility", "ValorantWeaponHistoryData": "ValorantWeapon",
@@ -344,6 +349,8 @@ def kind_of(url):
             (rf"{STATIC}val/latest/cdragon/history/changes/{language}\.json", "val/history-changes"),
             (rf"{STATIC}(\w+)/[^/]+/cdragon/(\w+)/{language}\.json", r"\1/\2"),
             (rf"{STATIC}(tft|2xko|val)/[^/]+/cdragon/sounds/index\.json", r"\1/sounds-index"),
+            (rf"{STATIC}val/[^/]+/cdragon/sounds/effects\.json", "val/effects-index"),
+            (rf"{STATIC}val/[^/]+/cdragon/sounds/effects_\w+\.json", "val/effects"),
             (rf"{STATIC}(tft|2xko|val)/[^/]+/cdragon/sounds/\w+\.json", r"\1/sounds"),
             (rf"{ZIPS}\w+/[^/]+/pictures\.json", "all/picture-kinds"),
             (rf"{ZIPS}\w+/[^/]+/pictures/[\w-]+\.json", "all/pictures"),
@@ -508,6 +515,12 @@ def addresses(live, count):
     for version in ("latest", "10.09.00.3470802", "07.06.00.983570"):
         urls += [f"{STATIC}val/{version}/cdragon/sounds/{name}.json"
                  for name in ("index", "breach", "vampire", "announcer", "map_juliett", "protocol", "training", "others")]
+        lists = live.json(f"{STATIC}val/{version}/cdragon/sounds/effects.json")
+        kinds = {}
+        for one in lists["lists"] if lists else []:
+            kinds.setdefault(one["kind"], []).append(one["id"])
+        urls.append(f"{STATIC}val/{version}/cdragon/sounds/effects.json")
+        urls += [f"{STATIC}val/{version}/cdragon/sounds/{name}.json" for ids in kinds.values() for name in spread(ids, 2)]
     for version in ("19.2", "18.7", "pbe"):
         lists = live.json(f"{STATIC}tft/{version}/cdragon/sounds/index.json")
         kinds = {}

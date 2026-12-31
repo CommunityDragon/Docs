@@ -1,0 +1,182 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/val/effects.schema.json",
+ "title": "ValorantEffects",
+ "type": "object",
+ "properties": {
+  "id": {
+   "description": "The name of the list's file",
+   "type": "string"
+  },
+  "kind": {
+   "description": "`weapon`, `agent`, `map`, `weapons` (what several weapons share), `finishers`, `interface`, `music`, `ambience`, `movement`, `spike` or `other`",
+   "type": "string",
+   "enum": [
+    "weapon",
+    "agent",
+    "map",
+    "weapons",
+    "finishers",
+    "interface",
+    "music",
+    "ambience",
+    "movement",
+    "spike",
+    "other"
+   ]
+  },
+  "weapon": {
+   "description": "The `id` of the weapon, agent or map",
+   "type": "string"
+  },
+  "agent": {
+   "description": "The `id` of the weapon, agent or map",
+   "type": "string"
+  },
+  "map": {
+   "description": "The `id` of the weapon, agent or map",
+   "type": "string"
+  },
+  "effects": {
+   "description": "How many sounds the list has. In the list itself, the sounds",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/ValorantSound"
+   }
+  },
+  "music": {
+   "description": "How many sounds the list has. In the list itself, the sounds",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/ValorantSound"
+   }
+  },
+  "version": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "id",
+  "kind",
+  "version"
+ ],
+ "$defs": {
+  "ValorantSound": {
+   "description": "Music and effects. See https://www.communitydragon.org/docs/sounds#music-and-effects",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The game's name for it, or a number where we do not know the name",
+     "type": "string"
+    },
+    "event": {
+     "description": "The game's name for it",
+     "type": "string"
+    },
+    "action": {
+     "description": "`fire`, `attack`, `reload`, `magout` and `magin` (the magazine), `equip`, `inspect`, `kill`, `finisher`, `cast`, `select` (in agent select), `move`, `footsteps` or `music`",
+     "type": "string",
+     "enum": [
+      "fire",
+      "attack",
+      "reload",
+      "magout",
+      "magin",
+      "equip",
+      "inspect",
+      "kill",
+      "finisher",
+      "cast",
+      "select",
+      "move",
+      "footsteps",
+      "music"
+     ]
+    },
+    "detail": {
+     "description": "The words of the name that no other field says",
+     "type": "string"
+    },
+    "perspective": {
+     "description": "`fp` for what you hear yourself, `3p` for what the others hear",
+     "type": "string",
+     "enum": [
+      "fp",
+      "3p"
+     ]
+    },
+    "weapon": {
+     "description": "The ids of the weapon, skin and skin line. A finisher that a whole skin line shares has only `theme`",
+     "type": "string"
+    },
+    "skin": {
+     "description": "The ids of the weapon, skin and skin line. A finisher that a whole skin line shares has only `theme`",
+     "type": "string"
+    },
+    "theme": {
+     "description": "The ids of the weapon, skin and skin line. A finisher that a whole skin line shares has only `theme`",
+     "type": "string"
+    },
+    "recordings": {
+     "description": "Always under `all`, with the same fields as those of a voice line. The game picks some of them and plays others together",
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/ValorantRecording"
+      }
+     }
+    },
+    "agent": {
+     "type": "string"
+    },
+    "slot": {
+     "type": "string",
+     "enum": [
+      "C",
+      "Q",
+      "E",
+      "X",
+      "passive"
+     ]
+    },
+    "map": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "recordings"
+   ]
+  },
+  "ValorantRecording": {
+   "description": "Voice lines. See https://www.communitydragon.org/docs/sounds#voice-lines",
+   "type": "object",
+   "properties": {
+    "file": {
+     "description": "The `.ogg` file, or the zip, from the address of the version on",
+     "type": "string"
+    },
+    "start": {
+     "description": "Only for a zip: where the recording is in it, in bytes. Ask for that part as in 2XKO",
+     "type": "number"
+    },
+    "size": {
+     "description": "Only for a zip: where the recording is in it, in bytes. Ask for that part as in 2XKO",
+     "type": "number"
+    },
+    "type": {
+     "description": "Only for a zip: `ogg`",
+     "type": "string",
+     "enum": [
+      "ogg",
+      "wav"
+     ]
+    }
+   },
+   "required": [
+    "file"
+   ]
+  }
+ }
+}

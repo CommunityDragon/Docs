@@ -5869,6 +5869,72 @@ export interface ValorantSoundsIndexList {
   voice: number;
 }
 
+export interface ValorantEffects {
+  /** The name of the list's file */
+  id: string;
+  /** `weapon`, `agent`, `map`, `weapons` (what several weapons share), `finishers`, `interface`, `music`, `ambience`, `movement`, `spike` or `other` */
+  kind: "weapon" | "agent" | "map" | "weapons" | "finishers" | "interface" | "music" | "ambience" | "movement" | "spike" | "other";
+  /** The `id` of the weapon, agent or map */
+  weapon?: string;
+  /** The `id` of the weapon, agent or map */
+  agent?: string;
+  /** The `id` of the weapon, agent or map */
+  map?: string;
+  /** How many sounds the list has. In the list itself, the sounds */
+  effects?: ValorantSound[];
+  /** How many sounds the list has. In the list itself, the sounds */
+  music?: ValorantSound[];
+  version: string;
+}
+
+/** Music and effects. See https://www.communitydragon.org/docs/sounds#music-and-effects */
+export interface ValorantSound {
+  /** The game's name for it, or a number where we do not know the name */
+  id: string;
+  /** The game's name for it */
+  event?: string;
+  /** `fire`, `attack`, `reload`, `magout` and `magin` (the magazine), `equip`, `inspect`, `kill`, `finisher`, `cast`, `select` (in agent select), `move`, `footsteps` or `music` */
+  action?: "fire" | "attack" | "reload" | "magout" | "magin" | "equip" | "inspect" | "kill" | "finisher" | "cast" | "select" | "move" | "footsteps" | "music";
+  /** The words of the name that no other field says */
+  detail?: string;
+  /** `fp` for what you hear yourself, `3p` for what the others hear */
+  perspective?: "fp" | "3p";
+  /** The ids of the weapon, skin and skin line. A finisher that a whole skin line shares has only `theme` */
+  weapon?: string;
+  /** The ids of the weapon, skin and skin line. A finisher that a whole skin line shares has only `theme` */
+  skin?: string;
+  /** The ids of the weapon, skin and skin line. A finisher that a whole skin line shares has only `theme` */
+  theme?: string;
+  /** Always under `all`, with the same fields as those of a voice line. The game picks some of them and plays others together */
+  recordings: Record<string, ValorantRecording[]>;
+  agent?: string;
+  slot?: "C" | "Q" | "E" | "X" | "passive";
+  map?: string;
+}
+
+export interface ValorantEffectsIndex {
+  version: string;
+  lists: ValorantEffectsIndexList[];
+}
+
+/** Music and effects. See https://www.communitydragon.org/docs/sounds#music-and-effects */
+export interface ValorantEffectsIndexList {
+  /** The name of the list's file */
+  id: string;
+  /** `weapon`, `agent`, `map`, `weapons` (what several weapons share), `finishers`, `interface`, `music`, `ambience`, `movement`, `spike` or `other` */
+  kind: "weapon" | "agent" | "map" | "weapons" | "finishers" | "interface" | "music" | "ambience" | "movement" | "spike" | "other";
+  /** The `id` of the weapon, agent or map */
+  weapon?: string;
+  /** The `id` of the weapon, agent or map */
+  agent?: string;
+  /** The `id` of the weapon, agent or map */
+  map?: string;
+  /** How many sounds the list has. In the list itself, the sounds */
+  effects?: number;
+  /** How many sounds the list has. In the list itself, the sounds */
+  music?: number;
+}
+
 /** Teamfight Tactics. See https://www.communitydragon.org/docs/league/changes#teamfight-tactics */
 export interface TftChangesChampion {
   /** The champion's name in the files, with its set: `aphelios19` */

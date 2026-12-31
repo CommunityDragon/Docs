@@ -45,6 +45,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 **VALORANT**
 
+- Find [weapon and skin sounds, abilities, maps, interface sounds and music](sounds.md#music-and-effects) by name back to 07.06. [Play the Vandal on explore](https://explore.communitydragon.org/val/latest/?view=sounds&list=effects_weapon_ak) or start with `cdragon/sounds/effects.json`.
 - [The missions of each week](https://explore.communitydragon.org/val/latest/?view=agents&show=missions) of an act on explore, with what they give and when they start.
 - The [places of a map](games/valorant-agents.md#maps-and-modes) say their English name in the files of the other languages (`english`), so you can find the same place in each.
 - [The types](types.md) for VALORANT know better which fields are always there, so your editor asks for fewer checks.

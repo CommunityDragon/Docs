@@ -154,6 +154,7 @@ func main() {
 | [云顶之弈的声音](sounds.md#云顶之弈)：弈子、棋盘等的列表和 `index.json` | `tft/sounds`、`tft/sounds-index` | `TftSounds`、`TftSoundsIndex` |
 | [2XKO 的声音](sounds.md#2xko)：单个角色的列表和 `index.json` | `2xko/sounds`、`2xko/sounds-index` | `TwoXkoSounds`、`TwoXkoSoundsIndex` |
 | [无畏契约的语音](sounds.md#无畏契约)：单个英雄、地图等的列表和 `index.json` | `val/sounds`、`val/sounds-index` | `ValorantSounds`、`ValorantSoundsIndex` |
+| [无畏契约的音效和音乐](sounds.md#音乐和音效)：单把武器、单个英雄等的列表和 `effects.json` | `val/effects`、`val/effects-index` | `ValorantEffects`、`ValorantEffectsIndex` |
 | [版本改动](league/changes.md)，所有游戏通用 | `all/changes` | `Changes` |
 | 版本改动的 `index.json` | `all/changes-index` | `ChangesIndex` |
 | 版本改动的 `history/` 里的文件 | `all/changes-history` | `ChangesHistory` |

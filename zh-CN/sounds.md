@@ -114,7 +114,7 @@ const { file } = line.recordings.zh_cn[0];
 
 ## 无畏契约
 
-每个声音都有两份：`.wem` 是原始文件，`.ogg` 才是需要的那一份。文件名是数字，同一句语音在不同语言里的数字也不同。语音有我们整理的列表，说明每个数字是哪一句。在 [explore 的英雄语音页面](https://explore.communitydragon.cn/val/latest/?view=sounds)可以直接试听。
+录音文件的名称是数字，同一句语音在不同语言里的数字也不同。在 [explore](https://explore.communitydragon.cn/val/latest/?view=sounds) 可以按名称查找、试听和下载语音、音乐和音效。浏览器可以播放 `.ogg`，游戏用的是 `.wem`。
 
 ### 语音
 
@@ -182,7 +182,49 @@ const { file } = line.recordings.zh_cn[0];
 
 ### 音乐和音效
 
-音乐和音效没有列表，只能在 explore 上试听来寻找。它们在 [`shootergame/content/wwiseaudio/`](https://explore.communitydragon.cn/val/latest/shootergame/content/wwiseaudio/) 里：
+想听[狂徒的枪声](https://explore.communitydragon.cn/val/latest/?view=sounds&list=effects_weapon_ak)，先选皮肤，再看**射击**。可以保存一段录音，也可以把筛选结果打包下载。
+
+从 `07.06` 起，这些声音也有列表。[`effects.json`](https://static.communitydragon.org/val/latest/cdragon/sounds/effects.json) 是目录：每把武器、每个英雄、每张地图各有一个文件，另有终结特效、界面、音乐等。例如 [`effects_weapon_ak.json`](https://static.communitydragon.org/val/latest/cdragon/sounds/effects_weapon_ak.json) 是狂徒的声音。
+
+狂徒每款皮肤的枪声：
+
+```js
+const base = "https://static.communitydragon.org/val/latest/";
+const vandal = await (await fetch(`${base}cdragon/sounds/effects_weapon_ak.json`)).json();
+const shots = vandal.effects.filter(({ action }) => action === "fire");
+for (const { skin, recordings } of shots) {
+  console.log(skin, base + recordings.all[0].file);
+}
+```
+
+`effects.json` 里 `lists` 的每一项：
+
+<!-- check https://static.communitydragon.org/val/latest/cdragon/sounds/effects.json lists[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id` | string | 列表的文件名 |
+| `kind` | string | `weapon`（武器）、`agent`（英雄）、`map`（地图）、`weapons`（多把武器共用）、`finishers`（终结特效）、`interface`（界面）、`music`（音乐）、`ambience`（环境音）、`movement`（移动）、`spike`（爆能器）或 `other`（其他） |
+| `weapon`、`agent`、`map` | string, optional | [武器、英雄或地图](games/valorant-agents.md)的 `id` |
+| `effects`、`music` | number, optional | 列表里有多少个声音。在列表文件里则是声音本身 |
+
+`effects` 或 `music` 里的每一个声音，只有 `id` 和 `recordings` 是一定有的：
+
+<!-- check https://static.communitydragon.org/val/latest/cdragon/sounds/effects_weapon_ak.json effects[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id` | string | 游戏内部的名称，名称未知时是数字 |
+| `event` | string, optional | 游戏内部的名称 |
+| `action` | string, optional | `fire`（射击）、`attack`（攻击）、`reload`（装填）、`magout` 和 `magin`（卸下和装上弹匣）、`equip`（装备）、`inspect`（检视）、`kill`（击杀）、`finisher`（终结特效）、`cast`（施放）、`select`（选择英雄时）、`move`（移动）、`footsteps`（脚步声）或 `music`（音乐） |
+| `detail` | string, optional | 名称里其他字段没有写到的词 |
+| `perspective` | string, optional | `fp` 是自己听到的声音，`3p` 是其他人听到的声音 |
+| `weapon`、`skin`、`theme` | string, optional | [武器、皮肤和皮肤系列](games/valorant-agents.md)的 id。整个皮肤系列共用的终结特效只有 `theme` |
+| `recordings` | object | 录音都在 `all` 里，字段和语音的录音相同。游戏会挑选其中一些，也会叠加播放 |
+
+英雄的声音还有 `agent`，以及表示技能按键的 `slot`。地图的声音还有 `map`。
+
+原始文件在 [`shootergame/content/wwiseaudio/`](https://explore.communitydragon.cn/val/latest/shootergame/content/wwiseaudio/) 里。
 
 | 文件夹或文件 | 内容 |
 | --- | --- |
