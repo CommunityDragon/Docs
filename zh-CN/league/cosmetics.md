@@ -20,8 +20,8 @@ order: 9
 | 水晶枢纽终结特效 | [`v1/nexusfinishers.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/nexusfinishers.json) | 7 |
 | 永恒星碑 | [`v1/statstones.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/statstones.json) | 519 组 |
 | 挑战和头衔 | [`v1/challenges.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/challenges.json) | 406 和 360 |
-| 小小英雄（包括 Q 版英雄） | [`v1/companions.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/companions.json) | 2,059 |
-| 云顶之弈的棋盘、攻击特效、传送门 | [`v1/tftmapskins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/tftmapskins.json)、[`v1/tftdamageskins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/tftdamageskins.json)、[`v1/tftzoomskins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/tftzoomskins.json) | 143、361、67 |
+| 小小英雄（包括英雄级小小英雄） | [`v1/companions.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/companions.json) | 2,059 |
+| 云顶之弈的棋盘、进攻特效、传送门 | [`v1/tftmapskins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/tftmapskins.json)、[`v1/tftdamageskins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/tftdamageskins.json)、[`v1/tftzoomskins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/tftzoomskins.json) | 143、361、67 |
 | 战利品 | [`v1/loot.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/loot.json) | 3,801 件 |
 
 ## 召唤师图标
@@ -139,7 +139,7 @@ titles[reward.id].name; // "仁心仁术"
 | `level` | number | 星级，1 到 3 |
 | `upgrades` | string[] | 后面几个星级的 `contentId` |
 | `loadoutsIcon` | string | 图片的[资源路径](../getting-started/asset-paths.md) |
-| `companionType` | string | `kLittleLegend`、`kChibi`（Q 版英雄）或 `kStyle2` |
+| `companionType` | string | `kLittleLegend`、`kChibi`（英雄级小小英雄）或 `kStyle2` |
 | `rarity`, `TFTRarity` | string | 例如 `Epic` 和 `kMythic` |
 | `rarityValue` | number | 用数字表示的稀有度 |
 | `isDefault`, `TFTOnly`, `IsWIP` | boolean | 客户端使用的标记 |

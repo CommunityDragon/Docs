@@ -21,7 +21,7 @@ order: 2.9
 | [`cdragon/finishers/{语言}.json`](https://raw.communitydragon.org/latest/cdragon/finishers/zh_cn.json) | 水晶枢纽终结特效 | `14.24` |
 | [`cdragon/collectibles/{语言}.json`](https://raw.communitydragon.org/latest/cdragon/collectibles/zh_cn.json) | 只有以上所有内容的名称，适合搜索框 | `7.1` |
 
-**里面没有价格**，因为游戏文件里没有。小小英雄、棋盘和攻击特效属于云顶之弈，请看[拳头的文件](cosmetics.md)。
+**里面没有价格**，因为游戏文件里没有。小小英雄、棋盘和进攻特效属于云顶之弈，请看[拳头的文件](cosmetics.md)。
 
 最大的文件是 `skins`，传输时约 680 KB。[语言](../getting-started/locales.md)和其他文件相同，简体中文是 `zh_cn`。还没有翻译的内容是英文。
 

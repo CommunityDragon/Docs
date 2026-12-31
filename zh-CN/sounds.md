@@ -74,7 +74,7 @@ new Audio(`${sounds}/${event.sounds[0].file}`).play();
 
 `https://static.communitydragon.org/tft/latest/tft/plugins/gamefeatures/arena_hexbattle/content/audio/soundwaves/`[`a_announcer_tft_hexbattle_onmerge3star01.ogg`](https://static.communitydragon.org/tft/latest/tft/plugins/gamefeatures/arena_hexbattle/content/audio/soundwaves/a_announcer_tft_hexbattle_onmerge3star01.ogg)
 
-[`cdragon/sounds/`](https://explore.communitydragon.org/tft/latest/cdragon/sounds/) 说明了每个声音是什么。[`index.json`](https://static.communitydragon.org/tft/latest/cdragon/sounds/index.json) 里，每个弈子、棋盘、小小英雄、攻击特效和羁绊各有一个列表，每个列表是单独的文件，例如 `19.2` 的 [`ahri.json`](https://static.communitydragon.org/tft/19.2/cdragon/sounds/ahri.json) 或 [`arena_hexbattle.json`](https://static.communitydragon.org/tft/latest/cdragon/sounds/arena_hexbattle.json)。
+[`cdragon/sounds/`](https://explore.communitydragon.org/tft/latest/cdragon/sounds/) 说明了每个声音是什么。[`index.json`](https://static.communitydragon.org/tft/latest/cdragon/sounds/index.json) 里，每个弈子、棋盘、小小英雄、进攻特效和羁绊各有一个列表，每个列表是单独的文件，例如 `19.2` 的 [`ahri.json`](https://static.communitydragon.org/tft/19.2/cdragon/sounds/ahri.json) 或 [`arena_hexbattle.json`](https://static.communitydragon.org/tft/latest/cdragon/sounds/arena_hexbattle.json)。
 
 ```js
 const base = "https://static.communitydragon.org/tft/latest/";
@@ -91,7 +91,7 @@ const { file } = line.recordings.zh_cn[0];
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
 | `id` | string | 列表的文件名 |
-| `kind` | string | `champion`（弈子）、`arena`（棋盘）、`tactician`（小小英雄）、`boom`（攻击特效）、`trait`（羁绊）、`portal`（传送门）、`emote`（表情）、`interface`（界面）、`set`（赛季音乐）等 |
+| `kind` | string | `champion`（弈子）、`arena`（棋盘）、`tactician`（小小英雄）、`boom`（进攻特效）、`trait`（羁绊）、`portal`（传送门）、`emote`（表情）、`interface`（界面）、`set`（赛季音乐）等 |
 | `name` | string, optional | 棋盘或小小英雄的英文名称 |
 | `itemIds` | number[], optional | 它在拳头对局数据里的编号，也是 [`companions.json`](games/tft.md) 或 `tftmapskins.json` 里的编号 |
 | `champions` | string[], optional | 对应的[弈子](games/tft-numbers.md#弈子)的 `key` |

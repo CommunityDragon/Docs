@@ -42,7 +42,7 @@ cdn 会在 raw 或 static 上找到对应的文件再发给你，所以即使拳
 | [英雄语音](https://explore.communitydragon.cn/lol/latest/?view=sounds) | 播放英雄联盟每位英雄、每款皮肤的[语音和音效](../sounds.md#对局里的语音和音效)，也支持[无畏契约](https://explore.communitydragon.cn/val/latest/?view=sounds)、[2XKO](https://explore.communitydragon.cn/2xko/latest/?view=sounds)和[云顶之弈](https://explore.communitydragon.cn/tft/latest/?view=sounds) |
 | [3D 查看器](https://explore.communitydragon.cn/lol/latest/game/data/characters/ahri/?view=model) | 查看英雄联盟英雄的 3D 模型、皮肤和动画，还能把模型保存为 `.glb` |
 | [云顶之弈 3D 模型](https://explore.communitydragon.cn/tft/latest/?view=models) | 查看云顶之弈的弈子、野怪、小小英雄和竞技场的 3D 模型和动画，还能把模型保存为 `.glb` |
-| [云顶之弈收藏](https://explore.communitydragon.cn/tft/latest/?view=collection) | 查看所有小小英雄和它们的星级，以及云顶之弈的全部[棋盘、攻击特效、传送门、表情和头像](../games/tft-collectibles.md) |
+| [云顶之弈收藏](https://explore.communitydragon.cn/tft/latest/?view=collection) | 查看所有小小英雄和它们的星级，以及云顶之弈的全部[棋盘、进攻特效、传送门、表情和头像](../games/tft-collectibles.md) |
 | [3D 地图](https://explore.communitydragon.cn/lol/latest/game/data/maps/mapgeometry/map11/?view=map) | 在 3D 里飞越召唤师峡谷（包括每种元素龙改变后的样子）、嚎哭深渊和所有云顶之弈棋盘，还能把地图保存为 `.glb`；[无畏契约的地图](https://explore.communitydragon.cn/val/latest/?view=map)和 [2XKO 的场景](https://explore.communitydragon.cn/2xko/latest/?view=map)也可以查看，还能走进去 |
 | [阵容规划器](https://explore.communitydragon.cn/tft/latest/?view=tftplan) | 搭配云顶之弈阵容，查看羁绊 |
 | [扩展](https://explore.communitydragon.cn/lol/latest/?view=extensions) | 可以自己添加的小功能：提取图片的主要颜色，把文件夹排成一张图或导出 CSV，用其他格式复制链接，写笔记 |

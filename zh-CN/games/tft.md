@@ -251,7 +251,7 @@ readTeam("023fd3e9000000000000000000000000TFTSet19"); // ["DA_Elise19", "DA_19_A
 | --- | --- |
 | [`v1/companions.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/companions.json) | 小小英雄。`itemId` 就是 Riot API 的 `companion.item_ID` |
 | [`v1/tftmapskins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/tftmapskins.json) | 棋盘 |
-| [`v1/tftdamageskins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/tftdamageskins.json) | 攻击特效 |
+| [`v1/tftdamageskins.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/tftdamageskins.json) | 进攻特效 |
 | [`v1/tftchampions-teamplanner.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/tftchampions-teamplanner.json) | 拳头自己的阵容规划器列表。[我们的文件](#阵容规划器代码)还包含第 19 赛季 |
 
 ## 独立客户端
@@ -265,7 +265,7 @@ readTeam("023fd3e9000000000000000000000000TFTSet19"); // ["DA_Elise19", "DA_19_A
 | `augment_shared/` | 各赛季通用的强化符文 |
 | `tactician_…/` | 每个文件夹一个小小英雄 |
 | `arena_…/` | 每个文件夹一个棋盘 |
-| `boom_…/`、`emote_…/`、`portal_…/` | 每个文件夹一个攻击特效、表情或传送门 |
+| `boom_…/`、`emote_…/`、`portal_…/` | 每个文件夹一个进攻特效、表情或传送门 |
 
 ### 弈子的图片
 

@@ -104,9 +104,9 @@ order: 2
 
 **云顶之弈**
 
-- [小小英雄、棋盘、攻击特效、传送门、表情和头像](games/tft-collectibles.md)来自云顶之弈独立客户端，带有图片和 20 种语言的名称，还有单独的搜索列表。
+- [小小英雄、棋盘、进攻特效、传送门、表情和头像](games/tft-collectibles.md)来自云顶之弈独立客户端，带有图片和 20 种语言的名称，还有单独的搜索列表。
 - 在 explore 上[查看全部收藏品](https://explore.communitydragon.cn/tft/latest/?view=collection)，每一项都有自己的页面：各个星级、图片，以及 3D 模型和声音的链接。
-- cdn 上有对应的[短链接](cdn.md#小小英雄棋盘攻击特效和其他收藏品)，例如 [`legend/13010`](https://cdn.communitydragon.org/tft/latest/legend/13010)，其中的数字来自对局数据。
+- cdn 上有对应的[短链接](cdn.md#小小英雄棋盘进攻特效和其他收藏品)，例如 [`legend/13010`](https://cdn.communitydragon.org/tft/latest/legend/13010)，其中的数字来自对局数据。
 - 从 `19.1` 起，[版本改动的文件](league/changes.md#云顶之弈)里也有这些收藏品的新增和改动。
 - [各赛季的名称](games/tft-numbers.md)，每种语言都有，在 `cdragon/sets/`。`rules.json` 的 `roundIcons` 里有每种回合的图标。
 - [弈子的解锁条件](games/tft-numbers.md#需要解锁的弈子)：第 19 赛季的 32 名和第 16 赛季的 40 名弈子，现在写明了玩家要做到什么，商店里才会出现。所有语言都有。
@@ -148,7 +148,7 @@ order: 2
 
 - [弈子、野怪、小小英雄和棋盘的 3D 模型](games/tft-models.md)，`.glb` 格式，带动画。列表里有名称，也有小小英雄在 Riot 对局数据里的编号。
 - explore 上可以[直接查看这些模型](https://explore.communitydragon.cn/tft/latest/?view=models)：转动模型、播放动画、保存文件。
-- [全部声音的 `.ogg` 文件](sounds.md#云顶之弈)，在哪里都能播放，还有列表说明每个声音属于哪名弈子、哪个棋盘、哪个小小英雄或攻击特效。语音包含游戏支持的所有语言。
+- [全部声音的 `.ogg` 文件](sounds.md#云顶之弈)，在哪里都能播放，还有列表说明每个声音属于哪名弈子、哪个棋盘、哪个小小英雄或进攻特效。语音包含游戏支持的所有语言。
 - [弈子、羁绊、装备和强化符文](games/tft-numbers.md)，数值全部填好。
 - [第 4 至 17 赛季也有同样的文件](games/tft-numbers.md#以前的赛季)：从 `10.19` 到 `16.16` 的每个版本，以及[每个版本改了什么](league/changes.md#云顶之弈)。在 explore 上查看：[12.4 版本的霓虹之夜](https://explore.communitydragon.cn/lol/12.4/?view=tftset)。
 - 第 19 赛季的[阵容规划器编号](games/tft.md#阵容规划器代码)，文件格式和拳头的相同；弈子文件里的字段是 `plannerCode`。

@@ -1,20 +1,20 @@
 ---
-title: 云顶之弈的小小英雄、棋盘、攻击特效和其他收藏品
-description: 根据对局数据查找小小英雄的图片和 3D 模型，还可以查询棋盘、攻击特效、传送门、表情和头像，共 20 种语言。
+title: 云顶之弈的小小英雄、棋盘、进攻特效和其他收藏品
+description: 根据对局数据查找小小英雄的图片和 3D 模型，还可以查询棋盘、进攻特效、传送门、表情和头像，共 20 种语言。
 order: 1.7
 ---
 
-# 云顶之弈的小小英雄、棋盘、攻击特效和其他收藏品
+# 云顶之弈的小小英雄、棋盘、进攻特效和其他收藏品
 
 想知道玩家在一场对局里带了哪个小小英雄，可以用对局数据里的 `companion.item_ID` 查小小英雄列表。例如，编号 `13010` 对应「节奏大师 奥希雅」，还能查到星级、图片和 [3D 模型](tft-models.md)的键。
 
-这些列表来自云顶之弈自己的客户端。游戏里一有新内容，列表就会收录。例如 `19.2` 里的 「DJ 小小亚索」和攻击特效「DJ 小小亚索 狂风绝息斩」，在[英雄联盟的列表](tft.md#英雄联盟里的其他云顶之弈文件)里还查不到。
+这些列表来自云顶之弈自己的客户端。游戏里一有新内容，列表就会收录。例如 `19.2` 里的 「DJ 小小亚索」和进攻特效「DJ 小小亚索 狂风绝息斩」，在[英雄联盟的列表](tft.md#英雄联盟里的其他云顶之弈文件)里还查不到。
 
 | [`tft/latest/`](https://explore.communitydragon.cn/tft/latest/) 里的文件 | 内容 |
 | --- | --- |
 | [`cdragon/legends/{语言}.json`](https://static.communitydragon.org/tft/latest/cdragon/legends/zh_cn.json) | 所有小小英雄，也包括「小小亚索」这样的英雄形象，每个星级单列一条 |
 | [`cdragon/arenas/{语言}.json`](https://static.communitydragon.org/tft/latest/cdragon/arenas/zh_cn.json) | 棋盘 |
-| [`cdragon/booms/{语言}.json`](https://static.communitydragon.org/tft/latest/cdragon/booms/zh_cn.json) | 攻击特效，玩家对对手造成伤害时显示 |
+| [`cdragon/booms/{语言}.json`](https://static.communitydragon.org/tft/latest/cdragon/booms/zh_cn.json) | 进攻特效，玩家对对手造成伤害时显示 |
 | [`cdragon/portals/{语言}.json`](https://static.communitydragon.org/tft/latest/cdragon/portals/zh_cn.json) | 前往其他玩家棋盘时使用的传送门 |
 | [`cdragon/emotes/{语言}.json`](https://static.communitydragon.org/tft/latest/cdragon/emotes/zh_cn.json) | 表情 |
 | [`cdragon/icons/{语言}.json`](https://static.communitydragon.org/tft/latest/cdragon/icons/zh_cn.json) | 头像 |
@@ -37,7 +37,7 @@ new URL(ossia.picture, base).href; // 大图地址
 
 explore 上的[云顶之弈收藏](https://explore.communitydragon.cn/tft/latest/?view=collection)可以查看这六个列表，每一项都有自己的页面：各个星级、图片，以及 3D 模型和声音的链接。可以按种类、稀有度或特性筛选，也可以直接输入名称。
 
-cdn 上有图片和数据的[短链接](../cdn.md#小小英雄棋盘攻击特效和其他收藏品)。用对局数据里的 `companion.item_ID` 就能直接得到图片：[`legend/13010`](https://cdn.communitydragon.org/tft/latest/legend/13010)。
+cdn 上有图片和数据的[短链接](../cdn.md#小小英雄棋盘进攻特效和其他收藏品)。用对局数据里的 `companion.item_ID` 就能直接得到图片：[`legend/13010`](https://cdn.communitydragon.org/tft/latest/legend/13010)。
 
 ## 字段
 
@@ -62,9 +62,9 @@ cdn 上有图片和数据的[短链接](../cdn.md#小小英雄棋盘攻击特效
 
 | 字段 | 含义 |
 | --- | --- |
-| `group` | 棋盘、攻击特效或传送门所属的分组，里面的字段和 `species` 相同。没有分组时缺少这个字段或为 `null` |
+| `group` | 棋盘、进攻特效或传送门所属的分组，里面的字段和 `species` 相同。没有分组时缺少这个字段或为 `null` |
 
-只有小小英雄有 `circleIcon`。小小英雄、棋盘和攻击特效有 `model` 字段。表情和头像没有分组，头像也没有 `rewardIcon`。图片路径以版本文件夹为起点。`19.2` 里有 86 个头像缺少图片。
+只有小小英雄有 `circleIcon`。小小英雄、棋盘和进攻特效有 `model` 字段。表情和头像没有分组，头像也没有 `rewardIcon`。图片路径以版本文件夹为起点。`19.2` 里有 86 个头像缺少图片。
 
 列表里省去了测试用的副本和小小英雄在对局中变身后的形态。有些收藏品在上架前就会出现在列表里。
 
@@ -81,7 +81,7 @@ cdn 上有图片和数据的[短链接](../cdn.md#小小英雄棋盘攻击特效
 | `name` | string | 翻译后的名称 |
 | `english` | string, optional | 英文名称，只在与当前名称不同时出现 |
 | `search` | string[], optional | 只在 `zh_cn` 里有：名称的全拼，名称较短时还有拼音首字母 |
-| `stars` | number, optional | 小小英雄或攻击特效的星级 |
+| `stars` | number, optional | 小小英雄或进攻特效的星级 |
 | `icon` | string, null | 小图的路径 |
 
 只搜索弈子、羁绊、装备和强化符文的页面可以继续用 [`names/`](tft-numbers.md) 里的小文件。
