@@ -18,6 +18,8 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 - [Monsters, minions and turrets](league/units.md): health, damage, gold, experience, pictures, camps and 3D model of everything on the map that is not a champion, for every patch since 8.2. [Explore](https://explore.communitydragon.org/lol/latest/?view=numbers&show=units) shows them with what each patch changed.
 - A [short link](league/units.md#a-single-unit) for each of them, such as [`/latest/unit/baron/data`](https://cdn.communitydragon.org/latest/unit/baron/data).
+- Short links for the real numbers of one thing: [`/latest/item/3078/numbers`](https://cdn.communitydragon.org/latest/item/3078/numbers), and the same for a [champion](https://cdn.communitydragon.org/latest/champion/ahri/numbers), a [rune](https://cdn.communitydragon.org/latest/perk/8112/numbers) and an [augment](https://cdn.communitydragon.org/latest/augment/1141/numbers).
+- League's [short links](cdn.md) now work with `lol` in front too, like those of the other games: [`/lol/latest/champion/ahri/square`](https://cdn.communitydragon.org/lol/latest/champion/ahri/square).
 - [The names of the modes](league/item-numbers.md#names-of-the-modes) in every language, in `words` at the top of the items, the augments and the champions: `CHERRY` is "Arena", `RUBY` is "Doom Bots".
 - [The gem of each rarity](league/collection.md#skins) in `words` at the top of the skins.
 

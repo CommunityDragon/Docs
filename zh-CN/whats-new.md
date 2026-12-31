@@ -18,6 +18,8 @@ order: 2
 
 - [野怪、小兵和防御塔](league/units.md)：地图上除英雄以外所有单位的生命值、攻击力、金币、经验、图片、营地和 3D 模型，8.2 以来的每个版本都有。[explore](https://explore.communitydragon.cn/lol/latest/?view=numbers&show=units) 上还能看到每个版本改了什么。
 - 每个单位都有[短链接](league/units.md#单个单位)，例如 [`/latest/unit/baron/data`](https://cdn.communitydragon.org/latest/unit/baron/data)。
+- 单个[装备](https://cdn.communitydragon.org/latest/item/3078/numbers?lang=zh_cn)、[英雄](https://cdn.communitydragon.org/latest/champion/ahri/numbers?lang=zh_cn)、[符文](https://cdn.communitydragon.org/latest/perk/8112/numbers?lang=zh_cn)和[强化符文](https://cdn.communitydragon.org/latest/augment/1141/numbers?lang=zh_cn)的真实数值也有短链接，例如 `/latest/item/3078/numbers`。
+- 英雄联盟的[短链接](cdn.md)前面现在也可以加上 `lol`，和其他游戏的写法一样：[`/lol/latest/champion/ahri/square`](https://cdn.communitydragon.org/lol/latest/champion/ahri/square)。
 - 装备、强化符文和英雄文件开头的 `words` 里有[各个模式的名称](league/item-numbers.md#模式的名称)，每种语言都有：`CHERRY` 是“斗魂竞技场”。
 - 皮肤文件开头的 `words` 里有[各个稀有度的宝石图标](league/collection.md#皮肤)。
 

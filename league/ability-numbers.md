@@ -20,7 +20,7 @@ CommunityDragon makes them from the game files for every patch since 11.1 of Jan
 | File | What it holds |
 | --- | --- |
 | [`cdragon/champions/{language}.json`](https://raw.communitydragon.org/latest/cdragon/champions/en_us.json) | All champions in one file, about 2 MB: `{ "champions": [ … ] }` |
-| [`cdragon/champions/{language}/{alias}.json`](https://raw.communitydragon.org/latest/cdragon/champions/en_us/ahri.json) | One champion, about 10 KB. The alias is in lower case |
+| [`cdragon/champions/{language}/{alias}.json`](https://raw.communitydragon.org/latest/cdragon/champions/en_us/ahri.json) | One champion, about 10 KB. The alias is in lower case. By id or name: [`champion/ahri/numbers`](https://cdn.communitydragon.org/latest/champion/ahri/numbers) on cdn |
 | [`cdragon/champions/summary/{language}.json`](https://raw.communitydragon.org/latest/cdragon/champions/summary/en_us.json) | All champions without their abilities, about 140 KB: names, lanes, roles and base stats |
 
 The [languages](../getting-started/locales.md) have the same names as elsewhere, except that English is `en_us` here and not `default`. The champions of the Classic Rift mode have a file of their own (`jade_ahri.json`) and are not in the file with all champions.

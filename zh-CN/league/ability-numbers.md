@@ -20,7 +20,7 @@ CommunityDragon 根据游戏文件生成它们，包括 2021 年 1 月的 11.1 �
 | 文件 | 内容 |
 | --- | --- |
 | [`cdragon/champions/{语言}.json`](https://raw.communitydragon.org/latest/cdragon/champions/zh_cn.json) | 一个文件包含所有英雄，约 2 MB：`{ "champions": [ … ] }` |
-| [`cdragon/champions/{语言}/{alias}.json`](https://raw.communitydragon.org/latest/cdragon/champions/zh_cn/ahri.json) | 单个英雄，约 10 KB。alias 用小写 |
+| [`cdragon/champions/{语言}/{alias}.json`](https://raw.communitydragon.org/latest/cdragon/champions/zh_cn/ahri.json) | 单个英雄，约 10 KB。alias 用小写。也可以在 cdn 上按 id 或名称获取：[`champion/ahri/numbers`](https://cdn.communitydragon.org/latest/champion/ahri/numbers?lang=zh_cn) |
 | [`cdragon/champions/summary/{语言}.json`](https://raw.communitydragon.org/latest/cdragon/champions/summary/zh_cn.json) | 全部英雄，不含技能，约 140 KB：名称、分路、定位和基础属性 |
 
 [语言](../getting-started/locales.md)的写法和其他地方一样，只有英语在这里是 `en_us`，不是 `default`。“经典召唤师峡谷”模式的英雄有单独的文件（`jade_ahri.json`），不在包含所有英雄的文件里。

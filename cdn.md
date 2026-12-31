@@ -27,6 +27,8 @@ https://cdn.communitydragon.org/{patch}/{link}
 | `16.24` | One patch. Only the first two numbers count, so `16.24.1`, as Data Dragon writes it, and `16.24.812.4437`, the `gameVersion` of a match, are the same |
 | `pbe` | The test server |
 
+With `lol/` in front of the patch, as for the other games, the links are the same.
+
 On the day of a patch its folder can be a few hours late. Until then the number of that patch gives you `latest`, so new matches have pictures too.
 
 [`names`](https://cdn.communitydragon.org/latest/names) has the [names of everything](league/names.md) in League, for a search box or a menu.
@@ -44,6 +46,7 @@ On the day of a patch its folder can be a few hours late. Until then the number 
 | [`champion/{champion}/portrait`](https://cdn.communitydragon.org/latest/champion/ahri/portrait) | Tall picture of the loading screen, JPG or PNG |
 | [`champion/{champion}/ability-icon/q`](https://cdn.communitydragon.org/latest/champion/ahri/ability-icon/q) | Ability icon, PNG: `q`, `w`, `e`, `r`, `p` or `passive` |
 | [`champion/{champion}/data`](https://cdn.communitydragon.org/latest/champion/ahri/data) | The champion's [JSON file](league/champions.md) |
+| [`champion/{champion}/numbers`](https://cdn.communitydragon.org/latest/champion/ahri/numbers) | The champion with [real numbers in every text](league/ability-numbers.md) |
 | [`champion/{champion}/model`](https://cdn.communitydragon.org/latest/champion/ahri/model) | [3D model](league/models.md) with the animation of standing still, GLB. For another skin or a chroma add `/skin/{number}`: [`ahri/model/skin/15`](https://cdn.communitydragon.org/latest/champion/ahri/model/skin/15) |
 | [`champion/generic/square`](https://cdn.communitydragon.org/latest/champion/generic/square) | Placeholder for "no champion" |
 | [`champions`](https://cdn.communitydragon.org/latest/champions) | List of all champions with their skins, JSON |
@@ -74,6 +77,7 @@ The number counts within the champion, and `0` is the base skin. It is the last 
 | --- | --- |
 | [`item/{item}`](https://cdn.communitydragon.org/latest/item/3089) | Icon, PNG |
 | [`item/{item}/data`](https://cdn.communitydragon.org/latest/item/3089/data) | The entry from [`items.json`](league/items.md) |
+| [`item/{item}/numbers`](https://cdn.communitydragon.org/latest/item/3089/numbers) | The item with [its stats and finished texts](league/item-numbers.md) |
 | [`items`](https://cdn.communitydragon.org/latest/items) | The whole list |
 
 `{item}` is the id or the English name: `3089` or `rabadons-deathcap`. Several items have the same name, one for each mode. A name gives you the one with the lowest id, so use the id when you have it.
@@ -84,6 +88,7 @@ The number counts within the champion, and `0` is the base skin. It is the last 
 | --- | --- |
 | [`perk/{rune}`](https://cdn.communitydragon.org/latest/perk/8112) | Rune icon, PNG |
 | [`perk/{rune}/data`](https://cdn.communitydragon.org/latest/perk/8112/data) | The entry from [`perks.json`](league/runes.md) |
+| [`perk/{rune}/numbers`](https://cdn.communitydragon.org/latest/perk/8112/numbers) | The rune with [real numbers](league/item-numbers.md#runes) |
 | [`perks`](https://cdn.communitydragon.org/latest/perks) | The whole list |
 | [`perk-style/{tree}`](https://cdn.communitydragon.org/latest/perk-style/8100) | Icon of a rune tree, PNG |
 | [`perk-style/{tree}/data`](https://cdn.communitydragon.org/latest/perk-style/8100/data) | The entry from [`perkstyles.json`](league/runes.md#perkstylesjson) |
@@ -117,6 +122,7 @@ These are the ids and words in the [match data of the Riot API](league/riot-api.
 | [`augment/{augment}`](https://cdn.communitydragon.org/latest/augment/1141) | Icon of an [augment](league/augments.md) of Arena or ARAM: Mayhem, PNG |
 | [`augment/{augment}/large`](https://cdn.communitydragon.org/latest/augment/1141/large) | The large one |
 | [`augment/{augment}/data`](https://cdn.communitydragon.org/latest/augment/1141/data) | The entry from `cherry-augments.json` |
+| [`augment/{augment}/numbers`](https://cdn.communitydragon.org/latest/augment/1141/numbers) | The augment with [real numbers](league/item-numbers.md#augments) |
 | [`map/{map}`](https://cdn.communitydragon.org/latest/map/11) | Icon of a map, PNG |
 | [`map/{map}/data`](https://cdn.communitydragon.org/latest/map/11/data) | The entry from [`maps.json`](league/queues-and-maps.md#mapsjson) |
 | [`mode/{mode}`](https://cdn.communitydragon.org/latest/mode/ARAM) | Icon of a game mode, PNG. `{mode}` is `gameMode` of the match, or its name |

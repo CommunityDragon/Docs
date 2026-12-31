@@ -33,6 +33,8 @@ trinity.stats;       // { abilityHaste: 15, attackDamage: 36, attackSpeed: 0.3, 
 trinity.description; // 带数值的说明
 ```
 
+只需要其中一个时，可以用[短链接](../cdn.md)：[`/latest/item/3078/numbers`](https://cdn.communitydragon.org/latest/item/3078/numbers?lang=zh_cn)，符文和强化符文同样可以写成 `perk/{id}` 和 `augment/{id}`。id 和名称都可以用，语言用 `?lang=zh_cn` 指定。
+
 ## 文本和数值
 
 装备、符文和强化符文都有这些字段：

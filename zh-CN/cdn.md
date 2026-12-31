@@ -27,6 +27,8 @@ https://cdn.communitydragon.org/{patch}/{link}
 | `16.24` | 某个版本。只看前两个数字，所以 Data Dragon 的写法 `16.24.1` 和对局里的 `gameVersion`（例如 `16.24.812.4437`）都可以 |
 | `pbe` | 测试服 |
 
+版本前面也可以加上 `lol/`，写法和其他游戏一样，结果相同。
+
 版本更新当天，新版本的文件夹可能会晚几个小时。在那之前，新版本号得到的是 `latest`，所以刚打完的对局也有图片。
 
 [`names`](https://cdn.communitydragon.org/latest/names?lang=zh_cn) 里有英雄联盟[所有内容的名称](league/names.md)，适合做搜索框或菜单。
@@ -44,6 +46,7 @@ https://cdn.communitydragon.org/{patch}/{link}
 | [`champion/{champion}/portrait`](https://cdn.communitydragon.org/latest/champion/ahri/portrait) | 载入界面的竖图，JPG 或 PNG |
 | [`champion/{champion}/ability-icon/q`](https://cdn.communitydragon.org/latest/champion/ahri/ability-icon/q) | 技能图标，PNG：`q`、`w`、`e`、`r`、`p` 或 `passive` |
 | [`champion/{champion}/data`](https://cdn.communitydragon.org/latest/champion/ahri/data?lang=zh_cn) | 该英雄的 [JSON 文件](league/champions.md) |
+| [`champion/{champion}/numbers`](https://cdn.communitydragon.org/latest/champion/ahri/numbers?lang=zh_cn) | 该英雄，[说明里带真实数值](league/ability-numbers.md) |
 | [`champion/{champion}/model`](https://cdn.communitydragon.org/latest/champion/ahri/model) | 带站立动画的 [3D 模型](league/models.md)，GLB。其他皮肤或炫彩在后面加 `/skin/{编号}`：[`ahri/model/skin/15`](https://cdn.communitydragon.org/latest/champion/ahri/model/skin/15) |
 | [`champion/generic/square`](https://cdn.communitydragon.org/latest/champion/generic/square) | “没有英雄”的占位图 |
 | [`champions`](https://cdn.communitydragon.org/latest/champions) | 所有英雄和皮肤的列表，JSON |
@@ -74,6 +77,7 @@ https://cdn.communitydragon.org/{patch}/{link}
 | --- | --- |
 | [`item/{item}`](https://cdn.communitydragon.org/latest/item/3089) | 图标，PNG |
 | [`item/{item}/data`](https://cdn.communitydragon.org/latest/item/3089/data?lang=zh_cn) | [`items.json`](league/items.md) 里对应的条目 |
+| [`item/{item}/numbers`](https://cdn.communitydragon.org/latest/item/3089/numbers?lang=zh_cn) | 该装备的[属性和带数值的说明](league/item-numbers.md) |
 | [`items`](https://cdn.communitydragon.org/latest/items?lang=zh_cn) | 完整列表 |
 
 `{item}` 是 id 或英文名：`3089` 或 `rabadons-deathcap`。同名的装备有好几件，每种模式各有一件。用名称查询时得到的是 id 最小的那件，所以知道 id 时请用 id。
@@ -84,6 +88,7 @@ https://cdn.communitydragon.org/{patch}/{link}
 | --- | --- |
 | [`perk/{rune}`](https://cdn.communitydragon.org/latest/perk/8112) | 符文图标，PNG |
 | [`perk/{rune}/data`](https://cdn.communitydragon.org/latest/perk/8112/data?lang=zh_cn) | [`perks.json`](league/runes.md) 里对应的条目 |
+| [`perk/{rune}/numbers`](https://cdn.communitydragon.org/latest/perk/8112/numbers?lang=zh_cn) | 该符文，[带真实数值](league/item-numbers.md#符文) |
 | [`perks`](https://cdn.communitydragon.org/latest/perks?lang=zh_cn) | 完整列表 |
 | [`perk-style/{tree}`](https://cdn.communitydragon.org/latest/perk-style/8100) | 符文系图标，PNG |
 | [`perk-style/{tree}/data`](https://cdn.communitydragon.org/latest/perk-style/8100/data?lang=zh_cn) | [`perkstyles.json`](league/runes.md#perkstylesjson) 里对应的条目 |
@@ -117,6 +122,7 @@ https://cdn.communitydragon.org/{patch}/{link}
 | [`augment/{augment}`](https://cdn.communitydragon.org/latest/augment/1141) | 斗魂竞技场和海克斯大乱斗的[强化符文](league/augments.md)图标，PNG |
 | [`augment/{augment}/large`](https://cdn.communitydragon.org/latest/augment/1141/large) | 大图标 |
 | [`augment/{augment}/data`](https://cdn.communitydragon.org/latest/augment/1141/data?lang=zh_cn) | `cherry-augments.json` 里对应的条目 |
+| [`augment/{augment}/numbers`](https://cdn.communitydragon.org/latest/augment/1141/numbers?lang=zh_cn) | 该强化符文，[带真实数值](league/item-numbers.md#强化符文) |
 | [`map/{map}`](https://cdn.communitydragon.org/latest/map/11) | 地图图标，PNG |
 | [`map/{map}/data`](https://cdn.communitydragon.org/latest/map/11/data?lang=zh_cn) | [`maps.json`](league/queues-and-maps.md#mapsjson) 里对应的条目 |
 | [`mode/{mode}`](https://cdn.communitydragon.org/latest/mode/ARAM) | 游戏模式图标，PNG。`{mode}` 是对局里的 `gameMode`，也可以是模式名称 |

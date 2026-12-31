@@ -33,6 +33,8 @@ trinity.stats;       // { abilityHaste: 15, attackDamage: 36, attackSpeed: 0.3, 
 trinity.description; // "Spellblade (1.5s)\nAfter using an Ability, …"
 ```
 
+For only one of them there is a [short link](../cdn.md): [`/latest/item/3078/numbers`](https://cdn.communitydragon.org/latest/item/3078/numbers), and the same with `perk/{id}` and `augment/{id}`. Ids and names both work, and `?lang=de_de` gives another language.
+
 ## Texts and numbers
 
 Items, runes and augments all have these fields:
