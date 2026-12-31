@@ -252,6 +252,7 @@ skins.filter(({ since }) => since === "16.24").map(({ name }) => name); // 16.24
 | `key` | string | 在其他文件里的 `id`，这里都是文本 |
 | `name` | string | 翻译后的名称 |
 | `english` | string, optional | 英文名称，和 `name` 不同时才有 |
+| `search` | string[], optional | 只在 `zh_cn` 里有：名称的全拼，名称较短时还有拼音首字母 |
 | `about` | string | 皮肤或表情的英雄，头像或守卫的套系。其他内容是空的 |
 | `icon` | string | |
 

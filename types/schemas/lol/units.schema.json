@@ -48,6 +48,13 @@
      "description": "Only there when it differs from `name`",
      "type": "string"
     },
+    "search": {
+     "description": "Other Chinese names, pinyin or initials",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
     "kind": {
      "description": "`monster`, `minion`, `turret`, `structure`, `plant`, `ward`, `pet`, `champion` (another form of one) or `other`",
      "type": "string",

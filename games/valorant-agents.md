@@ -266,7 +266,7 @@ The tiers have no names before `4.10`, and only English ones from there to `9.02
 
 ## Names
 
-<!-- check https://static.communitydragon.org/val/latest/cdragon/names/de_de.json names[] -->
+<!-- check https://static.communitydragon.org/val/latest/cdragon/names/zh_cn.json names[] -->
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -274,6 +274,7 @@ The tiers have no names before `4.10`, and only English ones from there to `9.02
 | `key` | string | Its `id` in the other files. For an ability with the agent in front: `wushu/Q` |
 | `name` | string | Translated |
 | `english` | string, optional | The English name, when it is a different one |
+| `search` | string[], optional | Other Chinese names, pinyin or initials |
 | `about` | string, optional | The role of an agent, the agent of an ability, the class of a weapon or the weapon of a skin |
 | `icon` | string, optional | |
 

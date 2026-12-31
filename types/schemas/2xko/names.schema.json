@@ -56,6 +56,13 @@
      "description": "The English name, when it is a different one",
      "type": "string"
     },
+    "search": {
+     "description": "Other words to search for, such as nicknames, short names, pinyin and initials",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
     "about": {
      "description": "The nickname of a fighter, or the fighter something belongs to",
      "type": "string"

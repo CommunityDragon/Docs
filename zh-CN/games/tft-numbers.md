@@ -293,6 +293,7 @@ rules.stages[2 - 1].rounds[3]; // "carousel"，即 2-4 回合
 | `key` | string | 在其他文件里的 `key`。技能用的是所属弈子的 `key` |
 | `name` | string | 有翻译 |
 | `english` | string, optional | 与译名不同时的英文名 |
+| `search` | string[], optional | 搜索时也能用的别名、简称、拼音或拼音首字母 |
 | `about` | string, optional | 弈子的羁绊，或技能所属的弈子 |
 | `tier` | string, optional | 只有强化符文才有 |
 | `icon` | string | |

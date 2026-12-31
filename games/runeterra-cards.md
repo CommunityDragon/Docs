@@ -322,7 +322,7 @@ The **enemy's deck** and the places on the map are not in the game's files. Only
 
 ## Names
 
-<!-- check https://static.communitydragon.org/lor/latest/cdragon/names/de_de.json names[] -->
+<!-- check https://static.communitydragon.org/lor/latest/cdragon/names/zh_cn.json names[] -->
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -330,6 +330,7 @@ The **enemy's deck** and the places on the map are not in the game's files. Only
 | `key` | string | Its `id` in the other files |
 | `name` | string | Translated |
 | `english` | string, optional | The English name, when it is a different one |
+| `search` | string[], optional | Other words to search for, such as nicknames, short names, pinyin and initials |
 | `about` | string, optional | The title of a champion, the regions of a card, the champions of a relic or power, the boss of an adventure, or the collection of a guardian, board or card back |
 | `tier` | string, optional | The rarity: `common`, `rare`, `epic`, `champion`, `legendary` or `special` |
 | `icon` | string, optional | |

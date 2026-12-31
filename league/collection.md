@@ -242,7 +242,7 @@ Four skins change in a game or can be upgraded, such as Risen Legend Ahri. `tier
 
 ## Names
 
-<!-- check cdragon/collectibles/de_de.json names[] -->
+<!-- check cdragon/collectibles/zh_cn.json names[] -->
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -250,6 +250,7 @@ Four skins change in a game or can be upgraded, such as Risen Legend Ahri. `tier
 | `key` | string | Its `id` in the other files, always as text |
 | `name` | string | Translated |
 | `english` | string, optional | The English name, when it is a different one |
+| `search` | string[], optional | Only in `zh_cn`: the name in pinyin, and the first letters when it is short |
 | `about` | string | The champion of a skin or an emote, or the set of an icon or a ward. Empty for the others |
 | `icon` | string | |
 

@@ -12,6 +12,7 @@ order: 2
 
 **所有游戏**
 
+- 五款游戏的[名称文件](league/names.md)新增了可选的 `search` 字段。现在可以用“狐狸”找阿狸，用 `jin kesi` 找金克丝，也可以在英文版里用 `ie` 找无尽之刃。
 - [在你的网页里嵌入 3D 展示](getting-started/embed.md)：一行 HTML 就能展示五款游戏里任意一款的英雄、皮肤、模型或地图。在 [explore](https://explore.communitydragon.cn/) 的 3D 页面上点击**嵌入**即可获得代码。
 - 支持 Brotli 的程序（例如浏览器）[下载 JSON 文件](getting-started/caching.md#减少下载量)时，下载量只有昨天的一半到三分之一。文件内容没有变化。
 - 旧版本里我们自己的文件，浏览器和 Cloudflare 现在[只缓存一小时，不再是一年](getting-started/caching.md#文件会缓存多久)，所以修正能及时生效。如果你最近几天保存过数字版本 `cdragon/` 文件夹里的文件，请重新下载：有些文件增加了字段。

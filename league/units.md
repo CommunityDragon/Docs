@@ -31,7 +31,7 @@ base + gromp.square;   // its portrait
 
 ## Units
 
-<!-- check cdragon/units/de_de.json units[] -->
+<!-- check cdragon/units/zh_cn.json units[] -->
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -39,6 +39,7 @@ base + gromp.square;   // its portrait
 | `key` | string | The same name in the game's own spelling, `SRU_Gromp` |
 | `name` | string | Translated. Units without a text in the game have their `key` in words |
 | `englishName` | string, optional | Only there when it differs from `name` |
+| `search` | string[], optional | Other Chinese names, pinyin or initials |
 | `kind` | string | `monster`, `minion`, `turret`, `structure`, `plant`, `ward`, `pet`, `champion` (another form of one) or `other` |
 | `tags` | string[] | The game's own words for it, such as `Monster_Large` |
 | `maps` | number[] | The [maps](queues-and-maps.md) it is on. Empty when no map lists it |

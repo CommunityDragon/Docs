@@ -72,7 +72,7 @@ cdn 上有图片和数据的[短链接](../cdn.md#小小英雄棋盘攻击特效
 
 `collectibles/` 里的文件包含一个叫 `names` 的列表，收录当前语言里有名称的所有收藏品。
 
-<!-- check https://static.communitydragon.org/tft/latest/cdragon/collectibles/de_de.json names[] -->
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/collectibles/zh_cn.json names[] -->
 
 | 名称的字段 | 类型 | 含义 |
 | --- | --- | --- |
@@ -80,6 +80,7 @@ cdn 上有图片和数据的[短链接](../cdn.md#小小英雄棋盘攻击特效
 | `key` | string | 在对应种类文件里的键 |
 | `name` | string | 翻译后的名称 |
 | `english` | string, optional | 英文名称，只在与当前名称不同时出现 |
+| `search` | string[], optional | 只在 `zh_cn` 里有：名称的全拼，名称较短时还有拼音首字母 |
 | `stars` | number, optional | 小小英雄或攻击特效的星级 |
 | `icon` | string, null | 小图的路径 |
 

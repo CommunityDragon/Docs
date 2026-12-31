@@ -552,6 +552,7 @@ export interface LeagueAugmentMode {
 export interface LeagueNamesFile {
   /** Find things by name */
   names: LeagueName[];
+  moreSearch?: boolean;
 }
 
 /** Fields. See https://www.communitydragon.org/docs/league/names#fields */
@@ -566,6 +567,8 @@ export interface LeagueName {
   name: string;
   /** The English name, when it is a different one */
   english?: string;
+  /** Other words to search for, such as nicknames, short names, pinyin and initials */
+  search?: string[];
   /** A champion's title, the champion of an ability, or the tree of a rune */
   about?: string;
   /** Path of the picture in the patch folder */
@@ -649,6 +652,8 @@ export interface LeagueUnit {
   name: string;
   /** Only there when it differs from `name` */
   englishName?: string;
+  /** Other Chinese names, pinyin or initials */
+  search?: string[];
   /** `monster`, `minion`, `turret`, `structure`, `plant`, `ward`, `pet`, `champion` (another form of one) or `other` */
   kind: "monster" | "minion" | "turret" | "structure" | "plant" | "ward" | "pet" | "champion" | "other";
   /** The game's own words for it, such as `Monster_Large` */
@@ -1156,6 +1161,8 @@ export interface LeagueCollectible {
   name: string;
   /** The English name, when it is a different one */
   english?: string;
+  /** Only in `zh_cn`: the name in pinyin, and the first letters when it is short */
+  search?: string[];
   /** The champion of a skin or an emote, or the set of an icon or a ward. Empty for the others */
   about: string;
   icon: string | null;
@@ -1499,6 +1506,8 @@ export interface TftName {
   name: string;
   /** The English name, when it is a different one */
   english?: string;
+  /** Other words to search for, such as nicknames, short names, pinyin and initials */
+  search?: string[];
   /** The traits of a champion, or the champion of an ability */
   about?: string;
   /** Only for augments */
@@ -1759,6 +1768,8 @@ export interface TftCollectible {
   name: string;
   /** The English name, where it is another one */
   english?: string;
+  /** Only in `zh_cn`: the name in pinyin, and the first letters when it is short */
+  search?: string[];
   /** The level of a legend or boom */
   stars?: number;
   /** Path of the small picture */
@@ -2541,6 +2552,8 @@ export interface ValorantName {
   name: string;
   /** The English name, when it is a different one */
   english?: string;
+  /** Other Chinese names, pinyin or initials */
+  search?: string[];
   /** The role of an agent, the agent of an ability, the class of a weapon or the weapon of a skin */
   about?: string;
   /** Path of a picture */
@@ -3238,6 +3251,8 @@ export interface TwoXkoName {
   name: string;
   /** The English name, when it is a different one */
   english?: string;
+  /** Other words to search for, such as nicknames, short names, pinyin and initials */
+  search?: string[];
   /** The nickname of a fighter, or the fighter something belongs to */
   about?: string;
   /** The rarity */
@@ -3436,6 +3451,8 @@ export interface RuneterraName {
   name: string;
   /** The English name, when it is a different one */
   english?: string;
+  /** Other words to search for, such as nicknames, short names, pinyin and initials */
+  search?: string[];
   /** The title of a champion, the regions of a card, the champions of a relic or power, the boss of an adventure, or the collection of a guardian, board or card back */
   about?: string;
   /** The rarity: `common`, `rare`, `epic`, `champion`, `legendary` or `special` */

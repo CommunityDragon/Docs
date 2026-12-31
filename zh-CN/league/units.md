@@ -39,6 +39,7 @@ base + gromp.square;   // 头像地址
 | `key` | string | 同一个名称在游戏里的写法，例如 `SRU_Gromp` |
 | `name` | string | 有翻译。游戏里没有名称的单位，用拆成单词的 `key` 代替 |
 | `englishName` | string, optional | 只有和 `name` 不同时才有 |
+| `search` | string[], optional | 其他中文名称、拼音或拼音首字母 |
 | `kind` | string | 野怪 `monster`、小兵 `minion`、防御塔 `turret`、建筑 `structure`、植物 `plant`、守卫 `ward`、宠物 `pet`、英雄的另一种形态 `champion` 或其他 `other` |
 | `tags` | string[] | 游戏自己的分类，例如 `Monster_Large` |
 | `maps` | number[] | 它所在的[地图](queues-and-maps.md)。没有任何地图列出它时为空 |

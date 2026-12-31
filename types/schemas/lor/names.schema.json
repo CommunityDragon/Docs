@@ -60,6 +60,13 @@
      "description": "The English name, when it is a different one",
      "type": "string"
     },
+    "search": {
+     "description": "Other words to search for, such as nicknames, short names, pinyin and initials",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
     "about": {
      "description": "The title of a champion, the regions of a card, the champions of a relic or power, the boss of an adventure, or the collection of a guardian, board or card back",
      "type": "string"

@@ -274,6 +274,7 @@ skins.filter(({ theme }) => theme === oni.theme).length; // “般若假面”�
 | `key` | string | 在其他文件里的 `id`。技能前面带英雄：`wushu/Q` |
 | `name` | string | 翻译后的名称 |
 | `english` | string, optional | 英文名，和 `name` 不同时才有 |
+| `search` | string[], optional | 其他中文名称、拼音或拼音首字母 |
 | `about` | string, optional | 英雄的定位、技能所属的英雄、武器的类别，或皮肤所属的武器 |
 | `icon` | string, optional | |
 

@@ -48,6 +48,13 @@
      "description": "The English name, where it is another one",
      "type": "string"
     },
+    "search": {
+     "description": "Only in `zh_cn`: the name in pinyin, and the first letters when it is short",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
     "stars": {
      "description": "The level of a legend or boom",
      "type": "number"

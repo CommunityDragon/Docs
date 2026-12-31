@@ -286,7 +286,7 @@ The last number of these three lists counts for everything after it. Interest is
 
 ## Names
 
-<!-- check https://static.communitydragon.org/tft/latest/cdragon/names/de_de.json names[] -->
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/names/zh_cn.json names[] -->
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -294,6 +294,7 @@ The last number of these three lists counts for everything after it. Interest is
 | `key` | string | Its key in the other files. An ability has the key of its champion |
 | `name` | string | Translated |
 | `english` | string, optional | The English name, when it is a different one |
+| `search` | string[], optional | Other words to search for, such as nicknames, short names, pinyin and initials |
 | `about` | string, optional | The traits of a champion, or the champion of an ability |
 | `tier` | string, optional | Only for augments |
 | `icon` | string | |

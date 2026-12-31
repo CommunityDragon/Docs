@@ -330,6 +330,7 @@ new URL(card.picture, base).href;      // 卡图
 | `key` | string | 在其他文件里的 `id` |
 | `name` | string | 有翻译时是中文 |
 | `english` | string, optional | 与译名不同时的英文名 |
+| `search` | string[], optional | 搜索时也能用的别名、简称、拼音或拼音首字母 |
 | `about` | string, optional | 英雄的称号、卡牌的阵营、圣物或能力所属的英雄、冒险的首领，或者宠物、牌桌和卡背所属的收藏系列 |
 | `tier` | string, optional | 稀有度：`common`、`rare`、`epic`、`champion`、`legendary` 或 `special` |
 | `icon` | string, optional | |

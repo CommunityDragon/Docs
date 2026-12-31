@@ -16,12 +16,17 @@ order: 2.7
 const base = "https://raw.communitydragon.org/latest/";
 const { names } = await (await fetch(base + "cdragon/names/zh_cn.json")).json();
 
-const asked = "三相";
-const found = names.filter(({ name, english = "" }) =>
-  `${name} ${english}`.toLowerCase().includes(asked),
+const plain = text => text.toLowerCase().replace(/\s+/g, "");
+const asked = plain("jin kesi");
+const found = names.filter(({ name, english = "", search = [] }) =>
+  [name, english, ...search].some(word => plain(word) === asked),
 );
-found[0]; // { kind: "item", key: "3078", name: "三相之力", english: "Trinity Force", … }
+found[0].name; // "金克丝"
 ```
+
+中文别名来自腾讯公开的英雄列表、装备列表和拳头的游戏文本。例如，在 `zh_cn` 里搜“狐狸”或“阿璃”都能找到阿狸。简体中文名称还可以用不带声调的全拼或拼音首字母搜索。旧版本可能没有 `search` 字段。
+
+如果 `zh_cn.json` 顶层有 `"moreSearch": true`，部分技能和强化符文的搜索词另存于 `cdragon/names/search/zh_cn.json`。把这个文件读到 `words` 里。条目本身没有 `search` 时，就用 `words[kind]?.[name]` 查找。
 
 ## 字段
 
@@ -34,6 +39,7 @@ found[0]; // { kind: "item", key: "3078", name: "三相之力", english: "Trinit
 | `slot` | string, optional | 只有技能才有：被动是 `P`，其余是 `Q`、`W`、`E`、`R` |
 | `name` | string | 对应语言的名称 |
 | `english` | string, optional | 英文名称，和 `name` 不同时才有 |
+| `search` | string[], optional | 搜索时也能用的别名、简称、拼音或拼音首字母 |
 | `about` | string, optional | 英雄的称号、技能所属的英雄，或者符文所在的系 |
 | `icon` | string | 图片在版本文件夹里的路径 |
 

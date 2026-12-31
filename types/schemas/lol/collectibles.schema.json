@@ -51,6 +51,13 @@
      "description": "The English name, when it is a different one",
      "type": "string"
     },
+    "search": {
+     "description": "Only in `zh_cn`: the name in pinyin, and the first letters when it is short",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
     "about": {
      "description": "The champion of a skin or an emote, or the set of an icon or a ward. Empty for the others",
      "type": "string"

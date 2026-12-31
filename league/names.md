@@ -14,14 +14,19 @@ In TypeScript, it is `LeagueNamesFile`. [Types for your language](../types.md) h
 
 ```js
 const base = "https://raw.communitydragon.org/latest/";
-const { names } = await (await fetch(base + "cdragon/names/de_de.json")).json();
+const { names } = await (await fetch(base + "cdragon/names/en_us.json")).json();
 
-const asked = "trinity";
-const found = names.filter(({ name, english = "" }) =>
-  `${name} ${english}`.toLowerCase().includes(asked),
+const plain = text => text.toLowerCase().replace(/\s+/g, "");
+const asked = plain("ie");
+const found = names.filter(({ name, english = "", search = [] }) =>
+  [name, english, ...search].some(word => plain(word) === asked),
 );
-found[0]; // { kind: "item", key: "3078", name: "Stärke der Dreieinigkeit", english: "Trinity Force", … }
+found[0].name; // "Infinity Edge"
 ```
+
+Chinese nicknames come from Tencent's public champion and item lists and Riot's game texts. In `zh_cn`, both 狐狸 and 阿璃 find 阿狸. You can also use pinyin without tones or the first letter of each syllable. Older versions may have no `search` field.
+
+When `zh_cn.json` has `"moreSearch": true` at the top, some ability and augment search words are in `cdragon/names/search/zh_cn.json`. Read that file as `words`. If an entry has no `search` field, look up `words[kind]?.[name]`.
 
 ## Fields
 
@@ -34,6 +39,7 @@ found[0]; // { kind: "item", key: "3078", name: "Stärke der Dreieinigkeit", eng
 | `slot` | string, optional | Only for abilities: `P` for the passive, `Q`, `W`, `E` or `R` |
 | `name` | string | Translated |
 | `english` | string, optional | The English name, when it is a different one |
+| `search` | string[], optional | Other words to search for, such as nicknames, short names, pinyin and initials |
 | `about` | string, optional | A champion's title, the champion of an ability, or the tree of a rune |
 | `icon` | string | Path of the picture in the patch folder |
 

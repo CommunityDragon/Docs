@@ -72,7 +72,7 @@ The lists leave out test copies and the forms a legend takes in a match. An entr
 
 The file in `collectibles/` has a list called `names` with everything that has a name in this language.
 
-<!-- check https://static.communitydragon.org/tft/latest/cdragon/collectibles/de_de.json names[] -->
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/collectibles/zh_cn.json names[] -->
 
 | Field of a name | Type | Meaning |
 | --- | --- | --- |
@@ -80,6 +80,7 @@ The file in `collectibles/` has a list called `names` with everything that has a
 | `key` | string | Its key in the file of its kind |
 | `name` | string | Translated |
 | `english` | string, optional | The English name, where it is another one |
+| `search` | string[], optional | Only in `zh_cn`: the name in pinyin, and the first letters when it is short |
 | `stars` | number, optional | The level of a legend or boom |
 | `icon` | string, null | Path of the small picture |
 

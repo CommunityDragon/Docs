@@ -209,7 +209,7 @@ Titles have nothing else. The others also have:
 
 ## Names
 
-<!-- check https://static.communitydragon.org/2xko/latest/cdragon/names/de_de.json names[] -->
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/names/zh_cn.json names[] -->
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -217,6 +217,7 @@ Titles have nothing else. The others also have:
 | `key` | string | Its `id` in the other files. For a move with the fighter in front: `ahri/foxfire_blast` |
 | `name` | string | Translated |
 | `english` | string, optional | The English name, when it is a different one |
+| `search` | string[], optional | Other words to search for, such as nicknames, short names, pinyin and initials |
 | `about` | string, optional | The nickname of a fighter, or the fighter something belongs to |
 | `tier` | string, optional | The rarity |
 | `icon` | string, optional | |

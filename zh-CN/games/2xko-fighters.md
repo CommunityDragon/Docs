@@ -217,6 +217,7 @@ skins.filter(({ fighter }) => fighter === "ahri").map(({ name }) => name); // ["
 | `key` | string | 在其他文件里的 `id`。招式前面带角色：`ahri/foxfire_blast` |
 | `name` | string | 翻译后的名称 |
 | `english` | string, optional | 英文名，和 `name` 不同时才有 |
+| `search` | string[], optional | 搜索时也能用的别名、简称、拼音或拼音首字母 |
 | `about` | string, optional | 角色的称号，或所属角色的名称 |
 | `tier` | string, optional | 稀有度 |
 | `icon` | string, optional | |

@@ -12,6 +12,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 **Every game**
 
+- The [name lists](league/names.md) for all five games now have an optional `search` field. Try `ie` for Infinity Edge in English, or 狐狸 for Ahri and `jin kesi` for Jinx in Chinese.
 - [3D views on your own page](getting-started/embed.md): one line of HTML shows a champion, a skin, a model or a map of any of the five games. Press **Embed** in a 3D viewer on [explore](https://explore.communitydragon.org/) to get it.
 - [JSON files are a half to a third of yesterday's size on their way](getting-started/caching.md#smaller-downloads) to a program that asks for Brotli, as browsers do. The files themselves are the same.
 - Our own files of old patches are now [kept for an hour instead of a year](getting-started/caching.md#how-long-files-are-kept) by browsers and Cloudflare, so a correction reaches you. If you saved files from the `cdragon/` folder of a numbered patch in the last days, load them again: some have more fields now.

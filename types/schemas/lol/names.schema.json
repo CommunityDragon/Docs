@@ -11,6 +11,9 @@
    "items": {
     "$ref": "#/$defs/LeagueName"
    }
+  },
+  "moreSearch": {
+   "type": "boolean"
   }
  },
  "required": [
@@ -54,6 +57,13 @@
     "english": {
      "description": "The English name, when it is a different one",
      "type": "string"
+    },
+    "search": {
+     "description": "Other words to search for, such as nicknames, short names, pinyin and initials",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
     },
     "about": {
      "description": "A champion's title, the champion of an ability, or the tree of a rune",

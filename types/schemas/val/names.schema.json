@@ -65,6 +65,13 @@
      "description": "The English name, when it is a different one",
      "type": "string"
     },
+    "search": {
+     "description": "Other Chinese names, pinyin or initials",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
     "about": {
      "description": "The role of an agent, the agent of an ability, the class of a weapon or the weapon of a skin",
      "type": "string"

@@ -440,7 +440,7 @@ def addresses(live, count):
             for language in LANGUAGES[game]:
                 urls += [f"{base}{version}/cdragon/{kind}/{language}.json" for kind in kinds.split()
                          if kind != "interface" or version == "pbe" or number(version) >= [12, 12]]
-        urls.append(f"{base}latest/cdragon/names/de_de.json")
+        urls += [f"{base}latest/cdragon/names/{language}.json" for language in ("de_de", "zh_cn")]
         urls += translations(live, game, base)
 
         index = live.json(f"{CHANGES}{game}/index.json")
