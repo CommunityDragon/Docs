@@ -12,6 +12,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 **Every game**
 
+- [Find a picture](getting-started/find-a-picture.md): paste a screenshot or an icon on [explore](https://explore.communitydragon.org/?view=find), or describe it in words, and see which file it is. [Programs can ask too](assets.md#find-a-picture).
 - The [name lists](league/names.md) for all five games now have an optional `search` field. Try `ie` for Infinity Edge in English, or 狐狸 for Ahri and `jin kesi` for Jinx in Chinese.
 - [3D views on your own page](getting-started/embed.md): one line of HTML shows a champion, a skin, a model or a map of any of the five games. Press **Embed** in a 3D viewer on [explore](https://explore.communitydragon.org/) to get it.
 - [Pictures of a 3D model without a background](getting-started/3d-models.md#pictures-of-a-model): the 3D viewers on explore save what you see as a transparent PNG, and an animation as a transparent moving picture. Press **Download**.
