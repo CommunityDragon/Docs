@@ -77,10 +77,11 @@ The model of a colour has `&colour=` in front of the `#`, as on explore.
 - **Dark pages with a transparent background.** Keep `color-scheme:light` in the `style`, as the Embed button writes it. Browsers put a white sheet behind the frame without it.
 - **Content security policy.** If your site has one, allow `frame-src https://explore.communitydragon.org`.
 - **Another thing in the same frame.** Set a new `src` with JavaScript.
+- **While it loads.** The view shows by itself how far it is. The `load` event of the frame comes when its page is there, before the model or map stands.
 
 ## Several on one page
 
-- **Nothing loads too early.** A view waits until it comes on the screen. Until then it is a page of 16 KB, and with `loading="lazy"` not even that.
+- **Nothing loads too early.** A view waits until it comes on the screen. Until then it is a page of 10 KB, and with `loading="lazy"` not even that.
 - **What one weighs.** On a phone a TFT model is about 0.2 MB, a League skin 1.5 MB and a map 6 MB. Several views share the viewer's own code.
 - **Out of sight, it rests.** A view that nobody sees draws nothing. After 20 seconds it also gives its memory back, and later it returns as it was.
 - **Small ones take less.** A view narrower than 640 pixels draws with less detail, like one on a phone.
