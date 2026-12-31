@@ -152,7 +152,7 @@ The game writes them in several ways. We write all of them in one, in `input`. `
 
 ## Frame data
 
-`cdragon/frames/{fighter}.json` says when each attack hits, for how much, and who can act first after it. Every version since `0.6.5` has these files. On explore they are a table on the page of each fighter, for example [Ahri](https://explore.communitydragon.org/2xko/latest/?view=fighters&fighter=ahri).
+`cdragon/frames/{fighter}.json` says when each attack hits, for how much, and who can act first after it. Every version since `0.6.5` has these files, but in `0.6.5` itself no attack says which move it belongs to. On explore they are a table on the page of each fighter, for example [Ahri](https://explore.communitydragon.org/2xko/latest/?view=fighters&fighter=ahri).
 
 ```js
 const base = "https://static.communitydragon.org/2xko/latest/";

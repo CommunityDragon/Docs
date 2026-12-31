@@ -1,0 +1,204 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/2xko/frames.schema.json",
+ "title": "TwoXkoFrames",
+ "description": "Frame data. See https://www.communitydragon.org/docs/games/2xko-fighters#frame-data",
+ "type": "object",
+ "properties": {
+  "version": {
+   "description": "The version of the game that the file is from",
+   "type": "string"
+  },
+  "fighter": {
+   "description": "The id of the fighter",
+   "type": "string"
+  },
+  "fps": {
+   "description": "Frames in a second, 60. All times here are counted in frames",
+   "type": "integer"
+  },
+  "attacks": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TwoXkoAttack"
+   }
+  }
+ },
+ "required": [
+  "version",
+  "fighter",
+  "fps",
+  "attacks"
+ ],
+ "$defs": {
+  "TwoXkoAttack": {
+   "description": "An attack. See https://www.communitydragon.org/docs/games/2xko-fighters#frame-data",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The makers' name for it, such as `atk_bsc_std_a1`. With `_charged` at the end the button was held long enough",
+     "type": "string"
+    },
+    "move": {
+     "description": "The `id` of its move in the file with the fighters. `null` for most normals, which the game's list of moves does not have",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "notation": {
+     "description": "Its buttons as players write them",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "damage": {
+     "description": "What one hit takes. `null` when its hits take different amounts, which are in `hits`",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "startup": {
+     "description": "The first frame that can hit, counted from 1: with 7 it hits on the 7th frame",
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "active": {
+     "description": "The first and the last frame of each time that it can hit, such as `[[19, 20], [23, 24]]`",
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "recovery": {
+     "description": "The frames after the last active one, until the fighter can act again. In the air, landing can end it sooner",
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "total": {
+     "description": "All frames of the attack",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "onBlock": {
+     "description": "Who can act first after it was blocked. With 2 the fighter can act two frames before the opponent, with -3 three frames after",
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "onHit": {
+     "description": "The same after it hit. `null` when it throws the opponent into the air",
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "isFollowUp": {
+     "description": "It begins inside another attack, such as the release of a held button or a throw that has caught the opponent. Its frames count from there, which is later than the press",
+     "type": "boolean"
+    },
+    "hits": {
+     "description": "Its hits one by one. Empty for an attack that hits nobody by itself",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TwoXkoHit"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "move",
+    "notation",
+    "damage",
+    "startup",
+    "active",
+    "recovery",
+    "total",
+    "onBlock",
+    "onHit",
+    "isFollowUp",
+    "hits"
+   ]
+  },
+  "TwoXkoHit": {
+   "description": "A hit. See https://www.communitydragon.org/docs/games/2xko-fighters#frame-data",
+   "type": "object",
+   "properties": {
+    "first": {
+     "description": "The first frame in which it can hit",
+     "type": "number"
+    },
+    "last": {
+     "description": "The last one. `null` when something else ends it, such as landing",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "damage": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "chip": {
+     "description": "What it takes from an opponent who blocks",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "hitStun": {
+     "description": "For how many frames the opponent cannot act",
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "blockStun": {
+     "description": "For how many frames the opponent cannot act",
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "zone": {
+     "description": "How it hits: `low`, `overhead`, `high` for an ordinary hit, `throw` or `unblockable`",
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "low",
+      "overhead",
+      "high",
+      "throw",
+      "unblockable",
+      null
+     ]
+    }
+   },
+   "required": [
+    "first",
+    "last",
+    "damage",
+    "chip",
+    "hitStun",
+    "blockStun",
+    "zone"
+   ]
+  }
+ }
+}

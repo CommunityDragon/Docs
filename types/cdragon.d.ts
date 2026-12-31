@@ -3003,6 +3003,8 @@ export interface TwoXkoFighterMove {
   notes: string[];
   /** Path of a video */
   video: string | null;
+  /** The `id`s of its attacks in the frame data. Empty when we have none */
+  frames?: string[];
 }
 
 /** A video. See https://www.communitydragon.org/docs/games/2xko-fighters#moves */
@@ -5876,6 +5878,62 @@ export interface TftSoundsIndexList {
   effects?: number;
   /** How many sounds the list has. In the list itself, the sounds */
   music?: number;
+}
+
+/** Frame data. See https://www.communitydragon.org/docs/games/2xko-fighters#frame-data */
+export interface TwoXkoFrames {
+  /** The version of the game that the file is from */
+  version: string;
+  /** The id of the fighter */
+  fighter: string;
+  /** Frames in a second, 60. All times here are counted in frames */
+  fps: number;
+  attacks: TwoXkoAttack[];
+}
+
+/** An attack. See https://www.communitydragon.org/docs/games/2xko-fighters#frame-data */
+export interface TwoXkoAttack {
+  /** The makers' name for it, such as `atk_bsc_std_a1`. With `_charged` at the end the button was held long enough */
+  id: string;
+  /** The `id` of its move in the file with the fighters. `null` for most normals, which the game's list of moves does not have */
+  move: string | null;
+  /** Its buttons as players write them */
+  notation: string | null;
+  /** What one hit takes. `null` when its hits take different amounts, which are in `hits` */
+  damage: number | null;
+  /** The first frame that can hit, counted from 1: with 7 it hits on the 7th frame */
+  startup: number | null;
+  /** The first and the last frame of each time that it can hit, such as `[[19, 20], [23, 24]]` */
+  active: number[][];
+  /** The frames after the last active one, until the fighter can act again. In the air, landing can end it sooner */
+  recovery: number | null;
+  /** All frames of the attack */
+  total: number | null;
+  /** Who can act first after it was blocked. With 2 the fighter can act two frames before the opponent, with -3 three frames after */
+  onBlock: number | null;
+  /** The same after it hit. `null` when it throws the opponent into the air */
+  onHit: number | null;
+  /** It begins inside another attack, such as the release of a held button or a throw that has caught the opponent. Its frames count from there, which is later than the press */
+  isFollowUp: boolean;
+  /** Its hits one by one. Empty for an attack that hits nobody by itself */
+  hits: TwoXkoHit[];
+}
+
+/** A hit. See https://www.communitydragon.org/docs/games/2xko-fighters#frame-data */
+export interface TwoXkoHit {
+  /** The first frame in which it can hit */
+  first: number;
+  /** The last one. `null` when something else ends it, such as landing */
+  last: number | null;
+  damage: number | null;
+  /** What it takes from an opponent who blocks */
+  chip: number | null;
+  /** For how many frames the opponent cannot act */
+  hitStun: number | null;
+  /** For how many frames the opponent cannot act */
+  blockStun: number | null;
+  /** How it hits: `low`, `overhead`, `high` for an ordinary hit, `throw` or `unblockable` */
+  zone: "low" | "overhead" | "high" | "throw" | "unblockable" | null;
 }
 
 export interface TwoXkoSounds {

@@ -215,6 +215,13 @@
       "string",
       "null"
      ]
+    },
+    "frames": {
+     "description": "The `id`s of its attacks in the frame data. Empty when we have none",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
     }
    },
    "required": [

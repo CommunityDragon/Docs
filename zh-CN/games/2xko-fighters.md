@@ -152,7 +152,7 @@ skins.filter(({ fighter }) => fighter === "ahri").map(({ name }) => name); // ["
 
 ## 帧数数据
 
-`cdragon/frames/{角色}.json` 写明每段攻击什么时候命中、造成多少伤害，以及之后谁先能行动。`0.6.5` 起的每个版本都有这些文件。explore 上每名角色的页面里有同样内容的表格，例如[阿狸](https://explore.communitydragon.cn/2xko/latest/?view=fighters&fighter=ahri)。
+`cdragon/frames/{角色}.json` 写明每段攻击什么时候命中、造成多少伤害，以及之后谁先能行动。`0.6.5` 起的每个版本都有这些文件，只是 `0.6.5` 本身的攻击没有写明属于哪个招式。explore 上每名角色的页面里有同样内容的表格，例如[阿狸](https://explore.communitydragon.cn/2xko/latest/?view=fighters&fighter=ahri)。
 
 ```js
 const base = "https://static.communitydragon.org/2xko/latest/";
