@@ -1,0 +1,67 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lol/interface-screens.schema.json",
+ "title": "LeagueInterfaceScreens",
+ "description": "`screens`, one entry per layout. See https://www.communitydragon.org/docs/league/interface",
+ "type": "object",
+ "properties": {
+  "screens": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LeagueInterfaceSummary"
+   }
+  }
+ },
+ "required": [
+  "screens"
+ ],
+ "$defs": {
+  "LeagueInterfaceSummary": {
+   "description": "Screens. See https://www.communitydragon.org/docs/league/interface#screens",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "Path after `screens/`, without `.json`. A variant can have another path component",
+     "type": "string"
+    },
+    "name": {
+     "description": "Screen name",
+     "type": "string"
+    },
+    "game": {
+     "description": "As for pictures",
+     "type": "string",
+     "enum": [
+      "lol",
+      "tft"
+     ]
+    },
+    "mode": {
+     "description": "As for pictures",
+     "type": "string"
+    },
+    "elements": {
+     "description": "Total number of elements across all scenes",
+     "type": "number"
+    },
+    "size": {
+     "description": "Source width and height",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "picture": {
+     "description": "Picture id for a preview",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "elements",
+    "size"
+   ]
+  }
+ }
+}

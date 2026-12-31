@@ -1161,6 +1161,11 @@ export interface LeagueCollectible {
   icon: string | null;
 }
 
+/** `texts`, a dictionary from text key to wording in that language. See https://www.communitydragon.org/docs/league/interface */
+export interface LeagueInterfaceFile {
+  texts: Record<string, string>;
+}
+
 /** Champions with the stats and the ability for one, two and three stars. See https://www.communitydragon.org/docs/games/tft-numbers */
 export interface TftChampionsFile {
   /** The number of the set */
@@ -4358,6 +4363,155 @@ export interface LeagueCampMonster {
 export interface LeagueMapSpawn {
   position: number[];
   height: number;
+}
+
+/** `pictures`, one entry per picture. See https://www.communitydragon.org/docs/league/interface */
+export interface LeagueInterfacePictures {
+  pictures: LeagueInterfacePicture[];
+}
+
+/** Pictures. See https://www.communitydragon.org/docs/league/interface#pictures */
+export interface LeagueInterfacePicture {
+  /** Original path without the extension, or the sheet path followed by an element name. Several elements can use the same picture */
+  id: string;
+  /** Searchable name */
+  name: string;
+  /** PNG path from the patch folder, including `game/` */
+  sheet: string;
+  /** Left, top, width and height in pixels of the sheet. Absent for a whole file */
+  box?: number[];
+  /** Size of the PNG in pixels */
+  width: number;
+  /** Size of the PNG in pixels */
+  height: number;
+  /** Fixed edges in left, top, right, bottom order. Read `cut` pixels from the picture and draw them at `draw` units of the layout. Stretch the middle */
+  slices?: LeagueInterfacePictureSlices;
+  /** A film strip. Read `count` frames in rows of `columns`, left to right, at `fps` frames per second */
+  frames?: LeagueInterfacePictureFrames;
+  /** `lol` or `tft` where known */
+  game?: "lol" | "tft";
+  /** Mode folder when specific to one mode */
+  mode?: string;
+  /** Screen ids using the picture */
+  screens: string[];
+}
+
+/** Fixed edges in left, top, right, bottom order. Read `cut` pixels from the picture and draw them at `draw` units of the layout. Stretch the middle */
+export interface LeagueInterfacePictureSlices {
+  /** Fixed edges in left, top, right, bottom order. Read `cut` pixels from the picture and draw them at `draw` units of the layout. Stretch the middle */
+  cut: number[];
+  /** Fixed edges in left, top, right, bottom order. Read `cut` pixels from the picture and draw them at `draw` units of the layout. Stretch the middle */
+  draw: number[];
+}
+
+/** A film strip. Read `count` frames in rows of `columns`, left to right, at `fps` frames per second */
+export interface LeagueInterfacePictureFrames {
+  /** A film strip. Read `count` frames in rows of `columns`, left to right, at `fps` frames per second */
+  count: number;
+  /** A film strip. Read `count` frames in rows of `columns`, left to right, at `fps` frames per second */
+  columns: number;
+  /** A film strip. Read `count` frames in rows of `columns`, left to right, at `fps` frames per second */
+  fps: number;
+}
+
+/** `screens`, one entry per layout. See https://www.communitydragon.org/docs/league/interface */
+export interface LeagueInterfaceScreens {
+  screens: LeagueInterfaceSummary[];
+}
+
+/** Screens. See https://www.communitydragon.org/docs/league/interface#screens */
+export interface LeagueInterfaceSummary {
+  /** Path after `screens/`, without `.json`. A variant can have another path component */
+  id: string;
+  /** Screen name */
+  name: string;
+  /** As for pictures */
+  game?: "lol" | "tft";
+  /** As for pictures */
+  mode?: string;
+  /** Total number of elements across all scenes */
+  elements: number;
+  /** Source width and height */
+  size: number[];
+  /** Picture id for a preview */
+  picture?: string;
+}
+
+/** One layout with its `size` and `scenes`. See https://www.communitydragon.org/docs/league/interface */
+export interface LeagueInterfaceScreen {
+  /** Left, top, width and height from the top left. Use the screen's source size unless the element gives its own */
+  size: number[];
+  scenes: LeagueInterfaceScene[];
+}
+
+/** A scene. See https://www.communitydragon.org/docs/league/interface#screens */
+export interface LeagueInterfaceScene {
+  /** Unique within this file, as are element ids */
+  id: string;
+  /** Lower layers are behind higher ones */
+  layer: number;
+  /** Parent scene. Hiding it hides its children */
+  parent?: string;
+  /** Initially hidden */
+  hidden?: boolean;
+  /** Scene containing the scrolling content */
+  pane?: string;
+  /** The drawing and controls */
+  elements: LeagueInterfaceElement[];
+}
+
+/** The drawing and controls */
+export interface LeagueInterfaceElement {
+  /** Local id and kind, such as `icon`, `text`, `region`, `clip`, `effect`, `button`, `group`, `slider` or `bar`. Other kinds keep their original names */
+  id: string;
+  /** Local id and kind, such as `icon`, `text`, `region`, `clip`, `effect`, `button`, `group`, `slider` or `bar`. Other kinds keep their original names */
+  kind: string;
+  /** As for scenes. Optional fields below occur only where used */
+  layer: number;
+  /** Child ids, border id, layout region and hit region */
+  parts?: string[];
+  /** Left, top, width and height from the top left. Use the screen's source size unless the element gives its own */
+  rect?: number[];
+  /** Fractional x and y. After scaling uniformly to fit, add these fractions of the extra width and height. Four numbers anchor the top left and bottom right separately */
+  anchor?: number[];
+  /** Key in `texts`, font size in pixels and horizontal and vertical alignment. 0 starts, 1 centers, 2 ends */
+  align?: number[];
+  /** Key in `texts`, font size in pixels and horizontal and vertical alignment. 0 starts, 1 centers, 2 ends */
+  font?: number;
+  /** Red, green, blue, alpha from 0 to 255. Flip along `x`, `y` or both (`xy`) */
+  color?: number[];
+  /** As for scenes. Optional fields below occur only where used */
+  hidden?: boolean;
+  /** Picture id and any override of its fixed edges */
+  picture?: string;
+  /** Key in `texts`, font size in pixels and horizontal and vertical alignment. 0 starts, 1 centers, 2 ends */
+  key?: string;
+  /** Child ids, border id, layout region and hit region */
+  hit?: string;
+  /** Initial state and a dictionary of element ids to show in each state. Hide the other states' parts */
+  states?: Record<string, string[]>;
+  /** Initial state and a dictionary of element ids to show in each state. Hide the other states' parts */
+  state?: string;
+  /** Scene to clip to the region */
+  clip?: string;
+  /** Child ids, border id, layout region and hit region */
+  region?: string;
+  /** Red, green, blue, alpha from 0 to 255. Flip along `x`, `y` or both (`xy`) */
+  flip?: string;
+  /** Bar fill ids, tip ids, fill direction code and starting percentage */
+  fill?: string[];
+  /** Bar fill ids, tip ids, fill direction code and starting percentage */
+  tips?: string[];
+  /** Bar fill ids, tip ids, fill direction code and starting percentage */
+  start?: number;
+  /** Child ids, border id, layout region and hit region */
+  frame?: string;
+  /** Picture id and any override of its fixed edges */
+  slices?: LeagueInterfacePictureSlices;
+  /** Left, top, width and height from the top left. Use the screen's source size unless the element gives its own */
+  size?: number[];
+  /** Bar fill ids, tip ids, fill direction code and starting percentage */
+  direction?: number;
 }
 
 /** Which part of the map each spot belongs to: a lane, the river, a jungle, a pit. One file for all languages. See https://www.communitydragon.org/docs/league/map-places */

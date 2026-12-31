@@ -1,0 +1,231 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lol/interface-screen.schema.json",
+ "title": "LeagueInterfaceScreen",
+ "description": "One layout with its `size` and `scenes`. See https://www.communitydragon.org/docs/league/interface",
+ "type": "object",
+ "properties": {
+  "size": {
+   "description": "Left, top, width and height from the top left. Use the screen's source size unless the element gives its own",
+   "type": "array",
+   "items": {
+    "type": "number"
+   }
+  },
+  "scenes": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LeagueInterfaceScene"
+   }
+  }
+ },
+ "required": [
+  "size",
+  "scenes"
+ ],
+ "$defs": {
+  "LeagueInterfaceScene": {
+   "description": "A scene. See https://www.communitydragon.org/docs/league/interface#screens",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "Unique within this file, as are element ids",
+     "type": "string"
+    },
+    "layer": {
+     "description": "Lower layers are behind higher ones",
+     "type": "number"
+    },
+    "parent": {
+     "description": "Parent scene. Hiding it hides its children",
+     "type": "string"
+    },
+    "hidden": {
+     "description": "Initially hidden",
+     "type": "boolean"
+    },
+    "pane": {
+     "description": "Scene containing the scrolling content",
+     "type": "string"
+    },
+    "elements": {
+     "description": "The drawing and controls",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueInterfaceElement"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "layer",
+    "elements"
+   ]
+  },
+  "LeagueInterfaceElement": {
+   "description": "The drawing and controls",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "Local id and kind, such as `icon`, `text`, `region`, `clip`, `effect`, `button`, `group`, `slider` or `bar`. Other kinds keep their original names",
+     "type": "string"
+    },
+    "kind": {
+     "description": "Local id and kind, such as `icon`, `text`, `region`, `clip`, `effect`, `button`, `group`, `slider` or `bar`. Other kinds keep their original names",
+     "type": "string"
+    },
+    "layer": {
+     "description": "As for scenes. Optional fields below occur only where used",
+     "type": "number"
+    },
+    "parts": {
+     "description": "Child ids, border id, layout region and hit region",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "rect": {
+     "description": "Left, top, width and height from the top left. Use the screen's source size unless the element gives its own",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "anchor": {
+     "description": "Fractional x and y. After scaling uniformly to fit, add these fractions of the extra width and height. Four numbers anchor the top left and bottom right separately",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "align": {
+     "description": "Key in `texts`, font size in pixels and horizontal and vertical alignment. 0 starts, 1 centers, 2 ends",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "font": {
+     "description": "Key in `texts`, font size in pixels and horizontal and vertical alignment. 0 starts, 1 centers, 2 ends",
+     "type": "number"
+    },
+    "color": {
+     "description": "Red, green, blue, alpha from 0 to 255. Flip along `x`, `y` or both (`xy`)",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "hidden": {
+     "description": "As for scenes. Optional fields below occur only where used",
+     "type": "boolean"
+    },
+    "picture": {
+     "description": "Picture id and any override of its fixed edges",
+     "type": "string"
+    },
+    "key": {
+     "description": "Key in `texts`, font size in pixels and horizontal and vertical alignment. 0 starts, 1 centers, 2 ends",
+     "type": "string"
+    },
+    "hit": {
+     "description": "Child ids, border id, layout region and hit region",
+     "type": "string"
+    },
+    "states": {
+     "description": "Initial state and a dictionary of element ids to show in each state. Hide the other states' parts",
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "state": {
+     "description": "Initial state and a dictionary of element ids to show in each state. Hide the other states' parts",
+     "type": "string"
+    },
+    "clip": {
+     "description": "Scene to clip to the region",
+     "type": "string"
+    },
+    "region": {
+     "description": "Child ids, border id, layout region and hit region",
+     "type": "string"
+    },
+    "flip": {
+     "description": "Red, green, blue, alpha from 0 to 255. Flip along `x`, `y` or both (`xy`)",
+     "type": "string"
+    },
+    "fill": {
+     "description": "Bar fill ids, tip ids, fill direction code and starting percentage",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "tips": {
+     "description": "Bar fill ids, tip ids, fill direction code and starting percentage",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "start": {
+     "description": "Bar fill ids, tip ids, fill direction code and starting percentage",
+     "type": "number"
+    },
+    "frame": {
+     "description": "Child ids, border id, layout region and hit region",
+     "type": "string"
+    },
+    "slices": {
+     "description": "Picture id and any override of its fixed edges",
+     "$ref": "#/$defs/LeagueInterfacePictureSlices"
+    },
+    "size": {
+     "description": "Left, top, width and height from the top left. Use the screen's source size unless the element gives its own",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "direction": {
+     "description": "Bar fill ids, tip ids, fill direction code and starting percentage",
+     "type": "number"
+    }
+   },
+   "required": [
+    "id",
+    "kind",
+    "layer"
+   ]
+  },
+  "LeagueInterfacePictureSlices": {
+   "description": "Fixed edges in left, top, right, bottom order. Read `cut` pixels from the picture and draw them at `draw` units of the layout. Stretch the middle",
+   "type": "object",
+   "properties": {
+    "cut": {
+     "description": "Fixed edges in left, top, right, bottom order. Read `cut` pixels from the picture and draw them at `draw` units of the layout. Stretch the middle",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "draw": {
+     "description": "Fixed edges in left, top, right, bottom order. Read `cut` pixels from the picture and draw them at `draw` units of the layout. Stretch the middle",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    }
+   },
+   "required": [
+    "cut",
+    "draw"
+   ]
+  }
+ }
+}

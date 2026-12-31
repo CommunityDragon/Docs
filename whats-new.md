@@ -18,6 +18,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 **League of Legends**
 
+- [The game's interface](league/interface.md), of League and Teamfight Tactics: every icon, frame and button as a PNG of its own, such as the [Need Vision ping](https://raw.communitydragon.org/16.24/cdragon/interface/assets/ux/menu/radialwheel/pingicon_wheel_needvision.png), and every screen from the shop to the scoreboard as data, with the place, picture and text of each part. The files start with 12.12; older patches are added during the day.
 - [Monsters, minions and turrets](league/units.md): health, damage, gold, experience, pictures, camps and 3D model of everything on the map that is not a champion, for every patch since 8.2. [Explore](https://explore.communitydragon.org/lol/latest/?view=numbers&show=units) shows them with what each patch changed.
 - A [short link](league/units.md#a-single-unit) for each of them, such as [`/latest/unit/baron/data`](https://cdn.communitydragon.org/latest/unit/baron/data).
 - Short links for the real numbers of one thing: [`/latest/item/3078/numbers`](https://cdn.communitydragon.org/latest/item/3078/numbers), and the same for a [champion](https://cdn.communitydragon.org/latest/champion/ahri/numbers), a [rune](https://cdn.communitydragon.org/latest/perk/8112/numbers) and an [augment](https://cdn.communitydragon.org/latest/augment/1141/numbers).

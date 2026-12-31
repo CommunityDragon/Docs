@@ -48,7 +48,7 @@ PREFIX = {"lol": "League", "tft": "Tft", "val": "Valorant", "2xko": "TwoXko", "l
 # The lists of each game: cdragon/<kind>/<language>.json
 KINDS = {
     "lol": "champions items runes augments names maps units skins lines icons emotes wards banners trophies "
-           "finishers collectibles",
+           "finishers collectibles interface",
     "tft": "champions traits items augments names sets legends arenas booms portals emotes icons collectibles",
     "val": "agents weapons skins themes cards titles borders sprays buddies flex maps modes "
            "ranks tiers shields currencies names seasons passes bundles events missions ceremonies",
@@ -72,6 +72,9 @@ OTHERS = {
     "lol/models": "LeagueModels",
     "lol/maps-3d": "LeagueMapModels",
     "lol/map-places": "LeagueMapPlaces",
+    "lol/interface-pictures": "LeagueInterfacePictures",
+    "lol/interface-screens": "LeagueInterfaceScreens",
+    "lol/interface-screen": "LeagueInterfaceScreen",
     "lol/map-areas": "LeagueMapAreas",
     "tft/rules": "TftRules",
     "tft/data": "TftData",
@@ -114,6 +117,11 @@ KEYED = {"tft/teamplanner": "TftTeamPlanner"}
 
 # Names of types that parent and field do not give: LeagueChampion + stats is LeagueChampionStats.
 NAMES = {
+    "LeagueInterfacePictures.pictures": "LeagueInterfacePicture",
+    "LeagueInterfaceScreens.screens": "LeagueInterfaceSummary",
+    "LeagueInterfaceScreen.scenes": "LeagueInterfaceScene",
+    "LeagueInterfaceScene.elements": "LeagueInterfaceElement",
+    "LeagueInterfaceElement.slices": "LeagueInterfacePictureSlices",
     "LeagueChampion.abilities": "LeagueAbility",
     "LeagueChampion.attack": "LeagueAttack",
     "LeagueAbilityShape.missiles": "LeagueAbilityMissile",
@@ -223,7 +231,8 @@ NAMES["GameVersions.latest"] = NAMES["GameVersions.pbe"] = "GameVersion"
 NAMES["LeagueSkinsFile.words"], NAMES["LeagueChampion.words"] = "LeagueSkinWord", "LeagueWord"
 
 # Objects whose keys are names, ids or languages.
-MAPS = {"values", "formulas", "modes", "roundIcons", "recordings", "ValorantVoiceLine.text",
+MAPS = {"LeagueInterfaceFile.texts", "LeagueInterfaceElement.states",
+        "values", "formulas", "modes", "roundIcons", "recordings", "ValorantVoiceLine.text",
         "ValorantSoundsIndex.commands", "Texts.entries", "ChangesWords.names", "ChangesWords.texts",
         "TextChanges.added", "TextChanges.changed", "TextChanges.removed", "ChangesIndexEntry.changed",
         "ChangesIndexEntry.new", "Translation.names",
@@ -270,7 +279,8 @@ SAME_WORDS = {"TwoXkoName.tier": "TwoXkoSkin.rarity"}
 
 # Lists of words that can grow with any patch, although the page names all there are today.
 # Lists that already have a word the page does not name are found by themselves.
-OPEN = {"playedIn", "modes", "TftVoiceLine.moment", "ValorantVoiceLine.moment"} | {
+OPEN = {"LeagueInterfaceElement.kind", "LeagueInterfaceElement.state", "LeagueInterfaceSummary.mode",
+        "LeagueInterfacePicture.mode", "playedIn", "modes", "TftVoiceLine.moment", "ValorantVoiceLine.moment"} | {
     f"Tft{kind}.rarity" for kind in ("Legend", "Arena", "Boom", "Portal", "Emote", "Icon")}
 
 # Numbers that count or name something. The others can get a fraction with any patch,
@@ -316,6 +326,9 @@ def kind_of(url):
             (rf"{RAW}[^/]+/cdragon/models/characters\.json", "lol/models"),
             (rf"{RAW}[^/]+/cdragon/models/maps\.json", "lol/maps-3d"),
             (rf"{RAW}[^/]+/cdragon/maps/places\.json", "lol/map-places"),
+            (rf"{RAW}[^/]+/cdragon/interface/pictures\.json", "lol/interface-pictures"),
+            (rf"{RAW}[^/]+/cdragon/interface/screens\.json", "lol/interface-screens"),
+            (rf"{RAW}[^/]+/cdragon/interface/screens/[\w/-]+\.json", "lol/interface-screen"),
             (rf"{RAW}[^/]+/cdragon/maps/areas\.json", "lol/map-areas"),
             (rf"{RAW}[^/]+/cdragon/models/(?:\d+|\w+/\d+)\.json(?:\?form=\w+)?", "lol/model"),
             (rf"{RAW}[^/]+/cdragon/(\w+)/{language}\.json", r"lol/\1"),
@@ -411,7 +424,7 @@ def addresses(live, count):
 
     # What players collect is there for more patches than the rest, and the oldest lack the most.
     urls += [f"{RAW}{version}/cdragon/{kind}/en_us.json" for version in ("7.2", "7.24", "8.12", "9.24")
-             for kind in KINDS["lol"].split()[6:]]
+             for kind in KINDS["lol"].split()[6:] if kind != "interface"]
     since = {"lol": [11, 1], "tft": [18, 7], "val": [1, 7], "2xko": [0], "lor": [1, 11, 18]}
     for game, kinds in KINDS.items():
         base = RAW if game == "lol" else f"{STATIC}{game}/"
@@ -423,7 +436,8 @@ def addresses(live, count):
             if game == "val":
                 urls.append(f"{base}{version}/cdragon/rules.json")
             for language in LANGUAGES[game]:
-                urls += [f"{base}{version}/cdragon/{kind}/{language}.json" for kind in kinds.split()]
+                urls += [f"{base}{version}/cdragon/{kind}/{language}.json" for kind in kinds.split()
+                         if kind != "interface" or version == "pbe" or number(version) >= [12, 12]]
         urls.append(f"{base}latest/cdragon/names/de_de.json")
         urls += translations(live, game, base)
 
@@ -468,6 +482,12 @@ def addresses(live, count):
     urls += [f"{RAW}{version}/cdragon/models/{name}" for version in ("latest", "9.7", "12.8")
              for name in ("characters.json", "103015.json", "99007.json", "99007.json?form=fire", "sru_baron/0.json")]
     urls += [f"{RAW}{version}/cdragon/models/maps.json" for version in ("latest", "pbe")]
+    for version in ("latest", "pbe"):
+        folder = f"{RAW}{version}/cdragon/interface/"
+        urls += [folder + name for name in ("pictures.json", "screens.json")]
+        index = version == "latest" and live.json(folder + "screens.json")
+        if index:
+            urls += [folder + "screens/" + screen["id"] + ".json" for screen in index["screens"]]
     # Positions are there since 9.7, areas since 10.9, camps since 15.1, and only 15.x has a camp with two places.
     urls += [f"{RAW}{version}/cdragon/maps/{name}.json" for version in ("latest", "pbe", "15.10", "10.9", "9.7", "8.16")
              for name in ("en_us", "places", "areas")]
@@ -809,8 +829,8 @@ class Pages:
         rows = self.files.get(kind)
         if not rows:
             return None
-        # the list has the name of the file, but that of the collectibles has names
-        name = {"collectibles": "names"}.get(kind.split("/")[1], kind.split("/")[1])
+        # the list has the name of the file, but that of the collectibles has names, and that of the interface texts
+        name = {"collectibles": "names", "interface": "texts"}.get(kind.split("/")[1], kind.split("/")[1])
         entry = self.model.at(kind, name + "[]") if kind not in OTHERS else None
         page = self.where.get(entry, (None,))[0]
         rows = [row for row in rows if row[0] == page] or [

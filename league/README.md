@@ -38,6 +38,7 @@ Start in the first folder. Its JSON files are in [`v1/`](https://raw.communitydr
 | [`v1/summoner-icons.json`](https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/summoner-icons.json) and others | Icons, emotes, wards, banners | [Other cosmetics](cosmetics.md) |
 | [`game/data/characters/{name}/skins/`](https://raw.communitydragon.org/latest/game/data/characters/ahri/skins/) | Models, animations and effects of a skin | [Models and effects](effects.md) |
 | [`cdragon/units/en_us.json`](https://raw.communitydragon.org/latest/cdragon/units/en_us.json) | Health, damage, gold and places of monsters, minions, turrets and pets | [Monsters, minions and turrets](units.md) |
+| [`cdragon/interface/pictures.json`](https://raw.communitydragon.org/latest/cdragon/interface/pictures.json) | Icons as PNGs, screen layouts and their texts in every language | [The game interface](interface.md) |
 | [`cdragon/maps/en_us.json`](https://raw.communitydragon.org/latest/cdragon/maps/en_us.json) | Minimap pictures with their corners, and where towers, camps and plants are | [Places on the map](map-places.md) |
 | [`game/data/maps/mapgeometry/`](https://raw.communitydragon.org/latest/game/data/maps/mapgeometry/) | The maps in 3D | [Maps in 3D](maps.md) |
 

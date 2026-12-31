@@ -1,0 +1,135 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lol/interface-pictures.schema.json",
+ "title": "LeagueInterfacePictures",
+ "description": "`pictures`, one entry per picture. See https://www.communitydragon.org/docs/league/interface",
+ "type": "object",
+ "properties": {
+  "pictures": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LeagueInterfacePicture"
+   }
+  }
+ },
+ "required": [
+  "pictures"
+ ],
+ "$defs": {
+  "LeagueInterfacePicture": {
+   "description": "Pictures. See https://www.communitydragon.org/docs/league/interface#pictures",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "Original path without the extension, or the sheet path followed by an element name. Several elements can use the same picture",
+     "type": "string"
+    },
+    "name": {
+     "description": "Searchable name",
+     "type": "string"
+    },
+    "sheet": {
+     "description": "PNG path from the patch folder, including `game/`",
+     "type": "string"
+    },
+    "box": {
+     "description": "Left, top, width and height in pixels of the sheet. Absent for a whole file",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "width": {
+     "description": "Size of the PNG in pixels",
+     "type": "number"
+    },
+    "height": {
+     "description": "Size of the PNG in pixels",
+     "type": "number"
+    },
+    "slices": {
+     "description": "Fixed edges in left, top, right, bottom order. Read `cut` pixels from the picture and draw them at `draw` units of the layout. Stretch the middle",
+     "$ref": "#/$defs/LeagueInterfacePictureSlices"
+    },
+    "frames": {
+     "description": "A film strip. Read `count` frames in rows of `columns`, left to right, at `fps` frames per second",
+     "$ref": "#/$defs/LeagueInterfacePictureFrames"
+    },
+    "game": {
+     "description": "`lol` or `tft` where known",
+     "type": "string",
+     "enum": [
+      "lol",
+      "tft"
+     ]
+    },
+    "mode": {
+     "description": "Mode folder when specific to one mode",
+     "type": "string"
+    },
+    "screens": {
+     "description": "Screen ids using the picture",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "sheet",
+    "width",
+    "height",
+    "screens"
+   ]
+  },
+  "LeagueInterfacePictureSlices": {
+   "description": "Fixed edges in left, top, right, bottom order. Read `cut` pixels from the picture and draw them at `draw` units of the layout. Stretch the middle",
+   "type": "object",
+   "properties": {
+    "cut": {
+     "description": "Fixed edges in left, top, right, bottom order. Read `cut` pixels from the picture and draw them at `draw` units of the layout. Stretch the middle",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "draw": {
+     "description": "Fixed edges in left, top, right, bottom order. Read `cut` pixels from the picture and draw them at `draw` units of the layout. Stretch the middle",
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    }
+   },
+   "required": [
+    "cut",
+    "draw"
+   ]
+  },
+  "LeagueInterfacePictureFrames": {
+   "description": "A film strip. Read `count` frames in rows of `columns`, left to right, at `fps` frames per second",
+   "type": "object",
+   "properties": {
+    "count": {
+     "description": "A film strip. Read `count` frames in rows of `columns`, left to right, at `fps` frames per second",
+     "type": "integer"
+    },
+    "columns": {
+     "description": "A film strip. Read `count` frames in rows of `columns`, left to right, at `fps` frames per second",
+     "type": "number"
+    },
+    "fps": {
+     "description": "A film strip. Read `count` frames in rows of `columns`, left to right, at `fps` frames per second",
+     "type": "number"
+    }
+   },
+   "required": [
+    "count",
+    "columns",
+    "fps"
+   ]
+  }
+ }
+}
