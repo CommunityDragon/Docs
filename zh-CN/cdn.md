@@ -227,6 +227,7 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 | [`augment/{augment}/data`](https://cdn.communitydragon.org/tft/latest/augment/pilfer/data?lang=zh_cn) | 强化符文 |
 | [`augments`](https://cdn.communitydragon.org/tft/latest/augments?lang=zh_cn) | 全部强化符文 |
 | [`model/{key}`](https://cdn.communitydragon.org/tft/latest/model/chibiahri_base_classic) | 小小英雄、棋盘或野怪的 3D 模型，GLB |
+| [`model/{key}/data`](https://cdn.communitydragon.org/tft/latest/model/yuumicat/data) | 列表里关于某一个模型的内容：动画、部件和贴图 |
 | [`models`](https://cdn.communitydragon.org/tft/latest/models) | 全部模型和它们的代号（`key`），从 `19.2` 开始 |
 | [`rules`](https://cdn.communitydragon.org/tft/latest/rules) | 商店概率、等级、收入和回合 |
 | [`names`](https://cdn.communitydragon.org/tft/latest/names?lang=zh_cn) | 以上所有内容的名称 |
@@ -355,6 +356,7 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 | [`shield/{shield}`](https://cdn.communitydragon.org/val/latest/shield/heavy-armor) | 护甲 |
 | [`currency/{currency}`](https://cdn.communitydragon.org/val/latest/currency/valorant-points) | 货币 |
 | [`model/{key}`](https://cdn.communitydragon.org/val/latest/model/ak_afterglow_lv1) | 用键名找到任意 3D 模型，GLB |
+| [`model/{key}/data`](https://cdn.communitydragon.org/val/latest/model/pandemic/data) | 列表里关于某一个模型的内容：动画、部件和贴图 |
 | [`models`](https://cdn.communitydragon.org/val/latest/models) | 全部模型和它们的键名，从 `13.11.00.6022148` 开始。地图的列表是 [`models/maps`](https://cdn.communitydragon.org/val/latest/models/maps) |
 | [`names`](https://cdn.communitydragon.org/val/latest/names?lang=zh_cn) | 以上所有内容的名称 |
 
@@ -398,6 +400,7 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 | [`stage/{stage}`](https://cdn.communitydragon.org/2xko/latest/stage/the-stage) | 场景。加上 `/icon` 是小图 |
 | [`stage/{stage}/model`](https://cdn.communitydragon.org/2xko/latest/stage/the-stage/model) | [场景的 3D 模型](games/2xko-models.md#场景)，GLB |
 | [`model/{key}`](https://cdn.communitydragon.org/2xko/latest/model/akalibase_kunai) | 角色所用道具的 3D 模型，GLB |
+| [`model/{key}/data`](https://cdn.communitydragon.org/2xko/latest/model/jinxbase/data) | 列表里关于某一个模型的内容：动画、部件和贴图 |
 | [`models`](https://cdn.communitydragon.org/2xko/latest/models) | 全部模型和它们的代号（`key`），从 `1.3.3` 开始。场景的列表是 [`models/maps`](https://cdn.communitydragon.org/2xko/latest/models/maps) |
 | [`names`](https://cdn.communitydragon.org/2xko/latest/names?lang=zh_tw) | 以上所有内容的名称 |
 
@@ -448,6 +451,7 @@ https://cdn.communitydragon.org/{game}/{version}/{link}
 | [`emote/{emote}`](https://cdn.communitydragon.org/lor/latest/emote/sad-poro) | 表情 |
 | [`icon/{icon}`](https://cdn.communitydragon.org/lor/latest/icon/dravens-biggest-fan) | 头像 |
 | [`model/{key}`](https://cdn.communitydragon.org/lor/latest/model/guardian_chip) | 用键名找到任意 3D 模型，GLB。[`models`](https://cdn.communitydragon.org/lor/latest/models) 是带键名的列表，从 `7.11.16` 开始 |
+| [`model/{key}/data`](https://cdn.communitydragon.org/lor/latest/model/guardian_sandfox/data) | 列表里关于某一个模型的内容：动画、部件和贴图 |
 
 数据来自[这些文件](games/runeterra-collectibles.md)，每一种都可以加 `/data`。列表在 [`guardians`](https://cdn.communitydragon.org/lor/latest/guardians)、[`boards`](https://cdn.communitydragon.org/lor/latest/boards)、[`cardbacks`](https://cdn.communitydragon.org/lor/latest/cardbacks)、[`emotes`](https://cdn.communitydragon.org/lor/latest/emotes) 和 [`icons`](https://cdn.communitydragon.org/lor/latest/icons)。
 

@@ -14,6 +14,7 @@ order: 2
 
 - 支持 Brotli 的程序（例如浏览器）[下载 JSON 文件](getting-started/caching.md#减少下载量)时，下载量只有昨天的一半到三分之一。文件内容没有变化。
 - 旧版本里我们自己的文件，浏览器和 Cloudflare 现在[只缓存一小时，不再是一年](getting-started/caching.md#文件会缓存多久)，所以修正能及时生效。如果你最近几天保存过数字版本 `cdragon/` 文件夹里的文件，请重新下载：有些文件增加了字段。
+- 不必下载整个列表，按 key 就能得到单个 3D 模型的动画、部件和贴图信息：[`/tft/latest/model/yuumicat/data`](https://cdn.communitydragon.org/tft/latest/model/yuumicat/data)，无畏契约、2XKO 和符文大地传说的写法相同。
 
 **英雄联盟**
 

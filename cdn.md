@@ -227,6 +227,7 @@ The links start with `/tft/latest/`, and the data is from [these files](games/tf
 | [`augment/{augment}/data`](https://cdn.communitydragon.org/tft/latest/augment/pilfer/data) | The augment |
 | [`augments`](https://cdn.communitydragon.org/tft/latest/augments) | All augments |
 | [`model/{key}`](https://cdn.communitydragon.org/tft/latest/model/chibiahri_base_classic) | 3D model of a little legend, arena or monster, GLB |
+| [`model/{key}/data`](https://cdn.communitydragon.org/tft/latest/model/yuumicat/data) | What the list says about one model: its animations, parts and pictures |
 | [`models`](https://cdn.communitydragon.org/tft/latest/models) | The list of models with their keys, since `19.2` |
 | [`rules`](https://cdn.communitydragon.org/tft/latest/rules) | Odds of the shop, levels, income and rounds |
 | [`names`](https://cdn.communitydragon.org/tft/latest/names) | The names of everything |
@@ -355,6 +356,7 @@ Lists are at [`cards`](https://cdn.communitydragon.org/val/latest/cards), [`spra
 | [`shield/{shield}`](https://cdn.communitydragon.org/val/latest/shield/heavy-armor) | Shield |
 | [`currency/{currency}`](https://cdn.communitydragon.org/val/latest/currency/valorant-points) | Currency |
 | [`model/{key}`](https://cdn.communitydragon.org/val/latest/model/ak_afterglow_lv1) | Any 3D model by its key, GLB |
+| [`model/{key}/data`](https://cdn.communitydragon.org/val/latest/model/pandemic/data) | What the list says about one model: its animations, parts and pictures |
 | [`models`](https://cdn.communitydragon.org/val/latest/models) | The list of models with their keys, since `13.11.00.6022148`. [`models/maps`](https://cdn.communitydragon.org/val/latest/models/maps) is that of the maps |
 | [`names`](https://cdn.communitydragon.org/val/latest/names) | The names of everything |
 
@@ -398,6 +400,7 @@ The links start with `/2xko/latest/`, and the data is from [these files](games/2
 | [`stage/{stage}`](https://cdn.communitydragon.org/2xko/latest/stage/the-stage) | Stage. Add `/icon` for the small one |
 | [`stage/{stage}/model`](https://cdn.communitydragon.org/2xko/latest/stage/the-stage/model) | [The stage in 3D](games/2xko-models.md#stages), GLB |
 | [`model/{key}`](https://cdn.communitydragon.org/2xko/latest/model/akalibase_kunai) | 3D model of something the fighters use, GLB |
+| [`model/{key}/data`](https://cdn.communitydragon.org/2xko/latest/model/jinxbase/data) | What the list says about one model: its animations, parts and pictures |
 | [`models`](https://cdn.communitydragon.org/2xko/latest/models) | The list of models with their keys, since `1.3.3`. [`models/maps`](https://cdn.communitydragon.org/2xko/latest/models/maps) is that of the stages |
 | [`names`](https://cdn.communitydragon.org/2xko/latest/names) | The names of everything |
 
@@ -448,6 +451,7 @@ The links start with `/lor/latest/`, and the data is from [these files](games/ru
 | [`emote/{emote}`](https://cdn.communitydragon.org/lor/latest/emote/sad-poro) | Emote |
 | [`icon/{icon}`](https://cdn.communitydragon.org/lor/latest/icon/dravens-biggest-fan) | Profile icon |
 | [`model/{key}`](https://cdn.communitydragon.org/lor/latest/model/guardian_chip) | Any 3D model by its key, GLB. [`models`](https://cdn.communitydragon.org/lor/latest/models) is the list with the keys, since `7.11.16` |
+| [`model/{key}/data`](https://cdn.communitydragon.org/lor/latest/model/guardian_sandfox/data) | What the list says about one model: its animations, parts and pictures |
 
 The data is from [these files](games/runeterra-collectibles.md), and `…/data` works for each of them. Lists are at [`guardians`](https://cdn.communitydragon.org/lor/latest/guardians), [`boards`](https://cdn.communitydragon.org/lor/latest/boards), [`cardbacks`](https://cdn.communitydragon.org/lor/latest/cardbacks), [`emotes`](https://cdn.communitydragon.org/lor/latest/emotes) and [`icons`](https://cdn.communitydragon.org/lor/latest/icons).
 
