@@ -1,0 +1,216 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://static.communitydragon.org/types/schemas/lol/skin-assets.schema.json",
+ "title": "LeagueSkinAssets",
+ "type": "object",
+ "properties": {
+  "champion": {
+   "type": "string"
+  },
+  "skins": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LeagueSkinOwn"
+   }
+  }
+ },
+ "required": [
+  "champion",
+  "skins"
+ ],
+ "$defs": {
+  "LeagueSkinOwn": {
+   "description": "What a skin has of its own. See https://www.communitydragon.org/docs/league/collection#what-a-skin-has-of-its-own",
+   "type": "object",
+   "properties": {
+    "id": {
+     "description": "The skin or the form",
+     "type": "integer"
+    },
+    "own": {
+     "description": "The same words as in `own` of the skins",
+     "type": "array",
+     "items": {
+      "type": "string",
+      "examples": [
+       "voice",
+       "sounds",
+       "recall",
+       "animations",
+       "effects",
+       "icons"
+      ]
+     }
+    },
+    "borrowed": {
+     "description": "What it takes from other skins. The base skin of the champion is not among them",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueSkinBorrowed"
+     }
+    },
+    "voice": {
+     "description": "The banks with its voice lines and sounds, also those of the base skin",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueSkinBank"
+     }
+    },
+    "sounds": {
+     "description": "The banks with its voice lines and sounds, also those of the base skin",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueSkinBank"
+     }
+    },
+    "animations": {
+     "description": "The animations that the base skin does not have. Not there before `9.7`",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueSkinAnimation"
+     }
+    },
+    "effects": {
+     "description": "Whose effects it uses. Not there before `9.7`",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LeagueSkinEffects"
+     }
+    },
+    "icons": {
+     "description": "Paths of its ability icons",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "own",
+    "borrowed",
+    "voice",
+    "sounds",
+    "icons"
+   ]
+  },
+  "LeagueSkinBorrowed": {
+   "description": "What a skin has of its own. See https://www.communitydragon.org/docs/league/collection#what-a-skin-has-of-its-own",
+   "type": "object",
+   "properties": {
+    "skin": {
+     "description": "Id of the other skin. It can be one of another champion",
+     "type": "number"
+    },
+    "parts": {
+     "description": "The same words as in `own`",
+     "type": "array",
+     "items": {
+      "type": "string",
+      "examples": [
+       "voice",
+       "sounds",
+       "recall",
+       "animations",
+       "effects",
+       "icons"
+      ]
+     }
+    }
+   },
+   "required": [
+    "skin",
+    "parts"
+   ]
+  },
+  "LeagueSkinBank": {
+   "description": "A bank. See https://www.communitydragon.org/docs/league/collection#what-a-skin-has-of-its-own",
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "The name in the game's files: `Yorick_Skin59_SFX`",
+     "type": "string"
+    },
+    "skin": {
+     "description": "Id of the skin that it belongs to. `83000` is Yorick without a skin",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "events": {
+     "description": "How many different events play something from it. Spirit Blossom Yone has two banks: the usual one with 46, and his own with 2",
+     "type": "number"
+    }
+   },
+   "required": [
+    "name",
+    "skin",
+    "events"
+   ]
+  },
+  "LeagueSkinAnimation": {
+   "description": "An animation. See https://www.communitydragon.org/docs/league/collection#what-a-skin-has-of-its-own",
+   "type": "object",
+   "properties": {
+    "name": {
+     "description": "What the game calls the clip: `Recall`, `Dance_Loop`. `{36eede9f}` when nobody knows its name",
+     "type": "string"
+    },
+    "file": {
+     "description": "Path of the `.anm` file",
+     "type": "string"
+    },
+    "replaces": {
+     "description": "The file that the champion plays for this clip without the skin. `null` when there is none",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "skin": {
+     "description": "Id of the skin that the file belongs to",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "playedBy": {
+     "description": "Other clips that play this one: `Dance` plays `Dance_Intro` and `Dance_Loop`",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "name",
+    "file",
+    "replaces",
+    "skin",
+    "playedBy"
+   ]
+  },
+  "LeagueSkinEffects": {
+   "description": "What a skin has of its own. See https://www.communitydragon.org/docs/league/collection#what-a-skin-has-of-its-own",
+   "type": "object",
+   "properties": {
+    "skin": {
+     "description": "Id of the skin that they belong to",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "count": {
+     "description": "How many of them it uses",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "skin",
+    "count"
+   ]
+  }
+ }
+}

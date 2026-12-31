@@ -89,6 +89,9 @@
    "description": "The numbers of a patch. See https://www.communitydragon.org/docs/league/changes#the-numbers-of-a-patch",
    "type": "object",
    "properties": {
+    "label": {
+     "$ref": "#/$defs/ChangesText"
+    },
     "what": {
      "description": "The number or text that is different",
      "type": "string"
@@ -151,16 +154,17 @@
      "description": "`true` when the game shows a share as a percentage: `0.15` is 15%",
      "type": "boolean"
     },
-    "label": {
+    "name": {
      "description": "English (`en`) and Chinese (`zh`) names of the size or range that changed",
-     "$ref": "#/$defs/ChangesText"
+     "$ref": "#/$defs/ChangeName"
     },
     "per": {
-     "description": "What several numbers are for: `star` for one, two and three stars, or `units` for how many champions of a trait there are",
+     "description": "What several numbers are for: `star` for one, two and three stars, `units` for how many champions of a trait there are, or `hit` for the damage of a VALORANT weapon to the head, the body and the legs",
      "type": "string",
      "enum": [
       "star",
-      "units"
+      "units",
+      "hit"
      ]
     },
     "units": {
@@ -169,6 +173,10 @@
      "items": {
       "type": "integer"
      }
+    },
+    "unit": {
+     "description": "`seconds`, `metres`, `degrees`, `shotsPerSecond`, `credits`, `damage`, `count`… Missing for a word such as `High`",
+     "type": "string"
     }
    },
    "required": [
@@ -205,6 +213,24 @@
    "required": [
     "id",
     "name"
+   ]
+  },
+  "ChangeName": {
+   "description": "English (`en`) and Chinese (`zh`) names of the size or range that changed",
+   "type": "object",
+   "properties": {
+    "en": {
+     "description": "English (`en`) and Chinese (`zh`) names of the size or range that changed",
+     "type": "string"
+    },
+    "zh": {
+     "description": "English (`en`) and Chinese (`zh`) names of the size or range that changed",
+     "type": "string"
+    }
+   },
+   "required": [
+    "en",
+    "zh"
    ]
   }
  }

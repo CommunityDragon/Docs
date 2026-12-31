@@ -120,6 +120,21 @@
       "type": "string"
      }
     },
+    "own": {
+     "description": "What it has of its own: `voice`, `sounds`, `recall`, `animations`, `effects`, `icons`. Empty for the base skin and before 8.2",
+     "type": "array",
+     "items": {
+      "type": "string",
+      "examples": [
+       "voice",
+       "sounds",
+       "recall",
+       "animations",
+       "effects",
+       "icons"
+      ]
+     }
+    },
     "splash": {
      "description": "The full splash art, 1215 × 717 for most skins",
      "type": [

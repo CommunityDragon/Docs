@@ -862,6 +862,8 @@ export interface LeagueSkin {
   lines: number[];
   /** What is new about it. The game says it for very few */
   features: string[];
+  /** What it has of its own: `voice`, `sounds`, `recall`, `animations`, `effects`, `icons`. Empty for the base skin and before 8.2 */
+  own?: ("voice" | "sounds" | "recall" | "animations" | "effects" | "icons" | (string & {}))[];
   /** The full splash art, 1215 × 717 for most skins */
   splash: string | null;
   /** The champion in the middle, 1280 × 720 for most skins. It is cut differently from `splash` */
@@ -1241,11 +1243,11 @@ export interface LeagueInterfaceFile {
   texts: Record<string, string>;
 }
 
-/** Champions with the stats and the ability for one, two and three stars. See https://www.communitydragon.org/docs/games/tft-numbers */
+/** Champions with the stats and the ability for one, two and three stars, and for four where they can get there. See https://www.communitydragon.org/docs/games/tft-numbers */
 export interface TftChampionsFile {
   /** The number of the set */
   set: number;
-  /** Champions with the stats and the ability for one, two and three stars */
+  /** Champions with the stats and the ability for one, two and three stars, and for four where they can get there */
   champions: TftChampion[];
 }
 
@@ -1283,6 +1285,8 @@ export interface TftChampion {
   stats: TftChampionStats;
   /** Its ability: `name`, `icon` and the text */
   ability: TftChampionAbility;
+  /** Its numbers with four stars. Left out in sets where it cannot get there */
+  fourthStar?: TftChampionFourthStar;
 }
 
 /** Champions to unlock. See https://www.communitydragon.org/docs/games/tft-numbers#champions-to-unlock */
@@ -1389,6 +1393,47 @@ export interface TftChampionAbility {
   values: Record<string, number[]>;
   /** Placeholders only a running match can fill, such as damage that grows with the stage. They are still in the text, as `@Name@` */
   live?: string[];
+}
+
+/** The fourth star. See https://www.communitydragon.org/docs/games/tft-numbers#the-fourth-star */
+export interface TftChampionFourthStar {
+  /** What takes it there, one entry for each way */
+  how: TftChampionFourthStarHow[];
+  /** Its `health` and `attackDamage` with four stars. The other stats are the same for any number of stars */
+  stats: TftChampionFourthStarStats;
+  /** The text of its ability with the numbers of four stars. `values` has a list with one number for each name */
+  ability: TftChampionFourthStarAbility;
+}
+
+/** The fourth star. See https://www.communitydragon.org/docs/games/tft-numbers#the-fourth-star */
+export interface TftChampionFourthStarHow {
+  augment?: string;
+  /** Key of the trait that does it. When an augment does it the field is `augment`, and for an item it would be `item` */
+  trait?: string;
+  /** For a trait, the `units` of the level whose text says so, such as `21` */
+  units?: number;
+  /** The sentence of the game that says so */
+  description: string;
+}
+
+/** The fourth star. See https://www.communitydragon.org/docs/games/tft-numbers#the-fourth-star */
+export interface TftChampionFourthStarStats {
+  /** `null` when the files do not have it */
+  health: number | null;
+  /** `null` when the files do not have it */
+  attackDamage: number | null;
+}
+
+/** The fourth star. See https://www.communitydragon.org/docs/games/tft-numbers#the-fourth-star */
+export interface TftChampionFourthStarAbility {
+  /** Every number by the name the game has for it: a list with one number, or one for each star */
+  values: Record<string, number[]>;
+  /** Placeholders only a running match can fill, such as damage that grows with the stage. They are still in the text, as `@Name@` */
+  live?: string[];
+  /** `null` when a number in the text is not known for four stars */
+  description: string | null;
+  /** `null` when a number in the text is not known for four stars */
+  markup: string | null;
 }
 
 /** Traits with what each level does. See https://www.communitydragon.org/docs/games/tft-numbers */
@@ -4700,6 +4745,71 @@ export interface LeagueMapOverlay {
   line?: string[];
 }
 
+export interface LeagueSkinAssets {
+  champion: string;
+  skins: LeagueSkinOwn[];
+}
+
+/** What a skin has of its own. See https://www.communitydragon.org/docs/league/collection#what-a-skin-has-of-its-own */
+export interface LeagueSkinOwn {
+  /** The skin or the form */
+  id: number;
+  /** The same words as in `own` of the skins */
+  own: ("voice" | "sounds" | "recall" | "animations" | "effects" | "icons" | (string & {}))[];
+  /** What it takes from other skins. The base skin of the champion is not among them */
+  borrowed: LeagueSkinBorrowed[];
+  /** The banks with its voice lines and sounds, also those of the base skin */
+  voice: LeagueSkinBank[];
+  /** The banks with its voice lines and sounds, also those of the base skin */
+  sounds: LeagueSkinBank[];
+  /** The animations that the base skin does not have. Not there before `9.7` */
+  animations?: LeagueSkinAnimation[];
+  /** Whose effects it uses. Not there before `9.7` */
+  effects?: LeagueSkinEffects[];
+  /** Paths of its ability icons */
+  icons: string[];
+}
+
+/** What a skin has of its own. See https://www.communitydragon.org/docs/league/collection#what-a-skin-has-of-its-own */
+export interface LeagueSkinBorrowed {
+  /** Id of the other skin. It can be one of another champion */
+  skin: number;
+  /** The same words as in `own` */
+  parts: ("voice" | "sounds" | "recall" | "animations" | "effects" | "icons" | (string & {}))[];
+}
+
+/** A bank. See https://www.communitydragon.org/docs/league/collection#what-a-skin-has-of-its-own */
+export interface LeagueSkinBank {
+  /** The name in the game's files: `Yorick_Skin59_SFX` */
+  name: string;
+  /** Id of the skin that it belongs to. `83000` is Yorick without a skin */
+  skin: number | null;
+  /** How many different events play something from it. Spirit Blossom Yone has two banks: the usual one with 46, and his own with 2 */
+  events: number;
+}
+
+/** An animation. See https://www.communitydragon.org/docs/league/collection#what-a-skin-has-of-its-own */
+export interface LeagueSkinAnimation {
+  /** What the game calls the clip: `Recall`, `Dance_Loop`. `{36eede9f}` when nobody knows its name */
+  name: string;
+  /** Path of the `.anm` file */
+  file: string;
+  /** The file that the champion plays for this clip without the skin. `null` when there is none */
+  replaces: string | null;
+  /** Id of the skin that the file belongs to */
+  skin: number | null;
+  /** Other clips that play this one: `Dance` plays `Dance_Intro` and `Dance_Loop` */
+  playedBy: string[];
+}
+
+/** What a skin has of its own. See https://www.communitydragon.org/docs/league/collection#what-a-skin-has-of-its-own */
+export interface LeagueSkinEffects {
+  /** Id of the skin that they belong to */
+  skin: number | null;
+  /** How many of them it uses */
+  count: number;
+}
+
 /** The shop, levels and rounds. See https://www.communitydragon.org/docs/games/tft-numbers#the-shop-levels-and-rounds */
 export interface TftRules {
   /** The number of the set */
@@ -6377,6 +6487,7 @@ export interface ChangesPart {
 
 /** The numbers of a patch. See https://www.communitydragon.org/docs/league/changes#the-numbers-of-a-patch */
 export interface Change {
+  label?: ChangesText;
   /** The number or text that is different */
   what: string;
   /** The value before and after. `null` when it is new or gone. Recipes also use lists of items (`object[]`). */
@@ -6390,11 +6501,13 @@ export interface Change {
   /** `true` when the game shows a share as a percentage: `0.15` is 15% */
   percent?: boolean;
   /** English (`en`) and Chinese (`zh`) names of the size or range that changed */
-  label?: ChangesText;
-  /** What several numbers are for: `star` for one, two and three stars, or `units` for how many champions of a trait there are */
-  per?: "star" | "units";
+  name?: ChangeName;
+  /** What several numbers are for: `star` for one, two and three stars, `units` for how many champions of a trait there are, or `hit` for the damage of a VALORANT weapon to the head, the body and the legs */
+  per?: "star" | "units" | "hit";
   /** These numbers of champions, such as `[2, 4, 6]` */
   units?: number[];
+  /** `seconds`, `metres`, `degrees`, `shotsPerSecond`, `credits`, `damage`, `count`… Missing for a word such as `High` */
+  unit?: string;
 }
 
 /** The value before and after. `null` when it is new or gone. Recipes also use lists of items (`object[]`). */
@@ -6409,6 +6522,14 @@ export interface ChangesListedThing {
   picture?: string;
   /** For chromas, how many new ones the skin has. For cards, how many look the same */
   count?: number;
+}
+
+/** English (`en`) and Chinese (`zh`) names of the size or range that changed */
+export interface ChangeName {
+  /** English (`en`) and Chinese (`zh`) names of the size or range that changed */
+  en: string;
+  /** English (`en`) and Chinese (`zh`) names of the size or range that changed */
+  zh: string;
 }
 
 /** What is in a file. See https://www.communitydragon.org/docs/league/changes#what-is-in-a-file */

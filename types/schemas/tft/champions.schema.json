@@ -2,7 +2,7 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://static.communitydragon.org/types/schemas/tft/champions.schema.json",
  "title": "TftChampionsFile",
- "description": "Champions with the stats and the ability for one, two and three stars. See https://www.communitydragon.org/docs/games/tft-numbers",
+ "description": "Champions with the stats and the ability for one, two and three stars, and for four where they can get there. See https://www.communitydragon.org/docs/games/tft-numbers",
  "type": "object",
  "properties": {
   "set": {
@@ -10,7 +10,7 @@
    "type": "integer"
   },
   "champions": {
-   "description": "Champions with the stats and the ability for one, two and three stars",
+   "description": "Champions with the stats and the ability for one, two and three stars, and for four where they can get there",
    "type": "array",
    "items": {
     "$ref": "#/$defs/TftChampion"
@@ -111,6 +111,10 @@
     "ability": {
      "description": "Its ability: `name`, `icon` and the text",
      "$ref": "#/$defs/TftChampionAbility"
+    },
+    "fourthStar": {
+     "description": "Its numbers with four stars. Left out in sets where it cannot get there",
+     "$ref": "#/$defs/TftChampionFourthStar"
     }
    },
    "required": [
@@ -443,6 +447,122 @@
     "description",
     "markup",
     "values"
+   ]
+  },
+  "TftChampionFourthStar": {
+   "description": "The fourth star. See https://www.communitydragon.org/docs/games/tft-numbers#the-fourth-star",
+   "type": "object",
+   "properties": {
+    "how": {
+     "description": "What takes it there, one entry for each way",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/TftChampionFourthStarHow"
+     }
+    },
+    "stats": {
+     "description": "Its `health` and `attackDamage` with four stars. The other stats are the same for any number of stars",
+     "$ref": "#/$defs/TftChampionFourthStarStats"
+    },
+    "ability": {
+     "description": "The text of its ability with the numbers of four stars. `values` has a list with one number for each name",
+     "$ref": "#/$defs/TftChampionFourthStarAbility"
+    }
+   },
+   "required": [
+    "how",
+    "stats",
+    "ability"
+   ]
+  },
+  "TftChampionFourthStarHow": {
+   "description": "The fourth star. See https://www.communitydragon.org/docs/games/tft-numbers#the-fourth-star",
+   "type": "object",
+   "properties": {
+    "augment": {
+     "type": "string"
+    },
+    "trait": {
+     "description": "Key of the trait that does it. When an augment does it the field is `augment`, and for an item it would be `item`",
+     "type": "string"
+    },
+    "units": {
+     "description": "For a trait, the `units` of the level whose text says so, such as `21`",
+     "type": "integer"
+    },
+    "description": {
+     "description": "The sentence of the game that says so",
+     "type": "string"
+    }
+   },
+   "required": [
+    "description"
+   ]
+  },
+  "TftChampionFourthStarStats": {
+   "description": "The fourth star. See https://www.communitydragon.org/docs/games/tft-numbers#the-fourth-star",
+   "type": "object",
+   "properties": {
+    "health": {
+     "description": "`null` when the files do not have it",
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "attackDamage": {
+     "description": "`null` when the files do not have it",
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "health",
+    "attackDamage"
+   ]
+  },
+  "TftChampionFourthStarAbility": {
+   "description": "The fourth star. See https://www.communitydragon.org/docs/games/tft-numbers#the-fourth-star",
+   "type": "object",
+   "properties": {
+    "values": {
+     "description": "Every number by the name the game has for it: a list with one number, or one for each star",
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "live": {
+     "description": "Placeholders only a running match can fill, such as damage that grows with the stage. They are still in the text, as `@Name@`",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "description": {
+     "description": "`null` when a number in the text is not known for four stars",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "markup": {
+     "description": "`null` when a number in the text is not known for four stars",
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "values",
+    "description",
+    "markup"
    ]
   }
  }
