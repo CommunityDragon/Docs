@@ -28,10 +28,9 @@ Most often it is one of these:
 
 ## My browser says "blocked by CORS policy". What now?
 
-All files on raw, cdn, explore and static allow requests from any web page. Two things look like a CORS error but are not:
+All files and folder listings on raw, cdn, explore and static allow requests from any web page. When a browser still says so, the request most likely sends cookies (`credentials: "include"`). Leave that out: no file needs them.
 
-- The address gives a 404. Open it in a tab of its own to see.
-- You asked for a folder listing on raw. Use `explore.communitydragon.org/json/lol/…` for that. See [Requests from a web page](getting-started/hosts.md#requests-from-a-web-page).
+A file that is not there answers with a normal 404. See [Requests from a web page](getting-started/hosts.md#requests-from-a-web-page).
 
 ## When does the new patch arrive?
 

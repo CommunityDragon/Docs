@@ -28,10 +28,9 @@ order: 80
 
 ## 浏览器提示 “blocked by CORS policy”，怎么办？
 
-raw、cdn、explore 和 static 上的所有文件都允许任何网页请求。有两种情况看起来像 CORS 错误，其实不是：
+raw、cdn、explore 和 static 上的所有文件和文件夹列表都允许任何网页请求。如果浏览器仍然这样提示，多半是请求带上了 cookie（`credentials: "include"`）。请去掉，这里的文件都不需要。
 
-- 地址返回了 404。在新标签页里打开它就能看到。
-- 请求的是 raw 上的文件夹列表。请改用 `explore.communitydragon.org/json/lol/…`，见[从网页里请求](getting-started/hosts.md#从网页里请求)。
+文件不存在时会正常返回 404。见[从网页里请求](getting-started/hosts.md#从网页里请求)。
 
 ## 新版本什么时候出现？
 

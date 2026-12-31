@@ -15,6 +15,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 - [3D views on your own page](getting-started/embed.md): one line of HTML shows a champion, a skin, a model or a map of any of the five games. Press **Embed** in a 3D viewer on [explore](https://explore.communitydragon.org/) to get it.
 - [JSON files are a half to a third of yesterday's size on their way](getting-started/caching.md#smaller-downloads) to a program that asks for Brotli, as browsers do. The files themselves are the same.
 - Our own files of old patches are now [kept for an hour instead of a year](getting-started/caching.md#how-long-files-are-kept) by browsers and Cloudflare, so a correction reaches you. If you saved files from the `cdragon/` folder of a numbered patch in the last days, load them again: some have more fields now.
+- A missing file now says so to scripts on other websites. Browsers used to report a blocked request (CORS) instead of the 404.
 - Animations, parts and pictures of one 3D model without the list of all of them, by its key: [`/tft/latest/model/yuumicat/data`](https://cdn.communitydragon.org/tft/latest/model/yuumicat/data), and the same for VALORANT, 2XKO and Legends of Runeterra.
 
 **League of Legends**
@@ -31,6 +32,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 **2XKO and Legends of Runeterra**
 
 - [Runeterra in Simplified Chinese](games/runeterra-cards.md#languages) without gaps: relics, powers, items and new cards had English texts there, because Riot stopped translating them.
+- [Who drew each card](games/runeterra-cards.md#cards) of Runeterra, in `artist`.
 - [What 2XKO calls its rarities](games/2xko-fighters.md), from the most common to the rarest, in `words` at the top of the lists.
 - [The names of the kinds of encounters](games/runeterra-cards.md#regions-sets-and-words) in Runeterra's `words`, and that of the rarity `legendary`.
 

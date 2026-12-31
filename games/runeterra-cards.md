@@ -117,6 +117,7 @@ Riot translated only a part into **Simplified Chinese** (`zh_cn`): most cards, b
 | `baseCard` | string, null | The card this one is a version of |
 | `championSpell` | string, null | The champion's own spell |
 | `picture` | string, null | The path of its [picture](#pictures) |
+| `artist` | string, null | Who drew the picture, such as `SIXMOREVODKA`. `null` for some cards that a match creates |
 
 The list also has cards that never came out. Filter by `isCollectible` for the ones people own.
 
@@ -341,9 +342,11 @@ Put the address of the version in front of a path: `https://static.communitydrag
 
 The pictures are the art without the frame, name and numbers of the card.
 
+Riot has pictures of whole cards, in every language but Simplified Chinese: `dd.b.pvp.net/latest/<set>/<language>/img/cards/<id>.png`, with the `set` in small letters. For example [Jinx in English](https://dd.b.pvp.net/latest/set1/en_us/img/cards/01PZ040.png). There are none for the sets `Tpoc`, `Labs` and `npe_2019`.
+
 ## Riot's own files
 
-Riot has cards on its Data Dragon, for example [set 1 in English](https://dd.b.pvp.net/latest/set1/en_us/data/set1-en_us.json), and [relics](https://dd.b.pvp.net/latest/adventure/en_us/data/relics-en_us.json), powers and items. They have the same codes, also pictures of whole cards, and the names of the artists. Champions with their stars and levels, runes, adventures and encounters are only here, and so is Simplified Chinese.
+Riot has cards on its Data Dragon, for example [set 1 in English](https://dd.b.pvp.net/latest/set1/en_us/data/set1-en_us.json), and [relics](https://dd.b.pvp.net/latest/adventure/en_us/data/relics-en_us.json), powers and items. They have the same codes, and also [pictures of whole cards](#pictures). Champions with their stars and levels, runes, adventures and encounters are only here, and so is Simplified Chinese.
 
 A program that reads Riot's cards finds the same things under these names. It needs one file for all sets instead of one for each:
 
@@ -357,6 +360,7 @@ A program that reads Riot's cards finds the same things under these names. It ne
 | `flavorText` | `flavor` |
 | `levelupDescription` | `levelUp.description` |
 | `assets[].fullAbsolutePath` | `picture` |
-| `assets[].gameAbsolutePath`, `artistName` | Only on Data Dragon |
+| `artistName` | `artist` |
+| `assets[].gameAbsolutePath` | Only on Data Dragon |
 
 Take the set of a card from `set`, not from its code: the cards of `Set6` and `Set6cde` both start with `06`. Spells that Riot's list calls `Burst` are `focus` here if they are focus spells.

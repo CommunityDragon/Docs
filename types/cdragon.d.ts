@@ -3306,6 +3306,8 @@ export interface RuneterraCard {
   championSpell: string | null;
   /** The path of its picture */
   picture: string | null;
+  /** Who drew the picture, such as `SIXMOREVODKA`. `null` for some cards that a match creates */
+  artist?: string | null;
 }
 
 /** The text that says how a champion levels up, with the same three fields */
@@ -4531,14 +4533,14 @@ export interface LeagueInterfaceChangesPictures {
   /** Lists of picture ids: `new`, `changed` and `gone` */
   changed: string[];
   /** Lists of picture ids: `new`, `changed` and `gone` */
-  gone: unknown[];
+  gone: null[];
 }
 
 /** The same lists for screen ids */
 export interface LeagueInterfaceChangesScreens {
   new: string[];
   changed: string[];
-  gone: unknown[];
+  gone: null[];
 }
 
 /** Which part of the map each spot belongs to: a lane, the river, a jungle, a pit. One file for all languages. See https://www.communitydragon.org/docs/league/map-places */

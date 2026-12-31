@@ -45,7 +45,9 @@
     "gone": {
      "description": "Lists of picture ids: `new`, `changed` and `gone`",
      "type": "array",
-     "items": {}
+     "items": {
+      "type": "null"
+     }
     }
    },
    "required": [
@@ -72,7 +74,9 @@
     },
     "gone": {
      "type": "array",
-     "items": {}
+     "items": {
+      "type": "null"
+     }
     }
    },
    "required": [

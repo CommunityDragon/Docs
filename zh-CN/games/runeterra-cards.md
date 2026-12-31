@@ -117,6 +117,7 @@ new URL(card.picture, base).href;      // 卡图
 | `baseCard` | string, null | 原本的卡牌 |
 | `championSpell` | string, null | 英雄的专属法术 |
 | `picture` | string, null | [图片](#图片)的路径 |
+| `artist` | string, null | 画师，例如 `SIXMOREVODKA`。对局中生成的部分卡牌为 `null` |
 
 列表里也有从未推出的卡牌。只需要玩家能拥有的卡牌时，请用 `isCollectible` 筛选。
 
@@ -341,9 +342,11 @@ new URL(card.picture, base).href;      // 卡图
 
 图片只有插画，不带卡牌的边框、名称和数值。
 
+拳头提供整张卡牌的图片，除简体中文外每种语言都有：`dd.b.pvp.net/latest/<set>/<language>/img/cards/<id>.png`，其中 `set` 要小写。例如[英文的金克丝](https://dd.b.pvp.net/latest/set1/en_us/img/cards/01PZ040.png)。`Tpoc`、`Labs` 和 `npe_2019` 这几个系列没有。
+
 ## 拳头自己的文件
 
-拳头的 Data Dragon 提供卡牌（例如[英文的第一个系列](https://dd.b.pvp.net/latest/set1/en_us/data/set1-en_us.json)）、[圣物](https://dd.b.pvp.net/latest/adventure/en_us/data/relics-en_us.json)、能力和道具。代码和这里的相同，另外还有整张卡牌的图片和画师的名字。英雄的星级和等级、符文、冒险、遭遇，以及简体中文，只有这里才有。
+拳头的 Data Dragon 提供卡牌（例如[英文的第一个系列](https://dd.b.pvp.net/latest/set1/en_us/data/set1-en_us.json)）、[圣物](https://dd.b.pvp.net/latest/adventure/en_us/data/relics-en_us.json)、能力和道具。代码和这里的相同，另外还有[整张卡牌的图片](#图片)。英雄的星级和等级、符文、冒险、遭遇，以及简体中文，只有这里才有。
 
 已经在读取拳头卡牌的程序，可以用下面的字段名找到同样的内容。这里所有系列都在一个文件里，不用每个系列各读一个：
 
@@ -357,6 +360,7 @@ new URL(card.picture, base).href;      // 卡图
 | `flavorText` | `flavor` |
 | `levelupDescription` | `levelUp.description` |
 | `assets[].fullAbsolutePath` | `picture` |
-| `assets[].gameAbsolutePath`、`artistName` | 只有 Data Dragon 才有 |
+| `artistName` | `artist` |
+| `assets[].gameAbsolutePath` | 只有 Data Dragon 才有 |
 
 卡牌所属的系列请看 `set`，不要从代码推断：`Set6` 和 `Set6cde` 的卡牌都以 `06` 开头。拳头的列表把专注法术也写成 `Burst`，这里写作 `focus`。

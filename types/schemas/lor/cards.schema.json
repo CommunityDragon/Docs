@@ -204,6 +204,13 @@
       "string",
       "null"
      ]
+    },
+    "artist": {
+     "description": "Who drew the picture, such as `SIXMOREVODKA`. `null` for some cards that a match creates",
+     "type": [
+      "string",
+      "null"
+     ]
     }
    },
    "required": [

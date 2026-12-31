@@ -79,16 +79,9 @@ For more than a few folders, use the [file list](bulk-downloads.md) instead.
 
 ## Requests from a web page
 
-A browser only lets a page read data from another address if that address allows it (CORS).
+A browser only lets a page read data from another address if that address allows it (CORS). All files on raw, cdn, explore and static do, and so do the `/json/` listings. A missing file answers with a 404 that your script can read. Pictures in `<img>` work from everywhere.
 
-| | Read files with `fetch` | Read `/json/` listings with `fetch` |
-| --- | --- | --- |
-| raw | Yes | No, use explore's `/json/lol/` |
-| cdn | Yes | |
-| explore | Yes | Yes |
-| static | Yes | Yes |
-
-Pictures in `<img>` work from everywhere.
+Do not send cookies (`credentials: "include"`): the browser blocks such a request.
 
 ## In China
 
