@@ -36,4 +36,4 @@ Type what you see, such as "a red potion" or "a purple cat". Any language works.
 
 ## From a program
 
-The same search answers programs under `https://explore.communitydragon.org/find`.
+The same search answers programs under `https://explore.communitydragon.org/find`. [How to ask it](../assets.md#find-a-picture).

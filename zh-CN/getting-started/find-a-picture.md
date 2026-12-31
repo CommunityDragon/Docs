@@ -36,4 +36,4 @@ order: 9
 
 ## 在程序中使用
 
-程序也可以使用同样的搜索，地址是 `https://explore.communitydragon.cn/find`。
+程序也可以使用同样的搜索，地址是 `https://explore.communitydragon.cn/find`。[调用方法](../assets.md#查找图片)。
