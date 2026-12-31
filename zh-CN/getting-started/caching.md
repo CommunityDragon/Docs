@@ -25,13 +25,16 @@ order: 5
 | 地址 | 时间 |
 | --- | --- |
 | raw，带数字的版本 | 1 年 |
+| raw，带数字的版本里的 `cdragon/` 和文件夹页面 | 1 小时 |
 | raw，`latest` | 1 小时 |
 | raw，`pbe` | 不缓存 |
 | cdn，`latest` 和 `pbe` | 1 小时 |
 | cdn，最新的数字版本 | 1 天 |
-| cdn，更早的版本 | 30 天 |
+| cdn，更早的版本 | 图片和声音 30 天，数据和 3D 模型 1 天 |
 
 所以能用数字版本时就用数字版本，这样访问者每张图片只需要加载一次。
+
+数字版本里，拳头的文件不会再变。`cdragon/` 文件夹里的文件是我们制作的，版本过去很久之后也可能会增加字段或修正错误。
 
 ## 文件有没有变？
 
@@ -46,7 +49,7 @@ again = requests.get(url, headers={"If-None-Match": first.headers["ETag"]}, time
 print(again.status_code)  # 304
 ```
 
-如果想知道整个版本有没有变，只看一个小文件更简单：[`latest/content-metadata.json`](https://raw.communitydragon.org/latest/content-metadata.json) 里有版本号。它没变，其他文件就都没变。
+如果想知道整个版本有没有变，只看一个小文件更简单：[`latest/content-metadata.json`](https://raw.communitydragon.org/latest/content-metadata.json) 里有版本号。它没变，拳头的文件就都没变。`cdragon/` 里我们自己的文件，请用 `ETag` 来判断。
 
 ## 减少下载量
 

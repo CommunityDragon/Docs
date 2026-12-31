@@ -13,6 +13,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 **Every game**
 
 - [JSON files are a half to a third of yesterday's size on their way](getting-started/caching.md#smaller-downloads) to a program that asks for Brotli, as browsers do. The files themselves are the same.
+- Our own files of old patches are now [kept for an hour instead of a year](getting-started/caching.md#how-long-files-are-kept) by browsers and Cloudflare, so a correction reaches you. If you saved files from the `cdragon/` folder of a numbered patch in the last days, load them again: some have more fields now.
 
 **League of Legends**
 

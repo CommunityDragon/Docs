@@ -25,13 +25,16 @@ Browsers and Cloudflare keep a copy for this long:
 | Address | Time |
 | --- | --- |
 | raw, numbered patch | 1 year |
+| raw, `cdragon/` and the folder pages of a numbered patch | 1 hour |
 | raw, `latest` | 1 hour |
 | raw, `pbe` | Not kept |
 | cdn, `latest` and `pbe` | 1 hour |
 | cdn, the newest numbered patch | 1 day |
-| cdn, older patches | 30 days |
+| cdn, older patches | Pictures and sounds 30 days, data and 3D models 1 day |
 
 So use numbered patches where you can: your visitors then load each picture once.
+
+Riot's files in a numbered patch never change. The ones in its `cdragon/` folder are ours, and they sometimes get a new field or a correction long after the patch.
 
 ## Has the file changed?
 
@@ -46,7 +49,7 @@ again = requests.get(url, headers={"If-None-Match": first.headers["ETag"]}, time
 print(again.status_code)  # 304
 ```
 
-For a whole patch it is simpler to look at one small file: [`latest/content-metadata.json`](https://raw.communitydragon.org/latest/content-metadata.json) has the version. If it has not changed, nothing has.
+For a whole patch it is simpler to look at one small file: [`latest/content-metadata.json`](https://raw.communitydragon.org/latest/content-metadata.json) has the version. If it has not changed, none of Riot's files has. For our own in `cdragon/`, ask with the `ETag`.
 
 ## Smaller downloads
 
