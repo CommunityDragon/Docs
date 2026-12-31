@@ -43,6 +43,10 @@ This page is about our own files and addresses. For what a patch changed in the 
 - [The gem of each rarity](league/collection.md#skins) in `words` at the top of the skins.
 - [All champions in one table](https://explore.communitydragon.org/lol/latest/?view=numbers&as=table) on explore: sort them by any stat, at any level, or put a few [side by side](https://explore.communitydragon.org/lol/latest/?view=numbers&as=side&compare=ahri,akali,garen). The same for [items](https://explore.communitydragon.org/lol/latest/?view=numbers&show=items&as=table) and [TFT champions](https://explore.communitydragon.org/tft/latest/?view=tftset&as=table), and for old patches. **Copy table** puts one into Excel or Google Sheets, that of [VALORANT's weapons](https://explore.communitydragon.org/val/latest/?view=agents&show=numbers) too.
 
+**Teamfight Tactics**
+
+- [The fourth star](games/tft-numbers.md#the-fourth-star) of champions, in the sets that have one: health, attack damage, the ability's text with its numbers, and what takes a champion there. [Explore](https://explore.communitydragon.org/tft/latest/?view=tftset&champion=elise&stars=4) shows it next to the other three.
+
 **2XKO and Legends of Runeterra**
 
 - [Runeterra in Simplified Chinese](games/runeterra-cards.md#languages) without gaps: relics, powers, items and new cards had English texts there, because Riot stopped translating them.
@@ -53,6 +57,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 **VALORANT**
 
+- [What each version changed](league/changes.md#the-numbers-of-a-valorant-match) now has weapons, the numbers of abilities, modes, shields and the rules of a match too, back to `1.08`. On explore, see [what 12.09 did to the shotguns](https://explore.communitydragon.org/val/12.09.00.4704114/?view=changes).
 - Find [weapon and skin sounds, abilities, maps, interface sounds and music](sounds.md#music-and-effects) by name back to 07.06. [Play the Vandal on explore](https://explore.communitydragon.org/val/latest/?view=sounds&list=effects_weapon_ak) or start with `cdragon/sounds/effects.json`.
 - [The missions of each week](https://explore.communitydragon.org/val/latest/?view=agents&show=missions) of an act on explore, with what they give and when they start.
 - The [places of a map](games/valorant-agents.md#maps-and-modes) say their English name in the files of the other languages (`english`), so you can find the same place in each.

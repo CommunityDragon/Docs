@@ -287,7 +287,7 @@ There is no list of files for TFT. These things are different from League:
 
 | Field of a change | Meaning |
 | --- | --- |
-| `per` | What several numbers are for: `star` for one, two and three stars, or `units` for how many champions of a trait there are |
+| `per` | What several numbers are for: `star` for one, two and three stars, `units` for how many champions of a trait there are, or `hit` for the damage of a VALORANT weapon to the head, the body and the legs |
 | `units` | These numbers of champions, such as `[2, 4, 6]` |
 
 <!-- check https://explore.communitydragon.org/changes/tft/19.1.json new[].list[] -->
@@ -352,7 +352,43 @@ What is changed has some of these fields too, `about` and `pictureOf` with the s
 | `fighters/vi/augment#2` | The second part in the same place, here another new augment |
 
 - A text that changed only in English is not in the other languages.
-- VALORANT's damage and prices are not in the files we have, so a change of only those is not here.
+
+### The numbers of a VALORANT match
+
+What a version of VALORANT changed of prices, damage, cooldowns and the like is in `numbers` too, from `1.08` on:
+
+| `kind` | What it has |
+| --- | --- |
+| `weapons` | A weapon. Its parts have the `slot` `primary` and `secondary` for the left and the right mouse button, and one without a `slot` is about the whole weapon. A change of both buttons is in both parts |
+| `agents` | The numbers of an ability stand in its part, next to a new `text` |
+| `modes`, `shields` | What a mode changes of the rules, and what a shield does |
+| `rules` | The rules of a standard match, as one entry with the `key` `match` |
+
+Such a change has a name and a unit of its own:
+
+<!-- check https://explore.communitydragon.org/changes/val/12.09.00.4704114.json numbers[].entries[].parts[].changes[] -->
+
+| Field of a change | Meaning |
+| --- | --- |
+| `what` | The number: `damage`, `fireRate`, `price`, `cooldown`, `spread.running`, `rounds.time`… |
+| `name` | What it is called, in `en` and `zh` |
+| `unit` | `seconds`, `metres`, `degrees`, `shotsPerSecond`, `credits`, `damage`, `count`… Missing for a word such as `High` |
+| `from`, `to` | Lists of numbers, or a word in `en` and `zh` such as those for wall penetration. With `per: "hit"` there are three, for the head, the body and the legs, or one when all three are the same |
+| `distance` | For damage, the metres from and to which it counts. The second one is `null` when there is no end. Each distance with other damage is a change of its own |
+
+This prints what [12.09](https://explore.communitydragon.org/changes/val/12.09.00.4704114.json) did to the Bucky:
+
+```js
+const { numbers } = await (await fetch("https://explore.communitydragon.org/changes/val/12.09.00.4704114.json")).json();
+const weapons = numbers.find(({ kind }) => kind === "weapons").entries;
+const bucky = weapons.find(({ key }) => key === "pumpshotgun");
+for (const { slot, changes } of bucky.parts) {
+  for (const { name, from, to, unit } of changes) console.log(slot, name.en, from, "→", to, unit);
+}
+// primary Damage [40, 20, 17] → [34, 17, 14] damage …
+```
+
+[The history of a weapon or an agent](../games/valorant-numbers.md#history) in another file also has all numbers of each version, in every language.
 
 ## What is different inside a file
 

@@ -289,7 +289,7 @@ for line in urllib.request.urlopen(request).read().decode().splitlines():
 
 | 每个改动的字段 | 含义 |
 | --- | --- |
-| `per` | 多个数值分别对应什么：`star` 是一星、二星和三星，`units` 是羁绊的英雄数量 |
+| `per` | 多个数值分别对应什么：`star` 是一星、二星和三星，`units` 是羁绊的英雄数量，`hit` 是无畏契约武器对头部、躯干和腿部的伤害 |
 | `units` | 对应的英雄数量，例如 `[2, 4, 6]` |
 
 <!-- check https://explore.communitydragon.org/changes/tft/19.1.json new[].list[] -->
@@ -354,7 +354,43 @@ for line in urllib.request.urlopen(request).read().decode().splitlines():
 | `fighters/vi/augment#2` | 同一位置的第二个部分，这里是另一个新增的强化 |
 
 - 只在英文里改过的文字，其他语言里不会出现。
-- 无畏契约的伤害和价格不在我们拥有的文件里，所以只改了这些数值的改动不会出现在这里。
+
+### 无畏契约的对局数值
+
+从 `1.08` 起，无畏契约的价格、伤害、冷却时间等数值的改动也在 `numbers` 里：
+
+| `kind` | 内容 |
+| --- | --- |
+| `weapons` | 武器。部分的 `slot` 为 `primary`（鼠标左键）和 `secondary`（鼠标右键），没有 `slot` 的部分针对整把武器。两个键都有的改动在两个部分里都会列出 |
+| `agents` | 技能的数值在这个技能的部分里，和改动的 `text` 放在一起 |
+| `modes`, `shields` | 模式改了哪些规则，以及护甲的效果 |
+| `rules` | 标准对局的规则，只有一项，`key` 为 `match` |
+
+这样的改动自带名称和单位：
+
+<!-- check https://explore.communitydragon.org/changes/val/12.09.00.4704114.json numbers[].entries[].parts[].changes[] -->
+
+| 改动的字段 | 含义 |
+| --- | --- |
+| `what` | 是哪个数值：`damage`、`fireRate`、`price`、`cooldown`、`spread.running`、`rounds.time` 等 |
+| `name` | 数值的名称，有 `en` 和 `zh` |
+| `unit` | `seconds`、`metres`、`degrees`、`shotsPerSecond`、`credits`、`damage`、`count` 等。改动的是文字（例如“高”）时没有这个字段 |
+| `from`, `to` | 数值的列表，或带 `en` 和 `zh` 的文字，例如穿墙能力。`per` 为 `hit` 时有三个数值，依次是头部、躯干和腿部；三个部位都相同时只有一个 |
+| `distance` | 伤害适用的距离，从几米到几米。没有上限时第二个是 `null`。伤害不同的每段距离各是一项改动 |
+
+下面的代码列出 [12.09](https://explore.communitydragon.org/changes/val/12.09.00.4704114.json) 对雄鹿的改动：
+
+```js
+const { numbers } = await (await fetch("https://explore.communitydragon.org/changes/val/12.09.00.4704114.json")).json();
+const weapons = numbers.find(({ kind }) => kind === "weapons").entries;
+const bucky = weapons.find(({ key }) => key === "pumpshotgun");
+for (const { slot, changes } of bucky.parts) {
+  for (const { name, from, to, unit } of changes) console.log(slot, name.zh, from, "→", to, unit);
+}
+// primary 伤害 [40, 20, 17] → [34, 17, 14] damage …
+```
+
+另一个文件里的[武器和英雄历史](../games/valorant-numbers.md#历史记录)还有每个版本的全部数值，各种语言都有。
 
 ## 文件内部有什么不同
 

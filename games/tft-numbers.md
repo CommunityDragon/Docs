@@ -18,7 +18,7 @@ For one picture or entry by its name there are [short links](../cdn.md#teamfight
 
 | File in [`tft/latest/`](https://explore.communitydragon.org/tft/latest/) | What it holds |
 | --- | --- |
-| [`cdragon/champions/{language}.json`](https://static.communitydragon.org/tft/latest/cdragon/champions/en_us.json) | Champions with the stats and the ability for one, two and three stars |
+| [`cdragon/champions/{language}.json`](https://static.communitydragon.org/tft/latest/cdragon/champions/en_us.json) | Champions with the stats and the ability for one, two and three stars, and for [four](#the-fourth-star) where they can get there |
 | [`cdragon/traits/{language}.json`](https://static.communitydragon.org/tft/latest/cdragon/traits/en_us.json) | Traits with what each level does |
 | [`cdragon/items/{language}.json`](https://static.communitydragon.org/tft/latest/cdragon/items/en_us.json) | Components, finished items, emblems, radiant items, artifacts and the rest |
 | [`cdragon/augments/{language}.json`](https://static.communitydragon.org/tft/latest/cdragon/augments/en_us.json) | Augments with their tier |
@@ -97,6 +97,7 @@ Each file is an object with the number of the `set` and the list. These fields m
 | `icon`, `portrait`, `splash` | string | Paths of the [pictures](#pictures) |
 | `stats` | object | Its base stats, see the next table |
 | `ability` | object | Its ability: `name`, `icon` and the [text](#texts) |
+| `fourthStar` | object, optional | Its numbers with four stars, see [below](#the-fourth-star). Left out in sets where it cannot get there |
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/champions/en_us.json champions[].stats -->
 
@@ -111,6 +112,56 @@ Each file is an object with the number of the `set` and the list. These fields m
 | `range` | number | In hexes |
 | `critChance` | number | `0.25` is 25% |
 | `critDamage` | number | `1.4` is 140% |
+
+### The fourth star
+
+In a few sets something takes a champion to four stars during a fight. In set 19 a team with 21 stars of K/DA does it for every member, and the K/DA emblem makes a member of any champion. `fourthStar` has the numbers of that star, and says what takes the champion there. The lists in `stats` and `values` have three numbers in every set.
+
+```js
+const elise = champions.find(({ key }) => key === "elise");
+elise.stats.health;             // [700, 1260, 2268]
+elise.fourthStar?.stats.health; // 3276
+elise.fourthStar?.how[0].description; // "GIRLS: K/DA members ascend to 4-star."
+```
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/champions/en_us.json champions[].fourthStar -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `how` | object[] | What takes it there, one entry for each way |
+| `stats` | object | Its `health` and `attackDamage` with four stars. The other stats are the same for any number of stars |
+| `ability` | object | The [text](#texts) of its ability with the numbers of four stars. `values` has a list with one number for each name |
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/champions/en_us.json champions[].fourthStar.how[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `trait` | string, optional | Key of the trait that does it. When an augment does it the field is `augment`, and for an item it would be `item` |
+| `units` | number, optional | For a trait, the `units` of the [level](#traits) whose text says so, such as `21` |
+| `description` | string | The sentence of the game that says so |
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/champions/en_us.json champions[].fourthStar.stats -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `health`, `attackDamage` | number, null | `null` when the files do not have it |
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/champions/en_us.json champions[].fourthStar.ability -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `description`, `markup` | string, null | `null` when a number in the text is not known for four stars |
+
+The sets up to 19 that have one. In a newer set the field is there as soon as its files say so.
+
+| Set | Who can have four stars | How |
+| --- | --- | --- |
+| 19 | Every champion with the K/DA trait | K/DA with 21 stars |
+| 18 | Every champion | Solar with 8 different champions that have three stars |
+| 13 and 14 | Champions that cost 1 | The augment Greater Moonlight |
+| 9, `13.12` to `13.17` | Yordles | Three champions with three stars |
+
+The game's shop never sells a fourth star, and three champions with three stars do not become one with four.
 
 ### Champions to unlock
 
@@ -359,6 +410,7 @@ Riot's files of that time say less, so some things are different:
 - Set 16 (`15.24` to `16.7`) has 40 champions with an `unlock`. In `16.8` to `16.15` only Zed has one: an augment brings him, so his `unlock` has a `stage` and a `round` and the condition has the key of the `augment`.
 - `copies` starts with `11.4`. For sets 15 and 16 look at each champion: not all of one cost had as many.
 - There is no `price` and no `plannerCode`.
+- `fourthStar` has `null` for `health` and `attackDamage`: these files only have the numbers of the ability.
 - A few values are not in Riot's files at all and are `null`: the `role` of a special champion, one of its `stats`, the `tier` of an augment.
 - An item can have `attackDamageFlat`: `10` is 10 more attack damage, where `attackDamage` is a share. Set 5 has items of the `kind` `shadow`.
 - A change Riot made between two patches is in the next patch.

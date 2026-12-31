@@ -43,6 +43,10 @@ order: 2
 - 皮肤文件开头的 `words` 里有[各个稀有度的宝石图标](league/collection.md#皮肤)。
 - explore 上可以用[一张表格查看全部英雄](https://explore.communitydragon.cn/lol/latest/?view=numbers&as=table)：按任意属性排序，可选任意等级，也可以选几个[并排对比](https://explore.communitydragon.cn/lol/latest/?view=numbers&as=side&compare=ahri,akali,garen)。[装备](https://explore.communitydragon.cn/lol/latest/?view=numbers&show=items&as=table)和[云顶之弈弈子](https://explore.communitydragon.cn/tft/latest/?view=tftset&as=table)也有同样的表格，旧版本同样可用。点击**复制表格**可以粘贴到 Excel 或 WPS 表格里，[无畏契约的武器表格](https://explore.communitydragon.cn/val/latest/?view=agents&show=numbers)也可以。
 
+**云顶之弈**
+
+- 弈子的[四星数值](games/tft-numbers.md#四星)，适用于能升到四星的赛季：生命值、攻击力、带数值的技能说明，以及升到四星的方法。[explore](https://explore.communitydragon.cn/tft/latest/?view=tftset&champion=elise&stars=4) 上和前三个星级放在一起。
+
 **2XKO 和符文大地传说**
 
 - [符文大地传说的简体中文](games/runeterra-cards.md#语言)不再有空缺：圣物、能力、道具和新卡牌以前在这里显示英文，因为拳头停止了翻译。
@@ -53,6 +57,7 @@ order: 2
 
 **无畏契约**
 
+- [每个版本的改动](league/changes.md#无畏契约的对局数值)现在也包括武器、技能数值、模式、护甲和对局规则，最早到 `1.08`。在 explore 上可以看到 [12.09 对霰弹枪的改动](https://explore.communitydragon.cn/val/12.09.00.4704114/?view=changes)。
 - 从 07.06 起，可以按名称查找[武器和皮肤、技能、地图、界面等音效和音乐](sounds.md#音乐和音效)。在 [explore 上听狂徒的枪声](https://explore.communitydragon.cn/val/latest/?view=sounds&list=effects_weapon_ak)，或从 `cdragon/sounds/effects.json` 读取列表。
 - explore 上可以查看本幕[每周的任务](https://explore.communitydragon.cn/val/latest/?view=agents&show=missions)，包括经验奖励和开始时间。
 - 其他语言的文件里，[地图报点](games/valorant-agents.md#地图和模式)现在带有英文名称（`english`），方便在各语言之间对应同一个位置。

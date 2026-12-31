@@ -292,6 +292,8 @@ In `history/changes/{language}.json`, each patch has `version` and `between` too
 | `ability` | For an agent, the name of the ability |
 | `mode` | For a change to one button, `primary` or `secondary` |
 
+The same changes, next to what else a version changed, are in [the list of changes](../league/changes.md#the-numbers-of-a-valorant-match).
+
 An ability that moves to another key has a change to `slot`. Its numbers follow it to the new key. If an older file lacks a number, its first appearance alone does not count as a change.
 
 ## What is missing

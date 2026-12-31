@@ -18,7 +18,7 @@ order: 1.5
 
 | [`tft/latest/`](https://explore.communitydragon.cn/tft/latest/) 里的文件 | 内容 |
 | --- | --- |
-| [`cdragon/champions/{语言}.json`](https://static.communitydragon.org/tft/latest/cdragon/champions/zh_cn.json) | 弈子，带一星、二星、三星的属性和技能 |
+| [`cdragon/champions/{语言}.json`](https://static.communitydragon.org/tft/latest/cdragon/champions/zh_cn.json) | 弈子，带一星、二星、三星的属性和技能；能升到四星的弈子还有[四星的数值](#四星) |
 | [`cdragon/traits/{语言}.json`](https://static.communitydragon.org/tft/latest/cdragon/traits/zh_cn.json) | 羁绊，以及每一档的效果 |
 | [`cdragon/items/{语言}.json`](https://static.communitydragon.org/tft/latest/cdragon/items/zh_cn.json) | 散件、成装、纹章、光明装备、奥恩神器等 |
 | [`cdragon/augments/{语言}.json`](https://static.communitydragon.org/tft/latest/cdragon/augments/zh_cn.json) | 强化符文，带等级 |
@@ -97,6 +97,7 @@ traits.find(({ key }) => key === "arcanist").levels.map(({ units, style }) => `$
 | `icon`, `portrait`, `splash` | string | [图片](#图片)的路径 |
 | `stats` | object | 基础属性，见下表 |
 | `ability` | object | 技能：`name`、`icon` 和[说明](#说明) |
+| `fourthStar` | object, optional | 四星时的数值，见[下文](#四星)。不能升到四星的赛季没有这个字段 |
 
 <!-- check https://static.communitydragon.org/tft/latest/cdragon/champions/zh_cn.json champions[].stats -->
 
@@ -111,6 +112,56 @@ traits.find(({ key }) => key === "arcanist").levels.map(({ units, style }) => `$
 | `range` | number | 以格为单位 |
 | `critChance` | number | 暴击几率，`0.25` 是 25% |
 | `critDamage` | number | 暴击伤害，`1.4` 是 140% |
+
+### 四星
+
+有几个赛季，弈子可以在战斗中升到四星。第 19 赛季，【K/DA】总星级达到 21 时，所有【K/DA】成员都会升到四星，而 K/DA纹章能让任何弈子成为【K/DA】成员。`fourthStar` 是四星时的数值，并说明弈子怎样升到四星。无论哪个赛季，`stats` 和 `values` 里的列表都只有三个数值。
+
+```js
+const elise = champions.find(({ key }) => key === "elise");
+elise.stats.health;             // [700, 1260, 2268]
+elise.fourthStar?.stats.health; // 3276
+elise.fourthStar?.how[0].description; // "《女孩儿(GIRLS)》：【K/DA】成员跃升至4星。"
+```
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/champions/zh_cn.json champions[].fourthStar -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `how` | object[] | 怎样升到四星，每种方式一项 |
+| `stats` | object | 四星时的 `health`（生命值）和 `attackDamage`（攻击力）。其他属性每个星级都一样 |
+| `ability` | object | 技能的[说明](#说明)，填入的是四星的数值。`values` 里每个名称的列表只有一个数值 |
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/champions/zh_cn.json champions[].fourthStar.how[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `trait` | string, optional | 让弈子升到四星的羁绊的 `key`。如果靠的是强化符文，字段名是 `augment`；装备则是 `item` |
+| `units` | number, optional | 写有这句话的[羁绊档位](#羁绊)的 `units`，例如 `21` |
+| `description` | string | 游戏里说明这一点的句子 |
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/champions/zh_cn.json champions[].fourthStar.stats -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `health`, `attackDamage` | number, null | 文件里没有时为 `null` |
+
+<!-- check https://static.communitydragon.org/tft/latest/cdragon/champions/zh_cn.json champions[].fourthStar.ability -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `description`, `markup` | string, null | 说明里有数值不知道四星是多少时为 `null` |
+
+第 19 赛季及之前，有四星的是下面这些赛季。以后的赛季只要游戏文件里有四星，就会有这个字段。
+
+| 赛季 | 哪些弈子能升到四星 | 方式 |
+| --- | --- | --- |
+| 19 | 所有带有【K/DA】羁绊的弈子 | 【K/DA】总星级达到 21 |
+| 18 | 所有弈子 | 【日蚀骑士】有 8 个不同的 3 星弈子 |
+| 13 和 14 | 1 费弈子 | 强化符文“高级月光” |
+| 9（`13.12` 至 `13.17`） | 【约德尔人】 | 有三个 3 星弈子 |
+
+商店里买不到四星，三个三星弈子也不会合成一个四星。
 
 ### 需要解锁的弈子
 
@@ -358,6 +409,7 @@ https://raw.communitydragon.org/12.4/cdragon/tft/champions/zh_cn.json
 - 第 16 赛季（`15.24` 至 `16.7`）有 40 名弈子带 `unlock`。`16.8` 至 `16.15` 只有劫：他由一个强化符文带来，所以他的 `unlock` 有 `stage` 和 `round`，条件里有这个强化符文的 `key`，字段名是 `augment`。
 - `copies` 从 `11.4` 开始才有。第 15 和 16 赛季请看每名弈子自己的数值，因为同一费用的弈子张数不完全相同。
 - 没有 `price` 和 `plannerCode`。
+- `fourthStar` 里的 `health` 和 `attackDamage` 为 `null`：这些文件只有技能的数值。
 - 有少数数值在拳头的文件里根本没有，此时为 `null`：特殊弈子的 `role`、`stats` 中的某一项、强化符文的 `tier`。
 - 装备可能有 `attackDamageFlat`：`10` 表示增加 10 点攻击力，而 `attackDamage` 是百分比。第 5 赛季有 `kind` 为 `shadow` 的装备（暗影装备）。
 - 拳头在两个版本之间做的改动，会出现在下一个版本里。
