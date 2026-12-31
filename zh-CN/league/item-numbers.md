@@ -49,6 +49,25 @@ trinity.description; // 带数值的说明
 
 很多装备对远程英雄的效果较弱，说明里两个数值都有：`造成40% 攻击力（远程：20% 攻击力）物理伤害`。
 
+## 模式的名称
+
+装备、强化符文和[英雄](ability-numbers.md)文件开头的 `words` 列出 `playedIn` 和 `modes` 里各个模式在客户端里的名称，语言和文件相同：
+
+```js
+const { items, words } = await (await fetch(base + "cdragon/items/zh_cn.json")).json();
+words.find(({ kind, id }) => kind === "mode" && id === "CHERRY").name; // "斗魂竞技场"
+```
+
+<!-- check cdragon/items/zh_cn.json words[] -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `kind` | string | 词语的种类：`mode`（模式） |
+| `id` | string | 列表里的写法，例如 `CHERRY` |
+| `name` | string | 有翻译。客户端没有给出名称，或者直接使用另一个模式的名称时为空，例如 `KIWI` 显示为极地大乱斗 |
+
+顺序和客户端的地图相同，限时模式排在其他模式之后。旧版本的文件里可能还没有 `words`。
+
 ## 装备
 
 <!-- check cdragon/items/zh_cn.json items[] -->

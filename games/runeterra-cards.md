@@ -21,7 +21,7 @@ For one picture or entry by its name there are [short links](../cdn.md#legends-o
 | [`cdragon/cards/{language}.json`](https://static.communitydragon.org/lor/latest/cdragon/cards/en_us.json) | Every card, also those you cannot collect |
 | [`cdragon/keywords/{language}.json`](https://static.communitydragon.org/lor/latest/cdragon/keywords/en_us.json) | Keywords and other words the game explains |
 | [`cdragon/regions/{language}.json`](https://static.communitydragon.org/lor/latest/cdragon/regions/en_us.json), [`sets`](https://static.communitydragon.org/lor/latest/cdragon/sets/en_us.json) | Regions and sets with their icons |
-| [`cdragon/words/{language}.json`](https://static.communitydragon.org/lor/latest/cdragon/words/en_us.json) | What types, rarities, subtypes, formats, play styles and difficulties are called |
+| [`cdragon/words/{language}.json`](https://static.communitydragon.org/lor/latest/cdragon/words/en_us.json) | What types, rarities, subtypes, formats, play styles, difficulties and kinds of encounters are called |
 | [`cdragon/names/{language}.json`](https://static.communitydragon.org/lor/latest/cdragon/names/en_us.json) | Only the names of everything, for a search box |
 | [`cdragon/translations/{kind}.json`](https://static.communitydragon.org/lor/latest/cdragon/translations/cards.json) | The names of one kind [in all languages at once](../league/names.md#all-languages-in-one-file) |
 
@@ -161,7 +161,7 @@ The list also has cards that never came out. Filter by `isCollectible` for the o
 
 | Field of a word | Type | Meaning |
 | --- | --- | --- |
-| `kind` | string | `types`, `rarities`, `subtypes`, `formats`, `playStyles` or `difficulties` |
+| `kind` | string | `types`, `rarities`, `subtypes`, `formats`, `playStyles`, `difficulties` or `encounter` |
 | `id` | string | The word as it is in the other files, such as `Yordle` |
 | `name` | string | |
 

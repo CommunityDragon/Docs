@@ -54,6 +54,7 @@ These fields mean the same in all of them:
 | Field | Meaning |
 | --- | --- |
 | `version` | The version of the game that the file is from |
+| `words` | In the lists whose things have a `rarity`: what the game calls each of them, from the most common to the rarest. `{ "kind": "rarity", "id": "epic", "name": "Epic" }` |
 | `id` | The same in every language. The files name each other by it |
 | `itemId` | The game's own number for it. It never changes |
 | `name`, `description` | Translated |

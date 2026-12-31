@@ -18,6 +18,13 @@ This page is about our own files and addresses. For what a patch changed in the 
 
 - [Monsters, minions and turrets](league/units.md): health, damage, gold, experience, pictures, camps and 3D model of everything on the map that is not a champion, for every patch since 8.2. [Explore](https://explore.communitydragon.org/lol/latest/?view=numbers&show=units) shows them with what each patch changed.
 - A [short link](league/units.md#a-single-unit) for each of them, such as [`/latest/unit/baron/data`](https://cdn.communitydragon.org/latest/unit/baron/data).
+- [The names of the modes](league/item-numbers.md#names-of-the-modes) in every language, in `words` at the top of the items, the augments and the champions: `CHERRY` is "Arena", `RUBY` is "Doom Bots".
+- [The gem of each rarity](league/collection.md#skins) in `words` at the top of the skins.
+
+**2XKO and Legends of Runeterra**
+
+- [What 2XKO calls its rarities](games/2xko-fighters.md), from the most common to the rarest, in `words` at the top of the lists.
+- [The names of the kinds of encounters](games/runeterra-cards.md#regions-sets-and-words) in Runeterra's `words`, and that of the rarity `legendary`.
 
 ## 30 December 2026
 

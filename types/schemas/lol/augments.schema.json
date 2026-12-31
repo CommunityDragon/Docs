@@ -11,6 +11,12 @@
    "items": {
     "$ref": "#/$defs/LeagueAugment"
    }
+  },
+  "words": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LeagueWord"
+   }
   }
  },
  "required": [
@@ -226,6 +232,29 @@
    },
    "required": [
     "values"
+   ]
+  },
+  "LeagueWord": {
+   "description": "Names of the modes. See https://www.communitydragon.org/docs/league/item-numbers#names-of-the-modes",
+   "type": "object",
+   "properties": {
+    "kind": {
+     "description": "The kind of word: `mode`",
+     "type": "string"
+    },
+    "id": {
+     "description": "The word in the lists, such as `CHERRY`",
+     "type": "string"
+    },
+    "name": {
+     "description": "Translated. Empty for a mode that the client shows without a name or by the name of another mode, such as `KIWI` as ARAM",
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind",
+    "id",
+    "name"
    ]
   }
  }

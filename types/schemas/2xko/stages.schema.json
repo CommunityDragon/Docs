@@ -15,6 +15,13 @@
    "items": {
     "$ref": "#/$defs/TwoXkoStage"
    }
+  },
+  "words": {
+   "description": "In the lists whose things have a `rarity`: what the game calls each of them, from the most common to the rarest. `{ \"kind\": \"rarity\", \"id\": \"epic\", \"name\": \"Epic\" }`",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/TwoXkoWord"
+   }
   }
  },
  "required": [
@@ -84,6 +91,26 @@
     "rarity",
     "icon",
     "picture"
+   ]
+  },
+  "TwoXkoWord": {
+   "description": "In the lists whose things have a `rarity`: what the game calls each of them, from the most common to the rarest. `{ \"kind\": \"rarity\", \"id\": \"epic\", \"name\": \"Epic\" }`",
+   "type": "object",
+   "properties": {
+    "kind": {
+     "type": "string"
+    },
+    "id": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind",
+    "id",
+    "name"
    ]
   }
  }

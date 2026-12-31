@@ -21,7 +21,7 @@ order: 4.5
 | [`cdragon/cards/{语言}.json`](https://static.communitydragon.org/lor/latest/cdragon/cards/zh_cn.json) | 所有卡牌，包括无法收集的 |
 | [`cdragon/keywords/{语言}.json`](https://static.communitydragon.org/lor/latest/cdragon/keywords/zh_cn.json) | 关键词，以及游戏里有解释的其他词 |
 | [`cdragon/regions/{语言}.json`](https://static.communitydragon.org/lor/latest/cdragon/regions/zh_cn.json)、[`sets`](https://static.communitydragon.org/lor/latest/cdragon/sets/zh_cn.json) | 阵营和系列，带图标 |
-| [`cdragon/words/{语言}.json`](https://static.communitydragon.org/lor/latest/cdragon/words/zh_cn.json) | 类型、稀有度、子类型、赛制、玩法风格和难度的名称 |
+| [`cdragon/words/{语言}.json`](https://static.communitydragon.org/lor/latest/cdragon/words/zh_cn.json) | 类型、稀有度、子类型、赛制、玩法风格、难度和遭遇种类的名称 |
 | [`cdragon/names/{语言}.json`](https://static.communitydragon.org/lor/latest/cdragon/names/zh_cn.json) | 只有所有内容的名称，适合搜索框 |
 | [`cdragon/translations/{类别}.json`](https://static.communitydragon.org/lor/latest/cdragon/translations/cards.json) | 某一类的名称，[所有语言在一个文件里](../league/names.md#所有语言在一个文件里) |
 
@@ -161,7 +161,7 @@ new URL(card.picture, base).href;      // 卡图
 
 | 词语的字段 | 类型 | 含义 |
 | --- | --- | --- |
-| `kind` | string | `types`（卡牌类型）、`rarities`（稀有度）、`subtypes`（种族）、`formats`（赛制）、`playStyles`（玩法风格）或 `difficulties`（难度） |
+| `kind` | string | `types`（卡牌类型）、`rarities`（稀有度）、`subtypes`（种族）、`formats`（赛制）、`playStyles`（玩法风格）、`difficulties`（难度）或 `encounter`（遭遇的种类） |
 | `id` | string | 其他文件里的写法，例如 `Yordle` |
 | `name` | string | |
 

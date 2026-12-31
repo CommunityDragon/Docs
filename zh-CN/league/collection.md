@@ -52,6 +52,7 @@ skins.filter(({ since }) => since === "16.24").map(({ name }) => name); // 16.24
 | 字段 | 含义 |
 | --- | --- |
 | `version` | 文件对应的版本：`16.24`，在 `latest` 里也是这样写。`pbe` 里是 `pbe` |
+| `words` | 只有皮肤文件才有：[各个稀有度](#皮肤)的图片 |
 | `id` | 拳头的编号，所有版本和语言都相同。旗帜和奖杯没有编号，所以用 `flag-noxus-2` 这样的名称 |
 | `name`、`description` | 有翻译 |
 | `since` | [首次出现的版本](#首次出现的版本) |
@@ -102,6 +103,19 @@ skins.filter(({ since }) => since === "16.24").map(({ name }) => name); // 16.24
 | `previews` | object[] | 技能的视频，见下文 |
 | `chromas` | object[] | 炫彩，见下文 |
 | `tiers` | object[] | 可变化皮肤的各种形态，见下文 |
+
+文件开头的 `words` 列出客户端里各个稀有度的宝石图标，没有图标的稀有度不会出现：
+
+<!-- check cdragon/skins/zh_cn.json words[] -->
+
+| 词语的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `kind` | string | `rarity`（稀有度） |
+| `id` | string | 皮肤的 `rarity` |
+| `name` | string | 为空，客户端的文件里没有名称 |
+| `icon` | string | 宝石图标的路径 |
+
+词语的顺序没有意义：拳头的文件没有说明哪个稀有度更高。
 
 <!-- check cdragon/skins/zh_cn.json skins[].chromas[] -->
 

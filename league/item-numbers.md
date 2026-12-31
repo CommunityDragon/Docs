@@ -49,6 +49,25 @@ Items, runes and augments all have these fields:
 
 Many items do less for ranged champions. The text has both numbers: `Attacks deal 40% AD (ranged: 20% AD) physical damage`.
 
+## Names of the modes
+
+`words` at the top of the items, the augments and [the champions](ability-numbers.md) says what the client calls the modes in `playedIn` and `modes`, in the language of the file:
+
+```js
+const { items, words } = await (await fetch(base + "cdragon/items/en_us.json")).json();
+words.find(({ kind, id }) => kind === "mode" && id === "CHERRY").name; // "Arena"
+```
+
+<!-- check cdragon/items/en_us.json words[] -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `kind` | string | The kind of word: `mode` |
+| `id` | string | The word in the lists, such as `CHERRY` |
+| `name` | string | Translated. Empty for a mode that the client shows without a name or by the name of another mode, such as `KIWI` as ARAM |
+
+They are in the order of the client's maps, and modes that come and go are after the others. The files of older patches may not have `words` yet.
+
 ## Items
 
 <!-- check cdragon/items/en_us.json items[] -->

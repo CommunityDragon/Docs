@@ -15,6 +15,13 @@
    "items": {
     "$ref": "#/$defs/LeagueSkin"
    }
+  },
+  "words": {
+   "description": "Only in the skins: the picture of each rarity",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/LeagueSkinWord"
+   }
   }
  },
  "required": [
@@ -495,6 +502,34 @@
     "splash",
     "centered",
     "card"
+   ]
+  },
+  "LeagueSkinWord": {
+   "description": "A word. See https://www.communitydragon.org/docs/league/collection#skins",
+   "type": "object",
+   "properties": {
+    "kind": {
+     "description": "`rarity`",
+     "type": "string"
+    },
+    "id": {
+     "description": "The `rarity` of the skins",
+     "type": "string"
+    },
+    "name": {
+     "description": "Empty, as the client's files have no names for them",
+     "type": "string"
+    },
+    "icon": {
+     "description": "Path of the gem",
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind",
+    "id",
+    "name",
+    "icon"
    ]
   }
  }

@@ -98,3 +98,5 @@ order: 8
 | `kingporo` | 魄罗大乱斗 |
 
 不同文件里的大小写不一样：`CHERRY`、`cherry`、`Kiwi`、`KIWI`。比较时请忽略大小写。
+
+所有模式在各种语言里的名称见整理好的文件里的 [`words`](item-numbers.md#模式的名称)。

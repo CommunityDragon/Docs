@@ -98,3 +98,5 @@ Riot uses internal names for modes in file names, in `gameModes` and in the Riot
 | `kingporo` | Legend of the Poro King |
 
 The case differs from file to file: `CHERRY`, `cherry`, `Kiwi`, `KIWI`. Compare without it.
+
+The names of all modes in every language are in [`words`](item-numbers.md#names-of-the-modes) of our finished files.

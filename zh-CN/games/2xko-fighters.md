@@ -54,6 +54,7 @@ skins.filter(({ fighter }) => fighter === "ahri").map(({ name }) => name); // ["
 | 字段 | 含义 |
 | --- | --- |
 | `version` | 文件对应的游戏版本 |
+| `words` | 只在带 `rarity` 的列表里：各个稀有度在游戏里的名称，从最常见到最稀有。`{ "kind": "rarity", "id": "epic", "name": "Epic" }` |
 | `id` | 所有语言相同，文件之间用它互相引用 |
 | `itemId` | 游戏自己的编号，不会改变 |
 | `name`、`description` | 有翻译 |

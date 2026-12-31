@@ -2,7 +2,7 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://static.communitydragon.org/types/schemas/lor/words.schema.json",
  "title": "RuneterraWordsFile",
- "description": "What types, rarities, subtypes, formats, play styles and difficulties are called. See https://www.communitydragon.org/docs/games/runeterra-cards",
+ "description": "What types, rarities, subtypes, formats, play styles, difficulties and kinds of encounters are called. See https://www.communitydragon.org/docs/games/runeterra-cards",
  "type": "object",
  "properties": {
   "version": {
@@ -10,7 +10,7 @@
    "type": "string"
   },
   "words": {
-   "description": "What types, rarities, subtypes, formats, play styles and difficulties are called",
+   "description": "What types, rarities, subtypes, formats, play styles, difficulties and kinds of encounters are called",
    "type": "array",
    "items": {
     "$ref": "#/$defs/RuneterraWord"
@@ -27,7 +27,7 @@
    "type": "object",
    "properties": {
     "kind": {
-     "description": "`types`, `rarities`, `subtypes`, `formats`, `playStyles` or `difficulties`",
+     "description": "`types`, `rarities`, `subtypes`, `formats`, `playStyles`, `difficulties` or `encounter`",
      "type": "string",
      "enum": [
       "types",
@@ -35,7 +35,8 @@
       "subtypes",
       "formats",
       "playStyles",
-      "difficulties"
+      "difficulties",
+      "encounter"
      ]
     },
     "id": {

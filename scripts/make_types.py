@@ -220,6 +220,7 @@ for _game in KINDS:
 NAMES["Translation.ability"] = NAMES["Translation.abilities"] = "TranslationAbility"
 NAMES["PictureKinds.pictures"], NAMES["Pictures.pictures"] = "PictureKind", "Picture"
 NAMES["GameVersions.latest"] = NAMES["GameVersions.pbe"] = "GameVersion"
+NAMES["LeagueSkinsFile.words"], NAMES["LeagueChampion.words"] = "LeagueSkinWord", "LeagueWord"
 
 # Objects whose keys are names, ids or languages.
 MAPS = {"values", "formulas", "modes", "roundIcons", "recordings", "ValorantVoiceLine.text",

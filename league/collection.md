@@ -52,6 +52,7 @@ These fields mean the same in all of them:
 | Field | Meaning |
 | --- | --- |
 | `version` | The patch that the file is from: `16.24`, also in `latest`. In `pbe` it is `pbe` |
+| `words` | Only in the skins: the picture of [each rarity](#skins) |
 | `id` | Riot's number, the same in every patch and language. Banners and trophies have a name like `flag-noxus-2`, as Riot has no number for them |
 | `name`, `description` | Translated |
 | `since` | [The first patch with it](#the-first-patch) |
@@ -100,6 +101,19 @@ The patches in the files are the same whether you read them in `latest` or in an
 | `previews` | object[] | Videos of its abilities, see below |
 | `chromas` | object[] | See below |
 | `tiers` | object[] | The forms of a skin that changes, see below |
+
+`words` at the top of the file has the client's gem for each rarity that has one:
+
+<!-- check cdragon/skins/en_us.json words[] -->
+
+| Field of a word | Type | Meaning |
+| --- | --- | --- |
+| `kind` | string | `rarity` |
+| `id` | string | The `rarity` of the skins |
+| `name` | string | Empty, as the client's files have no names for them |
+| `icon` | string | Path of the gem |
+
+The order of the words means nothing: Riot's files do not say which rarity is higher.
 
 <!-- check cdragon/skins/en_us.json skins[].chromas[] -->
 

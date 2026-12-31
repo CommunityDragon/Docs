@@ -6,6 +6,7 @@
 export interface LeagueChampionsFile {
   /** All champions in one file, about 2 MB */
   champions: LeagueChampion[];
+  words?: LeagueWord[];
 }
 
 /** A champion. See https://www.communitydragon.org/docs/league/ability-numbers#a-champion */
@@ -46,6 +47,7 @@ export interface LeagueChampion {
   tags?: string[];
   /** The patch the champion came with, such as `7.23`. Left out for those from before 2017 */
   since?: string;
+  words?: LeagueWord[];
 }
 
 /** Base stats. See https://www.communitydragon.org/docs/league/ability-numbers#base-stats */
@@ -288,10 +290,21 @@ export interface LeagueAttack {
   missileSpeed?: number;
 }
 
+/** Names of the modes. See https://www.communitydragon.org/docs/league/item-numbers#names-of-the-modes */
+export interface LeagueWord {
+  /** The kind of word: `mode` */
+  kind: string;
+  /** The word in the lists, such as `CHERRY` */
+  id: string;
+  /** Translated. Empty for a mode that the client shows without a name or by the name of another mode, such as `KIWI` as ARAM */
+  name: string;
+}
+
 /** Every item of every mode. See https://www.communitydragon.org/docs/league/item-numbers */
 export interface LeagueItemsFile {
   /** Every item of every mode */
   items: LeagueItem[];
+  words?: LeagueWord[];
 }
 
 /** Items. See https://www.communitydragon.org/docs/league/item-numbers#items */
@@ -484,6 +497,7 @@ export interface LeagueRuneMode {
 export interface LeagueAugmentsFile {
   /** Augments of Arena and ARAM: Mayhem */
   augments: LeagueAugment[];
+  words?: LeagueWord[];
 }
 
 /** Augments. See https://www.communitydragon.org/docs/league/item-numbers#augments */
@@ -743,6 +757,8 @@ export interface LeagueSkinsFile {
   version: string;
   /** Skins with their chromas and pictures */
   skins: LeagueSkin[];
+  /** Only in the skins: the picture of each rarity */
+  words?: LeagueSkinWord[];
 }
 
 /** Skins. See https://www.communitydragon.org/docs/league/collection#skins */
@@ -894,6 +910,18 @@ export interface LeagueSkinTierAnimated {
   splash: string;
   centered: string;
   card: string | null;
+}
+
+/** A word. See https://www.communitydragon.org/docs/league/collection#skins */
+export interface LeagueSkinWord {
+  /** `rarity` */
+  kind: string;
+  /** The `rarity` of the skins */
+  id: string;
+  /** Empty, as the client's files have no names for them */
+  name: string;
+  /** Path of the gem */
+  icon: string;
 }
 
 /** Skin lines, such as Star Guardian, and their universes. See https://www.communitydragon.org/docs/league/collection */
@@ -2874,6 +2902,8 @@ export interface TwoXkoSkinsFile {
   version: string;
   /** Skins with their colours */
   skins: TwoXkoSkin[];
+  /** In the lists whose things have a `rarity`: what the game calls each of them, from the most common to the rarest. `{ "kind": "rarity", "id": "epic", "name": "Epic" }` */
+  words?: TwoXkoWord[];
 }
 
 /** Skins. See https://www.communitydragon.org/docs/games/2xko-fighters#skins */
@@ -2914,12 +2944,21 @@ export interface TwoXkoSkinColour {
   picture: string | null;
 }
 
+/** In the lists whose things have a `rarity`: what the game calls each of them, from the most common to the rarest. `{ "kind": "rarity", "id": "epic", "name": "Epic" }` */
+export interface TwoXkoWord {
+  kind: string;
+  id: string;
+  name: string;
+}
+
 /** Taunts. See https://www.communitydragon.org/docs/games/2xko-fighters */
 export interface TwoXkoTauntsFile {
   /** The version of the game that the file is from */
   version: string;
   /** Taunts */
   taunts: TwoXkoTaunt[];
+  /** In the lists whose things have a `rarity`: what the game calls each of them, from the most common to the rarest. `{ "kind": "rarity", "id": "epic", "name": "Epic" }` */
+  words?: TwoXkoWord[];
 }
 
 /** Collectibles. See https://www.communitydragon.org/docs/games/2xko-fighters#collectibles */
@@ -2946,6 +2985,8 @@ export interface TwoXkoStickersFile {
   version: string;
   /** Stickers */
   stickers: TwoXkoSticker[];
+  /** In the lists whose things have a `rarity`: what the game calls each of them, from the most common to the rarest. `{ "kind": "rarity", "id": "epic", "name": "Epic" }` */
+  words?: TwoXkoWord[];
 }
 
 /** Collectibles. See https://www.communitydragon.org/docs/games/2xko-fighters#collectibles */
@@ -2974,6 +3015,8 @@ export interface TwoXkoCardsFile {
   version: string;
   /** Player cards and the titles on them */
   cards: TwoXkoCard[];
+  /** In the lists whose things have a `rarity`: what the game calls each of them, from the most common to the rarest. `{ "kind": "rarity", "id": "epic", "name": "Epic" }` */
+  words?: TwoXkoWord[];
 }
 
 /** Collectibles. See https://www.communitydragon.org/docs/games/2xko-fighters#collectibles */
@@ -3006,6 +3049,8 @@ export interface TwoXkoTitlesFile {
   version: string;
   /** Player cards and the titles on them */
   titles: TwoXkoTitle[];
+  /** In the lists whose things have a `rarity`: what the game calls each of them, from the most common to the rarest. `{ "kind": "rarity", "id": "epic", "name": "Epic" }` */
+  words?: TwoXkoWord[];
 }
 
 /** Collectibles. See https://www.communitydragon.org/docs/games/2xko-fighters#collectibles */
@@ -3030,6 +3075,8 @@ export interface TwoXkoAvatarFile {
   version: string;
   /** Clothes and emotes of the player's avatar */
   avatar: TwoXkoClothes[];
+  /** In the lists whose things have a `rarity`: what the game calls each of them, from the most common to the rarest. `{ "kind": "rarity", "id": "epic", "name": "Epic" }` */
+  words?: TwoXkoWord[];
 }
 
 /** Collectibles. See https://www.communitydragon.org/docs/games/2xko-fighters#collectibles */
@@ -3058,6 +3105,8 @@ export interface TwoXkoEmotesFile {
   version: string;
   /** Clothes and emotes of the player's avatar */
   emotes: TwoXkoEmote[];
+  /** In the lists whose things have a `rarity`: what the game calls each of them, from the most common to the rarest. `{ "kind": "rarity", "id": "epic", "name": "Epic" }` */
+  words?: TwoXkoWord[];
 }
 
 /** Collectibles. See https://www.communitydragon.org/docs/games/2xko-fighters#collectibles */
@@ -3086,6 +3135,8 @@ export interface TwoXkoFinishersFile {
   version: string;
   /** Finishers with a video */
   finishers: TwoXkoFinisher[];
+  /** In the lists whose things have a `rarity`: what the game calls each of them, from the most common to the rarest. `{ "kind": "rarity", "id": "epic", "name": "Epic" }` */
+  words?: TwoXkoWord[];
 }
 
 /** Collectibles. See https://www.communitydragon.org/docs/games/2xko-fighters#collectibles */
@@ -3114,6 +3165,8 @@ export interface TwoXkoStagesFile {
   version: string;
   /** Stages */
   stages: TwoXkoStage[];
+  /** In the lists whose things have a `rarity`: what the game calls each of them, from the most common to the rarest. `{ "kind": "rarity", "id": "epic", "name": "Epic" }` */
+  words?: TwoXkoWord[];
 }
 
 /** Collectibles. See https://www.communitydragon.org/docs/games/2xko-fighters#collectibles */
@@ -3338,18 +3391,18 @@ export interface RuneterraSet {
   icon: string | null;
 }
 
-/** What types, rarities, subtypes, formats, play styles and difficulties are called. See https://www.communitydragon.org/docs/games/runeterra-cards */
+/** What types, rarities, subtypes, formats, play styles, difficulties and kinds of encounters are called. See https://www.communitydragon.org/docs/games/runeterra-cards */
 export interface RuneterraWordsFile {
   /** The version of the game that the file is from */
   version: string;
-  /** What types, rarities, subtypes, formats, play styles and difficulties are called */
+  /** What types, rarities, subtypes, formats, play styles, difficulties and kinds of encounters are called */
   words: RuneterraWord[];
 }
 
 /** A word. See https://www.communitydragon.org/docs/games/runeterra-cards#regions-sets-and-words */
 export interface RuneterraWord {
-  /** `types`, `rarities`, `subtypes`, `formats`, `playStyles` or `difficulties` */
-  kind: "types" | "rarities" | "subtypes" | "formats" | "playStyles" | "difficulties";
+  /** `types`, `rarities`, `subtypes`, `formats`, `playStyles`, `difficulties` or `encounter` */
+  kind: "types" | "rarities" | "subtypes" | "formats" | "playStyles" | "difficulties" | "encounter";
   /** The word as it is in the other files, such as `Yordle` */
   id: string;
   /** Translated */

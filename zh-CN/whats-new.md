@@ -18,6 +18,13 @@ order: 2
 
 - [野怪、小兵和防御塔](league/units.md)：地图上除英雄以外所有单位的生命值、攻击力、金币、经验、图片、营地和 3D 模型，8.2 以来的每个版本都有。[explore](https://explore.communitydragon.cn/lol/latest/?view=numbers&show=units) 上还能看到每个版本改了什么。
 - 每个单位都有[短链接](league/units.md#单个单位)，例如 [`/latest/unit/baron/data`](https://cdn.communitydragon.org/latest/unit/baron/data)。
+- 装备、强化符文和英雄文件开头的 `words` 里有[各个模式的名称](league/item-numbers.md#模式的名称)，每种语言都有：`CHERRY` 是“斗魂竞技场”。
+- 皮肤文件开头的 `words` 里有[各个稀有度的宝石图标](league/collection.md#皮肤)。
+
+**2XKO 和符文大地传说**
+
+- [2XKO 各个稀有度的名称](games/2xko-fighters.md)，从最常见到最稀有，在各个列表开头的 `words` 里。
+- 符文大地传说的 `words` 里新增[遭遇种类的名称](games/runeterra-cards.md#阵营系列和词语)和稀有度 `legendary` 的名称。
 
 ## 2026 年 12 月 30 日
 
