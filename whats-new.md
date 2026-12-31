@@ -36,6 +36,11 @@ This page is about our own files and addresses. For what a patch changed in the 
 - [What 2XKO calls its rarities](games/2xko-fighters.md), from the most common to the rarest, in `words` at the top of the lists.
 - [The names of the kinds of encounters](games/runeterra-cards.md#regions-sets-and-words) in Runeterra's `words`, and that of the rarity `legendary`.
 
+**VALORANT**
+
+- [The missions of each week](https://explore.communitydragon.org/val/latest/?view=agents&show=missions) of an act on explore, with what they give and when they start.
+- [The types](types.md) for VALORANT know better which fields are always there, so your editor asks for fewer checks.
+
 ## 30 December 2026
 
 **AI assistants**

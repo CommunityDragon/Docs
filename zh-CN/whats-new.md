@@ -36,6 +36,11 @@ order: 2
 - [2XKO 各个稀有度的名称](games/2xko-fighters.md)，从最常见到最稀有，在各个列表开头的 `words` 里。
 - 符文大地传说的 `words` 里新增[遭遇种类的名称](games/runeterra-cards.md#阵营系列和词语)和稀有度 `legendary` 的名称。
 
+**无畏契约**
+
+- explore 上可以查看本幕[每周的任务](https://explore.communitydragon.cn/val/latest/?view=agents&show=missions)，包括经验奖励和开始时间。
+- 无畏契约的[类型文件](types.md)更准确地标明了哪些字段一定存在，编辑器不会再要求多余的检查。
+
 ## 2026 年 12 月 30 日
 
 **AI 助手**
