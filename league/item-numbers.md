@@ -82,8 +82,8 @@ They are in the order of the client's maps, and modes that come and go are after
 | `name` | string | Translated |
 | `icon` | string | Path of the picture in the patch folder |
 | `summary` | string, optional | Translated |
-| `price` | number | Cost of the last step |
-| `priceTotal` | number | Cost of everything |
+| `price` | number | Cost of the last step, the combine cost |
+| `priceTotal` | number | Total gold, parts included |
 | `sell` | number, optional | The gold you get back. Left out for items the shop does not take |
 | `limits` | object[], optional | Items that do not go together, see [below](#items-that-do-not-go-together) |
 | `tier` | string, optional | `starter`, `basic`, `epic`, `legendary`, `mythic`, `prismatic` or `anvil` |

@@ -60,7 +60,7 @@ base + gromp.square;   // its portrait
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `health`, `mana` | number, optional | |
-| `healthRegen`, `manaRegen` | number, optional | Per second. The game shows five times as much |
+| `healthRegen`, `manaRegen` | number, optional | Per second. The game shows five times as much, the HP5 and MP5 of a wiki |
 | `attackDamage`, `armor`, `magicResist` | number, optional | |
 | `attackSpeed` | number, optional | Attacks per second |
 | `attackSpeedRatio` | number, optional | What bonus attack speed counts from |

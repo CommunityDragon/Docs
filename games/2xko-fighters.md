@@ -134,7 +134,7 @@ The videos that belong to no move are still in `videos`:
 
 ### Buttons
 
-The game writes them in several ways. We write all of them in one, in `input`. `notation` has the same as players write it, in combos and on the 2XKO wiki, with the directions as the keys of a number pad:
+The game writes them in several ways. We write all of them in one, in `input`. `notation` has the same as players write it, in combos and on the 2XKO wiki, with the directions as the keys of a number pad (numpad notation):
 
 | `input` | `notation` | Meaning |
 | --- | --- | --- |

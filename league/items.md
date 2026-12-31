@@ -17,8 +17,8 @@ To look an item up, open [Items](https://explore.communitydragon.org/lol/latest/
 | `id` | number | Item id, the same as in Riot API match data |
 | `name` | string | Translated. A few names contain tags |
 | `description` | string | Finished text with tags such as `<stats>` and `<passive>` |
-| `price` | number | Cost of the last step |
-| `priceTotal` | number | Full cost, parts included |
+| `price` | number | Cost of the last step, the combine cost |
+| `priceTotal` | number | Total gold, parts included |
 | `from` | number[] | Ids of the parts. The same id can appear twice |
 | `to` | number[] | Ids of the items it builds into |
 | `categories` | string[] | `Health`, `SpellDamage`, `Boots`, `AbilityHaste`… |
