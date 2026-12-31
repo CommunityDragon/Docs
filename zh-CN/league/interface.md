@@ -6,6 +6,8 @@ order: 8.7
 
 # 游戏界面
 
+在 [explore](https://explore.communitydragon.cn/lol/latest/?view=interface) 上可以按名称查找图片、复制地址，还能看到[画出来的界面](https://explore.communitydragon.cn/lol/latest/?view=interface&screen=itemshop)和各部分的名称。这一页介绍如何自己读取文件。
+
 要下载一张图，在 [pictures.json](https://raw.communitydragon.org/latest/cdragon/interface/pictures.json) 里找到它的 `id`，保留其中的斜杠，末尾加上 `.png`。例如[请求视野信号](https://raw.communitydragon.org/16.24/cdragon/interface/assets/ux/menu/radialwheel/pingicon_wheel_needvision.png)。
 
 所有文件都要用同一个版本。12.12 起有布局文件，早期以云顶之弈的菜单为主。12.21 起收录的对局界面更多。
