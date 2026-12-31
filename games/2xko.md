@@ -22,7 +22,7 @@ Browse the files at [explore.communitydragon.org/2xko](https://explore.community
 | `lion/content/localization/` | Texts |
 | `lion/content/wwiseaudio/` | Sounds |
 
-Frame data and damage are not in these files.
+Frame data and damage are not in these files. We read them from other files of the game, see [Frame data](2xko-fighters.md#frame-data).
 
 ## Fighters
 

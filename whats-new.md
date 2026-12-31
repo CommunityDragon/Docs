@@ -54,6 +54,7 @@ This page is about our own files and addresses. For what a patch changed in the 
 - [Runeterra in Simplified Chinese](games/runeterra-cards.md#languages) without gaps: relics, powers, items and new cards had English texts there, because Riot stopped translating them.
 - [2XKO in Simplified Chinese](games/2xko-fighters.md#languages) (`zh_cn`), in every file and [short link](cdn.md#2xko). The game itself has none: ours is made from its Traditional Chinese texts, with the names that Riot uses in China.
 - [Who drew each card](games/runeterra-cards.md#cards) of Runeterra, in `artist`.
+- [Frame data of 2XKO's fighters](games/2xko-fighters.md#frame-data): when each attack hits, for how much, and who can act first after it, in `cdragon/frames/{fighter}.json` of every version since 0.6.5. Moves name their attacks in `frames`. On explore it is a table on the page of each [fighter](https://explore.communitydragon.org/2xko/latest/?view=fighters&fighter=ahri).
 - [What 2XKO calls its rarities](games/2xko-fighters.md), from the most common to the rarest, in `words` at the top of the lists.
 - [The names of the kinds of encounters](games/runeterra-cards.md#regions-sets-and-words) in Runeterra's `words`, and that of the rarity `legendary`.
 

@@ -1,6 +1,6 @@
 ---
 title: 2XKO 角色与收藏品
-description: 2XKO 的角色、招式、皮肤和炫彩，以及玩家可以收集的全部内容，文本、图片和视频都已整理好，共 13 种语言。
+description: 2XKO 的角色、招式、帧数数据、皮肤和炫彩，以及玩家可以收集的全部内容，文本、图片和视频都已整理好，共 13 种语言。
 order: 3.5
 ---
 
@@ -15,6 +15,7 @@ order: 3.5
 | [`2xko/latest/`](https://explore.communitydragon.cn/2xko/latest/) 里的文件 | 内容 |
 | --- | --- |
 | [`cdragon/fighters/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/fighters/zh_cn.json) | 角色，带故事、头像、招式和视频 |
+| [`cdragon/frames/{角色}.json`](https://static.communitydragon.org/2xko/latest/cdragon/frames/ahri.json) | 一名角色的[帧数数据](#帧数数据)：发生、伤害、谁先能行动。不分语言 |
 | [`cdragon/skins/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/skins/zh_cn.json) | 皮肤和它们的炫彩 |
 | [`cdragon/taunts/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/taunts/zh_cn.json) | 嘲讽 |
 | [`cdragon/stickers/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/stickers/zh_cn.json) | 贴纸 |
@@ -26,7 +27,7 @@ order: 3.5
 | [`cdragon/names/{语言}.json`](https://static.communitydragon.org/2xko/latest/cdragon/names/zh_cn.json) | 只有所有内容的名称，适合搜索框 |
 | [`cdragon/translations/{类别}.json`](https://static.communitydragon.org/2xko/latest/cdragon/translations/fighters.json) | 某一类的名称，[所有语言在一个文件里](../league/names.md#所有语言在一个文件里) |
 
-**里面没有帧数和伤害数据**，因为我们能得到的游戏文件里没有。
+**帧数和伤害数据**在每名角色单独的文件里，见[帧数数据](#帧数数据)。数据读取自游戏文件，没有在对局中实测；无法确定的内容不会写出来。
 
 `latest` 是最新版本，`1.3.3` 这样的版本不会再变。
 
@@ -116,6 +117,7 @@ skins.filter(({ fighter }) => fighter === "ahri").map(({ name }) => name); // ["
 | `description` | string | 说明 |
 | `notes` | string[] | 名称旁边的简短文字，例如使用条件 |
 | `video` | string, null | 视频 |
+| `frames` | string[] | 它的各段攻击在[帧数数据](#帧数数据)里的 `id`。没有数据时为空 |
 
 > [!IMPORTANT]
 > 我们能得到的文件里没有招式列表本身，只有它的文本和视频。名称或按键相同时，我们把它们对应起来。游戏没有写明按键的招式，按键来自 [2XKO 维基](https://wiki.play2xko.com/)，而且只有当游戏里有一段视频展示的正是这些按键时才采用。找不到的内容是 `null`，每个字段各自判断：没有 `input` 的招式仍可能有 `kind` 或 `video`，请逐个检查。在 `1.3.3` 里，401 个招式中有 341 个带按键，342 个带视频。
@@ -147,6 +149,66 @@ skins.filter(({ fighter }) => fighter === "ahri").map(({ name }) => name); // ["
 | `forward+T`、`back+T`、`down+T` | `6T`、`4T`、`2T` | 两种援护和超级援护 |
 | `air S2`、`run H`、`hold S1` | `j.S2`、`66H`、`5[S1]` | 在空中、奔跑时，或按住 |
 | `wraith S1`、`unbreakable down+S2`…… | `wraith 5S1`、`unbreakable 2S2`…… | 只在这名角色的特殊状态下可用 |
+
+## 帧数数据
+
+`cdragon/frames/{角色}.json` 写明每段攻击什么时候命中、造成多少伤害，以及之后谁先能行动。`0.6.5` 起的每个版本都有这些文件。explore 上每名角色的页面里有同样内容的表格，例如[阿狸](https://explore.communitydragon.cn/2xko/latest/?view=fighters&fighter=ahri)。
+
+```js
+const base = "https://static.communitydragon.org/2xko/latest/";
+const load = async (path) => (await fetch(`${base}cdragon/${path}.json`)).json();
+const [{ fighters }, { attacks }] = await Promise.all([load("fighters/zh_cn"), load("frames/ahri")]);
+
+const low = attacks.find(({ notation }) => notation === "2L");
+low.startup; // 7
+low.onBlock; // -3
+
+// 一个招式的各段攻击
+const bounce = fighters.find(({ id }) => id === "ahri").moves.find(({ id }) => id === "bounce");
+attacks.filter(({ id }) => bounce.frames.includes(id));
+```
+
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/frames/ahri.json . -->
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `version` | string | |
+| `fighter` | string | 角色的 `id` |
+| `fps` | number | 每秒的帧数，60。这里的时间都以帧为单位 |
+| `attacks` | object[] | 全部攻击 |
+
+一个招式可以有几段攻击，例如短按和长按，或者命中之后的后续部分。
+
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/frames/ahri.json attacks[] -->
+
+| 攻击的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `id` | string | 制作者起的名称，例如 `atk_bsc_std_a1`。末尾有 `_charged` 表示按键按住了足够长的时间 |
+| `move` | string, null | 对应招式在角色文件里的 `id`。大部分普通攻击不在游戏的出招表里，所以是 `null` |
+| `notation` | string, null | [按键](#按键)，用玩家的写法 |
+| `damage` | number, null | 一次命中的伤害。各次命中的伤害不同时是 `null`，具体数值在 `hits` 里 |
+| `startup` | number, null | 发生：第一个能命中的帧，从 1 开始数。7 表示在第 7 帧命中 |
+| `active` | number[][] | 持续：每段能命中的时间的第一帧和最后一帧，例如 `[[19, 20], [23, 24]]` |
+| `recovery` | number, null | 收招：最后一个有效帧之后，到角色能再次行动为止的帧数。在空中时，落地可能让它提前结束 |
+| `total` | number, null | 整段攻击的帧数 |
+| `onBlock` | number, null | 被防帧差：被防住之后谁先能行动。2 表示角色比对手早两帧，-3 表示晚三帧 |
+| `onHit` | number, null | 命中帧差：命中之后的同一数值。把对手打到空中时是 `null` |
+| `isFollowUp` | boolean | 从另一段攻击中间开始，例如松开按住的按键，或者投技已经抓住对手。帧数从那时算起，比按下按键晚 |
+| `hits` | object[] | 逐次列出的命中。自身不会命中的攻击为空 |
+
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/frames/ahri.json attacks[].hits[] -->
+
+| 命中的字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `first` | number | 能命中的第一帧 |
+| `last` | number, null | 能命中的最后一帧。由落地等其他情况结束时是 `null` |
+| `damage` | number, null | 伤害 |
+| `chip` | number, null | 对手防御时受到的伤害 |
+| `hitStun`、`blockStun` | number, null | 对手被命中或防御后不能行动的帧数 |
+| `zone` | string, null | 命中的方式：下段 `low`、中段 `overhead`、普通攻击 `high`、投技 `throw` 或无法防御 `unblockable` |
+
+> [!IMPORTANT]
+> 数据读取自游戏文件，没有在对局中实测。`onBlock` 和 `onHit` 按第一次命中的第一帧打中站立的对手计算。投技、援护、空中攻击，以及一段攻击里后面几次命中，都没有这两个数值的估算。飞行道具的数值不在文件里；取决于对局状态的攻击，和我们没能完整读取的攻击也不在。在 `1.3.3` 里，1068 段攻击中有 762 段带 `startup`，274 段带 `onBlock`，166 段带 `onHit`。
 
 ## 皮肤
 

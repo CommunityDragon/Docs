@@ -1,6 +1,6 @@
 ---
 title: 2XKO fighters and collectibles
-description: Fighters with their moves, skins and colours, and everything players collect in 2XKO, with finished texts, pictures and videos in 13 languages.
+description: Fighters with their moves and frame data, skins and colours, and everything players collect in 2XKO, with finished texts, pictures and videos in 13 languages.
 order: 3.5
 ---
 
@@ -15,6 +15,7 @@ For one picture or entry by its name there are [short links](../cdn.md#2xko): [`
 | File in [`2xko/latest/`](https://explore.communitydragon.org/2xko/latest/) | What it holds |
 | --- | --- |
 | [`cdragon/fighters/{language}.json`](https://static.communitydragon.org/2xko/latest/cdragon/fighters/en_us.json) | Fighters with their story, portraits, moves and videos |
+| [`cdragon/frames/{fighter}.json`](https://static.communitydragon.org/2xko/latest/cdragon/frames/ahri.json) | [Frame data](#frame-data) of one fighter: startup, damage, who can act first. It has no language |
 | [`cdragon/skins/{language}.json`](https://static.communitydragon.org/2xko/latest/cdragon/skins/en_us.json) | Skins with their colours |
 | [`cdragon/taunts/{language}.json`](https://static.communitydragon.org/2xko/latest/cdragon/taunts/en_us.json) | Taunts |
 | [`cdragon/stickers/{language}.json`](https://static.communitydragon.org/2xko/latest/cdragon/stickers/en_us.json) | Stickers |
@@ -26,7 +27,7 @@ For one picture or entry by its name there are [short links](../cdn.md#2xko): [`
 | [`cdragon/names/{language}.json`](https://static.communitydragon.org/2xko/latest/cdragon/names/en_us.json) | Only the names of everything, for a search box |
 | [`cdragon/translations/{kind}.json`](https://static.communitydragon.org/2xko/latest/cdragon/translations/fighters.json) | The names of one kind [in all languages at once](../league/names.md#all-languages-in-one-file) |
 
-**Frame data and damage are not in them**, because they are not in the game's files that we have.
+**Frame data and damage** are in a file of their own for each fighter, see [Frame data](#frame-data). They are read from the game's files and were not measured in a match, and what we cannot say for sure is not there.
 
 `latest` is the newest version, and `1.3.3` stays as it is.
 
@@ -116,6 +117,7 @@ Only fighters you can play are in the list.
 | `description` | string | |
 | `notes` | string[] | Short texts beside the name, such as "(in Twilight Shroud)" |
 | `video` | string, null | |
+| `frames` | string[] | The `id`s of its attacks in the [frame data](#frame-data). Empty when we have none |
 
 > [!IMPORTANT]
 > The game's own list of moves is not in the files we have, only its texts and its videos. We join them where both have the same name or the same buttons. Where the game does not say the buttons of a move, they come from the [2XKO wiki](https://wiki.play2xko.com/), and only when the game has a video of exactly these buttons. What we do not find is `null`, each on its own: a move without `input` can still have a `kind` or a `video`, so check every field. In `1.3.3`, 341 of 401 moves have their buttons, and 342 their video.
@@ -147,6 +149,66 @@ The game writes them in several ways. We write all of them in one, in `input`. `
 | `forward+T`, `back+T`, `down+T` | `6T`, `4T`, `2T` | The two assists and the super assist |
 | `air S2`, `run H`, `hold S1` | `j.S2`, `66H`, `5[S1]` | In the air, while running, or held |
 | `wraith S1`, `unbreakable down+S2`… | `wraith 5S1`, `unbreakable 2S2`… | Only in a special state of this fighter |
+
+## Frame data
+
+`cdragon/frames/{fighter}.json` says when each attack hits, for how much, and who can act first after it. Every version since `0.6.5` has these files. On explore they are a table on the page of each fighter, for example [Ahri](https://explore.communitydragon.org/2xko/latest/?view=fighters&fighter=ahri).
+
+```js
+const base = "https://static.communitydragon.org/2xko/latest/";
+const load = async (path) => (await fetch(`${base}cdragon/${path}.json`)).json();
+const [{ fighters }, { attacks }] = await Promise.all([load("fighters/en_us"), load("frames/ahri")]);
+
+const low = attacks.find(({ notation }) => notation === "2L");
+low.startup; // 7
+low.onBlock; // -3
+
+// the attacks of a move
+const bounce = fighters.find(({ id }) => id === "ahri").moves.find(({ id }) => id === "bounce");
+attacks.filter(({ id }) => bounce.frames.includes(id));
+```
+
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/frames/ahri.json . -->
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `version` | string | |
+| `fighter` | string | The id of the fighter |
+| `fps` | number | Frames in a second, 60. All times here are counted in frames |
+| `attacks` | object[] | |
+
+One move can have several attacks: a short and a long press, or what follows when it hits.
+
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/frames/ahri.json attacks[] -->
+
+| Field of an attack | Type | Meaning |
+| --- | --- | --- |
+| `id` | string | The makers' name for it, such as `atk_bsc_std_a1`. With `_charged` at the end the button was held long enough |
+| `move` | string, null | The `id` of its move in the file with the fighters. `null` for most normals, which the game's list of moves does not have |
+| `notation` | string, null | Its [buttons](#buttons) as players write them |
+| `damage` | number, null | What one hit takes. `null` when its hits take different amounts, which are in `hits` |
+| `startup` | number, null | The first frame that can hit, counted from 1: with 7 it hits on the 7th frame |
+| `active` | number[][] | The first and the last frame of each time that it can hit, such as `[[19, 20], [23, 24]]` |
+| `recovery` | number, null | The frames after the last active one, until the fighter can act again. In the air, landing can end it sooner |
+| `total` | number, null | All frames of the attack |
+| `onBlock` | number, null | Who can act first after it was blocked. With 2 the fighter can act two frames before the opponent, with -3 three frames after |
+| `onHit` | number, null | The same after it hit. `null` when it throws the opponent into the air |
+| `isFollowUp` | boolean | It begins inside another attack, such as the release of a held button or a throw that has caught the opponent. Its frames count from there, which is later than the press |
+| `hits` | object[] | Its hits one by one. Empty for an attack that hits nobody by itself |
+
+<!-- check https://static.communitydragon.org/2xko/latest/cdragon/frames/ahri.json attacks[].hits[] -->
+
+| Field of a hit | Type | Meaning |
+| --- | --- | --- |
+| `first` | number | The first frame in which it can hit |
+| `last` | number, null | The last one. `null` when something else ends it, such as landing |
+| `damage` | number, null | |
+| `chip` | number, null | What it takes from an opponent who blocks |
+| `hitStun`, `blockStun` | number, null | For how many frames the opponent cannot act |
+| `zone` | string, null | How it hits: `low`, `overhead`, `high` for an ordinary hit, `throw` or `unblockable` |
+
+> [!IMPORTANT]
+> The numbers are read from the game's files and not measured in a match. `onBlock` and `onHit` are for the first frame of the first hit, against an opponent who stands. There is no estimate of them for throws, assists, attacks in the air, or the later hits of an attack. What a projectile does is not in the files, and neither are attacks that depend on the state of the match or that we could not read to the end. In `1.3.3`, 762 of 1068 attacks have a `startup`, 274 an `onBlock` and 166 an `onHit`.
 
 ## Skins
 

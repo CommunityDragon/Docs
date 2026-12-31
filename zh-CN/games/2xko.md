@@ -22,7 +22,7 @@ order: 3
 | `lion/content/localization/` | 文本 |
 | `lion/content/wwiseaudio/` | 声音 |
 
-这些文件里没有帧数和伤害数据。
+这些文件里没有帧数和伤害数据。我们从游戏的其他文件里读取了它们，见[帧数数据](2xko-fighters.md#帧数数据)。
 
 ## 角色
 

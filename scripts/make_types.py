@@ -94,6 +94,7 @@ OTHERS = {
     "2xko/maps-3d": "TwoXkoStageModels",
     "tft/sounds": "TftSounds",
     "tft/sounds-index": "TftSoundsIndex",
+    "2xko/frames": "TwoXkoFrames",
     "2xko/sounds": "TwoXkoSounds",
     "2xko/sounds-index": "TwoXkoSoundsIndex",
     "lor/sounds": "RuneterraSounds",
@@ -186,6 +187,8 @@ NAMES = {
     "TftSounds.music": "TftSound",
     "TftVoiceLine.recordings": "TftRecording",
     "TftSound.recordings": "TftRecording",
+    "TwoXkoFrames.attacks": "TwoXkoAttack",
+    "TwoXkoAttack.hits": "TwoXkoHit",
     "TwoXkoSounds.voice": "TwoXkoVoiceLine",
     "TwoXkoSounds.effects": "TwoXkoSound",
     "TwoXkoSounds.music": "TwoXkoSound",
@@ -315,7 +318,8 @@ OPEN = {"LeagueInterfaceElement.kind", "LeagueInterfaceElement.state", "LeagueIn
 INTEGERS = set("""id ids tree price priceTotal from to ranks charges levels level set cost copies units upTo
     maxLevel rerollPrice experience experiencePrice experienceBought experiencePerRound sellsFor stage
     number bars attack health star node leadsTo amount count difficulty format changed new added moved
-    removed gone version order wins xp team pit valorant_points kingdom_credits""".split())
+    removed gone version order wins xp team pit valorant_points kingdom_credits
+    fps startup recovery onBlock onHit hitStun blockStun""".split())
 
 
 # Objects with a mistake of ours. The types do not learn from them, and the check still names them.
@@ -370,6 +374,7 @@ def kind_of(url):
             (rf"{STATIC}val/latest/cdragon/history/(weapon|agent)s/{language}/\w+\.json", r"val/history-\1"),
             (rf"{STATIC}val/latest/cdragon/history/changes/{language}\.json", "val/history-changes"),
             (rf"{STATIC}(\w+)/[^/]+/cdragon/(\w+)/{language}\.json", r"\1/\2"),
+            (rf"{STATIC}2xko/[^/]+/cdragon/frames/\w+\.json", "2xko/frames"),
             (rf"{STATIC}(tft|2xko|val|lor)/[^/]+/cdragon/sounds/index\.json", r"\1/sounds-index"),
             (rf"{STATIC}lor/[^/]+/cdragon/sounds/names\.json", "lor/sounds-names"),
             (rf"{STATIC}val/[^/]+/cdragon/sounds/effects\.json", "val/effects-index"),
@@ -538,6 +543,7 @@ def addresses(live, count):
     for version in ("latest", "0.5.1"):
         urls += [f"{STATIC}2xko/{version}/cdragon/sounds/{name}.json"
                  for name in ("index", "ahri", "blitzcrank", "announcer", "music", "others")]
+    urls += [f"{STATIC}2xko/{version}/cdragon/frames/{name}.json" for version in ("latest", "0.6.5") for name in ("ahri", "ekko", "yasuo")]
     # Recordings have a length since 6.11.43. Before, they are .wem files.
     for version in ("latest", "2.10.20", "1.15.79"):
         folder = f"{STATIC}lor/{version}/cdragon/sounds/"
