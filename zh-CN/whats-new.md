@@ -8,6 +8,13 @@ order: 2
 
 这一页记录的是我们自己的文件和地址。想知道某个版本在游戏里改了什么，请看[版本改动](league/changes.md)；想知道新版本什么时候可以使用，请用 [versions.json 和订阅源](getting-started/patches.md#怎样知道新版本已经准备好)。
 
+## 2027 年 1 月 1 日
+
+**所有游戏**
+
+- explore 的地址更短了：正式服版本的页面现在直接在游戏目录下，例如 [`/lol/?view=skins`](https://explore.communitydragon.cn/lol/?view=skins)，不再是 `/lol/latest/?view=skins`。旧地址会自动跳转。其他版本的页面和所有文件的地址不变，`latest/` 仍然是正式服版本的文件夹。
+- 每款游戏的首页（例如[云顶之弈](https://explore.communitydragon.cn/tft/)）现在列出了这款游戏的全部内容。在任何页面点击顶部的**工具**，也能打开同样的列表。
+
 ## 2026 年 12 月 31 日
 
 **所有游戏**
