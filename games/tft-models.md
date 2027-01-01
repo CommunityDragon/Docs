@@ -89,10 +89,10 @@ mixer.clipAction(animations.find(({ name }) => name === idle.name)).play();
 // in your loop: mixer.update(secondsSinceLastFrame)
 ```
 
-To look at them first, open [TFT's 3D models](https://explore.communitydragon.org/tft/latest/?view=models) on explore: find a champion, monster, little legend or arena by picture and name, turn it, play its animations, hide parts of it, and save its `.glb`. League has [models of its own](../league/models.md).
+To look at them first, open [TFT's 3D models](https://explore.communitydragon.org/tft/?view=models) on explore: find a champion, monster, little legend or arena by picture and name, turn it, play its animations, hide parts of it, and save its `.glb`. League has [models of its own](../league/models.md).
 
 For one model you do not need the list: cdn has [short links](../cdn.md#teamfight-tactics) such as [`/tft/latest/champion/ahri/model`](https://cdn.communitydragon.org/tft/latest/champion/ahri/model).
 
-An address with `&model=` and a `key` of the list opens one model: [`?view=models&model=elise19_spider`](https://explore.communitydragon.org/tft/latest/?view=models&model=elise19_spider).
+An address with `&model=` and a `key` of the list opens one model: [`?view=models&model=elise19_spider`](https://explore.communitydragon.org/tft/?view=models&model=elise19_spider).
 
 [All games' models on one page](../getting-started/3d-models.md), with a page of code that shows any of them.

@@ -6,7 +6,7 @@ order: 20
 
 # Short links on cdn
 
-`cdn.communitydragon.org` gives you a picture, sound or piece of data of Riot's games by its id or name. You need no JSON first, and the link stays the same when Riot moves the file. To find a link by hand, use [the page on explore](https://explore.communitydragon.org/lol/latest/?view=cdn): type a name and copy what you need.
+`cdn.communitydragon.org` gives you a picture, sound or piece of data of Riot's games by its id or name. You need no JSON first, and the link stays the same when Riot moves the file. To find a link by hand, use [the page on explore](https://explore.communitydragon.org/lol/?view=cdn): type a name and copy what you need.
 
 ```html
 <img src="https://cdn.communitydragon.org/latest/champion/ahri/square" alt="Ahri">

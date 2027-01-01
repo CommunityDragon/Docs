@@ -50,7 +50,7 @@ raw、cdn、explore 和 static 上的所有文件和文件夹列表都允许任�
 
 ## 对局里的语音在哪里？
 
-在 [explore](https://explore.communitydragon.cn/lol/latest/?view=sounds) 上，每位英雄、每款皮肤、每种语言都有。程序使用的地址见[声音](sounds.md#对局里的语音和音效)。
+在 [explore](https://explore.communitydragon.cn/lol/?view=sounds) 上，每位英雄、每款皮肤、每种语言都有。程序使用的地址见[声音](sounds.md#对局里的语音和音效)。
 
 ## 野怪的图标在哪里？
 

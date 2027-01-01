@@ -8,7 +8,7 @@ order: 2.5
 
 In the [game's own files](valorant.md) the texts are in one place and the pictures in another, and nothing says what belongs together. These files are small, and everything in them is finished: names, texts, and the paths of pictures.
 
-They are in `cdragon/` of every version from `1.07` on. [VALORANT agents](https://explore.communitydragon.org/val/latest/?view=agents) on explore shows what is in them.
+They are in `cdragon/` of every version from `1.07` on. [VALORANT agents](https://explore.communitydragon.org/val/?view=agents) on explore shows what is in them.
 
 You have ids from a match and want names and pictures? [VALORANT match data](valorant-match-data.md) says which file each id is in, and how to put kills on the minimap. It also says what is what when you come from valorant-api.com.
 

@@ -6,7 +6,7 @@ order: 2.4
 
 # VALORANT weapon and ability numbers
 
-To look things up without a program, open [the weapon table](https://explore.communitydragon.org/val/latest/?view=agents&show=numbers) on explore: every gun with its numbers, up to three side by side, and the shots each needs to kill. [Balance changes](https://explore.communitydragon.org/val/latest/?view=agents&show=patches) and [match rules](https://explore.communitydragon.org/val/latest/?view=agents&show=rules) have pages too. They all use the files below.
+To look things up without a program, open [the weapon table](https://explore.communitydragon.org/val/?view=agents&show=numbers) on explore: every gun with its numbers, up to three side by side, and the shots each needs to kill. [Balance changes](https://explore.communitydragon.org/val/?view=agents&show=patches) and [match rules](https://explore.communitydragon.org/val/?view=agents&show=rules) have pages too. They all use the files below.
 
 ## Damage by distance
 

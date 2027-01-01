@@ -8,7 +8,7 @@ order: 2.9
 
 In Riot's own files, [skins](skins.md) and [icons, emotes and wards](cosmetics.md) are in a dozen files that point to each other with numbers, and none of them says in which patch something came. These files are finished: names, texts, the paths of all pictures, and the first patch of everything.
 
-They are in `cdragon/` of every patch since `7.1` and of `pbe`. [League skins](https://explore.communitydragon.org/lol/latest/?view=skins) on explore shows what is in them.
+They are in `cdragon/` of every patch since `7.1` and of `pbe`. [League skins](https://explore.communitydragon.org/lol/?view=skins) on explore shows what is in them.
 
 | File in [`latest/`](https://raw.communitydragon.org/latest/) | What it holds | Since |
 | --- | --- | --- |
@@ -171,7 +171,7 @@ A new recall, new voice lines, new sounds: `own` of a skin has a word for each t
 skins.filter(({ own }) => own.includes("recall")).length; // 1375 of 1971 at 16.24
 ```
 
-On explore, [these skins](https://explore.communitydragon.org/lol/latest/?view=skins&own=recall) are one press away, and the page of a skin leads to each animation in 3D.
+On explore, [these skins](https://explore.communitydragon.org/lol/?view=skins&own=recall) are one press away, and the page of a skin leads to each animation in 3D.
 
 Which files they are is in a file for each champion, by the name in small letters: [`cdragon/skin-assets/yorick.json`](https://raw.communitydragon.org/latest/cdragon/skin-assets/yorick.json). It has no language and no `version`, as patches share it.
 

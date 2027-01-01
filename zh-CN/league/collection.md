@@ -8,7 +8,7 @@ order: 2.9
 
 在拳头自己的文件里，[皮肤](skins.md)以及[图标、表情和守卫](cosmetics.md)分散在十几个文件中，互相用编号引用，也没有任何文件写明一样内容是哪个版本出现的。这里的文件都已经整理好：名称、说明、全部图片的路径，以及每一样内容首次出现的版本。
 
-`7.1` 起的每个版本和 `pbe` 的 `cdragon/` 里都有这些文件。explore 上的[英雄联盟皮肤](https://explore.communitydragon.cn/lol/latest/?view=skins)可以直接查看这些内容。
+`7.1` 起的每个版本和 `pbe` 的 `cdragon/` 里都有这些文件。explore 上的[英雄联盟皮肤](https://explore.communitydragon.cn/lol/?view=skins)可以直接查看这些内容。
 
 | [`latest/`](https://raw.communitydragon.org/latest/) 里的文件 | 内容 | 起始版本 |
 | --- | --- | --- |
@@ -173,7 +173,7 @@ skins.filter(({ since }) => since === "16.24").map(({ name }) => name); // 16.24
 skins.filter(({ own }) => own.includes("recall")).length; // 16.24 的 1971 款皮肤里有 1375 款
 ```
 
-在 explore 上点一下就能看到[这些皮肤](https://explore.communitydragon.cn/lol/latest/?view=skins&own=recall)，皮肤的页面上可以打开每个动画的 3D 展示。
+在 explore 上点一下就能看到[这些皮肤](https://explore.communitydragon.cn/lol/?view=skins&own=recall)，皮肤的页面上可以打开每个动画的 3D 展示。
 
 具体是哪些文件，写在每个英雄各自的文件里，文件名是小写的英雄名称：[`cdragon/skin-assets/yorick.json`](https://raw.communitydragon.org/latest/cdragon/skin-assets/yorick.json)。它不分语言，也没有 `version`，因为多个版本会共用同一个文件。
 

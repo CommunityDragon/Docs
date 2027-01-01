@@ -18,7 +18,7 @@ We turn the models of all five games into `.glb` files. Browsers, Blender and ga
 
 The addresses in the third column are [short links](../cdn.md) on `https://cdn.communitydragon.org`. They lead to the file.
 
-On explore you can look at the models of [League](https://explore.communitydragon.org/lol/latest/?view=skins), [Teamfight Tactics](https://explore.communitydragon.org/tft/latest/?view=models), [VALORANT](https://explore.communitydragon.org/val/latest/?view=models), [2XKO](https://explore.communitydragon.org/2xko/latest/?view=models) and [Runeterra](https://explore.communitydragon.org/lor/latest/?view=models), and save the ones you like.
+On explore you can look at the models of [League](https://explore.communitydragon.org/lol/?view=skins), [Teamfight Tactics](https://explore.communitydragon.org/tft/?view=models), [VALORANT](https://explore.communitydragon.org/val/?view=models), [2XKO](https://explore.communitydragon.org/2xko/?view=models) and [Runeterra](https://explore.communitydragon.org/lor/?view=models), and save the ones you like.
 
 ## Pictures of a model
 

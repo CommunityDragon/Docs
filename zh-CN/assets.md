@@ -11,7 +11,7 @@ order: 60
 拳头有时会移动文件。在程序里，请尽量从 JSON 文件里读取路径，做法见[资源路径](getting-started/asset-paths.md)。
 
 > [!TIP]
-> 这里没有列出？请在 [explore](https://explore.communitydragon.cn/lol/latest/) 上搜索，或者在某个版本的[完整文件清单](https://raw.communitydragon.org/latest/cdragon/files.exported.txt)里查找。要下载整个文件夹，见[批量下载](getting-started/bulk-downloads.md)。
+> 这里没有列出？请在 [explore](https://explore.communitydragon.cn/lol/) 上搜索，或者在某个版本的[完整文件清单](https://raw.communitydragon.org/latest/cdragon/files.exported.txt)里查找。要下载整个文件夹，见[批量下载](getting-started/bulk-downloads.md)。
 
 ## 查找图片
 

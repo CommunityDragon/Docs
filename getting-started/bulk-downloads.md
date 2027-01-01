@@ -41,7 +41,7 @@ Everything in the list is in lower case.
 
 ### Search inside files
 
-When you know a word that is in a file, and not its name, look for it on [explore](https://explore.communitydragon.org/lol/latest/?view=inside). The page searches every JSON, text and script file of the newest version of [League](https://explore.communitydragon.org/lol/latest/?view=inside), [Teamfight Tactics](https://explore.communitydragon.org/tft/latest/?view=inside), [VALORANT](https://explore.communitydragon.org/val/latest/?view=inside), [2XKO](https://explore.communitydragon.org/2xko/latest/?view=inside) and [Legends of Runeterra](https://explore.communitydragon.org/lor/latest/?view=inside), our finished files included.
+When you know a word that is in a file, and not its name, look for it on [explore](https://explore.communitydragon.org/lol/?view=inside). The page searches every JSON, text and script file of the newest version of [League](https://explore.communitydragon.org/lol/?view=inside), [Teamfight Tactics](https://explore.communitydragon.org/tft/?view=inside), [VALORANT](https://explore.communitydragon.org/val/?view=inside), [2XKO](https://explore.communitydragon.org/2xko/?view=inside) and [Legends of Runeterra](https://explore.communitydragon.org/lor/?view=inside), our finished files included.
 
 A program asks the same service:
 
@@ -87,7 +87,7 @@ With `.json` instead of `.zip` you get its size first: `{"bytes":13984091,"files
 
 ## Download all pictures of one kind
 
-One zip has the icons of all champions, another one every weapon skin of VALORANT. On explore the button **Pictures** offers them, for example [for League](https://explore.communitydragon.org/lol/latest/?view=skins), [Teamfight Tactics](https://explore.communitydragon.org/tft/latest/?view=tftset), [VALORANT](https://explore.communitydragon.org/val/latest/?view=agents), [2XKO](https://explore.communitydragon.org/2xko/latest/?view=fighters) and [Legends of Runeterra](https://explore.communitydragon.org/lor/latest/?view=cards). When a list is filtered or one thing is open, **Shown here** packs only that. A program needs one address:
+One zip has the icons of all champions, another one every weapon skin of VALORANT. On explore the button **Pictures** offers them, for example [for League](https://explore.communitydragon.org/lol/?view=skins), [Teamfight Tactics](https://explore.communitydragon.org/tft/?view=tftset), [VALORANT](https://explore.communitydragon.org/val/?view=agents), [2XKO](https://explore.communitydragon.org/2xko/?view=fighters) and [Legends of Runeterra](https://explore.communitydragon.org/lor/?view=cards). When a list is filtered or one thing is open, **Shown here** packs only that. A program needs one address:
 
 ```bash
 curl -O https://explore.communitydragon.org/zip/lol/latest/pictures/ability-icons.zip

@@ -6,7 +6,7 @@ order: 15
 
 # What changed in a patch
 
-[What changed on explore](https://explore.communitydragon.org/lol/latest/?view=changes) compares each League patch with the one before, and the test server with the live game. Everything it shows comes from a few files that your program can read too. They cover every patch since 7.2.
+[What changed on explore](https://explore.communitydragon.org/lol/?view=changes) compares each League patch with the one before, and the test server with the live game. Everything it shows comes from a few files that your program can read too. They cover every patch since 7.2.
 
 The addresses start with `https://explore.communitydragon.org/changes/lol/`:
 
@@ -21,7 +21,7 @@ The addresses start with `https://explore.communitydragon.org/changes/lol/`:
 
 They are made from the files of the game, not from Riot's patch notes. So they also have changes nobody announced, and they miss changes in how something works that no number or text shows. A new patch is there within about an hour after its folder on raw is ready. When a patch came out is in [`versions.json`](../getting-started/patches.md#know-when-a-new-version-is-ready), as the `date` of each version.
 
-Items, runes, augments and the rest have a history too, in the folder of their `kind`: [`history/items/3153.json`](https://explore.communitydragon.org/changes/lol/history/items/3153.json) is Blade of the Ruined King. To link to it on explore, put the same name behind `of=`: [`?view=changes&of=items/3153`](https://explore.communitydragon.org/lol/latest/?view=changes&of=items/3153). Something no patch we have changed has no history file.
+Items, runes, augments and the rest have a history too, in the folder of their `kind`: [`history/items/3153.json`](https://explore.communitydragon.org/changes/lol/history/items/3153.json) is Blade of the Ruined King. To link to it on explore, put the same name behind `of=`: [`?view=changes&of=items/3153`](https://explore.communitydragon.org/lol/?view=changes&of=items/3153). Something no patch we have changed has no history file.
 
 On explore you also find the history at the end of a thing's own page: champions, items, augments and traits of TFT, cards and champions of Runeterra, 2XKO's fighters and VALORANT's agents. [Karma of TFT's set 12](https://explore.communitydragon.org/lol/14.16/?view=tftset&champion=karma) is one. A page of an older version stops at that version.
 
@@ -262,7 +262,7 @@ Put a file's path below the patch folder behind `https://explore.communitydragon
 
 ## Teamfight Tactics
 
-[What changed for TFT](https://explore.communitydragon.org/tft/latest/?view=changes) has files of the same shape under `https://explore.communitydragon.org/changes/tft/`:
+[What changed for TFT](https://explore.communitydragon.org/tft/?view=changes) has files of the same shape under `https://explore.communitydragon.org/changes/tft/`:
 
 | File | Holds |
 | --- | --- |
@@ -312,13 +312,13 @@ There is no list of files for TFT. These things are different from League:
 
 ## VALORANT, 2XKO and Legends of Runeterra
 
-These three have the same files under their own names. The pages are [VALORANT](https://explore.communitydragon.org/val/latest/?view=changes), [2XKO](https://explore.communitydragon.org/2xko/latest/?view=changes) and [Runeterra](https://explore.communitydragon.org/lor/latest/?view=changes).
+These three have the same files under their own names. The pages are [VALORANT](https://explore.communitydragon.org/val/?view=changes), [2XKO](https://explore.communitydragon.org/2xko/?view=changes) and [Runeterra](https://explore.communitydragon.org/lor/?view=changes).
 
 | File | Holds |
 | --- | --- |
 | [`val/index.json`](https://explore.communitydragon.org/changes/val/index.json), [`2xko/index.json`](https://explore.communitydragon.org/changes/2xko/index.json), [`lor/index.json`](https://explore.communitydragon.org/changes/lor/index.json) | All versions, newest first |
 | [`val/13.09.00.5804228.json`](https://explore.communitydragon.org/changes/val/13.09.00.5804228.json), [`2xko/1.3.3.json`](https://explore.communitydragon.org/changes/2xko/1.3.3.json), [`lor/7.11.16.json`](https://explore.communitydragon.org/changes/lor/7.11.16.json) | One version, compared with the one in `previous` |
-| [`val/history/agents/rift.json`](https://explore.communitydragon.org/changes/val/history/agents/rift.json) | Every version that changed Astra, also [as a page](https://explore.communitydragon.org/val/latest/?view=changes&of=agents/rift). The name of the file is the `key` in small letters |
+| [`val/history/agents/rift.json`](https://explore.communitydragon.org/changes/val/history/agents/rift.json) | Every version that changed Astra, also [as a page](https://explore.communitydragon.org/val/?view=changes&of=agents/rift). The name of the file is the `key` in small letters |
 
 There is no `pbe.json` and no list of files. The words in `kind` are mostly the names of the finished files of [VALORANT](../games/valorant-agents.md), [2XKO](../games/2xko-fighters.md) and [Runeterra](../games/runeterra-cards.md), and `key` is the `id` in them. Runeterra has two more: `created` for cards that other cards create, and `foes` for the powers of opponents.
 

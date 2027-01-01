@@ -12,7 +12,7 @@ The big [TFT data file](tft.md#the-data-file) has most sets and leaves filling t
 Transform into Spider Form, gaining 280/330/400 (AP) Health.
 ```
 
-They are in `cdragon/` of every version from `19.1` on, and of `18.7`. [Sets 4 to 17](#earlier-sets) have them too, at another address. [TFT champions and traits](https://explore.communitydragon.org/tft/latest/?view=tftset) on explore shows what is in them, and [its table](https://explore.communitydragon.org/tft/latest/?view=tftset&as=table) sorts the champions by their numbers at 1, 2 or 3 stars, and can be copied into a spreadsheet.
+They are in `cdragon/` of every version from `19.1` on, and of `18.7`. [Sets 4 to 17](#earlier-sets) have them too, at another address. [TFT champions and traits](https://explore.communitydragon.org/tft/?view=tftset) on explore shows what is in them, and [its table](https://explore.communitydragon.org/tft/?view=tftset&as=table) sorts the champions by their numbers at 1, 2 or 3 stars, and can be copied into a spreadsheet.
 
 For one picture or entry by its name there are [short links](../cdn.md#teamfight-tactics): [`cdn.communitydragon.org/tft/latest/champion/ahri/square`](https://cdn.communitydragon.org/tft/latest/champion/ahri/square).
 
@@ -266,7 +266,7 @@ The other fields let a program check or group them.
 
 ## The shop, levels and rounds
 
-`rules.json` has the numbers of a match that are the same for everybody. The chance to see one certain champion in a slot of the shop is the chance of its cost, times the copies of it that are left, divided by all copies of that cost that are left. Some champions have to be unlocked first, such as Baron Nashor in set 19: until then the shop does not offer them, although they have `copies`. The [shop page](https://explore.communitydragon.org/tft/latest/?view=tftset&show=shop) on explore shows these numbers and works out how likely you are to find a champion.
+`rules.json` has the numbers of a match that are the same for everybody. The chance to see one certain champion in a slot of the shop is the chance of its cost, times the copies of it that are left, divided by all copies of that cost that are left. Some champions have to be unlocked first, such as Baron Nashor in set 19: until then the shop does not offer them, although they have `copies`. The [shop page](https://explore.communitydragon.org/tft/?view=tftset&show=shop) on explore shows these numbers and works out how likely you are to find a champion.
 
 ```js
 const rules = await (await fetch(`${base}cdragon/rules.json`)).json();

@@ -15,7 +15,7 @@ order: 2.5
 CommunityDragon 根据游戏文件生成它们，包括 2021 年 1 月的 11.1 以来的每个版本和 `pbe`，每次导出之后几分钟更新。[装备、符文和强化符文](item-numbers.md)也有同样的文件。
 
 > [!TIP]
-> 只是想查数值的话，打开 explore 上的[英雄与装备](https://explore.communitydragon.cn/lol/latest/?view=numbers)：选好英雄、等级和装备，每个描述都会算出实际的数值。再选一个旧版本，就能看到[此后有哪些变化](https://explore.communitydragon.cn/lol/latest/?view=numbers&champion=ahri&since=14.1)。它用的就是这些文件。
+> 只是想查数值的话，打开 explore 上的[英雄与装备](https://explore.communitydragon.cn/lol/?view=numbers)：选好英雄、等级和装备，每个描述都会算出实际的数值。再选一个旧版本，就能看到[此后有哪些变化](https://explore.communitydragon.cn/lol/?view=numbers&champion=ahri&since=14.1)。它用的就是这些文件。
 
 | 文件 | 内容 |
 | --- | --- |

@@ -8,7 +8,7 @@ order: 3.5
 
 在[游戏自己的文件](2xko.md)里，文本和图片放在不同的地方，也没有可以直接读取的文件说明哪些内容属于同一样东西。这里的文件体积小，而且内容都已经整理好：名称、说明，以及图片和视频的路径。
 
-`0.5.1` 起的每个版本的 `cdragon/` 里都有这些文件。explore 上的[2XKO 英雄](https://explore.communitydragon.cn/2xko/latest/?view=fighters)可以直接查看这些内容。
+`0.5.1` 起的每个版本的 `cdragon/` 里都有这些文件。explore 上的[2XKO 英雄](https://explore.communitydragon.cn/2xko/?view=fighters)可以直接查看这些内容。
 
 只需要一张图片或一个条目时，可以用名称组成[短链接](../cdn.md#2xko)：[`cdn.communitydragon.org/2xko/latest/fighter/ahri/square`](https://cdn.communitydragon.org/2xko/latest/fighter/ahri/square)。
 
@@ -152,7 +152,7 @@ skins.filter(({ fighter }) => fighter === "ahri").map(({ name }) => name); // ["
 
 ## 帧数数据
 
-`cdragon/frames/{角色}.json` 写明每段攻击什么时候命中、造成多少伤害，以及之后谁先能行动。`0.6.5` 起的每个版本都有这些文件，只是 `0.6.5` 本身的攻击没有写明属于哪个招式。explore 上每名角色的页面里有同样内容的表格，例如[阿狸](https://explore.communitydragon.cn/2xko/latest/?view=fighters&fighter=ahri)。
+`cdragon/frames/{角色}.json` 写明每段攻击什么时候命中、造成多少伤害，以及之后谁先能行动。`0.6.5` 起的每个版本都有这些文件，只是 `0.6.5` 本身的攻击没有写明属于哪个招式。explore 上每名角色的页面里有同样内容的表格，例如[阿狸](https://explore.communitydragon.cn/2xko/?view=fighters&fighter=ahri)。
 
 ```js
 const base = "https://static.communitydragon.org/2xko/latest/";

@@ -26,7 +26,7 @@ Type what you see, such as "a red potion" or "a purple cat". Any language works.
 
 - Paste or drop a picture into the search (Ctrl+K) on any page of explore.
 - Press **Similar pictures** next to a file, a skin, a card or an agent.
-- A link such as [`?view=find&q=a red potion`](https://explore.communitydragon.org/?view=find&q=a%20red%20potion) opens the page with an answer. Open it in the folder of a game, such as [`/val/latest/`](https://explore.communitydragon.org/val/latest/?view=find), to search only that game.
+- A link such as [`?view=find&q=a red potion`](https://explore.communitydragon.org/?view=find&q=a%20red%20potion) opens the page with an answer. Open it in the folder of a game, such as [`/val/latest/`](https://explore.communitydragon.org/val/?view=find), to search only that game.
 
 ## Good to know
 

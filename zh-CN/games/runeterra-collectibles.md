@@ -8,7 +8,7 @@ order: 4.6
 
 这里是符文大地传说里除[卡牌](runeterra-cards.md)以外可以收集的内容。`7.11.16` 有 86 个宠物、58 个牌桌、150 个卡背、163 个表情和 451 个头像，每一个都有 16 种语言的名称和说明、价格、推出日期和图片。
 
-在 explore 上可以[查看全部收藏品](https://explore.communitydragon.cn/lor/latest/?view=cards&show=collection)，按稀有度、收藏系列或名称查找。
+在 explore 上可以[查看全部收藏品](https://explore.communitydragon.cn/lor/?view=cards&show=collection)，按稀有度、收藏系列或名称查找。
 
 `1.11.18` 起的每个版本的 `cdragon/` 里都有这些文件：
 

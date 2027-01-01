@@ -15,7 +15,7 @@ order: 2.95
 | [`latest/cdragon/models/103015.json`](https://raw.communitydragon.org/latest/cdragon/models/103015.json) | 模型里有什么：形态、部件和动画 |
 | [`latest/cdragon/models/characters.json`](https://raw.communitydragon.org/latest/cdragon/models/characters.json) | 所有有模型的角色 |
 
-想先看看效果，可以在 explore 上打开[皮肤页面](https://explore.communitydragon.cn/lol/latest/?view=skins&skin=103015)或 [3D 查看器](https://explore.communitydragon.cn/lol/latest/game/data/characters/ahri/?view=model)。cdn 上有用英雄名称的短链接：[`/latest/champion/ahri/model`](https://cdn.communitydragon.org/latest/champion/ahri/model) 和 [`/latest/champion/ahri/model/skin/15`](https://cdn.communitydragon.org/latest/champion/ahri/model/skin/15)。
+想先看看效果，可以在 explore 上打开[皮肤页面](https://explore.communitydragon.cn/lol/?view=skins&skin=103015)或 [3D 查看器](https://explore.communitydragon.cn/lol/latest/game/data/characters/ahri/?view=model)。cdn 上有用英雄名称的短链接：[`/latest/champion/ahri/model`](https://cdn.communitydragon.org/latest/champion/ahri/model) 和 [`/latest/champion/ahri/model/skin/15`](https://cdn.communitydragon.org/latest/champion/ahri/model/skin/15)。
 
 ## 选择文件里的内容
 

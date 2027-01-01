@@ -15,7 +15,7 @@ order: 4.7
 
 `latest` 是正式服当前的版本，`7.11.16` 这样的版本不会再变。模型从 `7.11.16` 开始提供。
 
-在 explore 上[查看全部模型](https://explore.communitydragon.cn/lor/latest/?view=models)：可以旋转宠物和牌桌、播放动画并保存文件。
+在 explore 上[查看全部模型](https://explore.communitydragon.cn/lor/?view=models)：可以旋转宠物和牌桌、播放动画并保存文件。
 
 只需要一个模型时，不用先读列表：cdn 有[短链接](../cdn.md#宠物牌桌和其他收藏品)，例如 [`/lor/latest/guardian/gloomtooth/model`](https://cdn.communitydragon.org/lor/latest/guardian/gloomtooth/model) 和 [`/lor/latest/board/hextech-lab/model`](https://cdn.communitydragon.org/lor/latest/board/hextech-lab/model)。
 

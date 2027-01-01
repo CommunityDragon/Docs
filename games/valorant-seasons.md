@@ -143,7 +143,7 @@ The pass of an event is in [`passes`](#passes): look for the `id` of the event i
 
 ## Missions
 
-There are three weekly missions each week, and explore shows [the weeks of an act](https://explore.communitydragon.org/val/latest/?view=agents&show=missions). Missions with the same `start` belong to the same week. Their `end` is the end of the act.
+There are three weekly missions each week, and explore shows [the weeks of an act](https://explore.communitydragon.org/val/?view=agents&show=missions). Missions with the same `start` belong to the same week. Their `end` is the end of the act.
 
 <!-- check https://static.communitydragon.org/val/latest/cdragon/missions/en_us.json missions[] -->
 

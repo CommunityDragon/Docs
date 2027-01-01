@@ -6,7 +6,7 @@ order: 2.7
 
 # 按名称查找
 
-有人输入“三相”或“阿狸 q”，你想知道指的是什么。[`cdragon/names/{语言}.json`](https://raw.communitydragon.org/latest/cdragon/names/zh_cn.json) 把所有名称放在一个小文件里（传输时约 70 KB），不用为此下载那些大文件。[explore](https://explore.communitydragon.cn/lol/latest/) 的搜索用的就是它。
+有人输入“三相”或“阿狸 q”，你想知道指的是什么。[`cdragon/names/{语言}.json`](https://raw.communitydragon.org/latest/cdragon/names/zh_cn.json) 把所有名称放在一个小文件里（传输时约 70 KB），不用为此下载那些大文件。[explore](https://explore.communitydragon.cn/lol/) 的搜索用的就是它。
 
 11.1 以来的每个版本和 `pbe` 都有这个文件，[语言](../getting-started/locales.md)和其他文件相同，简体中文是 `zh_cn`。
 

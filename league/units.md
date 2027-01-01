@@ -14,7 +14,7 @@ Everything on the map that is not a champion: jungle monsters, minions, turrets,
 
 They exist for every patch since 8.2 and for `pbe`. The [languages](../getting-started/locales.md) are the same as elsewhere, and English is `en_us`. The names alone, in all languages at once, are in [`cdragon/translations/units.json`](https://raw.communitydragon.org/latest/cdragon/translations/units.json).
 
-[Units](https://explore.communitydragon.org/lol/latest/?view=numbers&show=units) on explore shows what is in them, with what each patch changed.
+[Units](https://explore.communitydragon.org/lol/?view=numbers&show=units) on explore shows what is in them, with what each patch changed.
 
 In TypeScript, it is `LeagueUnitsFile`. [Types for your language](../types.md) has it for C#, Python, Go and others too.
 

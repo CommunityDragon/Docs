@@ -89,10 +89,10 @@ mixer.clipAction(animations.find(({ name }) => name === idle.name)).play();
 // 在循环里调用：mixer.update(距上一帧的秒数)
 ```
 
-想先看看效果，可以打开 explore 上的[云顶之弈 3D 模型](https://explore.communitydragon.cn/tft/latest/?view=models)：按图片和名称找到弈子、野怪、小小英雄或棋盘，转动模型，播放动画，隐藏部件，并保存 `.glb`。英雄联盟也有[自己的模型](../league/models.md)。
+想先看看效果，可以打开 explore 上的[云顶之弈 3D 模型](https://explore.communitydragon.cn/tft/?view=models)：按图片和名称找到弈子、野怪、小小英雄或棋盘，转动模型，播放动画，隐藏部件，并保存 `.glb`。英雄联盟也有[自己的模型](../league/models.md)。
 
 只需要一个模型时，不用先读列表：cdn 有[短链接](../cdn.md#云顶之弈)，例如 [`/tft/latest/champion/ahri/model`](https://cdn.communitydragon.org/tft/latest/champion/ahri/model)。
 
-在地址里加上 `&model=` 和列表里的 `key`，就能直接打开某个模型：[`?view=models&model=elise19_spider`](https://explore.communitydragon.cn/tft/latest/?view=models&model=elise19_spider)。
+在地址里加上 `&model=` 和列表里的 `key`，就能直接打开某个模型：[`?view=models&model=elise19_spider`](https://explore.communitydragon.cn/tft/?view=models&model=elise19_spider)。
 
 [全部游戏的模型](../getting-started/3d-models.md)在同一页，还有一个能显示任意模型的完整网页。

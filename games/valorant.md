@@ -9,7 +9,7 @@ order: 2
 > [!TIP]
 > For agents with their abilities, skins, maps and everything players collect there are small, finished files: [VALORANT agents, skins and collectibles](valorant-agents.md) and [seasons, passes and bundles](valorant-seasons.md). [VALORANT match data](valorant-match-data.md) turns the ids of a match into names, and puts kills on the minimap. Agents, weapon skins and gun buddies have [3D models](valorant-models.md) too. This page is about the game's own files.
 
-Browse the files at [explore.communitydragon.org/val](https://explore.communitydragon.org/val/latest/) and load them from `static.communitydragon.org/val/latest/`. Nearly everything is in [`shootergame/content/`](https://explore.communitydragon.org/val/latest/shootergame/content/):
+Browse the files at [explore.communitydragon.org/val](https://explore.communitydragon.org/val/) and load them from `static.communitydragon.org/val/latest/`. Nearly everything is in [`shootergame/content/`](https://explore.communitydragon.org/val/latest/shootergame/content/):
 
 | Folder | Holds |
 | --- | --- |

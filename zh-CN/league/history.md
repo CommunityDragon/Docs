@@ -16,7 +16,7 @@ order: 2.8
 | `latest/cdragon/history/augments/{语言}/{id}.json` | 一个强化符文 |
 
 > [!TIP]
-> explore 上的[英雄与装备](https://explore.communitydragon.cn/lol/latest/?view=numbers&champion=ahri)在每个技能、装备、符文和强化符文下面都有“历史”，另外还有单独的[历史页面](https://explore.communitydragon.cn/lol/latest/?view=numbers&champion=ahri&show=history)，用图表显示每项数值的变化，用的就是这些文件。
+> explore 上的[英雄与装备](https://explore.communitydragon.cn/lol/?view=numbers&champion=ahri)在每个技能、装备、符文和强化符文下面都有“历史”，另外还有单独的[历史页面](https://explore.communitydragon.cn/lol/?view=numbers&champion=ahri&show=history)，用图表显示每项数值的变化，用的就是这些文件。
 
 它们只在 `latest` 里，每次版本更新后重新生成。[语言](../getting-started/locales.md)的写法和其他地方一样，简体中文是 `zh_cn`。
 

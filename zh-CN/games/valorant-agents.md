@@ -8,7 +8,7 @@ order: 2.5
 
 在[游戏自己的文件](valorant.md)里，文本和图片放在不同的地方，也没有文件说明哪些内容属于同一样东西。这里的文件体积小，而且内容都已经整理好：名称、说明，以及图片的路径。
 
-`1.07` 起的每个版本的 `cdragon/` 里都有这些文件。explore 上的[无畏契约英雄](https://explore.communitydragon.cn/val/latest/?view=agents)可以直接查看这些内容。
+`1.07` 起的每个版本的 `cdragon/` 里都有这些文件。explore 上的[无畏契约英雄](https://explore.communitydragon.cn/val/?view=agents)可以直接查看这些内容。
 
 手上有对局里的 id，想要名称和图片？[无畏契约对局数据](valorant-match-data.md)写明了每个 id 在哪个文件里，怎样把击杀画到小地图上，还有从 valorant-api.com 迁移的对照表。
 

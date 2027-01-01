@@ -9,7 +9,7 @@ order: 3
 > [!TIP]
 > 角色、招式、皮肤和全部收藏品有整理好的小文件：[2XKO 角色与收藏品](2xko-fighters.md)，每个角色和皮肤还有 [3D 模型](2xko-models.md)。这一页介绍的是游戏自己的文件。
 
-在 [explore.communitydragon.cn/2xko](https://explore.communitydragon.cn/2xko/latest/) 浏览文件，在程序里从 `static.communitydragon.org/2xko/latest/` 读取。游戏在自己的文件里叫 `lion`，所以所有内容都在 [`lion/`](https://explore.communitydragon.cn/2xko/latest/lion/) 里：
+在 [explore.communitydragon.cn/2xko](https://explore.communitydragon.cn/2xko/) 浏览文件，在程序里从 `static.communitydragon.org/2xko/latest/` 读取。游戏在自己的文件里叫 `lion`，所以所有内容都在 [`lion/`](https://explore.communitydragon.cn/2xko/latest/lion/) 里：
 
 | 文件夹 | 内容 |
 | --- | --- |

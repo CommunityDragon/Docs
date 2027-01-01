@@ -143,7 +143,7 @@ rewards[0].name; // "鎏金曦光 追猎"
 
 ## 任务
 
-每周有三个每周任务，explore 上可以查看[一幕里每一周的任务](https://explore.communitydragon.cn/val/latest/?view=agents&show=missions)。`start` 相同的任务属于同一周，`end` 是这一幕结束的时间。
+每周有三个每周任务，explore 上可以查看[一幕里每一周的任务](https://explore.communitydragon.cn/val/?view=agents&show=missions)。`start` 相同的任务属于同一周，`end` 是这一幕结束的时间。
 
 <!-- check https://static.communitydragon.org/val/latest/cdragon/missions/zh_cn.json missions[] -->
 

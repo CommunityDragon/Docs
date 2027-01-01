@@ -42,7 +42,7 @@ function playPick(championId, language = "zh_cn") {
 
 ### 对局里的语音和音效
 
-在 [explore 的英雄语音页面](https://explore.communitydragon.cn/lol/latest/?view=sounds)可以听到对局里的所有声音：英雄台词、技能音效、播报员、音乐、野怪和小小英雄。选好英雄、皮肤和语言就能试听，可以下载一个声音，也可以全部下载。
+在 [explore 的英雄语音页面](https://explore.communitydragon.cn/lol/?view=sounds)可以听到对局里的所有声音：英雄台词、技能音效、播报员、音乐、野怪和小小英雄。选好英雄、皮肤和语言就能试听，可以下载一个声音，也可以全部下载。
 
 程序也能读取同样的声音，地址都以 `https://explore.communitydragon.org/sounds/` 开头：
 
@@ -70,7 +70,7 @@ new Audio(`${sounds}/${event.sounds[0].file}`).play();
 
 ## 云顶之弈
 
-独立客户端的每个声音都有两份：`.binka` 是原始文件，浏览器和大多数播放器都打不开；`.ogg` 才是需要的那一份，在 [explore](https://explore.communitydragon.cn/tft/latest/?view=sounds) 上可以全部试听。两份的文件名相同，把任何地址里的 `.binka` 换成 `.ogg` 就可以：
+独立客户端的每个声音都有两份：`.binka` 是原始文件，浏览器和大多数播放器都打不开；`.ogg` 才是需要的那一份，在 [explore](https://explore.communitydragon.cn/tft/?view=sounds) 上可以全部试听。两份的文件名相同，把任何地址里的 `.binka` 换成 `.ogg` 就可以：
 
 `https://static.communitydragon.org/tft/latest/tft/plugins/gamefeatures/arena_hexbattle/content/audio/soundwaves/`[`a_announcer_tft_hexbattle_onmerge3star01.ogg`](https://static.communitydragon.org/tft/latest/tft/plugins/gamefeatures/arena_hexbattle/content/audio/soundwaves/a_announcer_tft_hexbattle_onmerge3star01.ogg)
 
@@ -114,7 +114,7 @@ const { file } = line.recordings.zh_cn[0];
 
 ## 无畏契约
 
-录音文件的名称是数字，同一句语音在不同语言里的数字也不同。在 [explore](https://explore.communitydragon.cn/val/latest/?view=sounds) 可以按名称查找、试听和下载语音、音乐和音效。浏览器可以播放 `.ogg`，游戏用的是 `.wem`。
+录音文件的名称是数字，同一句语音在不同语言里的数字也不同。在 [explore](https://explore.communitydragon.cn/val/?view=sounds) 可以按名称查找、试听和下载语音、音乐和音效。浏览器可以播放 `.ogg`，游戏用的是 `.wem`。
 
 ### 语音
 
@@ -182,7 +182,7 @@ const { file } = line.recordings.zh_cn[0];
 
 ### 音乐和音效
 
-想听[狂徒的枪声](https://explore.communitydragon.cn/val/latest/?view=sounds&list=effects_weapon_ak)，先选皮肤，再看**射击**。可以保存一段录音，也可以把筛选结果打包下载。
+想听[狂徒的枪声](https://explore.communitydragon.cn/val/?view=sounds&list=effects_weapon_ak)，先选皮肤，再看**射击**。可以保存一段录音，也可以把筛选结果打包下载。
 
 从 `07.06` 起，这些声音也有列表。[`effects.json`](https://static.communitydragon.org/val/latest/cdragon/sounds/effects.json) 是目录：每把武器、每个英雄、每张地图各有一个文件，另有终结特效、界面、音乐等。例如 [`effects_weapon_ak.json`](https://static.communitydragon.org/val/latest/cdragon/sounds/effects_weapon_ak.json) 是狂徒的声音。
 
@@ -236,7 +236,7 @@ for (const { skin, recordings } of shots) {
 
 ## 2XKO
 
-[`cdragon/sounds/`](https://explore.communitydragon.cn/2xko/latest/cdragon/sounds/) 列出了游戏里的全部声音，包括触发时机、皮肤和每段录音的位置，在 [explore](https://explore.communitydragon.cn/2xko/latest/?view=sounds) 上可以直接试听，对话会完整播放。[`index.json`](https://static.communitydragon.org/2xko/latest/cdragon/sounds/index.json) 是目录：每个角色一个文件，例如 [`ahri.json`](https://static.communitydragon.org/2xko/latest/cdragon/sounds/ahri.json)，另外还有 `announcer`、`music`、`menus`、`stages`、`finishers`、`avatars` 和 `others`。
+[`cdragon/sounds/`](https://explore.communitydragon.cn/2xko/latest/cdragon/sounds/) 列出了游戏里的全部声音，包括触发时机、皮肤和每段录音的位置，在 [explore](https://explore.communitydragon.cn/2xko/?view=sounds) 上可以直接试听，对话会完整播放。[`index.json`](https://static.communitydragon.org/2xko/latest/cdragon/sounds/index.json) 是目录：每个角色一个文件，例如 [`ahri.json`](https://static.communitydragon.org/2xko/latest/cdragon/sounds/ahri.json)，另外还有 `announcer`、`music`、`menus`、`stages`、`finishers`、`avatars` 和 `others`。
 
 录音在游戏的 zip 文件里，每个事件一个 zip。不需要下载整个 zip，只请求录音所在的那一段就可以：
 
@@ -280,7 +280,7 @@ const recording = new Blob([await answer.arrayBuffer()], { type: `audio/${type}`
 
 ## 符文大地传说
 
-符文大地传说的英雄、随从和少数法术有语音，共十二种语言，现在的版本没有中文。录音的文件名是数字，[`cdragon/sounds/`](https://explore.communitydragon.cn/lor/latest/cdragon/sounds/) 写明了每个文件是什么：哪张卡牌说的、什么时候说、说到哪张卡牌，以及对方怎样回答。在 [explore](https://explore.communitydragon.cn/lor/latest/?view=sounds) 上可以直接试听，对话会完整播放。
+符文大地传说的英雄、随从和少数法术有语音，共十二种语言，现在的版本没有中文。录音的文件名是数字，[`cdragon/sounds/`](https://explore.communitydragon.cn/lor/latest/cdragon/sounds/) 写明了每个文件是什么：哪张卡牌说的、什么时候说、说到哪张卡牌，以及对方怎样回答。在 [explore](https://explore.communitydragon.cn/lor/?view=sounds) 上可以直接试听，对话会完整播放。
 
 | 内容 | 位置 |
 | --- | --- |

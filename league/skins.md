@@ -6,7 +6,7 @@ order: 3
 
 # Skins and chromas
 
-[`cdragon/skins/en_us.json`](collection.md#skins) has every skin finished in one file: put `https://raw.communitydragon.org/latest/` in front of its paths and you have the pictures. To look a skin up, open [Skins](https://explore.communitydragon.org/lol/latest/?view=skins) on explore.
+[`cdragon/skins/en_us.json`](collection.md#skins) has every skin finished in one file: put `https://raw.communitydragon.org/latest/` in front of its paths and you have the pictures. To look a skin up, open [Skins](https://explore.communitydragon.org/lol/?view=skins) on explore.
 
 | In Riot's files | In the finished file |
 | --- | --- |

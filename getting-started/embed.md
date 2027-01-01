@@ -14,7 +14,7 @@ One line of HTML shows a champion, a skin, a model or a map in 3D on your own pa
 
 ## Get the line
 
-1. Open the thing on [explore](https://explore.communitydragon.org/): a [League champion](https://explore.communitydragon.org/lol/latest/game/data/characters/ahri/?view=model), a [TFT](https://explore.communitydragon.org/tft/latest/?view=models), [VALORANT](https://explore.communitydragon.org/val/latest/?view=models), [2XKO](https://explore.communitydragon.org/2xko/latest/?view=models) or [Runeterra](https://explore.communitydragon.org/lor/latest/?view=models) model, or a [map](https://explore.communitydragon.org/lol/latest/game/data/maps/mapgeometry/map11/?view=map).
+1. Open the thing on [explore](https://explore.communitydragon.org/): a [League champion](https://explore.communitydragon.org/lol/latest/game/data/characters/ahri/?view=model), a [TFT](https://explore.communitydragon.org/tft/?view=models), [VALORANT](https://explore.communitydragon.org/val/?view=models), [2XKO](https://explore.communitydragon.org/2xko/?view=models) or [Runeterra](https://explore.communitydragon.org/lor/?view=models) model, or a [map](https://explore.communitydragon.org/lol/latest/game/data/maps/mapgeometry/map11/?view=map).
 2. Pick the skin and the animation, or fly to the place you want to show.
 3. Press **Embed**, choose a size, and copy the line.
 

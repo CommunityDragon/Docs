@@ -18,7 +18,7 @@ After using an Ability, your next Attack deals 200% base AD bonus physical damag
 | [`cdragon/runes/{language}.json`](https://raw.communitydragon.org/latest/cdragon/runes/en_us.json) | `{ "runes": [ … ] }`: runes and stat shards |
 | [`cdragon/augments/{language}.json`](https://raw.communitydragon.org/latest/cdragon/augments/en_us.json) | `{ "augments": [ … ] }`: augments of Arena and ARAM: Mayhem |
 
-They exist for every patch since 11.1 and for `pbe`. The [languages](../getting-started/locales.md) are the same as elsewhere, and English is `en_us`. [Champions and items](https://explore.communitydragon.org/lol/latest/?view=numbers&show=items) on explore shows what is in them. To find one by its name, there is a [smaller file](names.md).
+They exist for every patch since 11.1 and for `pbe`. The [languages](../getting-started/locales.md) are the same as elsewhere, and English is `en_us`. [Champions and items](https://explore.communitydragon.org/lol/?view=numbers&show=items) on explore shows what is in them. To find one by its name, there is a [smaller file](names.md).
 
 In TypeScript, they are `LeagueItemsFile`, `LeagueRunesFile` and `LeagueAugmentsFile`. [Types for your language](../types.md) has them for C#, Python, Go and others too.
 

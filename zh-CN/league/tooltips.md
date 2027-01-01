@@ -204,7 +204,7 @@ bin 文件在 `mClientData.mTooltipData.mLocKeys` 里写明使用哪些文本，
 
 ### 版本里的新文本
 
-[`cdragon/texts/changes/lol/zh_cn.json`](https://raw.communitydragon.org/latest/cdragon/texts/changes/lol/zh_cn.json) 列出与上一个版本不同的全部文本。云顶之弈把 `lol` 换成 `tft`。[`pbe`](https://raw.communitydragon.org/pbe/cdragon/texts/changes/lol/zh_cn.json) 里的文件比较的是测试服和最新的正式版本。在 [explore 的“版本改动”](https://explore.communitydragon.cn/lol/latest/?view=changes&texts=all)里可以直接阅读和搜索这些文本。
+[`cdragon/texts/changes/lol/zh_cn.json`](https://raw.communitydragon.org/latest/cdragon/texts/changes/lol/zh_cn.json) 列出与上一个版本不同的全部文本。云顶之弈把 `lol` 换成 `tft`。[`pbe`](https://raw.communitydragon.org/pbe/cdragon/texts/changes/lol/zh_cn.json) 里的文件比较的是测试服和最新的正式版本。在 [explore 的“版本改动”](https://explore.communitydragon.cn/lol/?view=changes&texts=all)里可以直接阅读和搜索这些文本。
 
 ```json
 {

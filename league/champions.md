@@ -6,7 +6,7 @@ order: 2
 
 # Champions
 
-To look a champion up, open [Champions](https://explore.communitydragon.org/lol/latest/?view=numbers) on explore. There is [a table of all of them](https://explore.communitydragon.org/lol/latest/?view=numbers&as=table) too, to sort by any stat at any level and to copy into a spreadsheet. To read them with a program:
+To look a champion up, open [Champions](https://explore.communitydragon.org/lol/?view=numbers) on explore. There is [a table of all of them](https://explore.communitydragon.org/lol/?view=numbers&as=table) too, to sort by any stat at any level and to copy into a spreadsheet. To read them with a program:
 
 | File | What it holds |
 | --- | --- |

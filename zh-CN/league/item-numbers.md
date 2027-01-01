@@ -18,7 +18,7 @@ order: 2.6
 | [`cdragon/runes/{语言}.json`](https://raw.communitydragon.org/latest/cdragon/runes/zh_cn.json) | `{ "runes": [ … ] }`：符文和属性碎片 |
 | [`cdragon/augments/{语言}.json`](https://raw.communitydragon.org/latest/cdragon/augments/zh_cn.json) | `{ "augments": [ … ] }`：斗魂竞技场和海克斯大乱斗的强化符文 |
 
-11.1 以来的每个版本和 `pbe` 都有这些文件。[语言](../getting-started/locales.md)的写法和其他地方一样，英语是 `en_us`。explore 上的[英雄与装备](https://explore.communitydragon.cn/lol/latest/?view=numbers&show=items)可以直接查看这些内容。只想按名称查找，有一个[更小的文件](names.md)。
+11.1 以来的每个版本和 `pbe` 都有这些文件。[语言](../getting-started/locales.md)的写法和其他地方一样，英语是 `en_us`。explore 上的[英雄与装备](https://explore.communitydragon.cn/lol/?view=numbers&show=items)可以直接查看这些内容。只想按名称查找，有一个[更小的文件](names.md)。
 
 在 TypeScript 里，它们是 `LeagueItemsFile`、`LeagueRunesFile` 和 `LeagueAugmentsFile`。C#、Python、Go 等语言的类型见[各种编程语言的类型](../types.md)。
 

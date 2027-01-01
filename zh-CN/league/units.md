@@ -14,7 +14,7 @@ order: 8.6
 
 8.2 以来的每个版本和 `pbe` 都有这些文件。[语言](../getting-started/locales.md)的写法和其他地方一样，英语是 `en_us`。只需要名称时，[`cdragon/translations/units.json`](https://raw.communitydragon.org/latest/cdragon/translations/units.json) 里有所有语言的写法。
 
-explore 上的[单位](https://explore.communitydragon.cn/lol/latest/?view=numbers&show=units)可以直接查看这些内容，以及每个版本改了什么。
+explore 上的[单位](https://explore.communitydragon.cn/lol/?view=numbers&show=units)可以直接查看这些内容，以及每个版本改了什么。
 
 在 TypeScript 里，它是 `LeagueUnitsFile`。C#、Python、Go 等语言的类型见[各种编程语言的类型](../types.md)。
 

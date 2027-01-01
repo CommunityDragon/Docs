@@ -8,7 +8,7 @@ order: 4.6
 
 What players of Legends of Runeterra collect besides [cards](runeterra-cards.md): 86 guardians, 58 boards, 150 card backs, 163 emotes and 451 icons in `7.11.16`. Each has its name and text in 16 languages, its price, the day it came out and its pictures.
 
-[Look at all of them](https://explore.communitydragon.org/lor/latest/?view=cards&show=collection) on explore, by rarity, collection or name.
+[Look at all of them](https://explore.communitydragon.org/lor/?view=cards&show=collection) on explore, by rarity, collection or name.
 
 The files are in `cdragon/` of every version from `1.11.18` on:
 

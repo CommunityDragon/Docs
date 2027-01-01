@@ -15,7 +15,7 @@ Every skin of League as a `.glb` file, which browsers, Blender and game engines 
 | [`latest/cdragon/models/103015.json`](https://raw.communitydragon.org/latest/cdragon/models/103015.json) | What is in a model: its forms, parts and animations |
 | [`latest/cdragon/models/characters.json`](https://raw.communitydragon.org/latest/cdragon/models/characters.json) | Everything that has a model |
 
-To look at them first, open [a skin's page](https://explore.communitydragon.org/lol/latest/?view=skins&skin=103015) or [the 3D viewer](https://explore.communitydragon.org/lol/latest/game/data/characters/ahri/?view=model) on explore. cdn has short links with a champion's name: [`/latest/champion/ahri/model`](https://cdn.communitydragon.org/latest/champion/ahri/model) and [`/latest/champion/ahri/model/skin/15`](https://cdn.communitydragon.org/latest/champion/ahri/model/skin/15).
+To look at them first, open [a skin's page](https://explore.communitydragon.org/lol/?view=skins&skin=103015) or [the 3D viewer](https://explore.communitydragon.org/lol/latest/game/data/characters/ahri/?view=model) on explore. cdn has short links with a champion's name: [`/latest/champion/ahri/model`](https://cdn.communitydragon.org/latest/champion/ahri/model) and [`/latest/champion/ahri/model/skin/15`](https://cdn.communitydragon.org/latest/champion/ahri/model/skin/15).
 
 ## Choose what is in the file
 

@@ -15,7 +15,7 @@ Ahri throws then pulls back her orb, dealing 35/60/85/110/135 (+50% AP) magic da
 CommunityDragon makes them from the game files for every patch since 11.1 of January 2021 and for `pbe`, a few minutes after each export. There are such files for [items, runes and augments](item-numbers.md) too.
 
 > [!TIP]
-> To look something up, open [Champions and items](https://explore.communitydragon.org/lol/latest/?view=numbers) on explore. Pick a champion, a level and items, and every text shows what it comes to. Choose an older patch to compare with, and it shows [what is different since then](https://explore.communitydragon.org/lol/latest/?view=numbers&champion=ahri&since=14.1). It is made with these files.
+> To look something up, open [Champions and items](https://explore.communitydragon.org/lol/?view=numbers) on explore. Pick a champion, a level and items, and every text shows what it comes to. Choose an older patch to compare with, and it shows [what is different since then](https://explore.communitydragon.org/lol/?view=numbers&champion=ahri&since=14.1). It is made with these files.
 
 | File | What it holds |
 | --- | --- |

@@ -6,7 +6,7 @@ order: 8.7
 
 # The game interface
 
-[Explore](https://explore.communitydragon.org/lol/latest/?view=interface) finds a picture by its name, copies its address and [draws the screens](https://explore.communitydragon.org/lol/latest/?view=interface&screen=itemshop) with the name of each part. This page is for reading the files yourself.
+[Explore](https://explore.communitydragon.org/lol/?view=interface) finds a picture by its name, copies its address and [draws the screens](https://explore.communitydragon.org/lol/?view=interface&screen=itemshop) with the name of each part. This page is for reading the files yourself.
 
 To get one picture, find its `id` in [pictures.json](https://raw.communitydragon.org/latest/cdragon/interface/pictures.json) and add `.png`. Keep the slashes in the id. For example, open the [Need Vision ping](https://raw.communitydragon.org/16.24/cdragon/interface/assets/ux/menu/radialwheel/pingicon_wheel_needvision.png).
 

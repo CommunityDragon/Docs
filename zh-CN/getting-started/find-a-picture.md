@@ -26,7 +26,7 @@ order: 9
 
 - 在 explore 的任何页面按 Ctrl+K 打开搜索，然后粘贴或拖入图片。
 - 在文件、皮肤、卡牌或英雄旁边点击**相似图片**。
-- [`?view=find&q=红色药水`](https://explore.communitydragon.cn/?view=find&q=%E7%BA%A2%E8%89%B2%E8%8D%AF%E6%B0%B4) 这样的链接会直接打开搜索结果。在某个游戏的文件夹里打开，例如 [`/val/latest/`](https://explore.communitydragon.cn/val/latest/?view=find)，就只搜索这个游戏。
+- [`?view=find&q=红色药水`](https://explore.communitydragon.cn/?view=find&q=%E7%BA%A2%E8%89%B2%E8%8D%AF%E6%B0%B4) 这样的链接会直接打开搜索结果。在某个游戏的文件夹里打开，例如 [`/val/latest/`](https://explore.communitydragon.cn/val/?view=find)，就只搜索这个游戏。
 
 ## 使用须知
 

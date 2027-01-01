@@ -18,7 +18,7 @@ order: 7
 
 第三列是 `https://cdn.communitydragon.org` 上的[短链接](../cdn.md)，打开就是对应的文件。
 
-在 explore 上可以直接查看[英雄联盟](https://explore.communitydragon.cn/lol/latest/?view=skins)、[云顶之弈](https://explore.communitydragon.cn/tft/latest/?view=models)、[无畏契约](https://explore.communitydragon.cn/val/latest/?view=models)、[2XKO](https://explore.communitydragon.cn/2xko/latest/?view=models) 和[符文大地传说](https://explore.communitydragon.cn/lor/latest/?view=models)的模型，喜欢的可以保存下来。
+在 explore 上可以直接查看[英雄联盟](https://explore.communitydragon.cn/lol/?view=skins)、[云顶之弈](https://explore.communitydragon.cn/tft/?view=models)、[无畏契约](https://explore.communitydragon.cn/val/?view=models)、[2XKO](https://explore.communitydragon.cn/2xko/?view=models) 和[符文大地传说](https://explore.communitydragon.cn/lor/?view=models)的模型，喜欢的可以保存下来。
 
 ## 模型的图片
 

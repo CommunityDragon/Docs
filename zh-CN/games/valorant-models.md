@@ -17,7 +17,7 @@ order: 2.7
 
 `latest` 是正式服当前的版本，`13.11.00.6022148` 这样的版本不会再变。模型从这个版本开始提供。
 
-在 explore 上可以[查看全部模型](https://explore.communitydragon.cn/val/latest/?view=models)：旋转、切换炫彩、下载文件。
+在 explore 上可以[查看全部模型](https://explore.communitydragon.cn/val/?view=models)：旋转、切换炫彩、下载文件。
 
 ## 在网页上展示
 
@@ -76,7 +76,7 @@ order: 2.7
 
 全部 27 张地图也有模型：标准地图、团队死战和小规模战斗的地图、靶场和新手训练。它们有单独的列表 [`maps.json`](https://static.communitydragon.org/val/latest/cdragon/models/maps.json)，文件就在旁边：[`ascent.glb`](https://static.communitydragon.org/val/latest/cdragon/models/ascent.glb)。
 
-在 explore 上可以[从空中查看地图，或者走进地图](https://explore.communitydragon.cn/val/latest/?view=map&map=ascent)，从一个报点跳到另一个报点。在地址里加上 `&map=` 和列表里的 `key` 就能直接打开某张地图；复制出来的地址会显示同一个位置。
+在 explore 上可以[从空中查看地图，或者走进地图](https://explore.communitydragon.cn/val/?view=map&map=ascent)，从一个报点跳到另一个报点。在地址里加上 `&map=` 和列表里的 `key` 就能直接打开某张地图；复制出来的地址会显示同一个位置。
 
 ```js
 const folder = "https://static.communitydragon.org/val/latest/cdragon/models/";

@@ -41,7 +41,7 @@ grep 'characters/ahri/.*splash_centered' files-16.24.txt
 
 ### 搜索文件内容
 
-如果只记得文件里的某个词，不知道文件名，可以在 [explore](https://explore.communitydragon.cn/lol/latest/?view=inside) 上搜索。它会搜索[英雄联盟](https://explore.communitydragon.cn/lol/latest/?view=inside)、[云顶之弈](https://explore.communitydragon.cn/tft/latest/?view=inside)、[无畏契约](https://explore.communitydragon.cn/val/latest/?view=inside)、[2XKO](https://explore.communitydragon.cn/2xko/latest/?view=inside) 和[符文大地传说](https://explore.communitydragon.cn/lor/latest/?view=inside)最新版本里的所有 JSON、文本和脚本文件，也包括我们整理好的文件。
+如果只记得文件里的某个词，不知道文件名，可以在 [explore](https://explore.communitydragon.cn/lol/?view=inside) 上搜索。它会搜索[英雄联盟](https://explore.communitydragon.cn/lol/?view=inside)、[云顶之弈](https://explore.communitydragon.cn/tft/?view=inside)、[无畏契约](https://explore.communitydragon.cn/val/?view=inside)、[2XKO](https://explore.communitydragon.cn/2xko/?view=inside) 和[符文大地传说](https://explore.communitydragon.cn/lor/?view=inside)最新版本里的所有 JSON、文本和脚本文件，也包括我们整理好的文件。
 
 程序可以直接使用同一个服务：
 
@@ -87,7 +87,7 @@ curl -O https://explore.communitydragon.org/zip/lol/latest/game/assets/items/ico
 
 ## 下载一类图片
 
-一个 zip 里就有全部英雄的图标，另一个里有无畏契约的全部武器皮肤。在 explore 上点击**图片**按钮就能下载，例如[英雄联盟](https://explore.communitydragon.cn/lol/latest/?view=skins)、[云顶之弈](https://explore.communitydragon.cn/tft/latest/?view=tftset)、[无畏契约](https://explore.communitydragon.cn/val/latest/?view=agents)、[2XKO](https://explore.communitydragon.cn/2xko/latest/?view=fighters) 和[符文大地传说](https://explore.communitydragon.cn/lor/latest/?view=cards)。筛选列表或打开某一项之后，**当前显示**只打包这些内容。程序只需要一个地址：
+一个 zip 里就有全部英雄的图标，另一个里有无畏契约的全部武器皮肤。在 explore 上点击**图片**按钮就能下载，例如[英雄联盟](https://explore.communitydragon.cn/lol/?view=skins)、[云顶之弈](https://explore.communitydragon.cn/tft/?view=tftset)、[无畏契约](https://explore.communitydragon.cn/val/?view=agents)、[2XKO](https://explore.communitydragon.cn/2xko/?view=fighters) 和[符文大地传说](https://explore.communitydragon.cn/lor/?view=cards)。筛选列表或打开某一项之后，**当前显示**只打包这些内容。程序只需要一个地址：
 
 ```bash
 curl -O https://explore.communitydragon.org/zip/lol/latest/pictures/ability-icons.zip

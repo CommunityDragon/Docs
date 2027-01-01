@@ -8,7 +8,7 @@ order: 9
 
 Champion skins have [their own page](skins.md). Everything else you can own or show is here. All names and descriptions are translated.
 
-Icons, emotes, wards, banners, trophies and finishers are also in [finished files](collection.md), with the patch each of them came with. To look at them, open [Icons](https://explore.communitydragon.org/lol/latest/?view=skins&show=icons), [Emotes](https://explore.communitydragon.org/lol/latest/?view=skins&show=emotes) or [Wards](https://explore.communitydragon.org/lol/latest/?view=skins&show=wards) on explore.
+Icons, emotes, wards, banners, trophies and finishers are also in [finished files](collection.md), with the patch each of them came with. To look at them, open [Icons](https://explore.communitydragon.org/lol/?view=skins&show=icons), [Emotes](https://explore.communitydragon.org/lol/?view=skins&show=emotes) or [Wards](https://explore.communitydragon.org/lol/?view=skins&show=wards) on explore.
 
 | What | File | Entries at 16.24 |
 | --- | --- | --- |

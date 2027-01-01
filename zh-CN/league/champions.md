@@ -6,7 +6,7 @@ order: 2
 
 # 英雄
 
-只想查看某个英雄，请打开 explore 上的[英雄](https://explore.communitydragon.cn/lol/latest/?view=numbers)。那里还有[全部英雄的表格](https://explore.communitydragon.cn/lol/latest/?view=numbers&as=table)，可以在任意等级下按任意属性排序，也可以复制到电子表格里。要用程序读取：
+只想查看某个英雄，请打开 explore 上的[英雄](https://explore.communitydragon.cn/lol/?view=numbers)。那里还有[全部英雄的表格](https://explore.communitydragon.cn/lol/?view=numbers&as=table)，可以在任意等级下按任意属性排序，也可以复制到电子表格里。要用程序读取：
 
 | 文件 | 内容 |
 | --- | --- |

@@ -14,7 +14,7 @@ order: 8
 
 ## 获取这行代码
 
-1. 在 [explore](https://explore.communitydragon.cn/) 上打开你想展示的内容：[英雄联盟的英雄](https://explore.communitydragon.cn/lol/latest/game/data/characters/ahri/?view=model)，[云顶之弈](https://explore.communitydragon.cn/tft/latest/?view=models)、[无畏契约](https://explore.communitydragon.cn/val/latest/?view=models)、[2XKO](https://explore.communitydragon.cn/2xko/latest/?view=models) 或[符文大地传说](https://explore.communitydragon.cn/lor/latest/?view=models)的 3D 模型，或者一张[地图](https://explore.communitydragon.cn/lol/latest/game/data/maps/mapgeometry/map11/?view=map)。
+1. 在 [explore](https://explore.communitydragon.cn/) 上打开你想展示的内容：[英雄联盟的英雄](https://explore.communitydragon.cn/lol/latest/game/data/characters/ahri/?view=model)，[云顶之弈](https://explore.communitydragon.cn/tft/?view=models)、[无畏契约](https://explore.communitydragon.cn/val/?view=models)、[2XKO](https://explore.communitydragon.cn/2xko/?view=models) 或[符文大地传说](https://explore.communitydragon.cn/lor/?view=models)的 3D 模型，或者一张[地图](https://explore.communitydragon.cn/lol/latest/game/data/maps/mapgeometry/map11/?view=map)。
 2. 选好皮肤和动画，或者把镜头移到你想展示的位置。
 3. 点击**嵌入**，选择尺寸，然后复制代码。
 

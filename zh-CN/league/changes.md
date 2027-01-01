@@ -6,7 +6,7 @@ order: 15
 
 # 版本改动
 
-[explore 上的“版本改动”](https://explore.communitydragon.cn/lol/latest/?view=changes)把英雄联盟的每个版本与上一个版本对比，也把测试服与正式服对比。页面上的内容全部来自几个文件，你的程序也可以直接读取。从 7.2 起的每个版本都有。
+[explore 上的“版本改动”](https://explore.communitydragon.cn/lol/?view=changes)把英雄联盟的每个版本与上一个版本对比，也把测试服与正式服对比。页面上的内容全部来自几个文件，你的程序也可以直接读取。从 7.2 起的每个版本都有。
 
 地址都以 `https://explore.communitydragon.org/changes/lol/` 开头：
 
@@ -21,7 +21,7 @@ order: 15
 
 这些内容来自游戏文件，而不是拳头的版本公告。所以这里也有没有公布过的改动；反过来，如果某个机制变了，但数值和描述都没有变，这里就看不到。新版本的文件夹在 raw 上准备好之后，大约一小时内就会出现在这里。版本是哪天发布的，见 [`versions.json`](../getting-started/patches.md#怎样知道新版本已经准备好) 里每个版本的 `date`。
 
-装备、符文、强化符文等也有各自的历史，放在以 `kind` 命名的文件夹里：[`history/items/3153.json`](https://explore.communitydragon.org/changes/lol/history/items/3153.json) 就是破败王者之刃。想链接到 explore 上的页面，把同样的名称写在 `of=` 后面：[`?view=changes&of=items/3153`](https://explore.communitydragon.cn/lol/latest/?view=changes&of=items/3153)。如果我们收录的版本都没有改动过它，就没有历史文件。
+装备、符文、强化符文等也有各自的历史，放在以 `kind` 命名的文件夹里：[`history/items/3153.json`](https://explore.communitydragon.org/changes/lol/history/items/3153.json) 就是破败王者之刃。想链接到 explore 上的页面，把同样的名称写在 `of=` 后面：[`?view=changes&of=items/3153`](https://explore.communitydragon.cn/lol/?view=changes&of=items/3153)。如果我们收录的版本都没有改动过它，就没有历史文件。
 
 在 explore 上，云顶之弈的弈子、装备、强化符文和羁绊，符文大地传说的卡牌和英雄，以及 2XKO 和无畏契约的英雄，各自页面的末尾也会列出历史改动，例如[云顶之弈第 12 赛季的卡尔玛](https://explore.communitydragon.cn/lol/14.16/?view=tftset&champion=karma)。旧版本的页面只列到该版本为止。
 
@@ -264,7 +264,7 @@ for line in urllib.request.urlopen(request).read().decode().splitlines():
 
 ## 云顶之弈
 
-[云顶之弈的版本改动](https://explore.communitydragon.cn/tft/latest/?view=changes)使用相同结构的文件，地址以 `https://explore.communitydragon.org/changes/tft/` 开头：
+[云顶之弈的版本改动](https://explore.communitydragon.cn/tft/?view=changes)使用相同结构的文件，地址以 `https://explore.communitydragon.org/changes/tft/` 开头：
 
 | 文件 | 内容 |
 | --- | --- |
@@ -314,13 +314,13 @@ for line in urllib.request.urlopen(request).read().decode().splitlines():
 
 ## 无畏契约、2XKO 和符文大地传说
 
-这三个游戏也有同样的文件，各自放在自己的名称下面。对应的页面是[无畏契约](https://explore.communitydragon.cn/val/latest/?view=changes)、[2XKO](https://explore.communitydragon.cn/2xko/latest/?view=changes) 和[符文大地传说](https://explore.communitydragon.cn/lor/latest/?view=changes)。
+这三个游戏也有同样的文件，各自放在自己的名称下面。对应的页面是[无畏契约](https://explore.communitydragon.cn/val/?view=changes)、[2XKO](https://explore.communitydragon.cn/2xko/?view=changes) 和[符文大地传说](https://explore.communitydragon.cn/lor/?view=changes)。
 
 | 文件 | 内容 |
 | --- | --- |
 | [`val/index.json`](https://explore.communitydragon.org/changes/val/index.json)、[`2xko/index.json`](https://explore.communitydragon.org/changes/2xko/index.json)、[`lor/index.json`](https://explore.communitydragon.org/changes/lor/index.json) | 所有版本，最新的在前 |
 | [`val/13.09.00.5804228.json`](https://explore.communitydragon.org/changes/val/13.09.00.5804228.json)、[`2xko/1.3.3.json`](https://explore.communitydragon.org/changes/2xko/1.3.3.json)、[`lor/7.11.16.json`](https://explore.communitydragon.org/changes/lor/7.11.16.json) | 一个版本，与 `previous` 里的版本对比 |
-| [`val/history/agents/rift.json`](https://explore.communitydragon.org/changes/val/history/agents/rift.json) | 所有改动过星礈的版本，也可以[在页面上查看](https://explore.communitydragon.cn/val/latest/?view=changes&of=agents/rift)。文件名就是小写的 `key` |
+| [`val/history/agents/rift.json`](https://explore.communitydragon.org/changes/val/history/agents/rift.json) | 所有改动过星礈的版本，也可以[在页面上查看](https://explore.communitydragon.cn/val/?view=changes&of=agents/rift)。文件名就是小写的 `key` |
 
 这里没有 `pbe.json`，也没有文件列表。`kind` 大多就是我们整理的文件的名称（[无畏契约](../games/valorant-agents.md)、[2XKO](../games/2xko-fighters.md)、[符文大地传说](../games/runeterra-cards.md)），`key` 就是那些文件里的 `id`。符文大地传说另外还有两种：`created` 是由其他卡牌生成的卡牌，`foes` 是敌人的能力。
 

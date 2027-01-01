@@ -42,7 +42,7 @@ The rest of the client's sounds, such as the ready check, honor or the music of 
 
 ### Voices and effects in the game
 
-[Voice lines on explore](https://explore.communitydragon.org/lol/latest/?view=sounds) plays everything you can hear in a match: what champions say, the sounds of their abilities, announcers, music, monsters and Little Legends. Pick a champion, a skin and a language, listen, and download one sound or all of them.
+[Voice lines on explore](https://explore.communitydragon.org/lol/?view=sounds) plays everything you can hear in a match: what champions say, the sounds of their abilities, announcers, music, monsters and Little Legends. Pick a champion, a skin and a language, listen, and download one sound or all of them.
 
 A program can read the same sounds. The addresses start with `https://explore.communitydragon.org/sounds/`:
 
@@ -70,7 +70,7 @@ new Audio(`${sounds}/${event.sounds[0].file}`).play();
 
 ## Teamfight Tactics
 
-Every sound of TFT's client is there twice: as `.binka`, the original, which browsers and most players cannot open, and as `.ogg`, the one you want. [Voice lines on explore](https://explore.communitydragon.org/tft/latest/?view=sounds) plays them all. The names are the same, so change `.binka` to `.ogg` in any address:
+Every sound of TFT's client is there twice: as `.binka`, the original, which browsers and most players cannot open, and as `.ogg`, the one you want. [Voice lines on explore](https://explore.communitydragon.org/tft/?view=sounds) plays them all. The names are the same, so change `.binka` to `.ogg` in any address:
 
 `https://static.communitydragon.org/tft/latest/tft/plugins/gamefeatures/arena_hexbattle/content/audio/soundwaves/`[`a_announcer_tft_hexbattle_onmerge3star01.ogg`](https://static.communitydragon.org/tft/latest/tft/plugins/gamefeatures/arena_hexbattle/content/audio/soundwaves/a_announcer_tft_hexbattle_onmerge3star01.ogg)
 
@@ -114,7 +114,7 @@ The `.bk2` videos are Bink 2 files. They do not play in a browser. The [RAD Vide
 
 ## VALORANT
 
-The recordings have numbers for names. The same voice line has a different number in each language. [Explore](https://explore.communitydragon.org/val/latest/?view=sounds) lets you find, play and download voices, music and effects by name. Use the `.ogg` for playback. The game uses `.wem`.
+The recordings have numbers for names. The same voice line has a different number in each language. [Explore](https://explore.communitydragon.org/val/?view=sounds) lets you find, play and download voices, music and effects by name. Use the `.ogg` for playback. The game uses `.wem`.
 
 ### Voice lines
 
@@ -182,7 +182,7 @@ About one recording in 200 is only in a zip:
 
 ### Music and effects
 
-To hear [how a Vandal fires](https://explore.communitydragon.org/val/latest/?view=sounds&list=effects_weapon_ak), choose a skin and look under **Fire**. One recording or all that you filtered can be saved, as a zip.
+To hear [how a Vandal fires](https://explore.communitydragon.org/val/?view=sounds&list=effects_weapon_ak), choose a skin and look under **Fire**. One recording or all that you filtered can be saved, as a zip.
 
 Since `07.06`, versions have lists of these too. [`effects.json`](https://static.communitydragon.org/val/latest/cdragon/sounds/effects.json) names them all: one for every weapon, agent and map, and more for finishers, the interface and music. [`effects_weapon_ak.json`](https://static.communitydragon.org/val/latest/cdragon/sounds/effects_weapon_ak.json) is the Vandal's.
 
@@ -236,7 +236,7 @@ The original files are in [`shootergame/content/wwiseaudio/`](https://explore.co
 
 ## 2XKO
 
-[`cdragon/sounds/`](https://explore.communitydragon.org/2xko/latest/cdragon/sounds/) lists everything you can hear, with the moment, the skin and the place of every recording. [Voice lines on explore](https://explore.communitydragon.org/2xko/latest/?view=sounds) plays it, conversations as a whole. [`index.json`](https://static.communitydragon.org/2xko/latest/cdragon/sounds/index.json) names the lists: one for each fighter, such as [`ahri.json`](https://static.communitydragon.org/2xko/latest/cdragon/sounds/ahri.json), and `announcer`, `music`, `menus`, `stages`, `finishers`, `avatars` and `others`.
+[`cdragon/sounds/`](https://explore.communitydragon.org/2xko/latest/cdragon/sounds/) lists everything you can hear, with the moment, the skin and the place of every recording. [Voice lines on explore](https://explore.communitydragon.org/2xko/?view=sounds) plays it, conversations as a whole. [`index.json`](https://static.communitydragon.org/2xko/latest/cdragon/sounds/index.json) names the lists: one for each fighter, such as [`ahri.json`](https://static.communitydragon.org/2xko/latest/cdragon/sounds/ahri.json), and `announcer`, `music`, `menus`, `stages`, `finishers`, `avatars` and `others`.
 
 The recordings are in the zips of the game, one zip for each event. You do not need the whole zip: ask for the part with the recording.
 
@@ -280,7 +280,7 @@ When an event has several recordings, the game picks one. Version `1.0.1` has no
 
 ## Legends of Runeterra
 
-Champions, followers and a few spells of Runeterra speak, in 12 languages. The recordings have numbers for names, and [`cdragon/sounds/`](https://explore.communitydragon.org/lor/latest/cdragon/sounds/) says what they are: which card says a line, when, about which other card, and what that card answers. [Sounds on explore](https://explore.communitydragon.org/lor/latest/?view=sounds) plays it all, conversations as a whole.
+Champions, followers and a few spells of Runeterra speak, in 12 languages. The recordings have numbers for names, and [`cdragon/sounds/`](https://explore.communitydragon.org/lor/latest/cdragon/sounds/) says what they are: which card says a line, when, about which other card, and what that card answers. [Sounds on explore](https://explore.communitydragon.org/lor/?view=sounds) plays it all, conversations as a whole.
 
 | What | Where |
 | --- | --- |

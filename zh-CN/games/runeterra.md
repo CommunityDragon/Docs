@@ -9,7 +9,7 @@ order: 4
 > [!TIP]
 > 卡牌、圣物、能力和英雄有整理好的小文件：[符文大地传说卡牌与英雄之路](runeterra-cards.md)，[宠物、牌桌、卡背、表情和头像](runeterra-collectibles.md)也有。宠物和牌桌还有 [3D 模型](runeterra-models.md)。这一页介绍的是游戏自己的文件。
 
-在 [explore.communitydragon.cn/lor](https://explore.communitydragon.cn/lor/latest/) 浏览文件，在程序里从 `static.communitydragon.org/lor/latest/` 读取：
+在 [explore.communitydragon.cn/lor](https://explore.communitydragon.cn/lor/) 浏览文件，在程序里从 `static.communitydragon.org/lor/latest/` 读取：
 
 | 文件夹 | 内容 |
 | --- | --- |

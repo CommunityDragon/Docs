@@ -17,7 +17,7 @@ order: 3.6
 
 `latest` 是正式服当前的版本，`1.3.3` 这样的版本不会再变。模型从 `1.3.3` 开始提供。
 
-在 explore 上[查看全部模型](https://explore.communitydragon.cn/2xko/latest/?view=models)：可以旋转模型、切换炫彩、播放动画并保存文件。
+在 explore 上[查看全部模型](https://explore.communitydragon.cn/2xko/?view=models)：可以旋转模型、切换炫彩、播放动画并保存文件。
 
 只需要一个模型时，不用先读列表：cdn 有[短链接](../cdn.md#2xko)，例如 [`/2xko/latest/skin/arcade-ahri/model`](https://cdn.communitydragon.org/2xko/latest/skin/arcade-ahri/model) 和 [`/2xko/latest/fighter/ahri/model`](https://cdn.communitydragon.org/2xko/latest/fighter/ahri/model)。
 
@@ -83,7 +83,7 @@ order: 3.6
 
 全部 16 个场景也有模型，列表是单独的 [`maps.json`](https://static.communitydragon.org/2xko/latest/cdragon/models/maps.json)，文件就在旁边：[`tav_tavern.glb`](https://static.communitydragon.org/2xko/latest/cdragon/models/tav_tavern.glb)。
 
-在 explore 上可以[环视场景，或者走进场景](https://explore.communitydragon.cn/2xko/latest/?view=map&map=tav_tavern)。在地址里加上 `&map=` 和列表里的 `key` 就能直接打开某个场景。
+在 explore 上可以[环视场景，或者走进场景](https://explore.communitydragon.cn/2xko/?view=map&map=tav_tavern)。在地址里加上 `&map=` 和列表里的 `key` 就能直接打开某个场景。
 
 ```js
 const folder = "https://static.communitydragon.org/2xko/latest/cdragon/models/";

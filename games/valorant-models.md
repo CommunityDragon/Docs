@@ -17,7 +17,7 @@ All weapon skins, knives, gun buddies and agents of VALORANT as `.glb` files, wh
 
 `latest` is the game people play now, and a version such as `13.11.00.6022148` stays as it is. Models start with that one.
 
-[Look at all of them](https://explore.communitydragon.org/val/latest/?view=models) on explore: turn a model, change its colour and save the file.
+[Look at all of them](https://explore.communitydragon.org/val/?view=models) on explore: turn a model, change its colour and save the file.
 
 ## Show one on a page
 
@@ -76,7 +76,7 @@ A skin that gets another shape when you upgrade it has a model for each shape: `
 
 All 27 maps are there too: the standard ones, those of Team Deathmatch and Skirmish, The Range and Basic Training. They have a list of their own, [`maps.json`](https://static.communitydragon.org/val/latest/cdragon/models/maps.json), and their files are next to it: [`ascent.glb`](https://static.communitydragon.org/val/latest/cdragon/models/ascent.glb).
 
-On explore you can [fly over a map or walk through it](https://explore.communitydragon.org/val/latest/?view=map&map=ascent), from callout to callout. An address with `&map=` and a `key` of the list opens one map, and a copied address shows the same spot.
+On explore you can [fly over a map or walk through it](https://explore.communitydragon.org/val/?view=map&map=ascent), from callout to callout. An address with `&map=` and a `key` of the list opens one map, and a copied address shows the same spot.
 
 ```js
 const folder = "https://static.communitydragon.org/val/latest/cdragon/models/";

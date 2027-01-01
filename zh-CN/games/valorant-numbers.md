@@ -6,7 +6,7 @@ order: 2.4
 
 # 无畏契约武器和技能数值
 
-不写程序也能查：explore 上的[武器数值表](https://explore.communitydragon.cn/val/latest/?view=agents&show=numbers)列出全部武器，最多可以并排比较三把，还能看到每把枪几发击杀。[平衡性改动](https://explore.communitydragon.cn/val/latest/?view=agents&show=patches)和[对局规则](https://explore.communitydragon.cn/val/latest/?view=agents&show=rules)也各有一页。这些页面用的就是下面的文件。
+不写程序也能查：explore 上的[武器数值表](https://explore.communitydragon.cn/val/?view=agents&show=numbers)列出全部武器，最多可以并排比较三把，还能看到每把枪几发击杀。[平衡性改动](https://explore.communitydragon.cn/val/?view=agents&show=patches)和[对局规则](https://explore.communitydragon.cn/val/?view=agents&show=rules)也各有一页。这些页面用的就是下面的文件。
 
 ## 不同距离的伤害
 

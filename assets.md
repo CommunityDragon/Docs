@@ -11,7 +11,7 @@ A lot of assets are available in client and game files. This page lists the fold
 Riot moves files now and then. In a program, take the path from a JSON file where you can. [Asset paths](getting-started/asset-paths.md) explains how.
 
 > [!TIP]
-> Not in the list? Search on [explore](https://explore.communitydragon.org/lol/latest/), or in the [list of all files](https://raw.communitydragon.org/latest/cdragon/files.exported.txt) of a patch. To download a whole folder, see [Bulk downloads](getting-started/bulk-downloads.md).
+> Not in the list? Search on [explore](https://explore.communitydragon.org/lol/), or in the [list of all files](https://raw.communitydragon.org/latest/cdragon/files.exported.txt) of a patch. To download a whole folder, see [Bulk downloads](getting-started/bulk-downloads.md).
 
 ## Find a picture
 

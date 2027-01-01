@@ -12,7 +12,7 @@ order: 1.5
 变为蜘蛛形态，获得280/330/400 (法术加成)生命值。
 ```
 
-`19.1` 起的每个版本以及 `18.7` 的 `cdragon/` 里都有这些文件。[第 4 至 17 赛季](#以前的赛季)也有，但地址不同。explore 上的[云顶之弈英雄与羁绊](https://explore.communitydragon.cn/tft/latest/?view=tftset)可以直接查看这些内容，[弈子表格](https://explore.communitydragon.cn/tft/latest/?view=tftset&as=table)可以按 1、2、3 星的数值排序，也可以复制到电子表格里。
+`19.1` 起的每个版本以及 `18.7` 的 `cdragon/` 里都有这些文件。[第 4 至 17 赛季](#以前的赛季)也有，但地址不同。explore 上的[云顶之弈英雄与羁绊](https://explore.communitydragon.cn/tft/?view=tftset)可以直接查看这些内容，[弈子表格](https://explore.communitydragon.cn/tft/?view=tftset&as=table)可以按 1、2、3 星的数值排序，也可以复制到电子表格里。
 
 只需要一张图片或一个条目时，可以用名称组成[短链接](../cdn.md#云顶之弈)：[`cdn.communitydragon.org/tft/latest/champion/ahri/square`](https://cdn.communitydragon.org/tft/latest/champion/ahri/square)。
 
@@ -265,7 +265,7 @@ for (const { name, unlock } of champions) {
 
 ## 商店、等级和回合
 
-`rules.json` 是一局游戏里对所有玩家都相同的数值。商店的一个格子出现某名弈子的概率，等于这个费用的概率，乘以这名弈子剩余的张数，再除以这个费用所有弈子剩余的总张数。有些弈子要先解锁，例如第 19 赛季的纳什男爵：解锁之前商店里不会出现，尽管它们也有 `copies`。explore 上的[商店页面](https://explore.communitydragon.cn/tft/latest/?view=tftset&show=shop)可以查看这些数值，还能算出找到某名弈子的概率。
+`rules.json` 是一局游戏里对所有玩家都相同的数值。商店的一个格子出现某名弈子的概率，等于这个费用的概率，乘以这名弈子剩余的张数，再除以这个费用所有弈子剩余的总张数。有些弈子要先解锁，例如第 19 赛季的纳什男爵：解锁之前商店里不会出现，尽管它们也有 `copies`。explore 上的[商店页面](https://explore.communitydragon.cn/tft/?view=tftset&show=shop)可以查看这些数值，还能算出找到某名弈子的概率。
 
 ```js
 const rules = await (await fetch(`${base}cdragon/rules.json`)).json();

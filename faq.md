@@ -46,7 +46,7 @@ Riot uses its first internal names. Wukong is `MonkeyKing`. Take the `alias` fro
 
 ## Where are the voice lines of a match?
 
-On [explore](https://explore.communitydragon.org/lol/latest/?view=sounds), for every champion, skin and language. [Sounds](sounds.md#voices-and-effects-in-the-game) has the addresses for programs.
+On [explore](https://explore.communitydragon.org/lol/?view=sounds), for every champion, skin and language. [Sounds](sounds.md#voices-and-effects-in-the-game) has the addresses for programs.
 
 ## Where are the icons of the jungle monsters?
 
